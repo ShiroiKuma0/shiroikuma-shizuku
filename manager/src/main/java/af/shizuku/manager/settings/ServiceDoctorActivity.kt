@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 import timber.log.Timber
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class ServiceDoctorActivity : AppBarActivity() {
     private lateinit var binding: ActivityServiceDoctorBinding
@@ -230,28 +231,59 @@ class ServiceDoctorActivity : AppBarActivity() {
                 {
                     if (SettingsHelper.hasWriteSecureSettings(this)) {
                         serviceScope.launch {
-                            withContext(Dispatchers.IO) {
-                                SettingsHelper.putGlobalSafely(this@ServiceDoctorActivity, android.provider.Settings.Global.ADB_ENABLED, 1)
-                                SettingsHelper.putGlobalSafely(this@ServiceDoctorActivity, "adb_wifi_enabled", 1)
-                            }
-                            Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT).show()
-                            runDiagnostics()
-                        }
-                    } else {
-                        SettingsPage.Developer.WirelessDebugging.launch(this)
-                    }
-                }
-            }
-            "local_network" -> {
-                {
-                    val perm = LocalNetworkPermission.required()
-                    if (perm != null) {
-                        serviceScope.launch {
-                            if (DeviceOptimizer.grantSelf(this@ServiceDoctorActivity, perm)) {
-                                Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT).show()
-                                runDiagnostics()
+                            try {
+                                // Try to disable it via Shizuku if running
+                                if (ShizukuStateMachine.isRunning()) {
+                                    // serviceScope defaults to Dispatchers.Main - newProcess()/waitFor()
+                                    // is a blocking IPC round-trip, so it must run off Main or it ANRs
+                                    // (SHIZUKUPLUS-7H/7P).
+                                    withContext(Dispatchers.IO) {
+                                        // Shizuku.newProcess() is a Java platform type - it can return null
+                                        // at runtime (e.g. binder died mid-call) despite Kotlin not flagging
+                                        // it as nullable, which NPEs on p.waitFor() (Sentry SHIZUKUPLUS-8K/8M).
+                                        val p =
+                                            Shizuku.newProcess(arrayOf("device_config", "put", "activity_manager", "max_phantom_processes", "2147483647"), null, null)
+                                                ?: throw IllegalStateException("Shizuku returned a null remote process for newProcess()")
+                                        try {
+                                            p.waitFor()
+                                        } finally {
+                                            try {
+                                                p.destroy()
+                                            } catch (_: Exception) {
+                                            }
+                                        }
+                                    }
+                                }
+                                withContext(Dispatchers.Main) { ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_phantom_attempted, Toast.LENGTH_SHORT) }
                             } else {
-                                localNetworkPermissionLauncher.launch(perm)
+                                withContext(Dispatchers.Main) { ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_requires_service, Toast.LENGTH_SHORT) }
+                            }
+                        } catch (e: Exception) {
+                            val isNullProcess = e is IllegalStateException && e.message?.contains("null remote process") == true
+                            Timber.w(e, "Phantom process fix failed")
+                            withContext(Dispatchers.Main) {
+                                val msg = if (isNullProcess && EnvironmentUtils.isSamsung()) {
+                                    getString(R.string.service_doctor_fix_blocked_samsung)
+                                } else if (isNullProcess) {
+                                    getString(R.string.service_doctor_fix_blocked_generic)
+                                } else {
+                                    withContext(Dispatchers.Main) { Toast.makeText(this@ServiceDoctorActivity, R.string.service_doctor_fix_requires_service, Toast.LENGTH_SHORT).show() }
+                                }
+                            } catch (e: Exception) {
+                                val isNullProcess = e is IllegalStateException && e.message?.contains("null remote process") == true
+                                Timber.w(e, "Phantom process fix failed")
+                                withContext(Dispatchers.Main) {
+                                    val msg =
+                                        if (isNullProcess && EnvironmentUtils.isSamsung()) {
+                                            getString(R.string.service_doctor_fix_blocked_samsung)
+                                        } else if (isNullProcess) {
+                                            getString(R.string.service_doctor_fix_blocked_generic)
+                                        } else {
+                                            getString(R.string.service_doctor_fix_failed, e.message)
+                                        }
+                                    Toast.makeText(this@ServiceDoctorActivity, msg, Toast.LENGTH_LONG).show()
+                                }
+                                ShiroikumaToast.show(this@ServiceDoctorActivity, msg, Toast.LENGTH_LONG)
                             }
                         }
                     }

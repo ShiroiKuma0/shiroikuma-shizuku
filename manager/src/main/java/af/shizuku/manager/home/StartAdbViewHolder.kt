@@ -28,6 +28,7 @@ import rikka.recyclerview.BaseViewHolder.Creator
 
 import af.shizuku.manager.utils.MotionUtils.applySpringTouch
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class StartAdbViewHolder(
     private val binding: HomeStartAdbBinding,
@@ -94,16 +95,20 @@ class StartAdbViewHolder(
 
             MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.home_adb_button_view_command)
-                .setView(container)
-                .setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
-                    val cmd = Starter.adbCommand
-                    if (ClipboardUtils.put(context, cmd)) {
-                        Toast
-                            .makeText(
-                                context,
-                                context.getString(R.string.toast_copied_to_clipboard),
-                                Toast.LENGTH_SHORT,
-                            ).show()
+                .setMessage(
+                    HtmlCompat.fromHtml(
+                        context.getString(
+                            R.string.home_adb_dialog_view_command_message,
+                            Starter.adbCommand,
+                        ),
+                    ),
+                ).setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
+                    if (ClipboardUtils.put(context, Starter.adbCommand)) {
+                        ShiroikumaToast.show(
+                            context,
+                            context.getString(R.string.toast_copied_to_clipboard),
+                            Toast.LENGTH_SHORT
+                        )
                     }
                 }.setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.home_adb_dialog_view_command_button_send) { _, _ ->
