@@ -618,4 +618,38 @@ class ChangelogDialogFragment : BottomSheetDialogFragment() {
             skipCollapsed = true
         }
     }
+
+    private fun parseReleases(json: String?): List<ReleaseItem> {
+        if (json == null) return emptyList()
+        return try {
+            val arr = JSONArray(json)
+            (0 until arr.length())
+                .map { i ->
+                    val obj = arr.getJSONObject(i)
+                    ReleaseItem(
+                        tag = obj.optString("tag", ""),
+                        date = obj.optString("date", ""),
+                        body = obj.optString("body", ""),
+                        isNew = obj.optBoolean("is_new", false),
+                        isPrerelease = obj.optBoolean("is_prerelease", false),
+                    )
+                }.filter { it.tag.isNotBlank() }
+        } catch (e: Exception) {
+            Timber.w(e, "Failed to parse releases JSON")
+            emptyList()
+        }
+    }
+
+    /**
+     * FORK: the house look — black fill, **yellow border**.
+     *
+     * It has to happen here rather than on the builder: `MaterialAlertDialogBuilder` installs its
+     * own `MaterialShapeDrawable` window background during `show()`, which overrides the bordered
+     * `android:windowBackground` our dialog theme sets. `onStart()` runs after the dialog is shown,
+     * so this is the first point at which the background can be replaced for good.
+     */
+    override fun onStart() {
+        super.onStart()
+        dialog?.let { af.shizuku.manager.shiroikuma.ShiroikumaDialogs.style(it) }
+    }
 }

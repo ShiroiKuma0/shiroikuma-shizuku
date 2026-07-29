@@ -17,9 +17,10 @@ import android.text.SpannableString
 import android.text.style.TypefaceSpan
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import af.shizuku.manager.R
+import af.shizuku.manager.adb.AdbPairingAccessibilityService
+import af.shizuku.manager.utils.SettingsPage
+import af.shizuku.manager.shiroikuma.showHouse
 
 /**
  * Gets the pairing accessibility service turned on: automatically when the app can (run off the
@@ -194,7 +195,7 @@ private fun Context.showPermissionDialog() {
             }
         }.setNeutralButton(R.string.action_continue) { _, _ -> showEnableDialog() }
         .setNegativeButton(android.R.string.cancel, null)
-        .show()
+        .showHouse()
 }
 
 private fun Context.showEnableDialog() {
@@ -204,7 +205,7 @@ private fun Context.showEnableDialog() {
         .setPositiveButton(R.string.enable) { _, _ ->
             SettingsPage.Accessibility.launch(this)
         }.setNegativeButton(android.R.string.cancel, null)
-        .show()
+        .showHouse()
 }
 
 private fun Context.showNavigateDialog() {
@@ -214,7 +215,7 @@ private fun Context.showNavigateDialog() {
         .setPositiveButton(R.string.development_settings) { _, _ ->
             SettingsPage.Developer.HighlightWirelessDebugging.launch(this)
         }.setNegativeButton(android.R.string.cancel, null)
-        .show()
+        .showHouse()
 }
 
 private fun Context.getEnabledAccessibilityServices(): List<String>? {
