@@ -191,13 +191,13 @@ class UpdateManager(
         retriedDirect = false
         createNotificationChannel()
 
-        downloadJob?.cancel()
-        downloadJob =
-            scope.launch(Dispatchers.IO) {
-                // Plain ASCII name: '+' and other reserved characters in a file:// destination are
-                // decoded inconsistently by DownloadProvider and FileProvider.
-                val fileName = "ShizukuPlus-v${versionName.replace(Regex("[^A-Za-z0-9._-]"), "_")}.apk"
-                val file = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.cacheDir, fileName)
+        // Callers invoke this from a UI click handler; the file-exists check, delete, and
+        // cleanup() below are all blocking disk I/O, so this whole body runs on IO instead of
+        // whatever thread called downloadUpdate() (previously janked/risked ANR on slow storage
+        // or with many stale APKs to clean up).
+        scope.launch(Dispatchers.IO) {
+            val fileName = "白い熊 雫-v$versionName.apk"
+            val file = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
 
                 if (file.exists()) {
                     file.delete()
@@ -239,6 +239,48 @@ class UpdateManager(
                     downloadDirectly(downloadUrl, file, versionName)
                 }
             }
+
+            // Old update APKs are never referenced again once a newer one starts downloading.
+            cleanup()
+
+            val request =
+                DownloadManager
+                    .Request(Uri.parse(downloadUrl))
+                    .setTitle(context.getString(R.string.update_downloading_title))
+                    .setDescription(context.getString(R.string.update_downloading_description, versionName))
+                    // HIDDEN, not VISIBLE_NOTIFY_COMPLETED — monitorDownload() already drives our own
+                    // progress/install notifications; VISIBLE_NOTIFY_COMPLETED would show a second,
+                    // redundant system download notification alongside them.
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN)
+                    .setDestinationUri(Uri.fromFile(file))
+                    .setAllowedOverMetered(true)
+                    .setAllowedOverRoaming(true)
+                    .setMimeType("application/vnd.android.package-archive")
+
+            // Add after-download broadcast
+            request.addRequestHeader("User-Agent", "白い熊 雫/${versionName}")
+
+            try {
+                downloadId = downloadManager.enqueue(request)
+
+                // Save download ID
+                context
+                    .getSharedPreferences("update_prefs", Context.MODE_PRIVATE)
+                    .edit()
+                    .putLong(DOWNLOAD_ID_PREF, downloadId)
+                    .apply()
+
+                Timber.tag(TAG).d("Download started: $downloadUrl, ID: $downloadId")
+
+                // Monitor download progress
+                monitorDownload(downloadId, file, versionName)
+            } catch (e: Exception) {
+                // WARN not ERROR: some ROMs (MIUI/HyperOS) don't expose the DownloadManager
+                // content URI — expected incompatibility, not a crash (SHIZUKUPLUS-8N).
+                Timber.tag(TAG).w(e, "Failed to start download")
+                showDownloadErrorNotification()
+            }
+        }
     }
 
     /**
