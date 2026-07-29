@@ -42,6 +42,7 @@ import rikka.html.text.HtmlCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
+import af.shizuku.manager.shiroikuma.showHouse
 
 class AppViewHolder(
     private val binding: AppListItemBinding,
@@ -168,11 +169,11 @@ class AppViewHolder(
                         appsAdapter.isSelectionMode = true
                         appsAdapter.toggleSelection(capturedPackage)
                     }
-                    else ->
-                        MaterialAlertDialogBuilder(context)
-                            .setTitle(appLabel)
-                            .setItems(enabled.map { it.label }.toTypedArray()) { _, i -> enabled[i].run() }
-                            .show()
+                    enabled.size == 1 -> enabled[0].run()
+                    else -> MaterialAlertDialogBuilder(context)
+                        .setTitle(appLabel)
+                        .setItems(enabled.map { it.label }.toTypedArray()) { _, i -> enabled[i].run() }
+                        .showHouse()
                 }
             }
         }
@@ -585,123 +586,8 @@ class AppViewHolder(
                 if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
                     adapter.notifyItemChanged(pos)
                 }
-            }.setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
-
-    private data class GlobalPlusFeatureInfo(
-        val key: String,
-        val title: String,
-        val isEnabled: Boolean,
-        val highlightKey: String,
-    )
-
-    private fun resolveGlobalPlusFeature(
-        context: Context,
-        featureKey: String,
-    ): GlobalPlusFeatureInfo? =
-        when (featureKey) {
-            "shell_interceptor" ->
-                GlobalPlusFeatureInfo(
-                    key = featureKey,
-                    title = context.getString(R.string.settings_shell_interceptor),
-                    isEnabled = ShizukuSettings.isShellInterceptorEnabled(),
-                    highlightKey = "shell_interceptor_enabled",
-                )
-            "storage_proxy" ->
-                GlobalPlusFeatureInfo(
-                    key = featureKey,
-                    title = context.getString(R.string.settings_storage_proxy),
-                    isEnabled = ShizukuSettings.isStorageProxyEnabled(),
-                    highlightKey = "storage_proxy_enabled",
-                )
-            "overlay_manager_plus" ->
-                GlobalPlusFeatureInfo(
-                    key = featureKey,
-                    title = context.getString(R.string.settings_overlay_manager_plus),
-                    isEnabled = ShizukuSettings.isOverlayManagerPlusEnabled(),
-                    highlightKey = "overlay_manager_plus_enabled",
-                )
-            "network_governor_plus" ->
-                GlobalPlusFeatureInfo(
-                    key = featureKey,
-                    title = context.getString(R.string.settings_network_governor_plus_title),
-                    isEnabled = ShizukuSettings.isNetworkGovernorPlusEnabled(),
-                    highlightKey = "network_governor_plus_enabled",
-                )
-            else -> null
-        }
-
-    /**
-     * Read-only dialog (#631 Option 3) listing the global Plus features that [appLabel] benefits
-     * from, showing their live global On/Off state and navigating directly to the setting on tap.
-     */
-    private fun showPlusBenefitsDialog(
-        context: Context,
-        appLabel: String,
-        featureKeys: List<String>,
-    ) {
-        val resolved = featureKeys.mapNotNull { resolveGlobalPlusFeature(context, it) }
-        if (resolved.isEmpty()) return
-        val items =
-            resolved
-                .map { info ->
-                    context.getString(
-                        if (info.isEnabled) R.string.plus_benefits_item_status_on else R.string.plus_benefits_item_status_off,
-                        info.title,
-                    )
-                }.toTypedArray()
-
-        MaterialAlertDialogBuilder(context)
-            .setIcon(R.drawable.ic_bolt_24)
-            .setTitle(context.getString(R.string.plus_benefits_dialog_title, appLabel))
-            .setItems(items) { _, which ->
-                val target = resolved[which]
-                val intent =
-                    Intent(context, af.shizuku.manager.settings.SettingsActivity::class.java).apply {
-                        putExtra("highlight_key", target.highlightKey)
-                    }
-                launchActivity(context, intent)
-            }.setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
-
-    /** Snackbar on the Apps screen; toast if this row was recycled before an async result came back. */
-    private fun notifyUser(message: String) {
-        if (itemView.isAttachedToWindow) {
-            af.shizuku.manager.app.SnackbarHelper
-                .show(itemView.context, itemView, message)
-        } else {
-            Toast.makeText(itemView.context.applicationContext, message, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private val swipeActionIds = mutableListOf<Int>()
-
-    // Swipe gestures are invisible to TalkBack, so offer the same actions in its actions menu
-    // (#41). Rebinding clears the previous row's actions first.
-    private fun bindSwipeAccessibilityActions(context: android.content.Context) {
-        swipeActionIds.forEach {
-            androidx.core.view.ViewCompat
-                .removeAccessibilityAction(itemView, it)
-        }
-        swipeActionIds.clear()
-        if (!ShizukuSettings.isSwipeGesturesEnabled()) return
-        val host = context as? ApplicationManagementActivity ?: return
-        val item = data ?: return
-        listOf(ShizukuSettings.getSwipeRightAction(), ShizukuSettings.getSwipeLeftAction())
-            .filter { it != "none" }
-            .distinct()
-            .forEach { action ->
-                val label =
-                    af.shizuku.manager.activitylog.ActivityLogText
-                        .actionLabelRes(action) ?: return@forEach
-                swipeActionIds +=
-                    androidx.core.view.ViewCompat.addAccessibilityAction(itemView, context.getString(label)) { view, _ ->
-                        host.handleSwipeAction(item, action, view)
-                        true
-                    }
             }
+            .showHouse()
     }
 
     override fun onBind() {

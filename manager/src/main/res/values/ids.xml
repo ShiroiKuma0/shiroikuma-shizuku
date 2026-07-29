@@ -20,4 +20,7 @@
     <item name="tag_icon_glyph_tinted" type="id" />
     <item name="nav_doctor" type="id" />
     <item name="nav_terminal" type="id" />
+    <!-- Fork: marks a RecyclerView whose tree already has the 白い熊 雫 re-theme listener attached,
+         so it is installed exactly once rather than on every provider invocation. -->
+    <item name="home_shiroikuma_themed" type="id" />
 </resources>

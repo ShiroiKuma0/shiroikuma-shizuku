@@ -12,11 +12,12 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.*
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -24,7 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
@@ -45,7 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.recyclerview.widget.RecyclerView
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreen(
     isEditMode: Boolean,
@@ -54,6 +55,7 @@ fun HomeScreen(
     isServerRunning: Boolean = false,
     onStopClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    onSettingsLongClick: () -> Unit,
     onHelpClick: () -> Unit,
     onDoneClick: () -> Unit,
     onRestoreHomeCards: () -> Unit,
@@ -203,101 +205,51 @@ fun HomeScreen(
                         modifier =
                             Modifier
                                 .align(Alignment.TopEnd)
-                                // No backdrop: a transparent->surface gradient drew a grey block on
-                                // black/AMOLED pages, and the title already reserves end padding.
-                                .height(collapsedHeight),
-                        label = "topBarActions",
-                    ) { editMode ->
-                        val localView = LocalView.current
-                        Row(
-                            modifier = Modifier.padding(end = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            if (editMode) {
-                                IconButton(onClick = {
-                                    HapticUtils.tap(localView)
-                                    onRestoreHomeCards()
-                                }) {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.ic_restore_24),
-                                        contentDescription = stringResource(id = R.string.home_restore_default),
+                                .height(collapsedHeight)
+                                .padding(end = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (isEditMode) {
+                            TextButton(onClick = onDoneClick) {
+                                Text(
+                                    text = stringResource(R.string.home_edit_mode_done),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        } else {
+                            IconButton(onClick = onStopClick) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_close_24),
+                                    contentDescription = stringResource(id = R.string.action_stop),
+                                )
+                            }
+                            // Fork: the cog takes a LONG-PRESS straight to the 白い熊 雫 UI page.
+                            // An IconButton has no long-press, so the cog is a combinedClickable box
+                            // sized to match the 48dp IconButton touch target it sits beside.
+                            Box(
+                                modifier = Modifier
+                                    .padding(4.dp)
+                                    .clip(CircleShape)
+                                    .combinedClickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = LocalIndication.current,
+                                        onClick = onSettingsClick,
+                                        onLongClick = onSettingsLongClick
                                     )
-                                }
-                                TextButton(onClick = {
-                                    HapticUtils.success(localView)
-                                    onDoneClick()
-                                }) {
-                                    Text(
-                                        text = stringResource(R.string.home_edit_mode_done),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                            } else {
-                                // Top corner icons adapt contextually:
-                                // Stop is only shown when the service is actively running.
-                                // Help / Learn More is shown when stopped.
-                                // Settings is always available.
-                                if (isServerRunning) {
-                                    IconButton(onClick = {
-                                        HapticUtils.tap(localView)
-                                        onStopClick()
-                                    }) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.ic_close_24),
-                                            contentDescription = stringResource(id = R.string.action_stop),
-                                        )
-                                    }
-                                } else {
-                                    IconButton(onClick = {
-                                        HapticUtils.tap(localView)
-                                        onHelpClick()
-                                    }) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.ic_help_outline_24),
-                                            contentDescription = stringResource(id = R.string.settings_plus_learn_more),
-                                        )
-                                    }
-                                }
-                                var hasSettingsInNavBar by remember {
-                                    mutableStateOf(
-                                        ShizukuSettings.isHideTopSettingsWithNavbarEnabled() &&
-                                            FloatingNavBar.isEnabled() &&
-                                            FloatingNavBar.getActiveTabs().any { it.key == "settings" },
-                                    )
-                                }
-                                DisposableEffect(context) {
-                                    val prefs = ShizukuSettings.getPreferences()
-                                    val listener =
-                                        android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                                            if (key == FloatingNavBar.KEY_ENABLED ||
-                                                key == FloatingNavBar.KEY_TAB_ORDER ||
-                                                key == FloatingNavBar.KEY_TABS ||
-                                                key == ShizukuSettings.Keys.KEY_HIDE_TOP_SETTINGS_WITH_NAVBAR
-                                            ) {
-                                                hasSettingsInNavBar =
-                                                    ShizukuSettings.isHideTopSettingsWithNavbarEnabled() &&
-                                                    FloatingNavBar.isEnabled() &&
-                                                    FloatingNavBar.getActiveTabs().any { it.key == "settings" }
-                                            }
-                                        }
-                                    prefs.registerOnSharedPreferenceChangeListener(listener)
-                                    onDispose {
-                                        prefs.unregisterOnSharedPreferenceChangeListener(listener)
-                                    }
-                                }
-                                if (!hasSettingsInNavBar) {
-                                    IconButton(onClick = {
-                                        HapticUtils.tap(localView)
-                                        onSettingsClick()
-                                    }) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.ic_settings_outline_24),
-                                            contentDescription = stringResource(id = R.string.settings_title),
-                                        )
-                                    }
-                                }
+                                    .padding(8.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_settings_outline_24),
+                                    contentDescription = stringResource(id = R.string.settings_title),
+                                )
+                            }
+                            IconButton(onClick = onHelpClick) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_help_outline_24),
+                                    contentDescription = stringResource(id = R.string.settings_plus_learn_more),
+                                )
                             }
                         }
                     }
