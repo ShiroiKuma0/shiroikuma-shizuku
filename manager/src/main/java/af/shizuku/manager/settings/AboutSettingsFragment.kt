@@ -8,16 +8,7 @@ import af.shizuku.manager.update.UpdateChecker
 import af.shizuku.manager.update.UpdateDialogHelper
 import af.shizuku.manager.update.UpdateManager
 import af.shizuku.manager.utils.CustomTabsHelper
-import android.content.Intent
-import android.net.Uri
-import android.os.Bundle
-import android.widget.Toast
-import androidx.lifecycle.lifecycleScope
-import androidx.preference.Preference
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.launch
-import org.koin.android.ext.android.inject
-import timber.log.Timber
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class AboutSettingsFragment : BaseSettingsFragment() {
     companion object {
@@ -30,6 +21,7 @@ class AboutSettingsFragment : BaseSettingsFragment() {
     private val updateManager: UpdateManager by inject()
     private var versionClickCount = 0
     private var isCheckingForUpdate = false
+    private var checkingDatabase = false
 
     override fun getTitle(): CharSequence? = getString(R.string.settings_about)
 
@@ -62,8 +54,8 @@ class AboutSettingsFragment : BaseSettingsFragment() {
         findPreference<Preference>("version")?.apply {
             setCustomSummary(BuildConfig.VERSION_NAME)
             setOnPreferenceClickListener {
-                if (ShizukuSettings.isDevOptionsUnlocked()) {
-                    notifyUser(R.string.settings_developer_options_revealed)
+                if (ShizukuSettings.isVectorEnabled()) {
+                    ShiroikumaToast.show(context, R.string.settings_developer_options_revealed, Toast.LENGTH_SHORT)
                     return@setOnPreferenceClickListener true
                 }
 
@@ -71,16 +63,11 @@ class AboutSettingsFragment : BaseSettingsFragment() {
                 if (versionClickCount >= 7) {
                     ShizukuSettings.setDevOptionsUnlocked(true)
                     SettingsSearchEngine.reset()
-                    navDevOptions?.setAvailable(true)
-                    notifyUser(R.string.settings_developer_options_revealed)
+                    navDevOptions?.let { setChildAvailable(it, true) }
+                    ShiroikumaToast.show(context, R.string.settings_developer_options_revealed, Toast.LENGTH_SHORT)
                     versionClickCount = 0
                 } else if (versionClickCount > 2) {
-                    Toast
-                        .makeText(
-                            context,
-                            context.getString(R.string.settings_developer_options_click_more, 7 - versionClickCount),
-                            Toast.LENGTH_SHORT,
-                        ).show()
+                    ShiroikumaToast.show(context, context.getString(R.string.settings_developer_options_click_more, 7 - versionClickCount), Toast.LENGTH_SHORT)
                 }
                 true
             }
@@ -157,12 +144,18 @@ class AboutSettingsFragment : BaseSettingsFragment() {
         updateLastCheckSummary()
     }
 
-    private fun setupUpdateCardPreference() {
-        updateLastCheckSummary()
-
-        findPreference<Preference>(KEY_CHECK_FOR_UPDATE)?.setOnPreferenceClickListener {
-            if (!isCheckingForUpdate) checkForUpdate()
-            true
+    private fun setupAutoUpdatePreference() {
+        val pref = findPreference<TwoStatePreference>(KEY_AUTO_UPDATE) ?: return
+        pref.isChecked = ShizukuSettings.isAutoUpdateEnabled()
+        pref.setOnPreferenceChangeListener { _, newValue ->
+            val enabled = newValue as Boolean
+            ShizukuSettings.setAutoUpdateEnabled(enabled)
+            pref.isChecked = enabled
+            if (!enabled) {
+                findPreference<TwoStatePreference>(KEY_AUTO_INSTALL)?.isChecked = false
+                ShizukuSettings.setAutoInstallEnabled(false)
+            }
+            false
         }
 
         findPreference<ConnectedButtonGroupPreference>(KEY_UPDATE_CHANNEL)?.let { channelPref ->

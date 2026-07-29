@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 /**
  * Root Integration Settings
@@ -261,7 +262,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                         // so push the new path to the server explicitly.
                         suPathPref.text = chosen
                         ShizukuSettings.syncAllPlusFeaturesToServer()
-                        notifyUser(context?.getString(R.string.su_path_preset_applied, presets[which]))
+                        ShiroikumaToast.show(context, getString(R.string.su_path_preset_applied, presets[which]), Toast.LENGTH_SHORT)
                     }
                 }
                 .showHouse()

@@ -26,6 +26,7 @@ import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
 import timber.log.Timber
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class ShizukuCompanionViewHolder(
     private val binding: HomeShizukuCompanionBinding,
@@ -159,12 +160,11 @@ class ShizukuCompanionViewHolder(
                         // Re-enable unconditionally so a reload Fail (e.g. binder death) doesn't
                         // leave the button permanently locked — onBind() resets it on success.
                         binding.button1.isEnabled = true
-                        Toast
-                            .makeText(
-                                v.context,
-                                if (success) R.string.companion_disable_success else R.string.companion_disable_failure,
-                                Toast.LENGTH_SHORT,
-                            ).show()
+                        ShiroikumaToast.show(
+                            v.context,
+                            if (success) R.string.companion_disable_success else R.string.companion_disable_failure,
+                            Toast.LENGTH_SHORT
+                        )
                         homeModel.reload()
                     }
                 }
@@ -175,12 +175,12 @@ class ShizukuCompanionViewHolder(
                 // shouldn't route dropin builds into this branch (isCompatAppInstalled() now treats
                 // self as already occupying the role), but this is the hard stop that actually
                 // prevents the destructive install regardless of how this click was reached.
-                Toast.makeText(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT).show()
+                ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT)
             } else if (StockShizukuCompat.isPackageOccupiedByDifferentSigner(v.context)) {
                 // #412: pm install -r always fails with INSTALL_FAILED_UPDATE_INCOMPATIBLE here
                 // (opaquely, before this check existed) - something else, e.g. genuine stock
                 // Shizuku, already occupies moe.shizuku.privileged.api with a different cert.
-                Toast.makeText(v.context, R.string.compat_hub_install_signature_conflict, Toast.LENGTH_LONG).show()
+                ShiroikumaToast.show(v.context, R.string.compat_hub_install_signature_conflict, Toast.LENGTH_LONG)
             } else {
                 showProgress(v.context.getString(R.string.compat_hub_installing), 20)
                 scope.launch {
@@ -205,8 +205,7 @@ class ShizukuCompanionViewHolder(
                         }
                     if (apkBytes == null) {
                         withContext(Dispatchers.Main) {
-                            hideProgress()
-                            Toast.makeText(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT).show()
+                            ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT)
                             homeModel.reload()
                         }
                         return@launch
@@ -341,15 +340,13 @@ class ShizukuCompanionViewHolder(
                         }
                     }
                     withContext(Dispatchers.Main) {
-                        updateProgress(v.context.getString(if (success) R.string.compat_hub_install_success else R.string.compat_hub_progress_finishing), 100)
-                        kotlinx.coroutines.delay(350)
-                        hideProgress()
+                        // Upstream's per-reason message selection, routed through the house toast.
                         when {
                             success ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_success, Toast.LENGTH_SHORT).show()
+                                ShiroikumaToast.show(v.context, R.string.compat_hub_install_success, Toast.LENGTH_SHORT)
                             systemInstallerUri != null -> {
                                 // Device blocks newProcess — open system installer as fallback.
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail_newprocess, Toast.LENGTH_LONG).show()
+                                ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_newprocess, Toast.LENGTH_LONG)
                                 try {
                                     val intent =
                                         Intent(Intent.ACTION_VIEW).apply {
@@ -363,33 +360,14 @@ class ShizukuCompanionViewHolder(
                                 }
                             }
                             installOutput.contains("INSTALL_FAILED_INSUFFICIENT_STORAGE") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail_storage, Toast.LENGTH_SHORT).show()
+                                ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_storage, Toast.LENGTH_SHORT)
                             installOutput.contains("INSTALL_FAILED_NO_MATCHING_ABIS") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail_abi, Toast.LENGTH_SHORT).show()
-                            installOutput.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_signature_conflict, Toast.LENGTH_LONG).show()
-                            installOutput.contains("INSTALL_FAILED_VERSION_DOWNGRADE") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail_downgrade, Toast.LENGTH_LONG).show()
-                            installOutput.contains("INSTALL_FAILED_DUPLICATE_PERMISSION") ||
-                                installOutput.contains("INSTALL_FAILED_CONFLICTING_PROVIDER") ||
-                                installOutput.contains("redeclare permission") -> {
-                                val owner =
-                                    Regex("already (?:owned|used) by ([A-Za-z0-9_.]+)").find(installOutput)?.groupValues?.get(1)
-                                        ?: v.context.getString(R.string.compat_hub_install_fail_permission_owner_unknown)
-                                Toast.makeText(v.context, v.context.getString(R.string.compat_hub_install_fail_permission_conflict, owner), Toast.LENGTH_LONG).show()
-                            }
-                            installOutput.contains("DeadObjectException") ||
-                                installOutput.contains("EXIT:137") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT).show()
-                            OEM_INSTALL_CODE.containsMatchIn(installOutput) -> {
-                                val code = OEM_INSTALL_CODE.find(installOutput)!!.groupValues[1]
-                                Toast.makeText(v.context, v.context.getString(R.string.compat_hub_install_fail_oem, code), Toast.LENGTH_LONG).show()
-                            }
+                                ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_abi, Toast.LENGTH_SHORT)
                             installOutput.contains("INSTALL_FAILED_USER_RESTRICTED") ||
-                                installOutput.contains("INSTALL_FAILED_VERIFICATION_FAILURE") ||
-                                installOutput.contains("INSTALL_FAILED_BLOCKED") ||
-                                installOutput.contains("INSTALL_FAILED_POLICY_ERROR") ->
-                                Toast.makeText(v.context, R.string.compat_hub_install_fail_restricted, Toast.LENGTH_LONG).show()
+                            installOutput.contains("INSTALL_FAILED_VERIFICATION_FAILURE") ||
+                            installOutput.contains("INSTALL_FAILED_BLOCKED") ||
+                            installOutput.contains("INSTALL_FAILED_POLICY_ERROR") ->
+                                ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_restricted, Toast.LENGTH_LONG)
                             else -> {
                                 val errorSnippet =
                                     installOutput
@@ -398,14 +376,13 @@ class ShizukuCompanionViewHolder(
                                         ?.trim()
                                         ?.take(80)
                                 if (errorSnippet != null) {
-                                    Toast
-                                        .makeText(
-                                            v.context,
-                                            v.context.getString(R.string.compat_hub_install_fail_detail, errorSnippet),
-                                            Toast.LENGTH_LONG,
-                                        ).show()
+                                    ShiroikumaToast.show(
+                                        v.context,
+                                        v.context.getString(R.string.compat_hub_install_fail_detail, errorSnippet),
+                                        Toast.LENGTH_LONG
+                                    )
                                 } else {
-                                    Toast.makeText(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT).show()
+                                    ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT)
                                 }
                             }
                         }
