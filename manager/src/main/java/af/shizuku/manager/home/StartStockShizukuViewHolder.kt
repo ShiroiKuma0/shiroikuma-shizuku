@@ -43,15 +43,19 @@ class StartStockShizukuViewHolder(
     }
 
     private fun onStartClicked(v: View) {
-        val activity = v.context.asActivity<android.app.Activity>() ?: return
-        start.isEnabled = false
-        scope.launch(Dispatchers.IO) {
-            // Checking for root can wait on the su prompt, so it stays off the main thread. A
-            // live Shizuku binder is used first: it isn't root, so it mustn't go through su.
-            val hasShizuku = runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
-            val hasRoot =
-                !hasShizuku &&
-                    runCatching {
+        val hasRoot =
+            af.shizuku.manager.migration.MigrationHelper
+                .isRootAvailable()
+        val hasShizuku = rikka.shizuku.Shizuku.pingBinder()
+
+        if (hasRoot || hasShizuku) {
+            val starterCmd = af.shizuku.manager.starter.Starter.internalCommand
+            val cmd = "am force-stop moe.shizuku.privileged.api && am force-stop shiroikuma.shizuku && nohup sh -c 'sleep 1 && $starterCmd' >/dev/null 2>&1 &"
+            val activity = v.context.asActivity<android.app.Activity>() ?: return
+            start.isEnabled = false
+            scope.launch(Dispatchers.IO) {
+                try {
+                    if (hasRoot) {
                         com.topjohnwu.superuser.Shell
                             .isAppGrantedRoot() == true ||
                             com.topjohnwu.superuser.Shell
