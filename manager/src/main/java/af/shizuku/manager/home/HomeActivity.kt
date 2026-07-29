@@ -1449,10 +1449,36 @@ open class HomeActivity :
      * Show update available popup dialog
      */
     private fun showUpdateAvailableDialog(updateInfo: UpdateChecker.UpdateInfo) {
-        UpdateDialogHelper.showUpdateAvailableDialog(this, updateInfo) {
-            activeUpdateManager?.cancel()
-            val mgr = UpdateManager(this).also { activeUpdateManager = it }
-            UpdateDialogHelper.showDownloadProgressDialog(this, mgr, updateInfo)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_update_available, null)
+        dialogView.findViewById<TextView>(R.id.update_version_name).text = "Version ${updateInfo.versionName}"
+        dialogView.findViewById<TextView>(R.id.update_published_date).text =
+            if (updateInfo.publishedAt.isNotEmpty()) {
+                "Published: ${UpdateChecker.formatPublishedDate(updateInfo.publishedAt)}"
+            } else {
+                ""
+            }
+        // updateInfo.releaseNotes is the raw GitHub release body (Markdown) - render it instead
+        // of dumping it as plain text, which showed literal "**", "###", "|...|" table syntax
+        // and bracketed links to users. Drop the "Recent Releases" rollup (table/links meant for
+        // the GitHub page, not a compact popup) the same way ChangelogDialogFragment does.
+        val notesBody =
+            updateInfo.releaseNotes
+                .substringBefore("## 📦 Recent Releases")
+                .let {
+                    af.shizuku.manager.home.changelog.ChangelogParser
+                        .plainify(it)
+                }.trim()
+                .ifEmpty { getString(R.string.update_no_release_notes) }
+        val releaseNotesView = dialogView.findViewById<TextView>(R.id.update_release_notes)
+        Markwon.create(this).setMarkdown(releaseNotesView, notesBody)
+        releaseNotesView?.movementMethod = LinkMovementMethod.getInstance()
+
+        val openReleases = {
+            startActivity(
+                android.content.Intent(android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases"))
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         }
     }
 
