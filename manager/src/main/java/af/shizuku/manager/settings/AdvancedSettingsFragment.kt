@@ -14,19 +14,11 @@ import android.content.Intent
 import android.os.Bundle
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.biometric.BiometricPrompt
-import androidx.lifecycle.lifecycleScope
-import androidx.preference.Preference
-import androidx.preference.TwoStatePreference
+import timber.log.Timber
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.InputStreamReader
-import java.io.OutputStreamWriter
-import javax.crypto.AEADBadTagException
+import androidx.preference.TwoStatePreference
+import android.content.ClipData
+import android.content.ClipboardManager
 
 class AdvancedSettingsFragment : BaseSettingsFragment() {
     override fun getTitle(): CharSequence? = getString(R.string.settings_main_nav_advanced_diagnostics_title)
@@ -167,27 +159,13 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
         setPreferencesFromResource(R.xml.settings_advanced, rootKey)
         val context = requireContext()
 
-        findPreference<androidx.preference.TwoStatePreference>(ShizukuSettings.Keys.KEY_CRASH_REPORTING)?.apply {
-            isChecked = ShizukuSettings.isCrashReportingEnabled()
-            setOnPreferenceChangeListener { _, newValue ->
-                val on = newValue == true
-                ShizukuSettings.setCrashReportingEnabled(on)
-                if (on) {
-                    (requireActivity().application as? af.shizuku.manager.ShizukuApplication)?.initializeSentryEarly()
-                } else {
-                    io.sentry.Sentry.close()
-                }
-                true
-            }
-        }
-
-        findPreference<Preference>("service_doctor")?.setOnPreferenceClickListener {
-            val act = activity
-            if (act != null) {
-                act.startWithSceneTransition(Intent(context, ServiceDoctorActivity::class.java))
-            } else {
-                startActivity(Intent(context, ServiceDoctorActivity::class.java))
-            }
+        // FORK: the "update app database" action no longer fetches anything. Upstream pulled
+        // database/apps.json straight from the upstream author's GitHub repo; this fork does not
+        // call out to upstream (or anywhere else), so the row now just says so. The bundled
+        // database still works — it simply is not refreshed over the network.
+        // This app sends nothing anywhere. See CLAUDE.md, "No phone-home".
+        findPreference<Preference>("update_app_database")?.setOnPreferenceClickListener {
+            Toast.makeText(context, R.string.settings_update_app_database_disabled, Toast.LENGTH_SHORT).show()
             true
         }
 
