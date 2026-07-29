@@ -36,6 +36,7 @@ import af.shizuku.manager.databinding.ItemScriptSnippetBinding
 import af.shizuku.manager.database.ScriptSnippetManager
 import af.shizuku.manager.database.ScriptSnippetRoom
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class ScriptingFragment : Fragment() {
     private val adapter =
@@ -124,7 +125,7 @@ class ScriptingFragment : Fragment() {
 
     private fun runSnippet(snippet: ScriptSnippetRoom) {
         val ctx = context ?: return
-        Toast.makeText(ctx, getString(R.string.scripting_running, snippet.title), Toast.LENGTH_SHORT).show()
+        ShiroikumaToast.show(ctx, getString(R.string.scripting_running, snippet.title), Toast.LENGTH_SHORT)
         viewLifecycleOwner.lifecycleScope.launch {
             val result = ScriptSnippetManager.run(snippet.script)
             if (!isAdded) return@launch
@@ -144,11 +145,8 @@ class ScriptingFragment : Fragment() {
                 .setPositiveButton(android.R.string.ok, null)
                 .setNeutralButton(R.string.scripting_copy_output) { _, _ ->
                     val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(
-                        af.shizuku.manager.utils
-                            .sensitivePlainText(snippet.title, output),
-                    )
-                    Toast.makeText(ctx, R.string.scripting_output_copied, Toast.LENGTH_SHORT).show()
+                    cm.setPrimaryClip(ClipData.newPlainText(snippet.title, output))
+                    ShiroikumaToast.show(ctx, R.string.scripting_output_copied, Toast.LENGTH_SHORT)
                 }
                 .showHouse()
         }
@@ -207,7 +205,7 @@ class ScriptingFragment : Fragment() {
                 val title = titleInput.text.toString().trim()
                 val script = scriptInput.text.toString().trim()
                 if (title.isEmpty() || script.isEmpty()) {
-                    Toast.makeText(ctx, R.string.scripting_title_and_script_required, Toast.LENGTH_SHORT).show()
+                    ShiroikumaToast.show(ctx, R.string.scripting_title_and_script_required, Toast.LENGTH_SHORT)
                     return@setPositiveButton
                 }
                 viewLifecycleOwner.lifecycleScope.launch {

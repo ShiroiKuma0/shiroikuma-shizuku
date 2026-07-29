@@ -17,6 +17,7 @@ import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class StartStockShizukuViewHolder(
     private val binding: HomeStartRootBinding,
@@ -84,21 +85,9 @@ class StartStockShizukuViewHolder(
                     }.onFailure { timber.log.Timber.w(it, "Restarting over the stock Shizuku server failed") }
                         .getOrDefault(false)
                 }
-            withContext(Dispatchers.Main) {
-                start.isEnabled = true
-                when (ran) {
-                    true ->
-                        android.widget.Toast
-                            .makeText(activity, if (hasShizuku) R.string.stock_shizuku_restarting else R.string.stock_shizuku_restarting_via_root, android.widget.Toast.LENGTH_SHORT)
-                            .show()
-                    // No privileged shell, or it failed: only a reboot clears the stock server.
-                    else ->
-                        com.google.android.material.dialog
-                            .MaterialAlertDialogBuilder(activity)
-                            .setTitle(R.string.stock_shizuku_conflict_dialog_title)
-                            .setMessage(R.string.stock_shizuku_conflict_dialog_message)
-                            .setPositiveButton(android.R.string.ok, null)
-                            .show()
+                withContext(Dispatchers.Main) {
+                    start.isEnabled = true
+                    ShiroikumaToast.show(activity, R.string.stock_shizuku_restarting_via_root, android.widget.Toast.LENGTH_SHORT)
                 }
             }
         } else {

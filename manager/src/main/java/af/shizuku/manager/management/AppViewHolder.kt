@@ -43,6 +43,7 @@ import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class AppViewHolder(
     private val binding: AppListItemBinding,
@@ -121,7 +122,7 @@ class AppViewHolder(
             }
             val clipboard = v.context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("package_name", packageName))
-            notifyUser(v.context.getString(R.string.app_management_package_copied))
+            ShiroikumaToast.show(v.context, R.string.app_management_package_copied, Toast.LENGTH_SHORT)
         }
     }
 
@@ -192,17 +193,12 @@ class AppViewHolder(
         val pm = context.packageManager
         return buildList {
             if (ShizukuSettings.getLongPressOpenApp()) {
-                add(
-                    LpAction(context.getString(R.string.app_management_context_open_app)) {
-                        ActivityLogManager.log(appLabel, capturedPackage, "Long-press: open_app")
-                        val intent = pm.getLaunchIntentForPackage(capturedPackage)
-                        if (intent != null) {
-                            launchActivity(context, intent)
-                        } else {
-                            notifyUser(context.getString(R.string.app_management_no_launcher))
-                        }
-                    },
-                )
+                add(LpAction(context.getString(R.string.app_management_context_open_app)) {
+                    ActivityLogManager.log(appLabel, capturedPackage, "Long-press: open_app")
+                    val intent = pm.getLaunchIntentForPackage(capturedPackage)
+                    if (intent != null) launchActivity(context, intent)
+                    else ShiroikumaToast.show(context, R.string.app_management_no_launcher, Toast.LENGTH_SHORT)
+                })
             }
             if (ShizukuSettings.getLongPressAppInfo()) {
                 add(
@@ -379,35 +375,24 @@ class AppViewHolder(
                             } catch (_: Exception) {
                                 false
                             }
-                    val freezeLabel = context.getString(if (isFrozen) R.string.lp_action_unfreeze_app else R.string.lp_action_freeze_app)
-                    add(
-                        LpAction(freezeLabel) {
+                        val freezeLabel = context.getString(if (isFrozen) R.string.lp_action_unfreeze_app else R.string.lp_action_freeze_app)
+                        add(LpAction(freezeLabel) {
                             CoroutineScope(Dispatchers.IO).launch {
                                 try {
-                                    val success =
-                                        if (isFrozen) {
-                                            var restored = dpmFrozen && DpmAppHider.setFrozen(context, capturedPackage, false)
-                                            if (amPlus != null && amPlus.isAppFrozen(capturedPackage)) {
-                                                restored = amPlus.unfreezeApp(capturedPackage) || restored
-                                            }
-                                            restored
-                                        } else {
-                                            (useDpm && DpmAppHider.setFrozen(context, capturedPackage, true)) ||
-                                                amPlus?.freezeApp(capturedPackage) == true
-                                        }
+                                    val success = if (isFrozen) amPlus.unfreezeApp(capturedPackage) else amPlus.freezeApp(capturedPackage)
                                     withContext(Dispatchers.Main) {
                                         if (success) {
-                                            notifyUser(context.getString(if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen))
+                                            ShiroikumaToast.show(context, if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen, Toast.LENGTH_SHORT)
                                             ActivityLogManager.log(appLabel, capturedPackage, "Long-press: ${if (isFrozen) "unfreeze" else "freeze"}")
                                             val pos = adapterPosition
                                             if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos)
                                         } else {
-                                            notifyUser(context.getString(R.string.toast_operation_failed))
+                                            ShiroikumaToast.show(context, R.string.toast_operation_failed, Toast.LENGTH_SHORT)
                                         }
                                     }
                                 } catch (e: Exception) {
                                     withContext(Dispatchers.Main) {
-                                        notifyUser(context.getString(R.string.toast_error_with_message, e.message))
+                                        ShiroikumaToast.show(context, context.getString(R.string.toast_error_with_message, e.message), Toast.LENGTH_SHORT)
                                     }
                                 }
                             }

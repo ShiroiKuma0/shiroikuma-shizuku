@@ -15,9 +15,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import af.shizuku.manager.R
+import af.shizuku.manager.ShizukuSettings
+import af.shizuku.manager.ShizukuSettings.Keys.*
+import af.shizuku.manager.utils.CrashHandler
+import af.shizuku.manager.utils.CrashReporter
+import af.shizuku.manager.utils.CustomTabsHelper
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class DeveloperOptionsFragment : BaseSettingsFragment() {
     override fun getTitle(): CharSequence? = getString(R.string.settings_developer_options)
@@ -125,7 +129,23 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
                         .setTitle(if (hasLastCrash) R.string.manual_report_last_crash_title else R.string.manual_report_title)
                         .setMessage(R.string.manual_report_summary)
                         .setPositiveButton(R.string.manual_report_button_github) { _, _ ->
-                            pickCrashes(ctx) { crashes -> sendToGitHub(ctx, crashes, hasLastCrash) }
+                            val report = CrashReporter.generateReport(ctx)
+                            val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(
+                                android.content.ClipData.newPlainText(
+                                    ctx.getString(R.string.manual_report_clipboard_label),
+                                    report,
+                                ),
+                            )
+
+                            ShiroikumaToast.show(ctx, R.string.manual_report_toast_copied, Toast.LENGTH_LONG)
+
+                            val url = CrashReporter.getGitHubReportUrl(ctx)
+                            CustomTabsHelper.launchUrlOrCopy(ctx, url)
+
+                            if (hasLastCrash) {
+                                CrashHandler.clearLastCrash(ctx)
+                            }
                         }.setNeutralButton(R.string.manual_report_copied_dialog_share) { _, _ ->
                             pickCrashes(ctx) { crashes ->
                                 viewLifecycleOwner.lifecycleScope.launch {

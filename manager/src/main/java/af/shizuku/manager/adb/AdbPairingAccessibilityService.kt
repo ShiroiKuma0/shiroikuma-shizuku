@@ -22,6 +22,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.net.ConnectException
+import io.sentry.Sentry
+import io.sentry.Breadcrumb
+import io.sentry.SentryLevel
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 /**
  * Optional pairing-code auto-fill: reads the six-digit code (and the port) from the system
@@ -70,10 +74,8 @@ class AdbPairingAccessibilityService : AccessibilityService() {
 
         val isTv = EnvironmentUtils.isTelevision()
 
-        if (!EnvironmentUtils.isTlsSupported()) {
-            if (!AppToast.show(this, getString(R.string.toast_accessibility_tv_only))) {
-                AdbPairingService.notifyResult(this, getString(R.string.toast_accessibility_tv_only))
-            }
+        if (!(isTv || isSamsung) || !EnvironmentUtils.isTlsSupported()) {
+            ShiroikumaToast.show(this, getString(R.string.toast_accessibility_tv_only), Toast.LENGTH_SHORT)
             disableSelf()
             return
         }
@@ -89,6 +91,8 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                     putExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, true)
                 }
             startActivity(intent)
+        } else {
+            ShiroikumaToast.show(this, R.string.accessibility_service_monitoring, Toast.LENGTH_SHORT)
         }
         // No "monitoring" toast: the service can be switched on from outside Shizuku+, and the
         // pairing notification already says it is waiting for a code.
@@ -98,28 +102,14 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         // Turn off when the user stops using Settings for a minute (or after five minutes at most),
         // so the service never lingers in the background.
         serviceScope.launch(Dispatchers.Main) {
-            while (true) {
-                delay(5_000)
-                if (pairingStarted) return@launch
-                // The dialog may show the code before mDNS resolves its port and then send no
-                // further events: look again once the port is known.
-                if (AdbPairingService.discoveredPairingPort > 0) {
-                    rootInActiveWindow?.let { scan(it) }
-                    if (pairingStarted) return@launch
-                }
-                val now = SystemClock.elapsedRealtime()
-                val idleTimeout = if (isTv) 180_000L else IDLE_TIMEOUT_MS
-                if (now - lastEventAt > idleTimeout || now - connectedAt > MAX_LIFETIME_MS) {
-                    Timber.tag(TAG).w("Pairing discovery timed out")
-                    Sentry.addBreadcrumb(
-                        Breadcrumb("Pairing discovery timed out").apply {
-                            level = SentryLevel.WARNING
-                        },
-                    )
-                    // No toast: by now the user has left Settings, so it would land on another app.
-                    disableSelf()
-                    return@launch
-                }
+            delay(60_000)
+            if (port == null || password == null) {
+                Timber.tag("AdbAccessibility").w("Pairing discovery timed out")
+                Sentry.addBreadcrumb(Breadcrumb("Pairing discovery timed out").apply {
+                    level = SentryLevel.WARNING
+                })
+                ShiroikumaToast.show(this@AdbPairingAccessibilityService, getString(R.string.toast_pairing_timeout), Toast.LENGTH_LONG)
+                disableSelf()
             }
         }
     }
@@ -241,20 +231,8 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                             )
                         }
                     }
-            } finally {
-                if (!succeeded) {
-                    AdbPairingService.setState(
-                        AdbPairingService.Phase.FAILED,
-                        toastMsg.takeIf { it != getString(R.string.notification_adb_pairing_failed_title) },
-                        reason,
-                    )
-                }
-                isPairing = false
                 withContext(Dispatchers.Main) {
-                    if (!AppToast.show(this@AdbPairingAccessibilityService, toastMsg, long = true)) {
-                        AdbPairingService.notifyResult(this@AdbPairingAccessibilityService, toastMsg)
-                    }
-                    disableSelf()
+                    ShiroikumaToast.show(this@AdbPairingAccessibilityService, toastMsg, Toast.LENGTH_LONG)
                 }
             }
         }
