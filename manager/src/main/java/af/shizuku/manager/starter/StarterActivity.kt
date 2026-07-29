@@ -32,12 +32,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import rikka.lifecycle.Resource
 import rikka.lifecycle.Status
-import java.net.ConnectException
-import java.net.SocketTimeoutException
-import java.util.concurrent.TimeoutException
-import javax.net.ssl.SSLProtocolException
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
+import af.shizuku.manager.shiroikuma.showHouse
 
 private class NotRootedException : Exception()
 
@@ -106,56 +101,15 @@ class StarterActivity : AppBarActivity() {
                     is TimeoutException -> message = R.string.adb_error_timeout
                 }
                 val dialogMessage = if (message != 0) message else R.string.adb_error_generic
-                val builder =
-                    MaterialAlertDialogBuilder(this)
-                        .setMessage(dialogMessage)
-                        .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
-                        .setNegativeButton(R.string.starter_retry) { _, _ ->
-                            binding.progressIndicator.visibility = View.VISIBLE
-                            binding.cancelButton.visibility = View.VISIBLE
-                            viewModel.retry()
-                        }
-                when (result.error) {
-                    is SSLProtocolException -> {
-                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R &&
-                            af.shizuku.manager.adb.AdbPairingClient
-                                .isNativeAvailable()
-                        ) {
-                            builder.setNeutralButton(R.string.adb_pairing) { _, _ ->
-                                startActivity(android.content.Intent(this, af.shizuku.manager.adb.AdbPairingTutorialActivity::class.java))
-                                finish()
-                            }
-                        }
+                MaterialAlertDialogBuilder(this)
+                    .setMessage(dialogMessage)
+                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
+                    .setNegativeButton(R.string.starter_retry) { _, _ ->
+                        binding.progressIndicator.visibility = View.VISIBLE
+                        binding.cancelButton.visibility = View.VISIBLE
+                        viewModel.retry()
                     }
-                    is NotRootedException -> {
-                        if (af.shizuku.manager.ShizukuSettings
-                                .isRootToAdbFallbackEnabled() &&
-                            (
-                                af.shizuku.manager.utils.EnvironmentUtils
-                                    .isTlsSupported() ||
-                                    af.shizuku.manager.utils.EnvironmentUtils
-                                        .getAdbTcpPort() > 0
-                            )
-                        ) {
-                            builder.setNeutralButton(R.string.home_wireless_adb_title) { _, _ ->
-                                // Not finish() first: with no known port, start() shows the
-                                // discovery dialog on this activity's fragment manager.
-                                af.shizuku.manager.home.StartWirelessAdbViewHolder.start(
-                                    this,
-                                    lifecycleScope,
-                                )
-                            }
-                        }
-                    }
-                    is ConnectException, is SocketTimeoutException -> {
-                        builder.setNeutralButton(R.string.settings_developer_options) { _, _ ->
-                            af.shizuku.manager.utils.SettingsPage.Developer.Options
-                                .launch(this)
-                            finish()
-                        }
-                    }
-                }
-                builder.show()
+                    .showHouse()
             }
             binding.text1.text = output
             binding.scrollView.post { binding.scrollView.scrollTo(0, Int.MAX_VALUE) }

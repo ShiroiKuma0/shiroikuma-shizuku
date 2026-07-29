@@ -26,6 +26,7 @@ import com.google.android.material.textfield.TextInputLayout
 import rikka.html.text.HtmlCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
+import af.shizuku.manager.shiroikuma.showHouse
 
 class AutomationViewHolder(
     private val binding: HomeAutomationBinding,
@@ -157,7 +158,7 @@ class AutomationViewHolder(
                                 extrasEditText.setText(newEncryptedToken)
                             }
                         })
-                        .show()
+                        .showHouse()
                 }
             }
 

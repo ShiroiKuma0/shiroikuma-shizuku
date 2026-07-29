@@ -13,6 +13,9 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import af.shizuku.core.ui.AppActivity
+import af.shizuku.manager.R
+import af.shizuku.manager.shiroikuma.showHouse
 
 // Extends AppActivity (not plain AppCompatActivity) so onApplyUserThemeResource/
 // computeUserThemeKey actually run - without it, the manifest's Theme.App.DialogHost
@@ -105,18 +108,8 @@ class AdbPairingDialogActivity : AppActivity() {
                 startForegroundService(AdbPairingService.dialogReplyIntent(this, targetPort, code))
                 dialog.dismiss()
                 finish()
-            }
-        }
-        dialog.show()
-    }
-
-    private fun showError(
-        field: EditText,
-        message: String,
-    ) {
-        field.error = message
-        field.requestFocus()
-        @Suppress("DEPRECATION")
-        field.announceForAccessibility(getString(R.string.pairing_v2_code_error_a11y, message))
+            }.setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .showHouse()
     }
 }

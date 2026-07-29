@@ -16,6 +16,7 @@ import kotlinx.coroutines.withContext
 import rikka.core.content.asActivity
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
+import af.shizuku.manager.shiroikuma.showHouse
 
 class StartStockShizukuViewHolder(
     private val binding: HomeStartRootBinding,
@@ -100,6 +101,14 @@ class StartStockShizukuViewHolder(
                             .show()
                 }
             }
+        } else {
+            val activity = v.context.asActivity<android.app.Activity>() ?: return
+            com.google.android.material.dialog
+                .MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.stock_shizuku_conflict_dialog_title)
+                .setMessage(R.string.stock_shizuku_conflict_dialog_message)
+                .setPositiveButton(android.R.string.ok, null)
+                .showHouse()
         }
     }
 

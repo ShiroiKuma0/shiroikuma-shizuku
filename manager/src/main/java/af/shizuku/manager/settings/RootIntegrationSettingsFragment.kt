@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
+import af.shizuku.manager.shiroikuma.showHouse
 
 /**
  * Root Integration Settings
@@ -282,18 +283,50 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
         ).forEach { (key, texts) ->
             val pref = findPreference<TwoStatePreference>(key)
             pref?.setOnPreferenceChangeListener { _, newValue ->
-                if (newValue != true) return@setOnPreferenceChangeListener true
-                val ctx = context ?: return@setOnPreferenceChangeListener false
-                com.google.android.material.dialog
-                    .MaterialAlertDialogBuilder(ctx)
-                    .setTitle(texts.first)
-                    .setMessage(texts.second)
-                    .setPositiveButton(
-                        if (key == "bootloader_flash_ota_enabled") R.string.ota_flash_danger_confirm else R.string.action_continue,
-                    ) { _, _ -> pref.isChecked = true }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
-                false
+                if (newValue is Boolean) {
+                    if (newValue && key == "bootloader_flash_ota_enabled") {
+                        val ctx = context ?: return@setOnPreferenceChangeListener false
+                        com.google.android.material.dialog
+                            .MaterialAlertDialogBuilder(ctx)
+                            .setTitle(R.string.ota_flash_danger_title)
+                            .setMessage(R.string.ota_flash_danger_message)
+                            .setPositiveButton(R.string.ota_flash_danger_confirm) { _, _ ->
+                                preferenceManager.sharedPreferences
+                                    ?.edit()
+                                    ?.putBoolean(key, true)
+                                    ?.apply()
+                                pref.isChecked = true
+                                ShizukuSettings.syncAllPlusFeaturesToServer()
+                            }
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .showHouse()
+                        return@setOnPreferenceChangeListener false
+                    } else if (newValue && key == "root_magisk_mocking_enabled") {
+                        val ctx = context ?: return@setOnPreferenceChangeListener false
+                        com.google.android.material.dialog
+                            .MaterialAlertDialogBuilder(ctx)
+                            .setTitle(R.string.su_bridge_warning_wallet_title)
+                            .setMessage(R.string.su_bridge_warning_wallet_message)
+                            .setPositiveButton(R.string.action_continue) { _, _ ->
+                                preferenceManager.sharedPreferences
+                                    ?.edit()
+                                    ?.putBoolean(key, true)
+                                    ?.apply()
+                                pref.isChecked = true
+                                ShizukuSettings.syncAllPlusFeaturesToServer()
+                            }.setNegativeButton(android.R.string.cancel, null)
+                            .show()
+                        return@setOnPreferenceChangeListener false
+                    } else {
+                        preferenceManager.sharedPreferences
+                            ?.edit()
+                            ?.putBoolean(key, newValue)
+                            ?.apply()
+                        ShizukuSettings.syncAllPlusFeaturesToServer()
+                        return@setOnPreferenceChangeListener true
+                    }
+                }
+                true
             }
         }
 
@@ -359,7 +392,8 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                         ShizukuSettings.syncAllPlusFeaturesToServer()
                         notifyUser(context?.getString(R.string.su_path_preset_applied, presets[which]))
                     }
-                }.show()
+                }
+                .showHouse()
             true // Intercept click to show presets dialog first
         }
     }

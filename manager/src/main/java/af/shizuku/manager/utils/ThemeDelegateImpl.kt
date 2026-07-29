@@ -22,9 +22,7 @@ class ThemeDelegateImpl : ThemeDelegate {
             ShizukuSettings.isBoldTypographyEnabled() + ShizukuSettings.isExpandedHeadersEnabled() +
             ShizukuSettings.getCornerRoundingOverride() + ShizukuSettings.isAmoledPlusEnabled() +
             ShizukuSettings.isHighContrastEnabled() + ShizukuSettings.isExpressiveAnimationsEnabled() +
-            ShizukuSettings.isExperimentalColorSchemesEnabled() + contrastLevel(context) +
-            ShizukuSettings.isExpressiveDialogsEnabled() +
-            (ShizukuSettings.getPreferences()?.let { listOf("style_status_buttons", "style_nav_bar", "corners_nav_bar").joinToString { k -> it.getString(k, "") ?: "" } } ?: "")
+            ShizukuSettings.isExperimentalColorSchemesEnabled() + contrastLevel(context)
     }
 
     override fun isUsingSystemColor(): Boolean = ThemeHelper.isUsingSystemColor()
@@ -104,9 +102,7 @@ class ThemeDelegateImpl : ThemeDelegate {
             theme.applyStyle(cornerOverlayRes, true)
         }
 
-        if (!roundedEdges) {
-            theme.applyStyle(R.style.ThemeOverlay_Shape_Sharp, true)
-        }
+        theme.applyStyle(ThemeHelper.getThemeStyleRes(context), true)
 
         // Outline-only High contrast: system colours always (they have no generated scheme), and
         // every colour source while Full colour schemes is off.
@@ -141,6 +137,12 @@ class ThemeDelegateImpl : ThemeDelegate {
                 R.style.ThemeOverlay_Black_Plus -> theme.applyStyle(R.style.ThemeOverlay_Black_Plus_Outlines, true)
             }
         }
+
+        // FORK: the house black-yellow baseline goes on LAST so it wins over dynamic colour, the
+        // custom accents and the black-night overlay. Compose reads the resolved attributes from
+        // this theme (see core/ui AppTheme), so this one line is what makes both halves of the app
+        // come up black-and-yellow on a fresh install, with no user action.
+        theme.applyStyle(R.style.ThemeOverlay_Shiroikuma, true)
     }
 
     /** Palette styles other than the classic accent engine; "shizuku" is Content on the icon seed. */

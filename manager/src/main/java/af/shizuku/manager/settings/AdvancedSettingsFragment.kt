@@ -19,6 +19,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.preference.TwoStatePreference
 import android.content.ClipData
 import android.content.ClipboardManager
+import af.shizuku.manager.shiroikuma.showHouse
 
 class AdvancedSettingsFragment : BaseSettingsFragment() {
     override fun getTitle(): CharSequence? = getString(R.string.settings_main_nav_advanced_diagnostics_title)
@@ -222,8 +223,9 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
                     } else {
                         notifyUser(R.string.settings_reset_adb_keys_error, long = true)
                     }
-                }.setNegativeButton(android.R.string.cancel, null)
-                .show()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .showHouse()
             true
         }
 
@@ -249,112 +251,32 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
             }
         }
 
-        // Backup & Restore
-        val backupSettingsPref = findPreference<Preference>("backup_settings")
-        backupSettingsPref?.setOnPreferenceClickListener {
-            val dateStr = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(java.util.Date())
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.backup_export_title)
-                .setItems(
-                    arrayOf(
-                        getString(R.string.backup_type_encrypted),
-                        getString(R.string.backup_type_plain),
-                    ),
-                ) { _, which ->
-                    try {
-                        when (which) {
-                            0 -> createBackupLauncher.launch("ShizukuPlus_Settings_$dateStr.json")
-                            1 -> createPlainBackupLauncher.launch("ShizukuPlus_Settings_plain_$dateStr.json")
+        // The manifest's namespace (af.shizuku.manager) differs from the per-flavor applicationId
+        // (context.packageName), so ".LauncherAlias" must resolve against the namespace, not the
+        // package name, or ComponentName construction throws "Component class ... does not exist"
+        // (SHIZUKUPLUS-7R).
+        val launcherAlias = ComponentName(context, "af.shizuku.manager.LauncherAlias")
+        findPreference<TwoStatePreference>("stealth_mode")?.apply {
+            isChecked = ShizukuSettings.isStealthModeEnabled()
+            setOnPreferenceChangeListener { pref, newValue ->
+                val enable = newValue as Boolean
+                if (enable) {
+                    MaterialAlertDialogBuilder(context)
+                        .setTitle(R.string.stealth_mode_enable_title)
+                        .setMessage(getString(R.string.stealth_mode_enable_message, context.packageName))
+                        .setPositiveButton(R.string.stealth_mode_enable_button) { _, _ ->
+                            context.packageManager.setComponentEnabled(launcherAlias, false)
+                            ShizukuSettings.setStealthModeEnabled(true)
+                            (pref as? TwoStatePreference)?.isChecked = true
+                        }.setNegativeButton(android.R.string.cancel) { _, _ ->
+                            (pref as? TwoStatePreference)?.isChecked = false
                         }
-                    } catch (_: android.content.ActivityNotFoundException) {
-                        notifyUser(R.string.backup_no_file_manager_save, long = true)
-                    }
-                }.show()
-            true
-        }
-
-        val restoreSettingsPref = findPreference<Preference>("restore_settings")
-        restoreSettingsPref?.setOnPreferenceClickListener {
-            try {
-                restoreBackupLauncher.launch(arrayOf("application/json", "*/*"))
-            } catch (_: android.content.ActivityNotFoundException) {
-                notifyUser(R.string.backup_no_file_manager_open, long = true)
-            }
-            true
-        }
-
-        val syncPeerPref = findPreference<Preference>("sync_peer_settings")
-        val autoSyncPref = findPreference<TwoStatePreference>("auto_sync_peer_settings")
-        val peerLabel = SettingsShareManager.getPeerLabel(requireContext())
-        val isPeerInstalled = SettingsShareManager.isPeerInstalled(requireContext())
-
-        syncPeerPref?.setAvailable(isPeerInstalled)
-        autoSyncPref?.setAvailable(isPeerInstalled)
-
-        if (isPeerInstalled) {
-            syncPeerPref?.title = getString(R.string.settings_sync_peer_title, peerLabel)
-            syncPeerPref?.setCustomSummary(getString(R.string.settings_sync_peer_summary_installed, peerLabel))
-
-            syncPeerPref?.setOnPreferenceClickListener {
-                val ctx = requireContext()
-                MaterialAlertDialogBuilder(ctx)
-                    .setTitle(getString(R.string.settings_sync_peer_title, peerLabel))
-                    .setItems(
-                        arrayOf(
-                            getString(R.string.settings_sync_peer_import, peerLabel),
-                            getString(R.string.settings_sync_peer_export, peerLabel),
-                        ),
-                    ) { _, which ->
-                        lifecycleScope.launch(Dispatchers.IO) {
-                            when (which) {
-                                0 -> {
-                                    val success = SettingsShareManager.importFromPeer(ctx)
-                                    withContext(Dispatchers.Main) {
-                                        if (success) {
-                                            Toast
-                                                .makeText(
-                                                    ctx,
-                                                    ctx.getString(R.string.settings_sync_peer_import_success, peerLabel),
-                                                    Toast.LENGTH_SHORT,
-                                                ).show()
-                                            onRestoreSuccess()
-                                        } else {
-                                            Toast
-                                                .makeText(
-                                                    ctx,
-                                                    ctx.getString(R.string.settings_sync_peer_failed, peerLabel),
-                                                    Toast.LENGTH_LONG,
-                                                ).show()
-                                        }
-                                    }
-                                }
-                                1 -> {
-                                    val success = SettingsShareManager.exportToPeer(ctx)
-                                    withContext(Dispatchers.Main) {
-                                        Toast
-                                            .makeText(
-                                                ctx,
-                                                if (success) {
-                                                    ctx.getString(R.string.settings_sync_peer_export_success, peerLabel)
-                                                } else {
-                                                    ctx.getString(R.string.settings_sync_peer_failed, peerLabel)
-                                                },
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
-                                    }
-                                }
-                            }
-                        }
-                    }.show()
-                true
-            }
-
-            autoSyncPref?.title = getString(R.string.settings_auto_sync_peer_title, peerLabel)
-            autoSyncPref?.setCustomSummary(getString(R.string.settings_auto_sync_peer_summary, peerLabel))
-            autoSyncPref?.isChecked = ShizukuSettings.isAutoSyncPeerSettingsEnabled()
-            autoSyncPref?.setOnPreferenceChangeListener { _, newValue ->
-                if (newValue is Boolean) {
-                    ShizukuSettings.setAutoSyncPeerSettingsEnabled(newValue)
+                        .showHouse()
+                    false
+                } else {
+                    context.packageManager.setComponentEnabled(launcherAlias, true)
+                    ShizukuSettings.setStealthModeEnabled(false)
+                    true
                 }
                 true
             }
