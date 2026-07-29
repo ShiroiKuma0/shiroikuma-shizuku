@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import rikka.core.ktx.unsafeLazy
 import timber.log.Timber
 import java.net.ConnectException
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 @TargetApi(Build.VERSION_CODES.R)
 class AdbPairingService : Service() {
@@ -336,7 +337,7 @@ class AdbPairingService : Service() {
     // The system's limit for this service type. Removing the notification is the only sign: a
     // toast would show over whatever app the user is in.
     override fun onTimeout(startId: Int) {
-        if (!pairingSubmitted) setState(Phase.FAILED, reason = Reason.TIMED_OUT)
+        ShiroikumaToast.show(this, R.string.toast_pairing_timeout, Toast.LENGTH_SHORT)
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }

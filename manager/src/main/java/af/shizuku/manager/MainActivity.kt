@@ -18,6 +18,7 @@ import af.shizuku.manager.home.HomeActivity
 import af.shizuku.manager.update.UpdateChecker
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class MainActivity : HomeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,17 +99,28 @@ class MainActivity : HomeActivity() {
         }
     }
 
-    // Restoring a backup is the user's choice, made on the onboarding welcome page. An install
-    // past onboarding already has its own settings: mark it so its reinstall copy is kept current.
-    private fun markRestoreCheckedForExistingInstall() {
-        if (ShizukuSettings.isOnboardingSeen() &&
-            !af.shizuku.manager.utils.SettingsBackupManager
-                .isRestoreChecked()
-        ) {
-            af.shizuku.manager.utils.SettingsBackupManager
-                .markRestoreChecked()
-            af.shizuku.manager.update.UpdateInstaller
-                .deleteAllBackupCopies(this)
+    private fun checkAndRestoreBackup() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val backupFile =
+                af.shizuku.manager.update.UpdateInstaller
+                    .getBackupFile(this@MainActivity)
+            if (backupFile != null && backupFile.exists()) {
+                try {
+                    val json = backupFile.readText()
+                    if (af.shizuku.manager.utils.SettingsBackupManager
+                            .import(this@MainActivity, json)
+                    ) {
+                        Timber.i("Successfully auto-restored settings from force-update backup")
+                        backupFile.delete()
+                        // Notify user or refresh UI if needed
+                        withContext(Dispatchers.Main) {
+                            ShiroikumaToast.show(this@MainActivity, R.string.migration_success_message, Toast.LENGTH_LONG)
+                        }
+                    }
+                } catch (e: Exception) {
+                    Timber.e(e, "Failed to auto-restore settings")
+                }
+            }
         }
     }
 
