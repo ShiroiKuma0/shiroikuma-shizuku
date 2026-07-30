@@ -345,7 +345,13 @@ class PlusFeaturePreference(
             val cardView =
                 com.google.android.material.card.MaterialCardView(context).apply {
                     radius = (24 * context.resources.displayMetrics.density)
-                    strokeWidth = 0
+                    // FORK: strokeWidth was 0 over a surface fill. In this theme every surface role
+                    // is the same pure black as the page, so that card had no edge at all — not flat,
+                    // but genuinely invisible. Ordinary content inside a panel: the MINOR border tier.
+                    val p = af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
+                    strokeWidth = (p.getInt(context, p.KEY_CARD_BORDER).coerceAtLeast(1) *
+                        context.resources.displayMetrics.density).toInt()
+                    strokeColor = p.getInt(context, p.KEY_COLOR_BORDER_MINOR)
                     cardElevation = 0f
                     setCardBackgroundColor(
                         resolveColor(
@@ -462,7 +468,14 @@ class PlusFeaturePreference(
             container.addView(closeButton)
 
             dialog.setContentView(container)
+            // The container paints itself with colorSurface, which is the same black as the sheet —
+            // let the sheet's own bordered background show through instead of stacking a second
+            // edgeless black rectangle on top of it.
+            container.background = null
             dialog.show()
+            // A sheet cannot take the house dialog treatment: it does not draw from the window
+            // background. styleSheet borders the sheet container itself, top corners only.
+            af.shizuku.manager.shiroikuma.ShiroikumaDialogs.styleSheet(dialog)
         }
     }
 }
