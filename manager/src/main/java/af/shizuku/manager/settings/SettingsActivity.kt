@@ -210,102 +210,36 @@ class SettingsActivity :
                             searchResults = SettingsSearchEngine.search(this, query)
                         }
                     },
-                    onContainerCreated = containerCreated@{
-                        if (isFinishing || isDestroyed || supportFragmentManager.isDestroyed) return@containerCreated
-                        val existing = supportFragmentManager.findFragmentById(R.id.fragment_container)
-                        if (existing == null) {
-                            val highlightKey = intent?.getStringExtra("highlight_key")
-                            val initialItem = highlightKey?.let { SettingsSearchEngine.findItemByKey(this@SettingsActivity, it) }
-                            if (initialItem != null) {
-                                intent?.removeExtra("highlight_key")
-                                val rootFrag = SettingsFragment()
-                                val targetFrag =
-                                    supportFragmentManager.fragmentFactory.instantiate(classLoader, initialItem.fragmentClass).apply {
-                                        arguments =
-                                            Bundle().apply {
-                                                putString("highlight_key", initialItem.key)
-                                            }
-                                    }
-                                applySharedAxis(targetFrag)
-                                runCatching {
-                                    supportFragmentManager
-                                        .beginTransaction()
-                                        .replace(R.id.fragment_container, rootFrag)
-                                        .commitNowAllowingStateLoss()
-                                    supportFragmentManager
-                                        .beginTransaction()
-                                        .setReorderingAllowed(true)
-                                        .replace(R.id.fragment_container, targetFrag)
-                                        .addToBackStack(null)
-                                        .commitAllowingStateLoss()
-                                }.onFailure {
-                                    runCatching {
-                                        supportFragmentManager
-                                            .beginTransaction()
-                                            .replace(R.id.fragment_container, SettingsFragment())
-                                            .commitAllowingStateLoss()
-                                    }
-                                }
-                            } else {
-                                runCatching {
-                                    supportFragmentManager
-                                        .beginTransaction()
-                                        .replace(R.id.fragment_container, SettingsFragment())
-                                        .commitNowAllowingStateLoss()
-                                }.onFailure {
-                                    // commitNow throws while the FM is mid-transaction; a queued
-                                    // commit still fills the container instead of leaving it blank.
-                                    runCatching {
-                                        supportFragmentManager
-                                            .beginTransaction()
-                                            .replace(R.id.fragment_container, SettingsFragment())
-                                            .commitAllowingStateLoss()
-                                    }
-                                }
-                            }
-                        } else if (existing.view == null) {
-                            runCatching {
-                                supportFragmentManager
-                                    .beginTransaction()
-                                    .detach(existing)
-                                    .attach(existing)
-                                    .commitNowAllowingStateLoss()
-                                if (existing.view == null) {
-                                    val fresh =
-                                        supportFragmentManager.fragmentFactory.instantiate(classLoader, existing.javaClass.name)
-                                    fresh.arguments = existing.arguments
-                                    supportFragmentManager
-                                        .beginTransaction()
-                                        .replace(R.id.fragment_container, fresh)
-                                        .commitNowAllowingStateLoss()
-                                }
-                            }.onFailure {
-                                runCatching {
-                                    supportFragmentManager
-                                        .beginTransaction()
-                                        .replace(R.id.fragment_container, SettingsFragment())
-                                        .commitAllowingStateLoss()
-                                }
-                            }
-                        }
-                        // Fork: long-pressing the home settings cog asks for the 白い熊 雫 UI page
-                        // directly, so open it instead of the settings root. The root is pushed
-                        // underneath first, so Back still lands on Settings rather than exiting.
-                        // Only on a fresh start — a restore already has the page on the back stack.
-                        val openHouseUi = savedInstanceState == null && intent?.getBooleanExtra(
-                            af.shizuku.manager.shiroikuma.ShiroikumaUiFragment.EXTRA_OPEN_SHIROIKUMA_UI,
-                            false
-                        ) == true
-                        if (openHouseUi) {
+                    onContainerCreated = {
+                        if (savedInstanceState == null && supportFragmentManager.findFragmentById(R.id.fragment_container) == null) {
+                            // Fork: long-pressing the home settings cog asks for the 白い熊 雫 UI page
+                            // directly, so open it instead of the settings root. The root is pushed
+                            // underneath first, so Back still lands on Settings rather than exiting.
+                            val openHouseUi = intent?.getBooleanExtra(
+                                af.shizuku.manager.shiroikuma.ShiroikumaUiFragment.EXTRA_OPEN_SHIROIKUMA_UI,
+                                false
+                            ) == true
                             supportFragmentManager.beginTransaction()
-                                .setReorderingAllowed(true)
-                                .replace(
-                                    R.id.fragment_container,
-                                    af.shizuku.manager.shiroikuma.ShiroikumaUiFragment()
-                                )
-                                .addToBackStack(null)
+                                .replace(R.id.fragment_container, SettingsFragment())
                                 .commit()
-                            currentTitle = "白い熊 雫 UI"
+                            if (openHouseUi) {
+                                supportFragmentManager.beginTransaction()
+                                    .setReorderingAllowed(true)
+                                    .replace(
+                                        R.id.fragment_container,
+                                        af.shizuku.manager.shiroikuma.ShiroikumaUiFragment()
+                                    )
+                                    .addToBackStack(null)
+                                    .commit()
+                                currentTitle = "白い熊 雫 UI"
+                            }
+                            // Fork: a deep link straight to one row, flashed on arrival — the home
+                            // boot-setup card points at "Start on boot" this way. Same mechanism the
+                            // search results use; the root goes underneath first so Back lands on
+                            // Settings, and the fragment sets its own title in onResume.
+                            intent?.getStringExtra(EXTRA_OPEN_FRAGMENT)?.let { fragmentClass ->
+                                openFragment(fragmentClass, intent?.getStringExtra(EXTRA_HIGHLIGHT_KEY))
+                            }
                         }
                     },
                     isScrollIdle = _isScrollIdle,
@@ -315,9 +249,23 @@ class SettingsActivity :
         }
     }
 
-    // A tap can land after the screen is closing (SHIZUKUPLUS-A2: "FragmentManager has been
-    // destroyed"); a commit then throws, so drop the navigation instead.
-    private fun canNavigate() = !isFinishing && !isDestroyed && !supportFragmentManager.isDestroyed && !supportFragmentManager.isStateSaved
+    /** Pushes a settings sub-page, optionally asking it to scroll to and flash one row. */
+    private fun openFragment(fragmentClass: String, highlightKey: String?) {
+        val fragment = runCatching {
+            supportFragmentManager.fragmentFactory.instantiate(classLoader, fragmentClass)
+        }.getOrElse {
+            timber.log.Timber.w(it, "Unknown settings fragment: $fragmentClass")
+            return
+        }
+        if (highlightKey != null) {
+            fragment.arguments = Bundle().apply { putString("highlight_key", highlightKey) }
+        }
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.fragment_container, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
 
     private fun navigateToSetting(item: SettingsSearchEngine.SettingItem) {
         if (!canNavigate()) return
@@ -334,7 +282,8 @@ class SettingsActivity :
             .replace(R.id.fragment_container, fragment)
             .addToBackStack(null)
             .commit()
-        // Title is updated by the fragment's onResume → updateTitle(); no need to set it here.
+
+        currentTitle = item.title
     }
 
     override fun onPreferenceStartFragment(
@@ -399,38 +348,17 @@ class SettingsActivity :
         return super.onSupportNavigateUp()
     }
 
-    override fun finish() {
-        super.finish()
-        if (android.os.Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(
-                android.app.Activity.OVERRIDE_TRANSITION_CLOSE,
-                R.anim.activity_app_close_enter,
-                R.anim.activity_app_close_exit,
-            )
-        } else {
-            @Suppress("DEPRECATION")
-            overridePendingTransition(
-                R.anim.activity_app_close_enter,
-                R.anim.activity_app_close_exit,
-            )
-        }
-    }
-}
+    companion object {
+        /** Fully-qualified name of a settings fragment to push on top of the settings root. */
+        const val EXTRA_OPEN_FRAGMENT = "af.shizuku.manager.extra.OPEN_FRAGMENT"
 
-/**
- * Expanded settings header height, shared by the Compose header and the preference list's top
- * padding so the two can never drift apart. One UI / one-handed keep a tall reach-friendly header;
- * plain "expanded headers" use the M3 large top app bar range instead of a third of the screen.
- */
-internal fun expandedHeaderHeightDp(screenHeightDp: Int): Float {
-    val reachMode =
-        af.shizuku.manager.ShizukuSettings
-            .isOneUiThemeEnabled() ||
-            af.shizuku.manager.ShizukuSettings
-                .isOneHandedModeEnabled()
-    return if (reachMode) {
-        (screenHeightDp * 0.30f).coerceIn(200f, 290f)
-    } else {
-        (screenHeightDp * 0.22f).coerceIn(152f, 200f)
+        /** Preference key to scroll to and flash once the fragment is up. */
+        const val EXTRA_HIGHLIGHT_KEY = "af.shizuku.manager.extra.HIGHLIGHT_KEY"
+
+        /** "Startup & Behavior", with one row flashed — used by the home boot-setup card. */
+        fun behaviorSettingsIntent(context: android.content.Context, highlightKey: String) =
+            android.content.Intent(context, SettingsActivity::class.java)
+                .putExtra(EXTRA_OPEN_FRAGMENT, BehaviorSettingsFragment::class.java.name)
+                .putExtra(EXTRA_HIGHLIGHT_KEY, highlightKey)
     }
 }
