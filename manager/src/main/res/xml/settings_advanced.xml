@@ -163,6 +163,19 @@
             android:summary="@string/settings_package_identity_roadmap"
             android:icon="@drawable/ic_shield_24" />
 
+        <af.shizuku.manager.settings.GrayableIconSwitchPreference
+            android:key="shell_consent_granted"
+            android:title="@string/settings_shell_consent"
+            android:summary="@string/settings_shell_consent_summary"
+            android:icon="@drawable/ic_terminal_24"
+            android:defaultValue="false" />
+
+        <af.shizuku.manager.settings.GrayableIconSwitchPreference
+            android:key="legacy_pairing"
+            android:summary="@string/settings_legacy_pairing_summary"
+            android:title="@string/settings_legacy_pairing"
+            android:icon="@drawable/ic_numeric_1_circle_outline_24" />
+
         <Preference
             android:key="reset_adb_keys"
             android:title="@string/settings_reset_adb_keys"
