@@ -279,13 +279,16 @@ public class ShizukuSettings {
         public static final String KEY_AUTO_RECONNECT_MDNS = "auto_reconnect_mdns";
         public static final String KEY_STEALTH_MODE = "stealth_mode";
         public static final String KEY_DEVICE_HARDENING_ENABLED = "device_hardening_enabled";
-        public static final String KEY_WATCHDOG_CRASH_ALERTS = "watchdog_crash_alerts";
-        public static final String KEY_HELPER_NOTIFICATIONS = "helper_notifications";
-        public static final String KEY_NOTIFICATION_SYSTEM_ENABLED = "notification_system_enabled";
-        public static final String KEY_LOCK_HOME_LAYOUT = "lock_home_layout";
-        public static final String KEY_PER_APP_DISABLED_SCOPES = "per_app_disabled_scopes";
-        /** Keep the manager process alive while the privileged server runs (legacy rish clients). */
-        public static final String KEY_LEGACY_RISH_KEEPALIVE = "legacy_rish_keepalive";
+
+        // Automation Engine (Shizuku+ additions)
+        public static final String KEY_AUTOMATION_TRUSTED_NETWORKS = "automation_trusted_networks";
+        public static final String KEY_AUTOMATION_APP_PROFILES = "automation_app_profiles";
+
+        // Standing consent for shell clients (rish / adb). Upstream's ShellConsentActivity asks on
+        // every single request, because a shell process can never produce an IntentCrypto token —
+        // that key is scoped to this app's own UID — so there is nothing to remember it by. This is
+        // the remembered answer. Revocable from Settings → Advanced → ADB Tools.
+        public static final String KEY_SHELL_CONSENT_GRANTED = "shell_consent_granted";
     }
 
     private static SharedPreferences sPreferences;
@@ -2322,6 +2325,17 @@ public class ShizukuSettings {
     public static void setCompanionFallbackEnabled(boolean enable) {
         SharedPreferences p = getPreferences();
         if (p != null) p.edit().putBoolean(Keys.KEY_COMPANION_FALLBACK, enable).apply();
+    }
+
+    /** Whether shell clients (rish / adb) may take the binder without asking again. */
+    public static boolean isShellConsentGranted() {
+        SharedPreferences p = getPreferences();
+        return p != null && p.getBoolean(Keys.KEY_SHELL_CONSENT_GRANTED, false);
+    }
+
+    public static void setShellConsentGranted(boolean granted) {
+        SharedPreferences p = getPreferences();
+        if (p != null) p.edit().putBoolean(Keys.KEY_SHELL_CONSENT_GRANTED, granted).apply();
     }
 
     public static boolean isLiveActivityEnabled() {
