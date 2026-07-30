@@ -404,77 +404,60 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
         val highlightKey = arguments?.getString("highlight_key")
         if (!highlightKey.isNullOrEmpty()) {
             listView?.post {
-                // Auto-expand the parent CollapsiblePreferenceCategory if it's collapsed so the
-                // target preference is actually visible in the adapter before we try to scroll.
-                val targetPref = findPreference<androidx.preference.Preference>(highlightKey)
-                (targetPref?.parent as? CollapsiblePreferenceCategory)?.expand()
-                // A link to a whole group (category_app_interactions etc.) opens that group too.
-                (targetPref as? CollapsiblePreferenceCategory)?.expand()
+                val adapter = listView?.adapter
+                if (adapter != null) {
+                    var position = -1
+                    for (i in 0 until adapter.itemCount) {
+                        val pref = (adapter as? androidx.preference.PreferenceGroupAdapter)?.getItem(i)
+                        if (pref?.key == highlightKey) {
+                            position = i
+                            break
+                        }
+                    }
 
-                listView?.let { scrollToRow(it, highlightKey) }
+                    if (position >= 0) {
+                        listView?.smoothScrollToPosition(position)
+                        listView?.postDelayed({
+                            val holder = listView?.findViewHolderForAdapterPosition(position)
+                            holder?.itemView?.let { flashRow(it) }
+                        }, 400)
+                    }
+                }
             }
             arguments?.remove("highlight_key")
         }
     }
 
-    /** Opening a folded group fills the list a moment later, so a row that isn't there yet is looked for again. */
-    private fun scrollToRow(
-        list: RecyclerView,
-        key: String,
-        triesLeft: Int = ROW_TRIES,
-    ) {
-        // The page was rebuilt meanwhile (rotation): the new list has its own scroll position.
-        if (view == null || listView !== list) return
-        // Not list.adapter: that is the wrapper from onCreateAdapter, which has no getItem().
-        val adapter = preferenceAdapter as? androidx.preference.PreferenceGroupAdapter
-        val position = adapter?.let { a -> (0 until a.itemCount).firstOrNull { a.getItem(it)?.key == key } }
-        if (position == null) {
-            if (triesLeft > 0) list.postDelayed({ scrollToRow(list, key, triesLeft - 1) }, ROW_RETRY_MS)
-            return
-        }
-        list.smoothScrollToPosition(position)
-        list.postDelayed({ highlightRow(list, position) }, 400)
-    }
-
-    /** Waits for a long scroll to reach the row, then washes it with colour once. */
-    private fun highlightRow(
-        list: RecyclerView,
-        position: Int,
-        triesLeft: Int = ROW_TRIES,
-    ) {
-        if (view == null || listView !== list) return
-        val itemView = list.findViewHolderForAdapterPosition(position)?.itemView
-        if (itemView == null) {
-            if (triesLeft > 0) list.postDelayed({ highlightRow(list, position, triesLeft - 1) }, ROW_RETRY_MS)
-            return
-        }
+    /**
+     * Briefly outline a row so the eye lands on it after a deep link.
+     *
+     * Upstream filled the row with `colorPrimaryContainer` and restored it after 1200 ms. In this
+     * theme that attribute is `@color/shizuku_black` — the exact black the rows already sit on — so
+     * the "highlight" was a no-op: nothing was hidden, nothing changed either. (The animation was
+     * `alpha(1.0f)` on a view already at alpha 1, i.e. a timer wearing an animator's clothes.)
+     *
+     * A yellow outline plus a faint wash is unmistakable against black and stays inside the house
+     * grammar. The accent is read from the store rather than hardcoded, so it follows the palette.
+     * The low-alpha fill is deliberate and is *not* the container-tint mistake the house rules ban:
+     * this is a transient one-row flash, not a surface that has to stay legible.
+     */
+    private fun flashRow(itemView: View) {
+        val p = af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
+        val context = context ?: return
+        val accent = p.getInt(context, p.KEY_COLOR_ACCENT)
+        val density = context.resources.displayMetrics.density
         val defaultBg = itemView.background
-        // A wash of the primary colour rather than its container: the row's
-        // text keeps its own colour, and a container can be light in a dark
-        // theme (high-contrast schemes), which left white text on it (#687).
-        val tint =
-            com.google.android.material.color.MaterialColors
-                .getColor(itemView, androidx.appcompat.R.attr.colorPrimary)
-        val highlight =
-            android.graphics.drawable.ColorDrawable(
-                androidx.core.graphics.ColorUtils
-                    .setAlphaComponent(tint, 0x3D),
-            )
-        itemView.background = highlight
-        android.animation.ValueAnimator.ofInt(255, 0).apply {
-            duration = ShizukuSettings.scaledAnimationDuration(700)
-            startDelay = ShizukuSettings.scaledAnimationDuration(350)
-            interpolator = android.view.animation.DecelerateInterpolator()
-            addUpdateListener { highlight.alpha = it.animatedValue as Int }
-            addListener(
-                object : android.animation.AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: android.animation.Animator) {
-                        itemView.background = defaultBg
-                    }
-                },
-            )
-            start()
+
+        itemView.background = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = p.getInt(context, p.KEY_CORNER_RADIUS) * density
+            setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 0x2A))
+            setStroke((2 * density).toInt(), accent)
         }
+        itemView.postDelayed(
+            { itemView.background = defaultBg },
+            ShizukuSettings.scaledAnimationDuration(1200)
+        )
     }
 
     override fun onDestroyView() {
