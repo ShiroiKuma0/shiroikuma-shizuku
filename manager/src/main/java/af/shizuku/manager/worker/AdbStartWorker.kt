@@ -427,16 +427,10 @@ class AdbStartWorker(
                 }
             }
 
-            // Reset STARTING → STOPPED so update() can re-detect the real state.
-            // Without this, update() perpetually preserves STARTING (binder never
-            // arrived) and every subsequent button click shows "already starting".
-            if (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING) {
-                ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPED)
-            }
-            if (ShizukuStateMachine.update() == ShizukuStateMachine.State.RUNNING) {
-                // A server is up despite the exception (e.g. the connection dropped after the
-                // starter command ran). That does not show the key was accepted, so the
-                // unanswered marker is left to AdbClient, which clears it on acceptance.
+            // settle(), not update(): this attempt threw, so if no binder answers the state is
+            // STOPPED — and between WorkManager retries the UI should say so rather than claim a
+            // start is still running.
+            if (ShizukuStateMachine.settle() == ShizukuStateMachine.State.RUNNING) {
                 return Result.success()
             } else {
                 // After repeated mDNS timeouts, suggest TCP Mode — the device may be
