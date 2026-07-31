@@ -108,11 +108,25 @@ class ShizukuTileService : TileService() {
     }
 
     internal fun startShizuku() {
-        watchdog?.cancel()
-        val hasWriteSecure = checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED
-        // Root execution and port probes are blocking I/O — run off the main thread
-        CoroutineScope(Dispatchers.IO).launch {
-            if (Shell.isAppGrantedRoot() == true || EnvironmentUtils.isRooted()) {
+        if (Shell.isAppGrantedRoot() == true) {
+            ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
+            updateTile()
+            Shell.cmd(Starter.internalCommand).submit {
+                // A successful starter only means the command ran; the binder lands a moment later,
+                // so keep STARTING and let the sticky binder listener promote it. A failed one has
+                // no binder coming — settle it now instead of leaving the tile stuck mid-transition.
+                if (it.isSuccess) ShizukuStateMachine.update()
+                else ShizukuStateMachine.settle()
+                updateTile()
+            }
+        } else {
+            val hasWriteSecure = checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+            val isWifiOk = !EnvironmentUtils.isWifiRequired() || ShizukuSettings.isForceStartWadbEnabled()
+            // Port probes are blocking I/O — move them off the main thread
+            CoroutineScope(Dispatchers.IO).launch {
+                val hasLoopback =
+                    AdbPortProber.isPortOpen(5555, 50) ||
+                        (ShizukuSettings.getLastPort() in 1..65535 && AdbPortProber.isPortOpen(ShizukuSettings.getLastPort(), 50))
                 withContext(Dispatchers.Main) {
                     if (!hasLoopback && !isWifiOk && !hasWriteSecure) {
                         ShiroikumaToast.show(this@ShizukuTileService, R.string.tile_open_app_required, Toast.LENGTH_SHORT)
