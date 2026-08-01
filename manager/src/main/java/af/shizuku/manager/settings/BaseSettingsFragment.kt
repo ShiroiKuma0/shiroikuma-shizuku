@@ -62,11 +62,14 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
         preferenceManager.sharedPreferencesName = ShizukuSettings.NAME
         preferenceManager.sharedPreferencesMode = android.content.Context.MODE_PRIVATE
 
-        batteryOptimizationListener =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
-                batteryOptimizationContinuation?.resume(accepted)
-            }
+        // Must run before the tree is inflated: a category reads its persisted state the moment it
+        // attaches, and a stored value beats the new default.
+        ShizukuSettings.resetCategoryExpansionOnce()
+
+        batteryOptimizationListener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            val accepted = SettingsHelper.isIgnoringBatteryOptimizations(requireContext())
+            batteryOptimizationContinuation?.resume(accepted)
+        }
 
         onCreateSettingsPreferences(savedInstanceState, rootKey)
 
@@ -760,73 +763,13 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
         onResult(false)
     }
 
-    /**
-     * M3E segmented list: every row is its own segment separated by a small gap instead of one
-     * big card with hairline dividers. Outer corners of a category use the ExtraLarge token,
-     * inner corners are tight, and a pressed row morphs toward a rounder shape. Each row's outline
-     * is clipped to its current shape so the ripple follows the morph.
-     */
-    protected class SettingsItemDecoration(
-        context: Context,
-    ) : af.shizuku.manager.widget.M3ECardItemDecoration(context) {
-        private val effectiveCornerRadius: Float =
-            if (!ShizukuSettings.isRoundedEdgesEnabled()) {
-                0f
-            } else {
-                val cornerStyle = ShizukuSettings.getPreferences()?.getString("settings_card_corner_style", "global") ?: "global"
-                when (cornerStyle) {
-                    "sharp" -> 0f
-                    "rounded" -> 12f * density
-                    "large" -> 24f * density
-                    "squircle" -> 28f * density
-                    "xlarge" -> 36f * density
-                    else -> cornerRadius
-                }
-            }
-        private val gap = context.resources.getDimension(R.dimen.settings_row_gap)
-        private val innerRadius = if (!ShizukuSettings.isRoundedEdgesEnabled()) 0f else minOf(context.resources.getDimension(R.dimen.settings_inner_radius), effectiveCornerRadius)
-        private val pressedRadius = if (!ShizukuSettings.isRoundedEdgesEnabled()) 0f else maxOf(context.resources.getDimension(R.dimen.settings_pressed_radius), effectiveCornerRadius)
+    protected class SettingsItemDecoration(context: Context) : af.shizuku.manager.widget.M3ECardItemDecoration(context) {
+        // Every settings group gets the rounded yellow box. This decoration groups by header, so
+        // each box spans exactly one category — and a folded one shrinks to its own title row,
+        // which is what makes the folded state obvious.
+        override val drawsBorder: Boolean get() = true
 
-        // Status banner (pos 0) gets a tinted card so it reads as "status" not "navigation".
-        private val statusPaint =
-            Paint(Paint.ANTI_ALIAS_FLAG).also {
-                val tv = android.util.TypedValue()
-                context.theme.resolveAttribute(R.attr.colorSecondaryContainer, tv, true)
-                it.color = tv.data
-            }
-        private val progress = java.util.WeakHashMap<View, Float>()
-        private val shapes = java.util.WeakHashMap<View, FloatArray>()
-        private val path = android.graphics.Path()
-        private val rect = android.graphics.RectF()
-
-        private val outlineProvider =
-            object : android.view.ViewOutlineProvider() {
-                override fun getOutline(
-                    view: View,
-                    outline: android.graphics.Outline,
-                ) {
-                    val r = shapes[view]
-                    if (r == null) {
-                        outline.setRect(0, 0, view.width, view.height)
-                        return
-                    }
-                    val p = android.graphics.Path()
-                    p.addRoundRect(
-                        android.graphics.RectF(0f, 0f, view.width.toFloat(), view.height.toFloat()),
-                        floatArrayOf(r[0], r[0], r[1], r[1], r[2], r[2], r[3], r[3]),
-                        android.graphics.Path.Direction.CW,
-                    )
-                    @Suppress("DEPRECATION")
-                    outline.setConvexPath(p)
-                }
-            }
-
-        override fun getItemOffsets(
-            outRect: android.graphics.Rect,
-            view: View,
-            parent: RecyclerView,
-            state: RecyclerView.State,
-        ) {
+        override fun getItemOffsets(outRect: android.graphics.Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
             val pos = parent.getChildAdapterPosition(view)
             if (pos == RecyclerView.NO_POSITION) return
 
