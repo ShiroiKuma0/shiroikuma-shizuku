@@ -5,6 +5,7 @@ import af.shizuku.telemetry.TelemetryLevel
 import android.net.ssl.SSLSockets
 import android.os.Build
 import androidx.annotation.RequiresApi
+import af.shizuku.manager.ShizukuSettings
 import com.android.org.conscrypt.Conscrypt
 import timber.log.Timber
 import java.io.Closeable
@@ -231,7 +232,13 @@ class AdbPairingClient(
                 return false
             }
 
-            Telemetry.addBreadcrumb("ADB Pairing succeeded", category = "adb.pairing")
+            Sentry.addBreadcrumb(Breadcrumb("ADB Pairing succeeded").apply { category = "adb.pairing" })
+            // Recorded here rather than in the callers because this is the only place that knows,
+            // and there are three ways in — the pairing service, the legacy dialog and the
+            // accessibility auto-pairer. Nothing else on the device tells an ordinary app whether it
+            // is paired (see ShizukuSettings.getAdbPairedAt), so a caller that forgot to record it
+            // would leave the boot checklist claiming the step was never done.
+            ShizukuSettings.setAdbPairedNow()
             state = State.Stopped
             return true
         } catch (e: Exception) {
