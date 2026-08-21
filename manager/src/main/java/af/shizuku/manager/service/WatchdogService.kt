@@ -389,6 +389,29 @@ class WatchdogService : Service() {
                 }
                 reportCrash(stopped = true)
             }
+        val stopPendingIntent =
+            PendingIntent.getService(
+                this,
+                1,
+                stopIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
+        return NotificationCompat
+            .Builder(this, WATCHDOG_CHANNEL_ID)
+            .setContentTitle(getString(R.string.watchdog_running))
+            .setSmallIcon(R.drawable.ic_notification_icon)
+            .setContentIntent(launchPendingIntent)
+            // Untinted twin — a theme-attribute tint can fail to resolve in the system's own
+            // theme context (upstream 64f552d8 / #422). Upstream added ic_notification_close_24
+            // for exactly this but missed this call site. Keep the drawable ref on the line
+            // directly after `.addAction(` or the regression check stops seeing it.
+            .addAction(
+                R.drawable.ic_notification_close_24,
+                getString(R.string.watchdog_turn_off),
+                stopPendingIntent,
+            ).setOngoing(true)
+            .build()
     }
 
     /**
