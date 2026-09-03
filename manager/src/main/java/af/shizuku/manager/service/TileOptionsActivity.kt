@@ -3,6 +3,7 @@ package af.shizuku.manager.service
 import af.shizuku.manager.MainActivity
 import af.shizuku.manager.R
 import af.shizuku.manager.starter.Starter
+import af.shizuku.manager.shiroikuma.ShiroikumaDialogs
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.worker.AdbStartWorker
 import android.content.Intent
@@ -81,6 +82,9 @@ class TileOptionsActivity : AppCompatActivity() {
                 finish()
             }.setOnCancelListener { finish() }
             .show()
+            // Not a DialogFragment, so the global styling hook does not reach it — see the same
+            // note in ShizukuTileService.showRunningOptionsDialog.
+            .also { ShiroikumaDialogs.style(it) }
     }
 
     // Same settling as a tap on the tile, so a start from here cannot leave the tile on STARTING.
@@ -89,10 +93,11 @@ class TileOptionsActivity : AppCompatActivity() {
         ShizukuStateMachine.set(ShizukuStateMachine.State.STARTING)
         if (Shell.isAppGrantedRoot() == true) {
             Shell.cmd(Starter.internalCommand).submit {
-                if (!it.isSuccess && ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING) {
-                    ShizukuStateMachine.set(ShizukuStateMachine.State.STOPPED)
-                }
-                ShizukuStateMachine.update()
+                // settle() on failure, as everywhere else a start attempt ends: update() preserves
+                // STARTING, so a root shell that exited non-zero would leave the tile and the home
+                // card mid-transition with the start button disabled.
+                if (it.isSuccess) ShizukuStateMachine.update()
+                else ShizukuStateMachine.settle()
             }
         } else {
             AdbStartWorker.enqueue(this, explicit = true)
