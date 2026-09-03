@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.work.WorkManager
+import af.shizuku.manager.shiroikuma.ShiroikumaDialogs
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import com.topjohnwu.superuser.Shell
 
@@ -244,7 +245,14 @@ class ShizukuTileService : TileService() {
                             startActivityAndCollapse(pi)
                         }
                     }
-                }.create()
+                }
+            }
+            .create()
+        // Raised straight from the tile, so the DialogFragment hook in
+        // ShiroikumaDialogs.installGlobalStyling never sees it: style it here or it comes up as a
+        // black fill with no border, which in this theme is an invisible dialog rather than a
+        // plain one.
+        dialog.setOnShowListener { ShiroikumaDialogs.style(dialog) }
         showDialog(dialog)
     }
 
