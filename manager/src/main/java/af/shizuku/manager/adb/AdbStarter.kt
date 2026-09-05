@@ -28,10 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.EOFException
-import java.net.ConnectException
 import java.net.SocketException
-import java.net.SocketTimeoutException
-import java.util.concurrent.atomic.AtomicBoolean
 import javax.net.ssl.SSLException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +42,6 @@ import af.shizuku.manager.adb.PreferenceAdbKeyStore
 import af.shizuku.manager.starter.Starter
 import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.ShizukuStateMachine
-import io.sentry.Sentry
 import android.app.Activity
 import android.content.ContextWrapper
 import android.view.ContextThemeWrapper
@@ -68,31 +64,7 @@ object AdbStarter {
         return null
     }
 
-    /** Returns true for transient connection errors that are not bugs and should not go to Sentry. */
-    private fun Throwable.isExpectedAdbError(includeIllegalState: Boolean = false) =
-        this is EOFException ||
-            this is SocketException ||
-            this is SocketTimeoutException ||
-            this is ConnectException ||
-            this is SSLException ||
-            this is AdbKeyException ||
-            this is AdbAuthPendingException ||
-            this is AdbAuthTimeoutException ||
-            (includeIllegalState && this is IllegalStateException)
-
-    /**
-     * @param attempt the background start this call belongs to (see [AdbAuthWait.scheduleAttempt]);
-     * its authorisation prompt is posted as that attempt's. Ignored when [log] is given: an
-     * interactive start reports through its log and posts nothing.
-     */
-    suspend fun startAdb(
-        context: Context,
-        port: Int,
-        host: String = "127.0.0.1",
-        log: ((String) -> Unit)? = null,
-        activityLogMessage: String? = null,
-        attempt: Long = AdbAuthWait.NO_ATTEMPT,
-    ) {
+    suspend fun startAdb(context: Context, port: Int, log: ((String) -> Unit)? = null) {
         if (port !in 1..65535) {
             Timber.tag(TAG).w("startAdb called with invalid port $port — skipping")
             return
@@ -227,9 +199,6 @@ object AdbStarter {
                     }
                 }
             }
-            if (e !is CancellationException && !e.isExpectedAdbError()) {
-                Sentry.captureException(e)
-            }
             throw e
         } finally {
             AdbAuthWait.starts.end()
@@ -269,11 +238,7 @@ object AdbStarter {
                     }
                 }
             }
-        result.onFailure {
-            if (it is CancellationException) throw it
-            if (!it.isExpectedAdbError(includeIllegalState = true)) {
-                Sentry.captureException(it)
-            }
+        }.onFailure {
             if (EnvironmentUtils.getAdbTcpPort() > 0) {
                 // The stop failed, so STOPPING is over — resolve it rather than leaving it standing.
                 ShizukuStateMachine.settle()
