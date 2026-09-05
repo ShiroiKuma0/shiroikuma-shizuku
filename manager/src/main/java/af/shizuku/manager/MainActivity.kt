@@ -8,8 +8,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import io.sentry.Breadcrumb
-import io.sentry.Sentry
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import af.shizuku.manager.R
@@ -26,21 +25,18 @@ class MainActivity : HomeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
             Timber.d("Calling super.onCreate")
-            Sentry.addBreadcrumb(Breadcrumb("Calling super.onCreate"))
             super.onCreate(savedInstanceState)
 
-            // Check for previous crashes and offer to report — only for developers if Sentry is disabled.
-            // Take manual reporting out of the general purpose UI for end users.
-            if (af.shizuku.manager.utils.CrashHandler
-                    .getLastCrashReport(this) != null
-            ) {
-                if (ShizukuSettings.isVectorEnabled() && BuildConfig.SENTRY_DSN.isEmpty()) {
+            // Check for previous crashes and offer to report. Crash reporting is entirely
+            // manual in this fork — nothing is sent anywhere — so this is gated only on the
+            // developer switch, which keeps it out of the general-purpose UI.
+            if (af.shizuku.manager.utils.CrashHandler.getLastCrashReport(this) != null) {
+                if (ShizukuSettings.isVectorEnabled()) {
                     showCrashReportDialog()
                 }
             }
 
-            // Auto-restore settings if a force-update or migration backup exists before checking onboarding
-            markRestoreCheckedForExistingInstall()
+            Timber.d("Checking onboarding status")
 
             val currentCode =
                 try {
@@ -70,17 +66,12 @@ class MainActivity : HomeActivity() {
             if (!ShizukuSettings.isOnboardingSeen()) ShizukuSettings.setOnboardingSeen()
             if (lastSeenOnboardingVersion < currentCode) ShizukuSettings.setLastSeenOnboardingVersion(currentCode)
 
-            // Show what's new after an update. Separate from the Sentry-quota-reset version
-            // tracking in ShizukuApplication.onCreate() — that one bumps its own flag before any
-            // Activity runs, so this needs its own last-seen key or it would never see an advance.
-            maybePromptChangelogStyle()
+            // Show what's new after an update, off its own last-seen key.
+            checkAndShowChangelog()
 
             Timber.d("MainActivity onCreate complete")
-            Sentry.addBreadcrumb(Breadcrumb("MainActivity onCreate complete"))
         } catch (e: Exception) {
             Timber.e(e, "Crash in MainActivity.onCreate")
-            Sentry.addBreadcrumb(Breadcrumb("MainActivity crash: ${e.message}"))
-            Sentry.captureException(e)
             throw e
         }
     }
@@ -96,7 +87,6 @@ class MainActivity : HomeActivity() {
                 .reenableIfNeeded(this)
         } catch (e: Exception) {
             Timber.e(e, "Error in onStart")
-            Sentry.captureException(e)
             throw e
         }
     }
@@ -188,7 +178,7 @@ class MainActivity : HomeActivity() {
     }
 
     private fun showCrashReportDialog() {
-        // Sentry already captured the original crash; this dialog lets users share a
+        // The crash file on disk is the only record; this dialog lets it be shared as a
         // human-readable report. It is optional — if the themed context is unavailable
         // (e.g. theme mismatch on old ROM) we silently clear the crash file and move on.
         try {
@@ -205,9 +195,7 @@ class MainActivity : HomeActivity() {
                 .showHouse()
         } catch (e: Exception) {
             Timber.e(e, "showCrashReportDialog failed — clearing crash file silently")
-            Sentry.captureException(e)
-            af.shizuku.manager.utils.CrashHandler
-                .clearLastCrash(this)
+            af.shizuku.manager.utils.CrashHandler.clearLastCrash(this)
         }
     }
 }
