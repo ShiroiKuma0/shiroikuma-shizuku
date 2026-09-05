@@ -15,6 +15,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.net.ssl.SSLSocket
 
+
 private const val TAG = "AdbPairClient"
 
 private const val kCurrentKeyHeaderVersion = 1.toByte()
@@ -193,30 +194,12 @@ class AdbPairingClient(
     private var state: State = State.Ready
 
     fun start(): Boolean {
-        // A port read off the screen or a notification can be garbage (SHIZUKUPLUS-9V: 84000);
-        // Socket() would throw IllegalArgumentException instead of the pairing just failing.
-        if (port !in 1..65535) {
-            Timber.tag(TAG).w("Pairing port out of range: $port")
-            return false
-        }
-        Sentry.addBreadcrumb(
-            Breadcrumb("ADB Pairing started").apply {
-                // No host or port: they identify the device's network.
-                category = "adb.pairing"
-            },
-        )
         try {
             setupTlsConnection()
 
             state = State.ExchangingMsgs
 
             if (!doExchangeMsgs()) {
-                Sentry.addBreadcrumb(
-                    Breadcrumb("ADB Pairing failed at message exchange").apply {
-                        category = "adb.pairing"
-                        level = io.sentry.SentryLevel.ERROR
-                    },
-                )
                 state = State.Stopped
                 return false
             }
@@ -224,17 +207,10 @@ class AdbPairingClient(
             state = State.ExchangingPeerInfo
 
             if (!doExchangePeerInfo()) {
-                Sentry.addBreadcrumb(
-                    Breadcrumb("ADB Pairing failed at peer info exchange").apply {
-                        category = "adb.pairing"
-                        level = io.sentry.SentryLevel.ERROR
-                    },
-                )
                 state = State.Stopped
                 return false
             }
 
-            Sentry.addBreadcrumb(Breadcrumb("ADB Pairing succeeded").apply { category = "adb.pairing" })
             // Recorded here rather than in the callers because this is the only place that knows,
             // and there are three ways in — the pairing service, the legacy dialog and the
             // accessibility auto-pairer. Nothing else on the device tells an ordinary app whether it
@@ -244,12 +220,6 @@ class AdbPairingClient(
             state = State.Stopped
             return true
         } catch (e: Exception) {
-            Sentry.addBreadcrumb(
-                Breadcrumb("ADB Pairing error: ${e.message}").apply {
-                    category = "adb.pairing"
-                    level = io.sentry.SentryLevel.ERROR
-                },
-            )
             if (e is AdbInvalidPairingCodeException) {
                 Timber.tag(TAG).w("Invalid pairing code entered")
             } else {

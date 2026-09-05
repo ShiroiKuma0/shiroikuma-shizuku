@@ -22,9 +22,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.net.ConnectException
-import io.sentry.Sentry
-import io.sentry.Breadcrumb
-import io.sentry.SentryLevel
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 /**
@@ -66,11 +63,6 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
 
-        Sentry.addBreadcrumb(
-            Breadcrumb("ADB Pairing Accessibility Service connected").apply {
-                category = "adb.pairing"
-            },
-        )
 
         val isTv = EnvironmentUtils.isTelevision()
 
@@ -105,9 +97,6 @@ class AdbPairingAccessibilityService : AccessibilityService() {
             delay(60_000)
             if (port == null || password == null) {
                 Timber.tag("AdbAccessibility").w("Pairing discovery timed out")
-                Sentry.addBreadcrumb(Breadcrumb("Pairing discovery timed out").apply {
-                    level = SentryLevel.WARNING
-                })
                 ShiroikumaToast.show(this@AdbPairingAccessibilityService, getString(R.string.toast_pairing_timeout), Toast.LENGTH_LONG)
                 disableSelf()
             }
@@ -124,41 +113,45 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         scan(root)
     }
 
-    private fun scan(root: AccessibilityNodeInfo) {
-        if (pairingStarted) return
-        var port: Int? = null
-        var code: String? = null
-        walk(root, 0) { text ->
-            if (code == null) {
-                val compact = text.trim()
-                if (codeRegex.matches(compact)) code = compact.replace(" ", "")
+        // Debug Samsung-specific dialog titles
+        if (EnvironmentUtils.isSamsung() && event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            val className = event.className?.toString() ?: ""
+            if (className.contains("AlertDialog") || className.contains("Dialog")) {
+                Timber.tag("AdbAccessibility").d("Samsung Dialog detected: $text")
             }
-            if (port == null) {
-                ipPortRegex
-                    .find(text)
-                    ?.groupValues
-                    ?.get(1)
-                    ?.toIntOrNull()
-                    ?.let { port = it }
+        }
+
+        val ipPortRegex = Regex("""(?:\d{1,3}\.){3}\d{1,3}:(\d{2,5})""")
+        val passwordRegex = Regex("""\d{6}""")
+
+        // Standard IP:Port check
+        ipPortRegex.find(text)?.groupValues?.get(1)?.toIntOrNull()?.let {
+            port = it
+        }
+
+        // Samsung specific: sometimes the port is in a different view or has specific labels
+        if (port == null && text.contains("Port", ignoreCase = true)) {
+            val portMatch = Regex("""\d{5}""").find(text)
+            portMatch?.value?.toIntOrNull()?.let {
+                port = it
             }
             code != null && port != null
         }
 
-        val foundCode = code ?: return
-        // The port mDNS discovered for the open dialog is authoritative; the on-screen one is the
-        // fallback when the notification flow is not running.
-        val pairingPort =
-            AdbPairingService.discoveredPairingPort.takeIf { it > 0 } ?: port ?: return
-        pairingStarted = true
-        isPairing = true
-        AdbPairingService.setState(AdbPairingService.Phase.PAIRING)
-        Sentry.addBreadcrumb(
-            Breadcrumb("Pairing code found on screen").apply {
-                category = "adb.pairing"
-            },
-        )
-        pair(pairingPort, foundCode)
-    }
+        passwordRegex.find(text)?.value?.let {
+            password = it
+        }
+
+        // Recursive search for children if text is empty on parent (Samsung UI optimization)
+        if (port == null || password == null) {
+            findPortAndPasswordInNode(source)
+        }
+
+        val currentPort = port
+        val currentPassword = password
+        if (currentPort != null && currentPassword != null) {
+            val portValue = currentPort
+            val passwordValue = currentPassword
 
     private fun pair(
         port: Int,
@@ -166,19 +159,30 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     ) {
         serviceScope.launch {
             var toastMsg = getString(R.string.notification_adb_pairing_failed_title)
-            var succeeded = false
-            var reason = AdbPairingService.Reason.UNKNOWN
-            try {
-                val key =
-                    try {
-                        AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku+")
-                    } catch (e: Throwable) {
-                        Timber.tag(TAG).e(e, "Failed to load AdbKey")
-                        Sentry.captureException(e)
-                        toastMsg = getString(R.string.adb_error_key_store)
-                        reason = AdbPairingService.Reason.KEY_STORE
-                        return@launch
+
+            serviceScope.launch {
+                val host = "127.0.0.1"
+
+                val key = try {
+                    AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku+")
+                } catch (e: Throwable) {
+                    Timber.tag("AdbAccessibility").e(e, "Failed to load AdbKey")
+                    toastMsg = getString(R.string.adb_error_key_store)
+                    return@launch
+                }
+
+                AdbPairingClient(host, portValue, passwordValue, key).runCatching {
+                    start()
+                }.onFailure {
+                    Timber.tag("AdbAccessibility").e(it, "Pairing client failed")
+                    when (it) {
+                        is ConnectException -> toastMsg = getString(R.string.cannot_connect_port)
+                        is AdbInvalidPairingCodeException -> toastMsg = getString(R.string.paring_code_is_wrong)
+                        is AdbKeyException -> toastMsg = getString(R.string.adb_error_key_store)
                     }
+                }.onSuccess {
+                    if (it) {
+                        toastMsg = "${getString(R.string.notification_adb_pairing_succeed_title)}. ${getString(R.string.notification_adb_pairing_succeed_text)}"
 
                 AdbPairingClient("127.0.0.1", port, code, key)
                     .runCatching {
@@ -230,6 +234,8 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                                 },
                             )
                         }
+                        startActivity(intent)
+                    } else {
                     }
                 withContext(Dispatchers.Main) {
                     ShiroikumaToast.show(this@AdbPairingAccessibilityService, toastMsg, Toast.LENGTH_LONG)
