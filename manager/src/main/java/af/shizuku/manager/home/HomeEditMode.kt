@@ -136,10 +136,7 @@ object HomeEditMode {
         }
         if (!isActive) {
             isActive = true
-            enteredAt = android.os.SystemClock.uptimeMillis()
-            af.shizuku.telemetry.Telemetry
-                .addBreadcrumb("HomeEditMode: enter()")
-            notifyChanged()
+            onChanged?.invoke()
         }
     }
 
@@ -183,7 +180,6 @@ object HomeEditMode {
     /** Toggle drag handle / remove button visibility AND reserve end-padding so
      *  the overlay icons don't sit on top of card title/summary text. */
     fun applyOverlay(binding: HomeItemContainerBinding) {
-        CardBorder.apply(binding.root)
         val wasVisible = binding.removeBtn.isVisible
         if (isActive) {
             binding.removeBtn.isVisible = true

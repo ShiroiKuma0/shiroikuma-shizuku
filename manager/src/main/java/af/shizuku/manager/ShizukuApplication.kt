@@ -25,6 +25,24 @@ import androidx.core.os.LocaleListCompat
 import androidx.work.Configuration
 import com.airbnb.mvrx.Mavericks
 import com.topjohnwu.superuser.Shell
+import android.content.Intent
+import af.shizuku.manager.service.WatchdogService
+import af.shizuku.manager.utils.ThemeDelegateImpl
+import af.shizuku.core.ui.ThemeDelegateManager
+import af.shizuku.manager.utils.AppContextSettingsImpl
+import af.shizuku.manager.database.AppContextManager
+import af.shizuku.manager.utils.ActivityLogSettingsImpl
+import af.shizuku.manager.database.ActivityLogManager
+import af.shizuku.manager.utils.ShizukuStateMachine
+import org.lsposed.hiddenapibypass.HiddenApiBypass
+import rikka.core.util.BuildUtils.atLeast30
+import rikka.material.app.LocaleDelegate
+import rikka.shizuku.Shizuku
+import timber.log.Timber
+import af.shizuku.manager.di.appModule
+import af.shizuku.manager.worker.RemoteDbSyncWorker
+import android.os.UserManager
+import com.airbnb.mvrx.Mavericks
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,10 +62,9 @@ import timber.log.Timber
  * 白い熊 雫 Application class
  *
  * Initialization order:
- * 1. Optional telemetry plugin (only if installed & enabled by user)
- * 2. Static components (native libraries)
- * 3. Settings and managers
- * 4. State machine
+ * 1. Static components (native libraries)
+ * 2. Settings and managers
+ * 3. State machine
  */
 class ShizukuApplication :
     Application(),
@@ -79,16 +96,6 @@ class ShizukuApplication :
         /** True only if libadb.so loaded successfully. ADB pairing features must check this. */
         var isAdbNativeAvailable: Boolean = false
             private set
-
-        /**
-         * Per-process Sentry event cap. A single device stuck in a crash/error loop can otherwise
-         * emit hundreds of identical events in one session (one r1989 install produced 1143), which
-         * drains the quota for no added signal — the first few events already capture the bug.
-         */
-        private val sentrySessionEventCount =
-            java.util.concurrent.atomic
-                .AtomicInteger(0)
-        private const val MAX_SENTRY_EVENTS_PER_SESSION = 5
     }
 
     // WorkManager's own internal background thread (e.g. ForceStopRunnable's Room queries) can
@@ -143,56 +150,6 @@ class ShizukuApplication :
     }
 
     /**
-     * Initialize the optional Sentry telemetry plugin if the user installed and enabled it.
-     * Base APK contains zero Sentry SDK classes; when disabled or uninstalled, [Telemetry]
-     * stays bound to [af.shizuku.telemetry.NoOpTelemetryPlugin].
-     */
-    private fun initializeSentryEarly() {
-        // ---------------------------------------------------------------------------------
-        // FORK: crash reporting is OFF, unconditionally. This app sends nothing anywhere.
-        //
-        // Upstream initialises Sentry against its own DSN, which would ship every crash,
-        // breadcrumb trail and ANR from this device to the upstream author's account. The
-        // DSN is hardwired empty in manager/build.gradle, and this early return means
-        // SentryAndroid.init() is never reached even if a rebase restores it. With the SDK
-        // unarmed it has no transport, so the ~14 Sentry.captureException/addBreadcrumb call
-        // sites left elsewhere in the app are inert no-ops — they are kept only so upstream
-        // files we do not otherwise touch stay conflict-free on rebase.
-        //
-        // Do NOT "restore" this. See CLAUDE.md, "No phone-home".
-        // ---------------------------------------------------------------------------------
-        return
-
-        @Suppress("UNREACHABLE_CODE")
-        if (BuildConfig.SENTRY_DSN.isEmpty()) {
-            Timber.w("Sentry DSN is empty, skipping initialization")
-            return
-        }
-        // Consent first: nothing is sent until the user said yes (first-run prompt or setting).
-        if (!ShizukuSettings.isCrashReportingEnabled()) {
-            Timber.i("Crash reporting is off")
-            Telemetry.detach()
-            return
-        }
-        if (Telemetry.isActive()) return
-
-        af.shizuku.manager.utils.SentryEventDeduper
-            .resetIfWindowExpired()
-
-        if (ShizukuSettings.isSentryLimitReached()) {
-            Timber.i("Telemetry quota reached, skipping plugin initialization")
-            return
-        }
-
-        try {
-            af.shizuku.manager.plugin.PluginManager
-                .startSentryPlugin(this)
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to initialize telemetry plugin")
-        }
-    }
-
-    /**
      * Initialize static components (native libraries, etc.)
      */
     private fun initializeStatics() {
@@ -221,10 +178,9 @@ class ShizukuApplication :
                 isAdbNativeAvailable = true
                 Timber.d("Native library 'adb' loaded successfully")
             } catch (e: UnsatisfiedLinkError) {
-                // Log and report but do NOT rethrow — ADB pairing features degrade gracefully.
+                // Log but do NOT rethrow — ADB pairing features degrade gracefully.
                 // Common causes: SELinux policy on vendor ROMs, missing system dependency.
                 Timber.e(e, "libadb.so failed to load — ADB pairing features disabled")
-                Telemetry.captureException(RuntimeException("libadb.so failed to load: ${e.message}", e))
             }
         }
     }
@@ -481,59 +437,6 @@ class ShizukuApplication :
             ActivityLogManager.log(resolvedName, packageName, action)
         }
 
-        Shizuku.addSentryEventListener { eventJson ->
-            try {
-                val jsonObject = org.json.JSONObject(eventJson)
-                val levelStr = jsonObject.optString("level", "error")
-                val tag = jsonObject.optString("tag", "ShizukuPlus")
-                // Server records can carry other apps' command lines, package names, paths and
-                // tokens; only a redacted form reaches crash reports.
-                val message = redactServerEventMessage(jsonObject.optString("message", ""))
-
-                // Guard against a single device's hot-looping error from draining the shared
-                // quota by itself: skip re-sending the exact same tag+message within the
-                // dedup window instead of forwarding every single repeated occurrence.
-                if (!af.shizuku.manager.utils.SentryEventDeduper
-                        .shouldSend(tag, message)
-                ) {
-                    return@addSentryEventListener
-                }
-
-                val telemetryLevel =
-                    when (levelStr.uppercase()) {
-                        "INFO" -> TelemetryLevel.INFO
-                        "WARN", "WARNING" -> TelemetryLevel.WARNING
-                        "ERROR" -> TelemetryLevel.ERROR
-                        "FATAL" -> TelemetryLevel.FATAL
-                        "DEBUG" -> TelemetryLevel.DEBUG
-                        else -> TelemetryLevel.ERROR
-                    }
-
-                // Server warnings (binder send failed, setprop refused, kill-and-retry) were ~75% of
-                // the error quota and are expected conditions. Keep them as breadcrumbs so they
-                // still show up as context on the next real error.
-                if (telemetryLevel == TelemetryLevel.WARNING ||
-                    telemetryLevel == TelemetryLevel.INFO ||
-                    telemetryLevel == TelemetryLevel.DEBUG
-                ) {
-                    Telemetry.addBreadcrumb("[$tag] $message", "server", telemetryLevel)
-                    return@addSentryEventListener
-                }
-
-                val stacktrace =
-                    jsonObject.optString("stacktrace").takeIf { it.isNotBlank() }?.let {
-                        redactServerStackTrace(it)
-                    }
-                Telemetry.captureServerEvent(
-                    tag = tag,
-                    message = message,
-                    level = telemetryLevel,
-                    stacktrace = stacktrace,
-                )
-            } catch (e: Exception) {
-                Timber.e(e, "Failed to parse and dispatch server Sentry event: $eventJson")
-            }
-        }
 
         // FORK: the periodic remote-database sync is NOT scheduled. Upstream enqueues a
         // 24-hourly WorkManager job that fetches app-context-db.json from the upstream author's
@@ -594,22 +497,6 @@ class ShizukuApplication :
             // Optionally: crash or notify user
         }
 
-        // Clear the Sentry quota flag only when the app version advances, not on every cold start.
-        // Resetting unconditionally would silently re-enable Sentry for a user who hit the quota.
-        val currentCode =
-            try {
-                packageManager.getPackageInfo(packageName, 0).versionCode
-            } catch (_: Exception) {
-                0
-            }
-        if (currentCode > ShizukuSettings.getLastSeenVersion()) {
-            ShizukuSettings.setSentryLimitReached(false)
-            ShizukuSettings.setLastSeenVersion(currentCode)
-        }
-
-        // 2. Initialize optional telemetry plugin if installed & enabled by user
-        initializeTelemetryPlugin()
-
         // 2. Register persistent crash handler
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler(
@@ -632,9 +519,6 @@ class ShizukuApplication :
             Timber.e(e, "Failed to initialize static components")
             if (e is Error) throw e
         }
-
-        // 3. Add breadcrumb for start
-        Telemetry.addBreadcrumb("App started: ${BuildConfig.VERSION_NAME}")
 
         // 4. Strict mode for debugging (DEBUG only)
         // Note: penaltyFlashScreen() intentionally removed to prevent red screen flashing
@@ -667,7 +551,6 @@ class ShizukuApplication :
             }
         } catch (e: Throwable) {
             Timber.e(e, "Failed to initialize managers")
-            Telemetry.captureException(e)
             if (e is Error) throw e
         }
 
@@ -676,11 +559,9 @@ class ShizukuApplication :
             ShizukuStateMachine.update()
         } catch (e: Exception) {
             Timber.e(e, "Failed to update state machine")
-            Telemetry.captureException(e)
         }
 
         Timber.d("白い熊 雫 ${BuildConfig.VERSION_NAME} initialization complete")
-        Sentry.addBreadcrumb(Breadcrumb("App initialization complete"))
     }
 
     private fun initPeerSettingsSync() {

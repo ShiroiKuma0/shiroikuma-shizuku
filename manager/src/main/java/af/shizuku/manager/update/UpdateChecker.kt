@@ -3,6 +3,7 @@ package af.shizuku.manager.update
 import af.shizuku.manager.BuildConfig
 import af.shizuku.telemetry.Telemetry
 import android.util.Xml
+import timber.log.Timber
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -82,46 +83,31 @@ object UpdateChecker {
      *      directed to GitHub Releases manually)
      *   3. If all three fail → NetworkError
      */
-    suspend fun checkForUpdate(channel: String = "stable"): CheckResult =
-        withContext(Dispatchers.IO) {
-            val span = Telemetry.startSpan("UpdateCheck", "check_for_update")
-            span?.setTag("channel", channel)
-
+    suspend fun checkForUpdate(channel: String = "stable"): CheckResult = withContext(Dispatchers.IO) {
+        for (attempt in 0 until 2) {
+            if (attempt > 0) delay(RETRY_DELAY_MS)
             try {
-                for (attempt in 0 until 2) {
-                    if (attempt > 0) delay(RETRY_DELAY_MS)
-                    try {
-                        val result = checkViaApi(channel)
-                        span?.finish(ok = true)
-                        return@withContext result
-                    } catch (e: Exception) {
-                        if (e.isNetworkError()) {
-                            Timber.tag(TAG).w("Update check attempt ${attempt + 1} failed (network): ${e.message}")
-                        } else {
-                            Telemetry.captureException(e)
-                            span?.finish(ok = false)
-                            return@withContext CheckResult.NetworkError
-                        }
-                    }
+                return@withContext checkViaApi(channel)
+            } catch (e: Exception) {
+                if (e.isNetworkError()) {
+                    Timber.tag(TAG).w("Update check attempt ${attempt + 1} failed (network): ${e.message}")
+                } else {
+                    Timber.tag(TAG).e(e, "Update check failed")
+                    return@withContext CheckResult.NetworkError
                 }
-
-                Timber.tag(TAG).w("API unreachable after 2 attempts, trying Atom feed fallback")
-                try {
-                    val fallback = checkViaAtomFeed()
-                    if (fallback != null) {
-                        span?.finish(ok = true)
-                        return@withContext CheckResult.UpdateAvailable(fallback)
-                    }
-                } catch (e: Exception) {
-                    Timber.tag(TAG).w(e, "Atom feed fallback also failed")
-                }
-
-                span?.finish(ok = false)
-                CheckResult.NetworkError
-            } finally {
-                span?.finish(ok = true)
             }
         }
+
+        Timber.tag(TAG).w("API unreachable after 2 attempts, trying Atom feed fallback")
+        try {
+            val fallback = checkViaAtomFeed()
+            if (fallback != null) return@withContext CheckResult.UpdateAvailable(fallback)
+        } catch (e: Exception) {
+            Timber.tag(TAG).w(e, "Atom feed fallback also failed")
+        }
+
+        CheckResult.NetworkError
+    }
 
     private fun checkViaApi(channel: String): CheckResult {
         val json: JSONObject =
