@@ -50,7 +50,6 @@ dependencies {
     implementation libs.timber
     implementation libs.kotlinx.coroutines.core
     implementation libs.kotlinx.serialization.json
-    implementation libs.play.integrity
 
     testImplementation libs.kotest.runner.junit6
     // Keeps every JUnit Platform artifact (launcher from Kotest, engine from vintage) on one version.
