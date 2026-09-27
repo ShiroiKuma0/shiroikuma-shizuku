@@ -1205,6 +1205,16 @@
     <!-- Custom accent color preference (settings_personalization.xml) -->
     <string name="settings_custom_accent_title">Custom Accent Color</string>
 
+    <!-- AI Bridge feature preference (settings_shizuku_plus.xml) -->
+    <string name="settings_ai_bridge_npu_title">AI Bridge &amp; NPU</string>
+
+    <!-- Backup error messages (ShizukuPlusSettingsFragment.kt) -->
+    <string name="backup_error_prefix_backup_failed">Backup failed</string>
+    <string name="backup_error_prefix_restore_failed">Restore failed</string>
+    <string name="backup_error_key_invalidated_backup">your device\'s screen lock or biometrics changed since this backup\'s encryption key was created, which permanently invalidates it by design. Please try again to generate a new key.</string>
+    <string name="backup_error_key_invalidated_restore">your device\'s screen lock or biometrics changed since this backup\'s encryption key was created, which permanently invalidates it by design. This backup can no longer be decrypted.</string>
+    <string name="backup_error_wrong_install">this backup could not be decrypted. It was most likely created by a different installation of 白い熊 雫 — backups are encrypted per-install and can\'t be restored after reinstalling or clearing the app\'s data.</string>
+
     <!-- Update Settings -->
     <string name="settings_behavior_category_startup">Startup &amp; recovery</string>
     <string name="settings_advanced_category_diagnostics">Diagnostics</string>
@@ -1873,8 +1883,10 @@
     <string name="nav_back">Back</string>
 
     <!-- Stealth Mode -->
+    <string name="settings_stealth_mode">Stealth Mode</string>
+    <string name="settings_stealth_mode_summary">Hide 白い熊 雫 and Shizuku from app package queries so security SDKs cannot detect them</string>
     <string name="help_stealth_mode_title">Stealth Mode</string>
-    <string name="help_stealth_mode_detail">Intercepts PackageManager queries that apps make <b>through Shizuku+</b> and answers "not installed" for Shizuku+ and Shizuku packages. Apps that ask Android directly, which includes banking apps and DRM checks, aren\'t affected: hiding Shizuku from those needs root hooks (LSPosed/Xposed). Developer options and USB debugging are visible to any app that checks Android settings.</string>
+    <string name="help_stealth_mode_detail">Intercepts PackageManager queries at the Binder level and returns "not installed" for 白い熊 雫 and Shizuku packages. Apps that use PM to detect root tools (banking apps, DRM checks) will not find them. Note: this only hides them from PackageManager queries — developer mode and USB debugging are still visible to apps that check Android settings directly.</string>
 
     <!-- Per-section corner style options (shared by home card and settings card shape prefs) -->
     <string name="corner_style_sharp">Sharp / Flat</string>

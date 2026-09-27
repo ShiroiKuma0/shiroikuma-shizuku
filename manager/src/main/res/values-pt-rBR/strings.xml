@@ -1116,6 +1116,22 @@ PERIGO: Flashear uma carga incompatível RESULTARÁ em brick permanente ou bootl
     <string name="home_backup_summary_with_dir">Salva em %1$s</string>
     <string name="backup_action_backup">Fazer backup</string>
     <string name="backup_action_restore">Restaurar</string>
+    <string name="backup_action_unfreeze">Descongelar</string>
+    <string name="backup_activity_title">Backup de aplicativos</string>
+    <string name="backup_app_complete">Backup de %1$s → %2$s concluído</string>
+    <string name="backup_app_failed">Falha no backup: %1$s</string>
+    <string name="backup_badge_no_backup">no-backup</string>
+    <string name="backup_batch_complete">Backup de %1$d apps para %3$s concluído (%2$d com falha)</string>
+    <string name="backup_error_key_invalidated_backup">o bloqueio de tela ou a biometria do seu dispositivo foram alterados desde a criação da chave de criptografia deste backup, o que o invalida permanentemente por design. Tente novamente para gerar uma nova chave.</string>
+    <string name="backup_error_key_invalidated_restore">o bloqueio de tela ou a biometria do seu dispositivo foram alterados desde a criação da chave de criptografia deste backup, o que o invalida permanentemente por design. Este backup não pode mais ser descriptografado.</string>
+    <string name="backup_error_prefix_backup_failed">Falha no backup</string>
+    <string name="backup_error_prefix_restore_failed">Falha na restauração</string>
+    <string name="backup_error_wrong_install">não foi possível descriptografar este backup. Provavelmente foi criado por uma instalação diferente do 白い熊 雫 — os backups são criptografados por instalação e não podem ser restaurados após reinstalar ou limpar os dados do aplicativo.</string>
+    <string name="backup_freeze_success">Aplicativo congelado</string>
+    <string name="backup_in_progress">Backup em andamento…</string>
+    <string name="backup_menu_backup_all">Fazer backup de todos os apps</string>
+    <string name="backup_menu_search">Pesquisar apps</string>
+    <string name="backup_menu_show_system">Mostrar apps do sistema</string>
     <string name="backup_restore_complete">Dados externos de %1$s restaurados</string>
     <string name="backup_action_freeze">Congelar</string>
     <string name="backup_action_unfreeze">Descongelar</string>
@@ -1172,13 +1188,79 @@ PERIGO: Flashear uma carga incompatível RESULTARÁ em brick permanente ou bootl
     <string name="device_control_shutdown">Desligar</string>
     <string name="device_control_shutdown_title">Desligar dispositivo</string>
     <string name="device_control_shutdown_confirm">Tem certeza de que deseja desligar o dispositivo?</string>
-    <string name="nav_back">Voltar</string>
-    <!-- Stealth Mode -->
+    <string name="device_hardening_applied">Proteção do dispositivo e otimizações do Doze aplicadas</string>
+
+    <!-- ADB dialogs -->
+    <string name="dialog_adb_autopair_enabled">✓ Emparelhamento automático ativo — o emparelhamento será confirmado automaticamente</string>
+    <string name="dialog_adb_hotspot_tip">💡 <b>Dica:</b> Ative o <b>Hotspot móvel</b> do telefone para habilitar a Depuração sem fio sem rede Wi-Fi, ou conecte-se pela porta local 5555.</string>
+    <string name="dialog_adb_loopback_found">Serviço ADB ativo encontrado na porta %1$d! Conectando...</string>
+    <string name="dialog_adb_open_hotspot">Configurações de hotspot móvel</string>
+    <string name="dialog_adb_pair_device">Emparelhar este dispositivo agora</string>
+    <string name="dialog_adb_probing_loopback">Verificando porta local (127.0.0.1:5555)...</string>
+    <string name="dialog_adb_samsung_hotspot_warning">💡 <b>Nota Samsung:</b> O One UI desabilita a Depuração sem fio enquanto o hotspot móvel está ativo. Conecte-se ao hotspot Wi-Fi de outro dispositivo (sem internet está ok) ou execute <code>adb tcpip 5555</code> via USB uma vez.</string>
+    <string name="dialog_adb_wifi_disconnected_warning"><![CDATA[<b>Wi-Fi desconectado.</b><br>O Android não consegue descobrir a Depuração sem fio via dados móveis (5G/LTE).]]></string>
+
+    <!-- Doctor / diagnostics -->
+    <string name="doctor_action_clear_gms_cache">Limpar dados do Play Services</string>
+    <string name="doctor_action_copy_adb_cmd">Copiar comando ADB</string>
+    <string name="doctor_action_open_wallet">Abrir Google Wallet</string>
+    <string name="doctor_adb_cmd_copied">Comando ADB de limpeza copiado para a área de transferência</string>
+    <string name="doctor_check_accessibility">Serviço de acessibilidade para emparelhamento ADB</string>
+    <string name="doctor_check_device_hardening">Proteção do dispositivo e isenção do Doze</string>
+    <string name="doctor_check_local_network">Acesso à rede local</string>
+    <string name="doctor_check_oppo_battery">Inicialização automática ColorOS/OxygenOS</string>
+    <string name="doctor_check_oppo_permission">Monitoramento de permissões ColorOS/OxygenOS</string>
+    <string name="doctor_check_samsung_max_restrictions">Restrições máximas (One UI 8+)</string>
+    <string name="doctor_check_su_bridge_a16">SU Bridge (ADB Android 16+)</string>
+    <string name="doctor_check_tcl_autostart">Inicialização automática TCL</string>
+    <string name="doctor_check_wallet_integrity">Google Wallet e Play Integrity</string>
+    <string name="doctor_check_xiaomi_adb">Depuração USB Xiaomi/HyperOS (Configurações de segurança)</string>
+    <string name="doctor_check_xiaomi_autostart">Inicialização automática Xiaomi/HyperOS</string>
+    <string name="doctor_fix_wallet_failed">Não foi possível remover os binários root automaticamente. Copie o comando ADB abaixo para removê-los manualmente via terminal.</string>
+    <string name="doctor_fix_wallet_success">Concluído. Executando como root — os arquivos de veredicto do Play Integrity foram excluídos diretamente do GMS. Abra o Google Wallet; ele deve funcionar imediatamente.</string>
+    <string name="doctor_fix_wallet_success_adb_mode">Concluído. O Shizuku está no modo shell ADB, por isso o arquivo de veredicto do Play Integrity no disco não pode ser excluído (apenas root pode acessar o diretório de dados do GMS).\n\nO que foi feito:\n• Processo DroidGuard encerrado (limpa o veredicto em memória)\n• GMS parado\n• Substituição de TTL do Play Integrity tentada (força o GMS a reatestá-lo imediatamente)\n• Aquecimento de atestado solicitado (aciona reavaliação do DroidGuard com dispositivo limpo)\n• Dados do Wallet limpos (força nova solicitação de integridade com nonce fresco)\n• Roteamento de pagamento NFC reconfirmado\n\nTente abrir o Wallet agora — deve se recuperar imediatamente. Se ainda estiver bloqueado, toque em \"Limpar dados do Play Services\" abaixo para recuperação imediata garantida (você precisará fazer login no Google novamente).</string>
+    <string name="doctor_fix_wallet_success_no_shizuku">Concluído. O Shizuku não estava em execução, então apenas o próprio Wallet pôde ser parado — o veredicto do Play Integrity em cache do GMS ainda está intacto.\n\nO Wallet deve se recuperar por conta própria em ~1 hora conforme o veredicto expira naturalmente. Para recuperação imediata, toque em \"Limpar dados do Play Services\" abaixo (você precisará fazer login no Google novamente).\n\nPara evitar isso da próxima vez, certifique-se de que o Shizuku esteja em execução antes de desabilitar recursos root — isso permite uma limpeza mais completa.</string>
+    <string name="doctor_status_autoblocker_on">Ativado (Desativar)</string>
+    <string name="doctor_status_fix_available">Correção disponível</string>
+    <string name="doctor_status_oppo_battery_unknown">Ative a inicialização automática para manter o serviço ativo</string>
+    <string name="doctor_status_samsung_max_restrictions_on">Ativado (Deve estar DESATIVADO)</string>
+    <string name="doctor_status_samsung_sleeping_apps">Revisão necessária (Verificar apps dormentes)</string>
+    <string name="doctor_status_su_bridge_no_path">Caminho exportado não configurado</string>
+    <string name="doctor_status_su_bridge_path_set">caminho exportado definido</string>
+    <string name="doctor_status_tcl_autostart_unknown">Adicionar à lista de permissão de inicialização automática</string>
+    <string name="doctor_status_xiaomi_adb_unknown">Ativar nas opções de desenvolvedor</string>
+    <string name="doctor_status_xiaomi_autostart_unknown">Conceder inicialização automática para manter o serviço ativo</string>
+    <string name="doctor_tip_background_restricted"></string>
+    <string name="doctor_tip_local_network"></string>
+    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: \'Restrições máximas\' no Auto Blocker desativa o ADB. Desative-o para usar o Shizuku.</string>
+    <string name="doctor_tip_oppo_battery"></string>
+    <string name="doctor_tip_su_bridge_a16">O Android 16+ restringe gravações em /data/local/tmp pelo shell ADB. Abra o Hub de Compatibilidade Root e toque em \"Exportar\" para definir um caminho do SU Bridge que funcione no seu dispositivo.</string>
+    <string name="doctor_tip_wallet_integrity">Google Wallet e apps bancários: artefatos root detectados ou mocking ativo de Magisk/BusyBox causam erros de \"O dispositivo não atende aos padrões de segurança\". Execute a correção em um toque para remover binários su e restaurar a conformidade.</string>
+    <string name="doctor_tip_xiaomi_battery"></string>
+    <string name="doctor_wallet_ok">Passa no Integrity (Sem resíduos root)</string>
+    <string name="doctor_wallet_risk_busybox">Risco de segurança (Mocking de BusyBox ativo)</string>
+    <string name="doctor_wallet_risk_magisk">Risco de segurança (Mocking de Magisk ativo)</string>
+    <string name="doctor_wallet_risk_spoof">Risco de atestado (Spoofing de dispositivo ativo)</string>
+    <string name="doctor_wallet_risk_tmp_su">Risco de segurança (binário su detectado)</string>
+
+    <!-- Empty state -->
+    <string name="empty_state_title_service_starting">Iniciando…</string>
+    <string name="empty_state_description_service_starting">Aguardando o 白い熊 雫 terminar de iniciar. Isso geralmente leva um momento.</string>
+
+    <!-- Help dialogs -->
     <string name="help_stealth_mode_title">Modo stealth</string>
-    <!-- Per-section corner style options (shared by home card and settings card shape prefs) -->
-    <string name="corner_style_sharp">Pontudo / Plano</string>
-    <!-- Feature Hub experimental category label -->
-    <!-- Permission Manager card &amp; screen -->
+    <string name="help_stealth_mode_detail">Intercepta consultas do PackageManager no nível do Binder e retorna "não instalado" para pacotes 白い熊 雫 e Shizuku. Apps que usam o PM para detectar ferramentas root (apps bancários, verificações de DRM) não os encontrarão. Nota: isso apenas os oculta de consultas do PackageManager — o modo desenvolvedor e a depuração USB ainda são visíveis para apps que verificam as configurações do Android diretamente.</string>
+    <string name="help_root_build_prop_title">Sobre o redirecionamento do build.prop</string>
+    <string name="help_root_build_prop_detail">Este módulo copia automaticamente o build.prop original para um caminho gravável e redireciona todas as gravações para ele, permitindo que os usuários modifiquem com segurança os valores do sistema sem root.</string>
+    <string name="help_root_iptables_title">Sobre a simulação de firewall</string>
+    <string name="help_root_iptables_detail">Simula o sucesso da execução de comandos iptables quando limitações sem root impedem que regras reais sejam definidas, permitindo que apps de firewall continuem funcionando.</string>
+
+    <!-- Home screen -->
+    <string name="home_backup_title">Backup de aplicativos</string>
+    <string name="home_backup_summary">Faça backup e restaure dados de apps sem root</string>
+    <string name="home_backup_summary_with_dir">Salva em %1$s</string>
+    <string name="home_edit_mode_title">Organizar cards</string>
+    <string name="home_edit_mode_done">Concluído</string>
     <string name="home_permission_manager_title">Gerenciador de permissões</string>
     <string name="home_permission_manager_summary">Conceda permissões no nível do shell a qualquer app sem root</string>
     <string name="permission_manager_search_hint">Pesquisar apps…</string>
