@@ -3,7 +3,6 @@ package af.shizuku.manager.update
 import af.shizuku.manager.BuildConfig
 import af.shizuku.telemetry.Telemetry
 import android.util.Xml
-import timber.log.Timber
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext

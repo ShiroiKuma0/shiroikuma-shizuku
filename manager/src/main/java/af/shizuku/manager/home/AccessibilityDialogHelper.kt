@@ -4,6 +4,7 @@ import af.shizuku.manager.R
 import af.shizuku.manager.adb.AdbPairingAccessibilityService
 import af.shizuku.manager.ktx.findActivity
 import af.shizuku.manager.utils.EnvironmentUtils
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.SettingsPage
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.Context
@@ -17,10 +18,6 @@ import android.text.SpannableString
 import android.text.style.TypefaceSpan
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import af.shizuku.manager.R
-import af.shizuku.manager.adb.AdbPairingAccessibilityService
-import af.shizuku.manager.utils.SettingsPage
-import af.shizuku.manager.shiroikuma.showHouse
 
 /**
  * Gets the pairing accessibility service turned on: automatically when the app can (run off the

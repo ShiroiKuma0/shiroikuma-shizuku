@@ -18,11 +18,12 @@
             android:summary="@string/changelog_earlier_releases"
             android:icon="@drawable/ic_history_24" />
 
-        <Preference
-            android:key="feature_tour"
-            android:title="@string/onboarding_take_tour"
-            android:summary="@string/onboarding_take_tour_summary"
-            android:icon="@drawable/ic_sparkle_24" />
+        <af.shizuku.manager.settings.GrayableIconSwitchPreference
+            android:key="auto_update_enabled"
+            android:title="@string/settings_auto_update_title"
+            android:summary="@string/settings_auto_update_summary"
+            android:icon="@drawable/ic_update_24"
+            android:defaultValue="false" />
 
     </af.shizuku.manager.settings.CollapsiblePreferenceCategory>
 

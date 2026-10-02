@@ -3,9 +3,9 @@ package af.shizuku.manager.adb
 import af.shizuku.telemetry.Telemetry
 import af.shizuku.telemetry.TelemetryLevel
 import android.net.ssl.SSLSockets
+import af.shizuku.manager.ShizukuSettings
 import android.os.Build
 import androidx.annotation.RequiresApi
-import af.shizuku.manager.ShizukuSettings
 import com.android.org.conscrypt.Conscrypt
 import timber.log.Timber
 import java.io.Closeable
@@ -15,7 +15,6 @@ import java.net.Socket
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.net.ssl.SSLSocket
-
 
 private const val TAG = "AdbPairClient"
 
