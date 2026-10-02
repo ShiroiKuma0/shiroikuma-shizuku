@@ -9,6 +9,8 @@ import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.ktx.findActivity
 import af.shizuku.manager.ktx.startWithSceneTransition
 import af.shizuku.manager.ktx.toHtml
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.IconStyleHelper
 import android.os.Build
@@ -26,8 +28,6 @@ import com.google.android.material.textfield.TextInputLayout
 import rikka.html.text.HtmlCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
-import af.shizuku.manager.shiroikuma.showHouse
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class AutomationViewHolder(
     private val binding: HomeAutomationBinding,
@@ -173,7 +173,8 @@ class AutomationViewHolder(
                 // Same treatment as the Plus help sheet: a sheet draws from its container view, not
                 // the dialog window, so it needs styleSheet rather than the house dialog styling —
                 // without it, black content sits on black with no edge anywhere.
-                af.shizuku.manager.shiroikuma.ShiroikumaDialogs.styleSheet(this)
+                af.shizuku.manager.shiroikuma.ShiroikumaDialogs
+                    .styleSheet(this)
             }
         }
 

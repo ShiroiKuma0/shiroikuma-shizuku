@@ -168,7 +168,7 @@ class AdbPairDialogFragment : DialogFragment() {
                             af.shizuku.manager.shiroikuma.ShiroikumaToast.show(
                                 context,
                                 context.getString(R.string.adb_error_key_store),
-                                Toast.LENGTH_LONG
+                                Toast.LENGTH_LONG,
                             )
                         }
                         else -> Unit

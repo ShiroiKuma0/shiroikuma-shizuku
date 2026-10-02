@@ -13,6 +13,8 @@ import af.shizuku.manager.databinding.PageOnboardingWelcomeReturningBinding
 import af.shizuku.manager.home.StartWirelessAdbViewHolder
 import af.shizuku.manager.home.showAccessibilityDialog
 import af.shizuku.manager.ktx.themeColor
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.starter.Starter
 import af.shizuku.manager.starter.StarterActivity
 import af.shizuku.manager.update.UpdateInstaller
@@ -62,8 +64,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.core.util.ClipboardUtils
-import af.shizuku.manager.shiroikuma.showHouse
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class OnboardingActivity : AppActivity() {
     companion object {
@@ -1335,7 +1335,6 @@ class OnboardingActivity : AppActivity() {
                 intent.putExtra(Intent.EXTRA_TEXT, Starter.adbCommand)
                 intent = Intent.createChooser(intent, getString(R.string.home_adb_dialog_view_command_button_send))
                 startActivity(intent)
-            }
-            .showHouse()
+            }.showHouse()
     }
 }
