@@ -6,7 +6,8 @@ import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.databinding.HomeStartAdbBinding
 import af.shizuku.manager.ktx.toHtml
-import af.shizuku.manager.model.ServiceStatus
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.starter.Starter
 import af.shizuku.manager.utils.AdaptiveRecommendationManager
 import af.shizuku.manager.utils.HapticUtils
@@ -25,10 +26,6 @@ import rikka.core.util.ClipboardUtils
 import rikka.html.text.HtmlCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
-
-import af.shizuku.manager.utils.MotionUtils.applySpringTouch
-import af.shizuku.manager.shiroikuma.showHouse
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class StartAdbViewHolder(
     private val binding: HomeStartAdbBinding,
@@ -107,7 +104,7 @@ class StartAdbViewHolder(
                         ShiroikumaToast.show(
                             context,
                             context.getString(R.string.toast_copied_to_clipboard),
-                            Toast.LENGTH_SHORT
+                            Toast.LENGTH_SHORT,
                         )
                     }
                 }.setNegativeButton(android.R.string.cancel, null)
@@ -122,8 +119,7 @@ class StartAdbViewHolder(
                             context.getString(R.string.home_adb_dialog_view_command_button_send),
                         )
                     context.startActivity(intent)
-                }
-                .showHouse()
+                }.showHouse()
         }
     }
 

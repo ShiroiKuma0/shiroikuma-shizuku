@@ -1,10 +1,7 @@
 package af.shizuku.manager.app
 
 import af.shizuku.manager.R
-import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.widget.FloatingNavBar
-import android.animation.TimeInterpolator
-import android.app.Activity
+import af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -13,9 +10,6 @@ import android.widget.FrameLayout
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
-import af.shizuku.manager.app.ThemeHelper
-import af.shizuku.manager.R
-import af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
 
 /**
  * The app's snackbars. On a screen with the floating nav bar, the message sits just above the
@@ -103,17 +97,21 @@ object SnackbarHelper {
      * container MUST carry a visible border" trap. Mirrors `ShiroikumaDialogs.style` — same knobs,
      * same `coerceAtLeast(1)`, so a snackbar can never end up borderless.
      */
-    private fun applyHouseBorder(context: Context, snackbar: Snackbar) {
+    private fun applyHouseBorder(
+        context: Context,
+        snackbar: Snackbar,
+    ) {
         val p = ShiroikumaUiPrefs
         val density = context.resources.displayMetrics.density
         val border = p.getInt(context, p.KEY_BORDER_WIDTH).coerceAtLeast(1)
         // The tint list would recolour whatever drawable we install, undoing the border with it.
         snackbar.view.backgroundTintList = null
-        snackbar.view.background = GradientDrawable().apply {
-            setColor(p.getInt(context, p.KEY_COLOR_BACKGROUND))
-            cornerRadius = p.getInt(context, p.KEY_CORNER_RADIUS) * density
-            setStroke((border * density).toInt(), p.getInt(context, p.KEY_COLOR_BORDER))
-        }
+        snackbar.view.background =
+            GradientDrawable().apply {
+                setColor(p.getInt(context, p.KEY_COLOR_BACKGROUND))
+                cornerRadius = p.getInt(context, p.KEY_CORNER_RADIUS) * density
+                setStroke((border * density).toInt(), p.getInt(context, p.KEY_COLOR_BORDER))
+            }
     }
 
     fun dismiss() {

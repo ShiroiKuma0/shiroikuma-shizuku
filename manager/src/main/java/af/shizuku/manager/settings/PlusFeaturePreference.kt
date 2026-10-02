@@ -1,7 +1,7 @@
 package af.shizuku.manager.settings
 
 import af.shizuku.manager.R
-import af.shizuku.manager.utils.useTextAppearance
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -16,10 +16,7 @@ import androidx.preference.PreferenceViewHolder
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import af.shizuku.manager.R
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
-
-class PlusFeaturePreference(context: Context, attrs: AttributeSet) : GrayableIconSwitchPreference(context, attrs) {
+import com.google.android.material.materialswitch.MaterialSwitch
 
 class PlusFeaturePreference(
     context: Context,
@@ -268,7 +265,9 @@ class PlusFeaturePreference(
             context.startActivity(intent)
         } else {
             af.shizuku.manager.shiroikuma.ShiroikumaToast.show(
-                context, R.string.app_management_no_launcher, android.widget.Toast.LENGTH_SHORT
+                context,
+                R.string.app_management_no_launcher,
+                android.widget.Toast.LENGTH_SHORT,
             )
         }
     }
@@ -475,7 +474,8 @@ class PlusFeaturePreference(
             dialog.show()
             // A sheet cannot take the house dialog treatment: it does not draw from the window
             // background. styleSheet borders the sheet container itself, top corners only.
-            af.shizuku.manager.shiroikuma.ShiroikumaDialogs.styleSheet(dialog)
+            af.shizuku.manager.shiroikuma.ShiroikumaDialogs
+                .styleSheet(dialog)
         }
     }
 }

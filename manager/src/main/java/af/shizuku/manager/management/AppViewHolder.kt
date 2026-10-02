@@ -9,6 +9,8 @@ import af.shizuku.manager.database.ActivityLogManager
 import af.shizuku.manager.database.AppContextManager
 import af.shizuku.manager.databinding.AppListItemBinding
 import af.shizuku.manager.ktx.toHtml
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.AppIconCache
 import af.shizuku.manager.utils.DpmAppHider
 import af.shizuku.manager.utils.ShizukuSystemApis
@@ -42,8 +44,6 @@ import rikka.html.text.HtmlCompat
 import rikka.recyclerview.BaseViewHolder
 import rikka.recyclerview.BaseViewHolder.Creator
 import rikka.shizuku.Shizuku
-import af.shizuku.manager.shiroikuma.showHouse
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
 
 class AppViewHolder(
     private val binding: AppListItemBinding,
@@ -393,23 +393,25 @@ class AppViewHolder(
                                 false
                             }
                         val freezeLabel = context.getString(if (isFrozen) R.string.lp_action_unfreeze_app else R.string.lp_action_freeze_app)
-                        add(LpAction(freezeLabel) {
-                            CoroutineScope(Dispatchers.IO).launch {
-                                try {
-                                    val success = if (isFrozen) amPlus.unfreezeApp(capturedPackage) else amPlus.freezeApp(capturedPackage)
-                                    withContext(Dispatchers.Main) {
-                                        if (success) {
-                                            ShiroikumaToast.show(context, if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen, Toast.LENGTH_SHORT)
-                                            ActivityLogManager.log(appLabel, capturedPackage, "Long-press: ${if (isFrozen) "unfreeze" else "freeze"}")
-                                            val pos = adapterPosition
-                                            if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos)
-                                        } else {
-                                            ShiroikumaToast.show(context, R.string.toast_operation_failed, Toast.LENGTH_SHORT)
+                        add(
+                            LpAction(freezeLabel) {
+                                CoroutineScope(Dispatchers.IO).launch {
+                                    try {
+                                        val success = if (isFrozen) amPlus.unfreezeApp(capturedPackage) else amPlus.freezeApp(capturedPackage)
+                                        withContext(Dispatchers.Main) {
+                                            if (success) {
+                                                ShiroikumaToast.show(context, if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen, Toast.LENGTH_SHORT)
+                                                ActivityLogManager.log(appLabel, capturedPackage, "Long-press: ${if (isFrozen) "unfreeze" else "freeze"}")
+                                                val pos = adapterPosition
+                                                if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos)
+                                            } else {
+                                                ShiroikumaToast.show(context, R.string.toast_operation_failed, Toast.LENGTH_SHORT)
+                                            }
                                         }
-                                    }
-                                } catch (e: Exception) {
-                                    withContext(Dispatchers.Main) {
-                                        ShiroikumaToast.show(context, context.getString(R.string.toast_error_with_message, e.message), Toast.LENGTH_SHORT)
+                                    } catch (e: Exception) {
+                                        withContext(Dispatchers.Main) {
+                                            ShiroikumaToast.show(context, context.getString(R.string.toast_error_with_message, e.message), Toast.LENGTH_SHORT)
+                                        }
                                     }
                                 }
                             }
@@ -617,8 +619,7 @@ class AppViewHolder(
                 if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
                     adapter.notifyItemChanged(pos)
                 }
-            }
-            .showHouse()
+            }.showHouse()
     }
 
     override fun onBind() {

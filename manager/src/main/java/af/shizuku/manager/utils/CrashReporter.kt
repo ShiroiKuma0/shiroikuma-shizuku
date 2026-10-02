@@ -138,8 +138,8 @@ object CrashReporter {
     fun getGitHubReportUrl(report: String): String {
         val title = "Manual Crash Report: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE})"
         return "https://github.com/ShiroiKuma0/shiroikuma-shizuku/issues/new" +
-               "?title=" + Uri.encode(title) +
-               "&body=" + Uri.encode(report)
+            "?title=" + Uri.encode(title) +
+            "&body=" + Uri.encode(report)
     }
 
     /**
