@@ -505,9 +505,19 @@ class ShizukuApplication :
         // 5. Initialize settings and managers
         try {
             initializeManagers()
-            initPeerSettingsSync()
-            if (ShizukuSettings.isAdbProxyEnabled()) {
-                startService(Intent(this, af.shizuku.manager.service.AdbProxyService::class.java))
+            if (ShizukuSettings.getWatchdog() && ShizukuSettings.isLiveActivityEnabled()) {
+                try {
+                    // startForegroundService() is required on API 26+ to start from background;
+                    // plain startService() throws BackgroundServiceStartNotAllowedException on API 31+.
+                    val liveServiceIntent = Intent(this, af.shizuku.manager.service.ShizukuLiveService::class.java)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        startForegroundService(liveServiceIntent)
+                    } else {
+                        startService(liveServiceIntent)
+                    }
+                } catch (e: Exception) {
+                    Timber.w(e, "Failed to start ShizukuLiveService")
+                }
             }
         } catch (e: Throwable) {
             Timber.e(e, "Failed to initialize managers")
@@ -522,62 +532,6 @@ class ShizukuApplication :
         }
 
         Timber.d("白い熊 雫 ${BuildConfig.VERSION_NAME} initialization complete")
-    }
-
-    private fun initPeerSettingsSync() {
-        val prefs = ShizukuSettings.getPreferences() ?: return
-        peerSyncPrefsListener =
-            SharedPreferences
-                .OnSharedPreferenceChangeListener { _, key ->
-                    if (key != null &&
-                        key != ShizukuSettings.Keys.KEY_SETTINGS_LAST_MODIFIED &&
-                        key != ShizukuSettings.Keys.KEY_PEER_INITIAL_IMPORT_DONE &&
-                        key != ShizukuSettings.Keys.KEY_AUTO_SYNC_PEER_SETTINGS
-                    ) {
-                        af.shizuku.manager.settings.SettingsShareManager
-                            .markSettingsModified()
-                        af.shizuku.manager.utils.SettingsBackupManager
-                            .requestAutoBackup(this@ShizukuApplication)
-                        if (af.shizuku.manager.settings.SettingsShareManager
-                                .isAutoSyncEnabled() &&
-                            af.shizuku.manager.settings.SettingsShareManager
-                                .isPeerInstalled(this)
-                        ) {
-                            appScope.launch {
-                                af.shizuku.manager.settings.SettingsShareManager
-                                    .exportToPeer(this@ShizukuApplication)
-                            }
-                        }
-                    }
-                }.also { prefs.registerOnSharedPreferenceChangeListener(it) }
-
-        // On startup: check for initial import or auto-sync and persist current settings backup
-        appScope.launch {
-            try {
-                // Past onboarding this install has its own settings: keep its reinstall copy
-                // current even if no screen is opened, and once remove the copies older builds
-                // left in app storage and public Downloads (they held API keys).
-                if (ShizukuSettings.isOnboardingSeen() &&
-                    !af.shizuku.manager.utils.SettingsBackupManager
-                        .isRestoreChecked()
-                ) {
-                    af.shizuku.manager.utils.SettingsBackupManager
-                        .markRestoreChecked()
-                    af.shizuku.manager.update.UpdateInstaller
-                        .deleteAllBackupCopies(this@ShizukuApplication)
-                }
-                af.shizuku.manager.utils.SettingsBackupManager
-                    .saveAutoBackup(this@ShizukuApplication)
-                af.shizuku.manager.settings.SettingsShareManager
-                    .checkAndPerformAutoSync(this@ShizukuApplication)
-                // Downloaded update APKs were never removed after installing (~16 MB each).
-                af.shizuku.manager.update
-                    .UpdateManager(this@ShizukuApplication)
-                    .cleanup()
-            } catch (e: Exception) {
-                Timber.tag("ShizukuApplication").w(e, "Peer settings initial auto-sync or backup failed")
-            }
-        }
     }
 }
 
