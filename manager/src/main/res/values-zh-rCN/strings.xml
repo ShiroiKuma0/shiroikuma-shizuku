@@ -6,7 +6,9 @@
     <string name="server_memory_uncapped">无上限</string>
     <string name="server_clients_connected">已连接 %1$d 个应用</string>
     <!-- To translators: you can leave your here -->
-    <string name="translation_url">https://github.com/thejaustin/ShizukuPlus</string>
+    <string name="translation_contributors">thejaustin, Yizutt</string>
+    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
+
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">表现力图标形状</string>
     <string name="settings_expressive_shapes_summary">为图标使用不对称的叶片与水滴形状</string>
