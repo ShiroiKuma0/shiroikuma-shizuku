@@ -310,44 +310,17 @@ class DhizukuProvider : ContentProvider() {
         arg: String?,
         extras: Bundle?,
     ): Bundle? {
-        rememberClient(extras)
-        val bundle = Bundle()
-        val adminComponent =
-            android.content.ComponentName(
-                context?.packageName ?: "af.shizuku.plus",
-                af.shizuku.manager.admin.DhizukuAdminReceiver::class.java.name,
-            )
-        bundle.putBinder("binder", DhizukuV1Binder())
-        bundle.putBinder("dhizuku_binder", DhizukuV2Binder())
-        bundle.putParcelable("component", adminComponent)
-        bundle.putParcelable("admin", adminComponent)
-        bundle.putParcelable("owner", adminComponent)
-        bundle.putParcelable("dhizuku_component", adminComponent)
-        return bundle
-    }
-
-    // Every client calls Dhizuku.init() (this provider) before requestPermission(), and only
-    // here does Android tell us who is really calling. The permission activity is exported and
-    // has nothing but the uid the request claims, so it only answers uids seen here: another app
-    // can't raise an "Allow X?" prompt for an app that never asked. In memory is enough: clients
-    // (Amarok, MDPC) call init() right before asking, and init() calls here again whenever this
-    // process has died since.
-    private fun rememberClient(extras: Bundle?) {
-        val uid = Binder.getCallingUid()
-        if (uid == android.os.Process.myUid()) return
-        val pm = context?.packageManager ?: return
-        val isCompatAddOn =
-            pm.getPackagesForUid(uid)?.contains(COMPAT_PACKAGE) == true &&
-                runCatching { pm.checkSignatures(context!!.packageName, COMPAT_PACKAGE) }
-                    .getOrDefault(android.content.pm.PackageManager.SIGNATURE_NO_MATCH) ==
-                android.content.pm.PackageManager.SIGNATURE_MATCH
-        if (isCompatAddOn) {
-            val forwarded = runCatching { extras?.getInt(EXTRA_FORWARDED_CLIENT_UID, -1) }.getOrNull() ?: -1
-            // The add-on from r3270/r3272 doesn't forward the uid. Its users would otherwise be
-            // denied without a word, so while one is in use the check is skipped (the old
-            // behavior) until they update it.
-            if (forwarded >= 0) connectedUids.add(forwarded) else oldCompatAddOnSeen = true
-            return
+        // Fork: with Dhizuku mode off, hand out no binder at all. Both binders refuse every
+        // transaction in that state, but Dhizuku-API's init() counts any returned binder as
+        // success and never checks a version — so a Dhizuku-first client (Obtainium's Shizuku
+        // installer plugin, 白い熊 獲得) would bind a dead Dhizuku, read isPermissionGranted() as
+        // false, and report "denied" without ever trying the Shizuku binder it is authorised for.
+        // Returning null makes init() fail, which is what sends those clients on to Shizuku.
+        if (!ShizukuSettings.isDhizukuModeEnabled()) return null
+        if ("getBinder" == method) {
+            val bundle = Bundle()
+            bundle.putBinder("binder", DhizukuV1Binder())
+            return bundle
         }
         connectedUids.add(uid)
     }
