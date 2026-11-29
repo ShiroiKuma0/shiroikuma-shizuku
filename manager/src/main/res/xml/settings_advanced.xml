@@ -43,7 +43,7 @@
             android:title="@string/settings_task_manager_plus_title"
             android:summary="@string/settings_task_manager_plus_summary"
             android:icon="@drawable/ic_bolt_24"
-            android:defaultValue="true"
+            android:defaultValue="false"
             app:infoTitle="@string/help_task_manager_plus_title"
             app:infoDetail="@string/help_task_manager_plus_detail"
             app:badgeType="plus" />

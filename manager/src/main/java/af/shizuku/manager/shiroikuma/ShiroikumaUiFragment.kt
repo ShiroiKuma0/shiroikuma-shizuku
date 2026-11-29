@@ -212,6 +212,8 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
     private fun sectionSpecs(): List<SectionSpec> {
         val own =
             listOf(
+                // "App language" is the first section of the default order, and so the first chip
+                SectionSpec(KEY_LANGUAGE, getString(R.string.sk_page_sec_language), Icon.GLOBE, SkTone.WORDS, ::fillLanguage),
                 SectionSpec(KEY_EXIMPORT, getString(R.string.sk_page_sec_eximport), Icon.EXPORT, SkTone.REACH, ::fillEximport),
                 SectionSpec(KEY_FOUNDATION, getString(R.string.sk_page_sec_foundation), Icon.PALETTE, SkTone.BASE, ::fillFoundation),
                 SectionSpec(KEY_TEXT, getString(R.string.sk_page_sec_text), Icon.TEXT, SkTone.WORDS, ::fillText),
@@ -223,7 +225,9 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
         val roleSections =
             SkSection.entries.filter { it.key !in ownKeys }.map { section ->
                 val (icon, tone) = ROLE_SECTION_LOOK[section.key] ?: (Icon.PALETTE to SkTone.BASE)
-                SectionSpec(section.key, getString(section.labelRes), icon, tone) { cat -> addRoleRows(cat, level = 2) }
+                SectionSpec(section.key, getString(section.labelRes), icon, tone) { cat ->
+                    if (section.key == "page") fillPage(cat) else addRoleRows(cat, level = 2)
+                }
             }
         val maintenance =
             SectionSpec(
@@ -244,12 +248,15 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
     private fun defaultOrder(built: List<SectionSpec>): List<SectionSpec> {
         val pool = built.toMutableList()
         val result = ArrayList<SectionSpec>(built.size)
+        // Maintenance closes the page whatever its colour
+        val last = pool.firstOrNull { it.key == KEY_MAINTENANCE }?.also { pool.remove(it) }
         while (pool.isNotEmpty()) {
             val last = result.lastOrNull()?.tone
             val next = pool.firstOrNull { it.tone != last } ?: pool.first()
             pool.remove(next)
             result += next
         }
+        if (last != null) result += last
         return result
     }
 
@@ -260,6 +267,8 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
 
     private fun orderedSections(): List<SkSectionCategory> {
         val ctx = context ?: return sections
+        // A section this build adds takes its built place in a stored order; "App language" is
+        // built first, so it comes first there too — nothing dragged it anywhere yet.
         val order = SkPageState.order(ctx, sections.map { it.sectionKey })
         return order.mapNotNull { k -> sections.firstOrNull { it.sectionKey == k } }
     }
@@ -352,6 +361,23 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
     // ---------------------------------------------------------------------------------------
     // The sections
     // ---------------------------------------------------------------------------------------
+
+    private fun fillLanguage(cat: SkSectionCategory) {
+        val ctx = requireContext()
+        cat.addPreference(
+            SkRow(
+                ctx,
+                SkRowLook(Icon.GLOBE, Does.CONTACT, pill = SkRowLook.Pill.MAIN, opens = true) {
+                    // applying a language recreates the activity, which builds this page again
+                    SkLanguage.showPicker(requireActivity()) { rebuildSoon() }
+                },
+            ).apply {
+                key = "sk_ui_language"
+                title = getString(R.string.sk_lang_row, SkLanguage.currentLabel(ctx))
+                setSummary(R.string.sk_lang_row_summary)
+            },
+        )
+    }
 
     private fun fillEximport(cat: SkSectionCategory) {
         val ctx = requireContext()
@@ -624,27 +650,41 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
         val roles = SkRole.entries.filter { it.section.key == cat.sectionKey }
         if (roles.isEmpty()) return
         if (heading != 0) sub(cat, heading)
-        for (role in roles) {
-            cat.addPreference(
-                SkRoleRow(ctx, role, level).apply {
-                    setOnPreferenceClickListener {
-                        ColorPicker.show(
-                            ctx,
-                            getString(role.labelRes),
-                            SkRoles[role],
-                            live = false,
-                            onDefault = {
-                                SkRoles.set(role, null)
-                                recolour()
-                            },
-                        ) { picked ->
-                            SkRoles.set(role, picked)
-                            recolour()
-                        }
-                        true
-                    }
-                },
-            )
+        for (role in roles) cat.addPreference(roleRow(ctx, role, level))
+    }
+
+    private fun roleRow(
+        ctx: Context,
+        role: SkRole,
+        level: Int,
+    ): SkRoleRow =
+        SkRoleRow(ctx, role, level).apply {
+            setOnPreferenceClickListener {
+                ColorPicker.show(
+                    ctx,
+                    getString(role.labelRes),
+                    SkRoles[role],
+                    live = false,
+                    onDefault = {
+                        SkRoles.set(role, null)
+                        recolour()
+                    },
+                ) { picked ->
+                    SkRoles.set(role, picked)
+                    recolour()
+                }
+                true
+            }
+        }
+
+    /** "This page": its own colours, then the seven section-icon colours under their own heading */
+    private fun fillPage(cat: SkSectionCategory) {
+        val ctx = requireContext()
+        val (tones, others) = SkRole.entries.filter { it.section.key == cat.sectionKey }.partition { it.key.startsWith("sk_section_") }
+        for (role in others) cat.addPreference(roleRow(ctx, role, level = 2))
+        if (tones.isNotEmpty()) {
+            sub(cat, R.string.sk_page_sub_section_icons)
+            for (role in tones) cat.addPreference(roleRow(ctx, role, level = 3))
         }
     }
 
@@ -782,6 +822,7 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
 
         // The keys of the page's own sections. A section of the role table with the same key
         // puts its colour rows inside that section.
+        const val KEY_LANGUAGE = "language"
         const val KEY_EXIMPORT = "eximport"
         const val KEY_FOUNDATION = "foundation"
         const val KEY_TEXT = "text"
@@ -813,6 +854,10 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
                 "navigation" to (Icon.BRANCH to SkTone.FRAME),
                 "cards" to (Icon.LAYERS to SkTone.FRAME),
                 "home" to (Icon.STAR to SkTone.BASE),
+                "status" to (Icon.GAUGE to SkTone.FRAME),
+                "hub" to (Icon.LAYERS to SkTone.FRAME),
+                "widget" to (Icon.DEVICE to SkTone.REACH),
+                "scheme" to (Icon.PALETTE to SkTone.BASE),
                 "settings" to (Icon.SLIDERS to SkTone.BASE),
                 "page" to (Icon.BOOK to SkTone.BASE),
                 "icons" to (Icon.EYE to SkTone.BASE),

@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
+import af.shizuku.manager.R
 import af.shizuku.manager.admin.DeviceOwnerHelper
 import af.shizuku.manager.policy.AccessibilityBlocklist
 import af.shizuku.manager.policy.DevicePolicyApi
@@ -82,12 +83,12 @@ object DevicePolicyPowersSection {
                 if (result.ok) {
                     ShiroikumaToast.show(
                         ctx,
-                        if (enabled) "Camera disabled device-wide" else "Camera re-enabled",
+                        ctx.getString(if (enabled) R.string.sk_policy_camera_disabled else R.string.sk_policy_camera_enabled),
                         Toast.LENGTH_SHORT
                     )
                     (pref as SwitchPreferenceCompat).isChecked = enabled
                 } else {
-                    ShiroikumaToast.show(ctx, "Failed: ${result.error}", Toast.LENGTH_LONG)
+                    ShiroikumaToast.show(ctx, ctx.getString(R.string.sk_policy_failed_reason, result.error ?: ctx.getString(R.string.sk_policy_no_reason)), Toast.LENGTH_LONG)
                 }
                 false  // we set the checked state ourselves, only on a write the platform accepted
             }
@@ -107,11 +108,11 @@ object DevicePolicyPowersSection {
         val isOwner = DeviceOwnerHelper.isDeviceOwner(ctx)
 
         fragment.findPreference<Preference>(KEY_STATUS)?.apply {
-            title = if (isOwner) "Device Owner: active" else "Device Owner required"
+            title = ctx.getString(if (isOwner) R.string.sk_policy_status_owner_title else R.string.sk_policy_status_required_title)
             summary = if (isOwner) {
-                "白い熊 雫 holds Device Owner, so it can hand these powers on."
+                ctx.getString(R.string.sk_policy_status_owner_summary)
             } else {
-                "Every row below is inert until this app is Device Owner."
+                ctx.getString(R.string.sk_policy_status_required_summary)
             }
         }
 
@@ -122,29 +123,28 @@ object DevicePolicyPowersSection {
         }
 
         fragment.findPreference<Preference>(KEY_ACCESSIBILITY)?.apply {
-            title = danger("Accessibility blocks")
+            title = danger(ctx.getString(R.string.sk_policy_accessibility_title))
             val blocked = AccessibilityBlocklist.blocked()
             summary = if (blocked.isEmpty()) {
-                "Nothing blocked. A blocked service cannot be enabled by anyone, including you in Settings."
+                ctx.getString(R.string.sk_policy_accessibility_none)
             } else {
-                "Blocked: ${blocked.joinToString()}"
+                ctx.getString(R.string.sk_policy_accessibility_blocked, blocked.joinToString())
             }
         }
 
         fragment.findPreference<Preference>(KEY_RESTRICTIONS)?.apply {
-            title = danger("User restrictions")
+            title = danger(ctx.getString(R.string.sk_policy_restrictions_title))
             val set = if (isOwner) DevicePolicyApi.userRestrictions(ctx) else emptySet()
             summary = if (set.isEmpty()) {
-                "None set. A user restriction is device-wide, and only 白い熊 雫 can clear it."
+                ctx.getString(R.string.sk_policy_restrictions_none)
             } else {
-                "Set: ${set.joinToString()}"
+                ctx.getString(R.string.sk_policy_restrictions_set, set.joinToString())
             }
         }
 
         fragment.findPreference<Preference>(KEY_VPN)?.apply {
-            title = danger("Always-on VPN")
-            summary = "With lockdown on, no traffic leaves the phone unless that VPN is connected — " +
-                "including the Wi-Fi ADB you would use to undo it."
+            title = danger(ctx.getString(R.string.sk_policy_vpn_title))
+            summary = ctx.getString(R.string.sk_policy_vpn_summary)
         }
 
         fragment.findPreference<SwitchPreferenceCompat>(KEY_CAMERA)?.isChecked =
@@ -200,12 +200,12 @@ object DevicePolicyPowersSection {
     private const val APP_ROW_PREFIX = "policy_app::"
 
     private fun appRowSummary(ctx: Context, pkg: String): String {
-        if (!PolicyAllowlist.allows(pkg)) return "$pkg — not authorized"
+        if (!PolicyAllowlist.allows(pkg)) return ctx.getString(R.string.sk_policy_app_not_authorized, pkg)
         val scopes = DeviceOwnerHelper.delegatedScopes(ctx, pkg)
         return if (scopes.isEmpty()) {
-            "$pkg — authorized for the policy API; the platform reports no delegated scopes"
+            ctx.getString(R.string.sk_policy_app_api_only, pkg)
         } else {
-            "$pkg — ${scopes.size} delegated scope(s) + the policy API"
+            ctx.getString(R.string.sk_policy_app_scopes, pkg, scopes.size)
         }
     }
 
@@ -217,14 +217,9 @@ object DevicePolicyPowersSection {
         val ctx = fragment.context ?: return
         warn(
             ctx,
-            "Accessibility blocks",
-            "Blocks an app's accessibility service so it cannot be enabled by anyone, including " +
-                "you in Settings. Only 白い熊 雫 can lift it.\n\n" +
-                "Be careful what you block. An accessibility service is how automation tools, " +
-                "keyboard helpers, screen readers and gesture utilities work. Blocking one you " +
-                "rely on can leave you unable to operate the phone the way you normally do — and " +
-                "you cannot fix it from Settings, only from here.",
-            "Choose services"
+            ctx.getString(R.string.sk_policy_accessibility_title),
+            ctx.getString(R.string.sk_policy_accessibility_warning),
+            ctx.getString(R.string.sk_policy_choose_services)
         ) { showAccessibilityPicker(fragment) }
     }
 
@@ -241,9 +236,8 @@ object DevicePolicyPowersSection {
             // A partial or empty enumeration is exactly what would bar every service on the device.
             ShiroikumaDialogs.ok(
                 ctx,
-                "No services found",
-                "No accessibility services could be enumerated, so nothing was changed. Writing a " +
-                    "permitted list from an empty enumeration would bar every service on the device."
+                ctx.getString(R.string.sk_policy_no_services_title),
+                ctx.getString(R.string.sk_policy_no_services_message),
             )
             return
         }
@@ -257,10 +251,10 @@ object DevicePolicyPowersSection {
         val checked = services.map { it.first in blocked }.toBooleanArray()
 
         MaterialAlertDialogBuilder(ctx)
-            .setTitle(danger("Blocked services"))
+            .setTitle(danger(ctx.getString(R.string.sk_policy_blocked_services_title)))
             .setMultiChoiceItems(names, checked) { _, which, isChecked -> checked[which] = isChecked }
             .setPositiveButton(android.R.string.cancel, null)
-            .setNegativeButton("Apply") { _, _ ->
+            .setNegativeButton(R.string.sk_policy_apply) { _, _ ->
                 val failures = mutableListOf<String>()
                 services.forEachIndexed { index, (pkg, _) ->
                     val want = checked[index]
@@ -271,7 +265,7 @@ object DevicePolicyPowersSection {
                 }
                 refresh(fragment)
                 if (failures.isNotEmpty()) {
-                    ShiroikumaDialogs.ok(ctx, "Some blocks failed", failures.joinToString("\n"))
+                    ShiroikumaDialogs.ok(ctx, ctx.getString(R.string.sk_policy_blocks_failed_title), failures.joinToString("\n"))
                 }
             }
             .showHouse()
@@ -282,12 +276,9 @@ object DevicePolicyPowersSection {
         val ctx = fragment.context ?: return
         warn(
             ctx,
-            "User restrictions",
-            "A user restriction is device-wide, not per-app, and only 白い熊 雫 can clear it.\n\n" +
-                "The keys that would remove the routes you need to fix a mistake — ADB, safe " +
-                "boot, factory reset and sideloading — are refused outright and are not offered " +
-                "here at all.",
-            "Choose restrictions"
+            ctx.getString(R.string.sk_policy_restrictions_title),
+            ctx.getString(R.string.sk_policy_restrictions_warning),
+            ctx.getString(R.string.sk_policy_choose_restrictions)
         ) { showRestrictionPicker(fragment) }
     }
 
@@ -298,12 +289,12 @@ object DevicePolicyPowersSection {
         val checked = keys.map { it in active }.toBooleanArray()
 
         MaterialAlertDialogBuilder(ctx)
-            .setTitle(danger("User restrictions"))
+            .setTitle(danger(ctx.getString(R.string.sk_policy_restrictions_title)))
             .setMultiChoiceItems(keys.toTypedArray(), checked) { _, which, isChecked ->
                 checked[which] = isChecked
             }
             .setPositiveButton(android.R.string.cancel, null)
-            .setNegativeButton("Apply") { _, _ ->
+            .setNegativeButton(R.string.sk_policy_apply) { _, _ ->
                 val failures = mutableListOf<String>()
                 keys.forEachIndexed { index, key ->
                     if (checked[index] != (key in active)) {
@@ -313,7 +304,7 @@ object DevicePolicyPowersSection {
                 }
                 refresh(fragment)
                 if (failures.isNotEmpty()) {
-                    ShiroikumaDialogs.ok(ctx, "Some restrictions failed", failures.joinToString("\n"))
+                    ShiroikumaDialogs.ok(ctx, ctx.getString(R.string.sk_policy_restrictions_failed_title), failures.joinToString("\n"))
                 }
             }
             .showHouse()
@@ -324,12 +315,9 @@ object DevicePolicyPowersSection {
         val ctx = fragment.context ?: return
         warn(
             ctx,
-            "Always-on VPN",
-            "Pins one app as the device's VPN.\n\n" +
-                "With lockdown on, no traffic leaves the phone unless that VPN app is connected. " +
-                "If the VPN app breaks, is suspended, or is uninstalled, the phone has no network " +
-                "at all — including the Wi-Fi ADB you might use to undo it.",
-            "Choose app"
+            ctx.getString(R.string.sk_policy_vpn_title),
+            ctx.getString(R.string.sk_policy_vpn_warning),
+            ctx.getString(R.string.sk_policy_choose_app)
         ) { showVpnPicker(fragment) }
     }
 
@@ -340,15 +328,15 @@ object DevicePolicyPowersSection {
                 runCatching { AppPickerPreference.getApps(ctx) }.getOrDefault(emptyList())
             }
             val sorted = apps.sortedBy { it.label.toString().lowercase() }
-            val labels = (listOf("None — clear the always-on VPN") +
+            val labels = (listOf(ctx.getString(R.string.sk_policy_vpn_none)) +
                 sorted.map { "${it.label}\n${it.packageName}" }).toTypedArray()
 
             MaterialAlertDialogBuilder(ctx)
-                .setTitle("Always-on VPN")
+                .setTitle(R.string.sk_policy_vpn_title)
                 .setItems(labels) { _, which ->
                     if (which == 0) {
                         val result = DevicePolicyApi.setAlwaysOnVpn(ctx, null, false)
-                        report(ctx, fragment, result.ok, "Always-on VPN cleared", result.error)
+                        report(ctx, fragment, result.ok, ctx.getString(R.string.sk_policy_vpn_cleared), result.error)
                     } else {
                         askLockdown(fragment, sorted[which - 1].packageName)
                     }
@@ -368,21 +356,15 @@ object DevicePolicyPowersSection {
     private fun askLockdown(fragment: PreferenceFragmentCompat, pkg: String) {
         val ctx = fragment.context ?: return
         val dialog = MaterialAlertDialogBuilder(ctx)
-            .setTitle(danger("Lockdown?"))
-            .setMessage(
-                "Set $pkg as the always-on VPN.\n\n" +
-                    "Without lockdown: traffic falls back to the normal network if the VPN drops.\n\n" +
-                    "With lockdown: nothing leaves the phone unless $pkg is connected. If it " +
-                    "breaks or is removed, the phone has no network at all — and no Wi-Fi ADB to " +
-                    "undo this with."
-            )
-            .setPositiveButton("Without lockdown") { _, _ ->
+            .setTitle(danger(ctx.getString(R.string.sk_policy_lockdown_title)))
+            .setMessage(ctx.getString(R.string.sk_policy_lockdown_message, pkg))
+            .setPositiveButton(R.string.sk_policy_without_lockdown) { _, _ ->
                 val result = DevicePolicyApi.setAlwaysOnVpn(ctx, pkg, false)
-                report(ctx, fragment, result.ok, "Always-on VPN set to $pkg", result.error)
+                report(ctx, fragment, result.ok, ctx.getString(R.string.sk_policy_vpn_set, pkg), result.error)
             }
-            .setNegativeButton("With lockdown") { _, _ ->
+            .setNegativeButton(R.string.sk_policy_with_lockdown) { _, _ ->
                 val result = DevicePolicyApi.setAlwaysOnVpn(ctx, pkg, true)
-                report(ctx, fragment, result.ok, "Always-on VPN set to $pkg with lockdown", result.error)
+                report(ctx, fragment, result.ok, ctx.getString(R.string.sk_policy_vpn_set_lockdown, pkg), result.error)
             }
             .showHouse()
         ShiroikumaDialogs.markDestructive(dialog, DialogInterface.BUTTON_NEGATIVE)
@@ -405,7 +387,7 @@ object DevicePolicyPowersSection {
     private fun danger(text: String): CharSequence = SpannableStringBuilder().apply {
         val tag = "危険 "
         append(tag)
-        setSpan(ForegroundColorSpan(ShiroikumaUiPrefs.RED), 0, tag.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(ForegroundColorSpan(af.shizuku.manager.shiroikuma.chrome.SkInk.delete), 0, tag.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         setSpan(StyleSpan(android.graphics.Typeface.BOLD), 0, tag.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         append(text)
     }
@@ -436,7 +418,7 @@ object DevicePolicyPowersSection {
     ) {
         refresh(fragment)
         if (ok) ShiroikumaToast.show(ctx, success, Toast.LENGTH_SHORT)
-        else ShiroikumaDialogs.ok(ctx, "Failed", error ?: "no reason reported")
+        else ShiroikumaDialogs.ok(ctx, ctx.getString(R.string.sk_policy_failed_title), error ?: ctx.getString(R.string.sk_policy_no_reason))
     }
 
     private fun label(ctx: Context, pkg: String): String = try {

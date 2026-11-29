@@ -1,8 +1,13 @@
 package af.shizuku.core.ui.compose
 
 import android.content.Context
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 /**
  * FORK: the hook that lets the 白い熊 雫 UI page drive every Compose screen.
@@ -26,6 +31,23 @@ object AppThemeOverride {
     @Volatile
     @JvmStatic
     var typographyProvider: ((Context) -> Typography?)? = null
+
+    /**
+     * Draws this module's own [Button] when set: the app module's outlined pill. Null keeps
+     * Material's filled button, as upstream has it.
+     */
+    @Volatile
+    @JvmStatic
+    var buttonOverride: (
+        @Composable (
+            onClick: () -> Unit,
+            modifier: Modifier,
+            enabled: Boolean,
+            interactionSource: MutableInteractionSource,
+            contentPadding: PaddingValues,
+            content: @Composable RowScope.() -> Unit,
+        ) -> Unit
+    )? = null
 
     /**
      * Bumped whenever a knob changes, so Compose recomposes instead of holding a `remember`ed

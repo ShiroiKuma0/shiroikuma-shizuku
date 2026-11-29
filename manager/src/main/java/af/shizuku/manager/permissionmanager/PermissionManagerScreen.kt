@@ -24,6 +24,8 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
+import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier

@@ -17,6 +17,8 @@ import android.widget.Switch
 import android.widget.TextView
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
+import af.shizuku.manager.shiroikuma.chrome.SkRole
+import af.shizuku.manager.shiroikuma.chrome.SkRoles
 
 /**
  * Applies the 白い熊 雫 knobs to the **View** half of the app — every `androidx.preference` screen
@@ -156,6 +158,35 @@ object ShiroikumaViewTheme {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * The apps list (Apps tab): each part of a row in its own role of the section "Apps list" —
+     * the app's name, its package line, the kind label and the two requirement warnings. Rows
+     * recycle, so this is run at every layout pass; it only sets colours and is idempotent.
+     */
+    fun applyAppsList(root: View?) {
+        if (root == null) return
+        val name = SkRoles[SkRole.APPS_NAME]
+        val pkg = SkRoles[SkRole.APPS_PACKAGE]
+        val tag = SkRoles[SkRole.APPS_TAG]
+        val aware = SkRoles[SkRole.APPS_AWARE]
+        val warning = SkRoles[SkRole.APPS_WARNING]
+        walk(root) { v ->
+            if (v !is TextView) return@walk
+            val color =
+                when (v.id) {
+                    af.shizuku.manager.R.id.app_context -> tag
+                    af.shizuku.manager.R.id.shizuku_aware -> aware
+                    af.shizuku.manager.R.id.requires_root, af.shizuku.manager.R.id.requires_plus -> warning
+                    else -> return@walk
+                }
+            if (v.currentTextColor != color) v.setTextColor(color)
+            // the row these labels stand in: its name and its package line
+            val row = v.parent?.parent as? ViewGroup ?: return@walk
+            (row.findViewById<View>(android.R.id.title) as? TextView)?.let { if (it.currentTextColor != name) it.setTextColor(name) }
+            (row.findViewById<View>(android.R.id.summary) as? TextView)?.let { if (it.currentTextColor != pkg) it.setTextColor(pkg) }
         }
     }
 

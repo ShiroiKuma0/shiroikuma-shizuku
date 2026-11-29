@@ -23,10 +23,10 @@ object LiveActivityNotificationManager {
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
-                    "白い熊 雫 Live Status",
+                    context.getString(R.string.sk_misc_live_channel_name),
                     NotificationManager.IMPORTANCE_LOW,
                 ).apply {
-                    description = "Shows live 白い熊 雫 activity"
+                    description = context.getString(R.string.sk_misc_live_channel_description)
                     setShowBadge(false)
                 }
             manager.createNotificationChannel(channel)
@@ -49,7 +49,7 @@ object LiveActivityNotificationManager {
         return NotificationCompat
             .Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_server_ok_24)
-            .setContentTitle("白い熊 雫 Active")
+            .setContentTitle(context.getString(R.string.sk_misc_live_active))
             .setContentText(status.removePrefix(":").trim())
             .setContentIntent(pendingIntent)
             .setOngoing(true)

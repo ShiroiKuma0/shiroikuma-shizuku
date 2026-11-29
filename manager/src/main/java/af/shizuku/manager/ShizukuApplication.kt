@@ -350,6 +350,10 @@ class ShizukuApplication :
             }
             ShizukuSettings.setMigratedToAppCompatLocales()
         }
+        // FORK: the app language 白い熊 chose is asserted again at every start — EMUI does not
+        // keep the system's per-app locale across a sideload update.
+        af.shizuku.manager.shiroikuma.SkLanguage
+            .reassert(this)
 
         // "Start on boot" is a plain preference now and the boot receiver always stays enabled; this
         // stores the old disabled-receiver state as the preference, then re-enables the receiver.
@@ -438,11 +442,17 @@ class ShizukuApplication :
 
     override fun onCreate() {
         ThemeDelegateManager.setDelegate(ThemeDelegateImpl())
+        // FORK: the colour roles over the role colour resources (see chrome/SkTheme).
+        af.shizuku.manager.shiroikuma.chrome.SkTheme
+            .install(this)
         // FORK: install the live 白い熊 雫 theme provider BEFORE any Activity composes, so the very
         // first frame already carries the user's own colours and typeface rather than the static
         // overlay's defaults. See ShiroikumaTheme.
         af.shizuku.manager.shiroikuma.ShiroikumaTheme
             .install(this)
+        // FORK: and the pill for the one button composable that lives in core:ui.
+        af.shizuku.manager.shiroikuma.ShiroikumaComposeWidgets
+            .install()
         // Every DialogFragment gets the house black fill + yellow border automatically. Material's
         // dialog builder overrides the themed window background, and there is no stroke attribute to
         // set, so this is the only way short of editing ~40 files. See ShiroikumaDialogs.

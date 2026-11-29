@@ -3,7 +3,7 @@ package af.shizuku.manager.widget
 import af.shizuku.manager.R
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
+import af.shizuku.manager.shiroikuma.Switch // FORK
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

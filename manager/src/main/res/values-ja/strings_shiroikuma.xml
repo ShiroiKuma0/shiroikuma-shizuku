@@ -969,4 +969,71 @@
         <item>@string/plus_log_access_own</item>
         <item>@string/plus_log_access_all</item>
     </string-array>
+
+    <!-- 13.7.0.r3459 sync: upstream's new strings -->
+    <string name="adb_auth_timeout_system">システムの既定</string>
+    <string name="adb_auth_timeout_1d">1日</string>
+    <string name="adb_auth_timeout_7d">7日</string>
+    <string name="adb_auth_timeout_30d">30日</string>
+    <string name="adb_auth_timeout_never">期限なし</string>
+    <string name="adb_auth_timeout_never_confirm">無期限にする</string>
+    <string name="adb_auth_timeout_never_warning_title">ADBの許可を無期限に保ちますか？</string>
+    <string name="adb_auth_timeout_never_warning">一度でもADBデバッグを許可した相手は、「開発者向けオプション」で取り消すまで信頼されたままになります。白い熊 雫 は再確認なしで起動できますが、紛失したパソコンや共用のパソコンもアクセスできるままです。期限を設けるほうが安全です。</string>
+    <string name="settings_adb_auth_timeout">ADBの許可の有効期限</string>
+    <string name="settings_adb_auth_timeout_summary">ADBで許可したパソコンやアプリを、Androidが再確認なしで信頼する期間です。白い熊 雫 をADBで起動した場合に適用されます。「システムの既定」ではAndroid自身の設定を変更しません。</string>
+    <string name="settings_task_manager_plus_title">最近のタスク</string>
+    <string name="settings_task_manager_plus_summary">ホームアプリや履歴画面が、最近のタスクの一覧表示、プレビュー、起動、削除をできるようにします。</string>
+    <string name="help_task_manager_plus_title">最近のタスクへのアクセスについて</string>
+    <string name="help_task_manager_plus_detail">最近のタスクへのアクセスを有効にすると、許可したアプリが最近使ったアプリをサムネイル付きで表示したり、前面に戻したり、スワイプで消したりできます。システムの履歴画面にすでに表示されている内容を読み取るだけで、アカウントやプロファイルには一切触れません。</string>
+    <string name="nav_customizer_cd_drag">ドラッグして並べ替え</string>
+    <string name="nav_customizer_cd_move_up">上へ移動</string>
+    <string name="nav_customizer_cd_move_down">下へ移動</string>
+    <string name="nav_customizer_cd_remove">タブを削除</string>
+    <string name="nav_customizer_cd_add">タブを追加</string>
+    <string name="nav_tab_move_left">左へ移動</string>
+    <string name="nav_tab_move_right">右へ移動</string>
+    <string name="nav_tab_shortcuts_action">ショートカット</string>
+    <string name="nav_tab_moved_announcement">%1$s を %3$d 個中 %2$d 番目に移動しました</string>
+    <string name="settings_apps_dock_style">ドックのスタイル</string>
+    <string name="settings_apps_dock_style_summary">アプリ画面の下部ドックの形: 現在のカード、Materialのフローティングツールバー、または下端に固定したツールバー</string>
+    <string name="settings_apps_dock_style_card">カード</string>
+    <string name="settings_apps_dock_style_floating">フローティング</string>
+    <string name="settings_apps_dock_style_docked">下端に固定</string>
+    <string name="settings_expressive_dialogs">エクスプレッシブなダイアログ</string>
+    <string name="settings_expressive_dialogs_summary">ダイアログにMaterial 3 Expressiveのレイアウトとボタンを使います。オフにすると従来のMaterial 3のダイアログになります。</string>
+    <string name="settings_expressive_dialogs_preview">ダイアログをプレビュー</string>
+    <string name="settings_expressive_dialogs_preview_summary">現在のスタイルで見本のダイアログを開きます</string>
+    <string name="settings_expressive_dialogs_preview_title">見本のダイアログ</string>
+    <string name="settings_expressive_dialogs_preview_message">現在の設定では、警告ダイアログはこのように表示されます。</string>
+    <string name="settings_expressive_motion_scheme">弾むような動き</string>
+    <string name="settings_expressive_motion_scheme_summary">Material 3 Expressiveの弾むスプリングを使います。オフにすると落ち着いた標準の動きになります。そもそも動くかどうかは、上のアニメーション設定で決まります</string>
+    <string name="settings_motion_preview_expressive">エクスプレッシブ</string>
+    <string name="settings_motion_preview_standard">標準</string>
+    <string name="settings_motion_preview_still">アニメーションがオフのため、動きません</string>
+    <string name="settings_wavy_progress">波形の進捗表示</string>
+    <string name="settings_wavy_progress_summary">進捗バーとスピナーを、平らな線の代わりにMaterial 3 Expressiveの波形で描きます。画面を開き直すと反映されます</string>
+    <string name="settings_avf_manager_summary_v2">まだ動作しません: ここから仮想マシンを作成することはできません。このスイッチは、これを参照するアプリのために残してあります。</string>
+    <string name="settings_continuity_bridge_summary_v2">まだ動作しません: デバイス間の引き継ぎは利用できません。このスイッチは、これを参照するアプリのために残してあります。</string>
+    <string name="settings_npu_acceleration_summary_v2">まだ動作しません: AIの処理はNPUに移されず、アプリにもそのように伝えます。</string>
+    <string name="settings_show_unavailable_title">利用できない設定を表示</string>
+    <string name="settings_show_unavailable_summary">現在は適用できない設定を、非表示にせず、グレー表示でその場に残します。ページを開き直すと反映されます。</string>
+    <string name="settings_surface_status_buttons_title">ステータスカードのボタン</string>
+    <string name="settings_surface_nav_bar_title">ナビゲーションバー</string>
+    <string name="settings_surface_nav_bar_corners_title">ナビゲーションバーの角</string>
+    <string name="settings_surface_style_auto">自動 (システムのダーク)</string>
+    <string name="settings_surface_style_material">Material</string>
+    <string name="settings_surface_style_amoled">AMOLED</string>
+    <string name="settings_surface_style_glass">ガラス</string>
+    <string name="settings_surface_corners_follow">「角の丸み」に従う</string>
+    <string name="settings_surface_corners_sharp">角ばった</string>
+    <string name="settings_surface_corners_soft">やや丸い</string>
+    <string name="settings_surface_corners_round">丸い</string>
+    <string name="settings_surface_corners_pill">ピル</string>
+    <string name="settings_translation_summary_partial">%1$s は %2$d%% が人による翻訳、%3$d%% が機械翻訳の下書きです。</string>
+    <string name="translation_coverage_line">人による翻訳 %1$d%% · 機械翻訳 %2$d%%</string>
+    <string name="settings_verify_group_title">アプリの安全性チェック</string>
+    <string name="settings_verify_group_summary">各アクセス要求の下に表示される、ローカルスキャン、VirusTotal、Pithusの照会です。オンラインの照会にはAPIキーが必要です。</string>
+    <string name="settings_verify_group_local">ローカル</string>
+    <string name="settings_verify_group_virustotal">VirusTotal</string>
+    <string name="settings_verify_group_pithus">Pithus</string>
 </resources>
