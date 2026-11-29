@@ -140,7 +140,9 @@ autoResConfig {
     generatedClassFullName = "af.shizuku.manager.ShizukuLocales"
     generateRes = false
     generatedArrayFirstItem = "SYSTEM"
-    generateLocaleConfig = true
+    // FORK: the declaration is the hand-written res/xml/locales_config.xml — Japanese and
+    // English only, the short list of the App language picker.
+    generateLocaleConfig = false
 }
 
 materialThemeBuilder {

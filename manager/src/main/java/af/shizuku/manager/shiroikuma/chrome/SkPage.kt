@@ -28,9 +28,8 @@ import af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
  * order.
  *
  * The keys start with `sk_ui_`, which the role store leaves alone when it listens for colour
- * changes. For the two lists to travel in the export ZIP they have to be named in
- * `ShiroikumaUiPrefs.KEY_CATEGORY` and `STRING_DEFAULTS` — see the report of the build that added
- * this file.
+ * changes. The two lists travel in the export ZIP as the category `page`
+ * (`ShiroikumaUiPrefs.Category.PAGE`).
  */
 object SkPageState {
     const val ORDER_KEY = "sk_ui_section_order"
@@ -350,6 +349,9 @@ class SkSectionCategory(
         key = PREFIX + sectionKey
         isPersistent = false
         isIconSpaceReserved = false
+        // A PreferenceCategory reports itself as not enabled, and the library would disable the
+        // heading's views for that — a disabled view takes no tap, so no section could be opened.
+        shouldDisableView = false
     }
 
     fun refresh() = notifyChanged()

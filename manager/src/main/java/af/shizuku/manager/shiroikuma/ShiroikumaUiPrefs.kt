@@ -36,13 +36,18 @@ object ShiroikumaUiPrefs {
      * Grouped by [Category] so the UI page, the export ZIP and the automation contract all agree on
      * one decomposition — add a knob here and it appears in all three.
      */
-    enum class Category(val id: String, val label: String) {
-        COLOURS("colours", "色 — Colours"),
-        TYPOGRAPHY("typography", "文字 — Typography"),
-        SHAPE("shape", "形 — Shape & borders"),
-        SPACING("spacing", "間隔 — Spacing & size"),
-        LISTS("lists", "一覧 — Lists & cards"),
-        FONTS_FILES("fonts_files", "書体 — Imported font files")
+    enum class Category(val id: String, val label: String, @androidx.annotation.StringRes val labelRes: Int) {
+        // [label] is part of the automation contract (sister apps show it) and stays as it is;
+        // [labelRes] is what this app's own screens show, in the app's language.
+        COLOURS("colours", "色 — Colours", af.shizuku.manager.R.string.sk_cat_colours),
+        TYPOGRAPHY("typography", "文字 — Typography", af.shizuku.manager.R.string.sk_cat_typography),
+        SHAPE("shape", "形 — Shape & borders", af.shizuku.manager.R.string.sk_cat_shape),
+        SPACING("spacing", "間隔 — Spacing & size", af.shizuku.manager.R.string.sk_cat_spacing),
+        LISTS("lists", "一覧 — Lists & cards", af.shizuku.manager.R.string.sk_cat_lists),
+        FONTS_FILES("fonts_files", "書体 — Imported font files", af.shizuku.manager.R.string.sk_cat_fonts_files),
+
+        /** The arrangement of the UI page: section order and fold state */
+        PAGE("page", "配置 — Page layout", af.shizuku.manager.R.string.sk_cat_page),
     }
 
     // ---------------------------------------------------------------------------------------
@@ -101,6 +106,19 @@ object ShiroikumaUiPrefs {
     // Export/import
     // ---------------------------------------------------------------------------------------
     const val KEY_EXPORT_DIR = "export_dir"
+
+    // ---------------------------------------------------------------------------------------
+    // The page itself: section order and fold state (category PAGE)
+    // ---------------------------------------------------------------------------------------
+    const val KEY_SECTION_ORDER = "sk_ui_section_order"
+    const val KEY_SECTIONS_OPEN = "sk_ui_sections_open"
+
+    private val PAGE_KEYS = listOf(KEY_SECTION_ORDER, KEY_SECTIONS_OPEN)
+
+    /** The keys of the colour roles that are not older knobs of this file: they travel with COLOURS */
+    private val roleKeys: Set<String> by lazy {
+        af.shizuku.manager.shiroikuma.chrome.SkRole.entries.mapTo(HashSet()) { it.key }
+    }
 
     /** Integer knobs: key -> (default, min, max, unit suffix shown on the slider). */
     val INT_DEFAULTS: Map<String, IntKnob> = mapOf(
@@ -207,14 +225,22 @@ object ShiroikumaUiPrefs {
     fun resetCategory(context: Context, category: Category) {
         val editor = prefs(context).edit()
         KEY_CATEGORY.filterValues { it == category }.keys.forEach { editor.remove(it) }
+        // the page's arrangement and the language are not "settings to reset" with the knobs
         editor.apply()
     }
 
     /** Every stored value in a category, as a plain map (used by the export ZIP). */
     fun exportCategory(context: Context, category: Category): Map<String, Any?> {
         val all = prefs(context).all
-        return KEY_CATEGORY.filterValues { it == category }.keys.associateWith { key ->
+        val knobs: Map<String, Any?> = KEY_CATEGORY.filterValues { it == category }.keys.associateWith { key ->
             all[key] ?: INT_DEFAULTS[key]?.default ?: BOOL_DEFAULTS[key] ?: STRING_DEFAULTS[key]
+        }
+        return when (category) {
+            // every colour role that was set by hand; a role left at its default is not written,
+            // so an import leaves it following the foundation colours
+            Category.COLOURS -> knobs + roleKeys.filter { it !in knobs && all[it] is Int }.associateWith { all[it] }
+            Category.PAGE -> PAGE_KEYS.filter { all[it] is String }.associateWith { all[it] }
+            else -> knobs
         }
     }
 
@@ -224,11 +250,12 @@ object ShiroikumaUiPrefs {
         values.forEach { (key, value) ->
             when {
                 value == null -> editor.remove(key)
-                key in INT_DEFAULTS -> (value as? Number)?.let { editor.putInt(key, it.toInt()) }
+                key in INT_DEFAULTS || key in roleKeys -> (value as? Number)?.let { editor.putInt(key, it.toInt()) }
                 key in BOOL_DEFAULTS -> (value as? Boolean)?.let { editor.putBoolean(key, it) }
-                key in STRING_DEFAULTS -> editor.putString(key, value.toString())
+                key in STRING_DEFAULTS || key in PAGE_KEYS -> editor.putString(key, value.toString())
             }
         }
         editor.apply()
+        af.shizuku.manager.shiroikuma.chrome.SkRoles.reload()
     }
 }

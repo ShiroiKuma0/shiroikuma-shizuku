@@ -8,6 +8,29 @@ resets to 1 on each upstream sync. Builds from `13.6.0.r2201.2026-08-01.g14550b5
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3459+2026-11-28.06-22.gdd12c440+001
+
+Rebased onto upstream `13.7.0.r3459` (through `r3424`, which was never built).
+
+- **The black-yellow theme, applied by the family checklist.** Every colour is a settable role
+  (178 roles in 22 sections); upstream's layouts name roles and a resources loader feeds them.
+  Every button is an outlined pill, every switch the outlined one, menus are full-width icon
+  pills — in the View screens and in the Compose screens alike.
+- **The 白い熊 雫 UI page is rebuilt**: the settings pill, a draggable chip index, folding sections
+  (all folded by default) with icons in seven colours by meaning, a swatch row per role, *Reset
+  section order* and *Reset all colours*. Section order and fold state travel in the export as
+  the new category `page`; set colour roles travel with `colours`.
+- **“App language” is the first section.** 日本語 and English — the two languages the app is fully
+  translated into; upstream's own picker offers the same two.
+- **Full Japanese**: every string the fork adds, the policy screens included, and the 65 strings
+  new in upstream.
+- From upstream: the server no longer force-stops the manager on a dead binder, the manager gets
+  its binder first, the ADB authorisation time limit is a setting, a Device Owner build brings
+  wireless debugging back after a reboot.
+- **Task Manager Plus is off by default** here (upstream: on) — it hands recent-app thumbnails to
+  any authorised client.
+- Removed: the Translation row (upstream's Crowdin project) and the Support row.
+
 ## 13.7.0.r2748+2026-10-05.00-19.gf34eaa8b+003
 
 Same upstream base as `+002` (`r2748`, `f34eaa8b`) — a fork-only fix build.

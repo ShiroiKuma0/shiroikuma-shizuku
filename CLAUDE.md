@@ -163,6 +163,9 @@ regression, not a feature — and re-check this whole table after every rebase.
 | Play Integrity "warm-up" (`r2531`, `1811de8f`) | the Wallet-recovery fix in `RootCompatHelper` linked `com.google.android.play:integrity` and called `requestIntegrityToken()` — an attestation request to Google | **dependency gone** (2026-09-13): no `play-integrity` in `libs.versions.toml` or `database/build.gradle`, no ProGuard keep, `attemptPlayIntegrityWarmup` deleted; the rest of the Wallet fix (force-stops, TTL override, `pm clear` Wallet, NFC routing) is kept |
 | "Device Hardening & Keepalive" (`r2500`, `fd85a60b`) | on every RUNNING transition: Doze-whitelists this app and Termux/aShell, `pm grant`s itself `WRITE_SECURE_SETTINGS`, sets three appops on itself, copies the starter to `/data/local/tmp` — **default ON** upstream | switch kept, `isDeviceHardeningEnabled()` **defaults false** (a silent self-grant at every start is 白い熊's to switch on, like the update poll) |
 
+| “Task Manager Plus” (`r3459`, `62fb40cea`) | hands recent tasks and their **thumbnails** to any authorised client — **default ON** upstream | kept, **defaults false** in `ShizukuSettings.isTaskManagerPlusEnabled()`, in `settings_advanced.xml` and in the server's own fallback (`ShizukuService.isFeatureEnabled`) — all three must agree |
+| Translation row + coverage lines (`r3459`, `1dec4e1d0`) | sent the reader to upstream's Crowdin project | row hidden, coverage lines off (`PersonalizationSettingsFragment`); `SupportLinkPreference` stays deleted |
+
 The **only** outbound request the app can make is the update check, and only when 白い熊 taps
 "Check for updates" — it reads our own releases and sends nothing about the device.
 
@@ -487,15 +490,36 @@ self-contained unit.
 | `ExportImportPanel.kt` | The Kōjiki-format export/import panel |
 | `automation/AutomationAuth.kt`, `automation/StateExportReceiver.kt`, `automation/StateExportService.kt` | The 保存復元 automation contract |
 
-**Page conventions (kxkb style — keep them).** Headings are big, bold, accent-coloured and
-underlined **only as wide as their own text**, each top-level section preceded by a thin full-width
-hairline. Items indent one step per level — **36 → 54 → 72 → 90 dp** — sub-headings included, and row
-padding stays **tight**; the only generous space is above a section heading. Every group carries a
-live preview. Colour pickers are **RGBA** (four sliders) with one-click prefilled swatches above.
-Every size is a slider, and border/thickness/roundness sliders reach **0**.
+### The role layer — `shiroikuma/chrome/` (2026-11-29, `r3459…+001`)
 
-The layouts carrying that grammar are `res/layout/preference_*_shizuku*.xml` — do not restyle the
-page by editing individual rows.
+The whole app is themed by the **black-yellow-theme** skill's checklist, the **mixed way**:
+upstream's layouts are not edited for colour.
+
+| File | Role |
+| --- | --- |
+| `tools/shiroikuma/gen_roles.py` | **The one role table** (178 roles, 22 sections, both languages). Generates `chrome/SkRoleTable.kt`, `values/sk_roles.xml`, `values/sk_theme.xml`, `values{,-ja}/strings_sk_roles.xml`. Edit the table there, never the generated files. |
+| `chrome/SkRoles.kt` | The store: a role is an int in `shiroikuma_ui` under its key; unset = its default, derived from the foundation roles. The foundation roles keep the old knob keys (`color_accent`, …). |
+| `chrome/SkPalette.kt` + `com/google/android/material/color/SkColorLoaderBridge.java` | Lays the stored colours over the role colour resources with a `ResourcesLoader` (Android 11+; below it the defaults in `values/` show). |
+| `chrome/SkTheme.kt` | `install(app)` from `ShizukuApplication`, `install(context, theme)` from `ThemeDelegateImpl` (the overlay goes on LAST). An activity built from older colours recreates itself on resume. |
+| `ShiroikumaViewInflater.kt`, `chrome/SkWidgets.kt`, `chrome/Pills.kt`, `chrome/SkSwitch.kt` | Every inflated button a pill, every switch the outlined one, marks, fields, floating buttons. |
+| `chrome/PillMenuItemView.kt`, `chrome/MenuPills.kt`, `chrome/SkPopupMenu.kt` | Menus: app copies of the two AppCompat row layouts; icon and role told from `MenuPills.mark`, the item's resource name, or its label. |
+| `ShiroikumaComposeWidgets.kt`, `ShiroikumaComposeMenus.kt` | The Compose drop-ins (`Button`, `TextButton`, `Switch`, `AlertDialog`, `DropdownMenu`, …). A Compose file switches by **import line only**, marked `// FORK`; `core:ui`'s button goes through `AppThemeOverride.buttonOverride`. A new upstream Compose screen must be switched the same way. |
+| `chrome/SkPage.kt`, `chrome/SectionIndex.kt`, `ShiroikumaPreferences.kt`, `ShiroikumaUiFragment.kt` | The UI page: settings pill, draggable chip index, folding sections (all folded by default), rows dressed in one place (`SkRows.bind`). Order and fold state are `sk_ui_section_order` / `sk_ui_sections_open`, exported as the category `page`. |
+| `SkLanguage.kt` | “App language”, the first section. One stored value — upstream's own `language` preference; the short list (日本語, English) is written once there, `res/xml/locales_config.xml` holds the same two, and upstream's picker is filtered through `SkLanguage.offered`. |
+
+Three traps, each of which already cost a build somewhere in the family:
+
+- **`SkSectionCategory` must keep `shouldDisableView = false`.** A `PreferenceCategory` reports
+  itself as not enabled; the library then disables the heading's views and no section can be opened.
+- **Never look up a preference row's root view by id** — `Preference.onBindViewHolder` replaces the
+  root's id. Use `holder.itemView`.
+- **A role colour resource lives in the default `values/` only.** A qualified copy
+  (`values-night/`, `values-v30/`) beats the loader.
+
+**Strings.** The page's texts are in `values/strings_sk_page.xml`, the policy texts in
+`strings_sk_policy.xml`, the role labels in the generated `strings_sk_roles.xml`; each has its
+`values-ja` twin with the same keys. `ShiroikumaUiPrefs.Category.label` is automation contract and
+stays as it is; screens show `labelRes`.
 
 **Reached from** Settings → 白い熊 雫 UI, and by **long-pressing the settings cog** on the home
 screen (`HomeScreen.onSettingsLongClick` — a Compose `IconButton` has no long-press, so the cog is a

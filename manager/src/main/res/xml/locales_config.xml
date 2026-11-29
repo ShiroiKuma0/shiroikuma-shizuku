@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the languages the app offers — Japanese and English, the two in which it is fully
+     translated. Measured against upstream's 2073 strings, no other language reaches four fifths
+     (Azerbaijani 78.5 %, German 77.1 %, Spanish 74.8 %). The translations themselves stay in the
+     package. The picker (shiroikuma/SkLanguage.kt) lists the same two. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="ja" />
+    <locale android:name="en" />
+</locale-config>

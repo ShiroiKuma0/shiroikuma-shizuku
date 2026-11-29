@@ -193,7 +193,7 @@ class BootSetupViewHolder(
         val (dotColor, filled) = when (step.state) {
             State.DONE -> accent to true
             State.TODO -> minor to false
-            State.BLOCKED -> ShiroikumaUiPrefs.RED to true
+            State.BLOCKED -> af.shizuku.manager.shiroikuma.chrome.SkInk.delete to true
             State.INFO -> dim to false
         }
         row.statusDot.background = GradientDrawable().apply {
@@ -220,7 +220,7 @@ class BootSetupViewHolder(
         } else {
             row.rowWarning.isVisible = true
             row.rowWarning.text = step.warning
-            row.rowWarning.setTextColor(ShiroikumaUiPrefs.RED)
+            row.rowWarning.setTextColor(af.shizuku.manager.shiroikuma.chrome.SkInk.delete)
             // The generic View applier recolours every TextView it walks, and a red warning
             // rendered in the ordinary text colour stops being a warning. Rows are inflated fresh
             // on each render, so this has to be re-marked here rather than once in init.

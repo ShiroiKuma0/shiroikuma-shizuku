@@ -133,7 +133,7 @@ object ShiroikumaBackup {
                                 f.inputStream().use { it.copyTo(zip) }
                                 zip.closeEntry()
                             }
-                            lines.add("${category.label}: ${fonts.size}")
+                            lines.add("${context.getString(category.labelRes)}: ${fonts.size}")
                         }
 
                         else -> {
@@ -143,12 +143,12 @@ object ShiroikumaBackup {
                             zip.putNextEntry(ZipEntry("${category.id}.json"))
                             zip.write(json.toString(2).toByteArray())
                             zip.closeEntry()
-                            lines.add("${category.label}: ${values.size}")
+                            lines.add("${context.getString(category.labelRes)}: ${values.size}")
                         }
                     }
                 }.onFailure {
                     if (it is CancelledException) throw it
-                    errors.add("${category.label}: ${it.message}")
+                    errors.add("${context.getString(category.labelRes)}: ${it.message}")
                 }
             }
             onProgress?.invoke(total, total, "", "")
@@ -239,9 +239,9 @@ object ShiroikumaBackup {
         categories().forEach { category ->
             when (category) {
                 ShiroikumaUiPrefs.Category.FONTS_FILES ->
-                    if (category in parts && fontCount > 0) lines.add("${category.label}: $fontCount")
+                    if (category in parts && fontCount > 0) lines.add("${context.getString(category.labelRes)}: $fontCount")
 
-                else -> counts[category.id]?.let { lines.add("${category.label}: $it") }
+                else -> counts[category.id]?.let { lines.add("${context.getString(category.labelRes)}: $it") }
             }
         }
         if (lines.isEmpty() && errors.isEmpty()) errors.add("nothing matched the selected categories")

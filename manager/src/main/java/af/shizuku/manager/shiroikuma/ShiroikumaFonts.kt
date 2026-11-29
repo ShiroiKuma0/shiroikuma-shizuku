@@ -34,9 +34,9 @@ object ShiroikumaFonts {
     /** System + Monospace + Serif + every imported font, sorted by name. */
     fun availableFonts(context: Context): List<FontOption> {
         val options = mutableListOf(
-            FontOption("System default", SYSTEM),
-            FontOption("Monospace", MONOSPACE),
-            FontOption("Serif", SERIF)
+            FontOption(context.getString(af.shizuku.manager.R.string.sk_font_system), SYSTEM),
+            FontOption(context.getString(af.shizuku.manager.R.string.sk_font_monospace), MONOSPACE),
+            FontOption(context.getString(af.shizuku.manager.R.string.sk_font_serif), SERIF)
         )
         fontsDir(context).listFiles()
             ?.filter { it.isFile && it.extension.lowercase() in EXTENSIONS }
@@ -46,9 +46,9 @@ object ShiroikumaFonts {
     }
 
     fun displayName(context: Context, family: String): String = when {
-        family.isEmpty() -> "System default"
-        family == MONOSPACE -> "Monospace"
-        family == SERIF -> "Serif"
+        family.isEmpty() -> context.getString(af.shizuku.manager.R.string.sk_font_system)
+        family == MONOSPACE -> context.getString(af.shizuku.manager.R.string.sk_font_monospace)
+        family == SERIF -> context.getString(af.shizuku.manager.R.string.sk_font_serif)
         else -> File(family).nameWithoutExtension
     }
 

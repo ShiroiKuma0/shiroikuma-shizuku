@@ -241,7 +241,7 @@ object DeviceOwnerHelper {
     fun clearDeviceOwner(context: Context, onCleared: () -> Unit = {}) {
         val dpm = dpm(context)
         if (dpm == null) {
-            showClearFailure(context, "DevicePolicyManager unavailable on this device.")
+            showClearFailure(context, context.getString(R.string.sk_policy_dpm_unavailable))
             return
         }
         val wasDeviceOwner = dpm.isDeviceOwnerApp(context.packageName)
@@ -249,12 +249,16 @@ object DeviceOwnerHelper {
         if (!wasDeviceOwner && !wasProfileOwner) {
             showClearFailure(
                 context,
-                "This app is neither Device Owner nor Profile Owner, so there is nothing to clear.\n\n" +
-                    "Package: ${context.packageName}"
+                context.getString(R.string.sk_policy_owner_nothing_to_clear, context.packageName),
             )
             return
         }
-        val role = if (wasDeviceOwner) "Device Owner" else "Profile Owner"
+        // the log keeps the English name; the dialogs show the role in the app's language
+        val roleForLog = if (wasDeviceOwner) "Device Owner" else "Profile Owner"
+        val role =
+            context.getString(
+                if (wasDeviceOwner) R.string.sk_policy_role_device_owner else R.string.sk_policy_role_profile_owner,
+            )
 
         try {
             if (wasDeviceOwner) {
@@ -263,13 +267,15 @@ object DeviceOwnerHelper {
                 dpm.clearProfileOwner(component(context))
             }
         } catch (e: Throwable) {
-            Timber.e(e, "clearing $role failed")
+            Timber.e(e, "clearing $roleForLog failed")
             showClearFailure(
                 context,
-                "${e.javaClass.simpleName}: ${e.message ?: "no message"}\n\n" +
-                    "Package: ${context.packageName}\n\n" +
-                    "The device is still $role. Do NOT uninstall the app in this state — " +
-                    "removing it while it holds $role leaves a factory reset as the only exit."
+                context.getString(
+                    R.string.sk_policy_owner_clear_threw,
+                    "${e.javaClass.simpleName}: ${e.message ?: "no message"}",
+                    context.packageName,
+                    role,
+                ),
             )
             return
         }
@@ -278,9 +284,7 @@ object DeviceOwnerHelper {
         if (dpm.isDeviceOwnerApp(context.packageName) || dpm.isProfileOwnerApp(context.packageName)) {
             showClearFailure(
                 context,
-                "The call returned without error, but this app is still reported as $role.\n\n" +
-                    "Package: ${context.packageName}\n\n" +
-                    "Do NOT uninstall the app in this state."
+                context.getString(R.string.sk_policy_owner_still_reported, role, context.packageName),
             )
             return
         }
