@@ -55,12 +55,11 @@
         fios\"\n- Toque no lado esquerdo de \"Depuração sem fios\"\n- Toque em \"Emparelhar
         dispositivo com código de emparelhamento\"\n- Introduza o código de emparelhamento na
         notificação</string>
-    <string name="dialog_adb_pairing_accessibility_permission">No Android 14, a
-        instalação/atualização do 白い熊 雫 com o Instalador de Pacotes revoga a permissão ^1,
-        necessária para ativar o serviço de acessibilidade para o emparelhamento.\n\nPara a
-        conceder, execute o seguinte comando ADB:\n\n^2\n\nApós executar o comando, pode continuar
-        com o processo de emparelhamento.\n\nNota: pode contornar isto instalando/atualizando o
-        白い熊 雫 com o ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Por favor, ative o serviço de
         acessibilidade para iniciar o processo de emparelhamento. Isto permite que o 白い熊 雫 detete
         o código de emparelhamento.\n\nO serviço de acessibilidade será desativado quando o código
@@ -82,7 +81,6 @@
     <string name="enable">Ativar</string>
     <string name="development_settings">Opções do desenvolvedor</string>
     <string name="notification_settings">Opções de notificação</string>
-    <string name="adb_pairing_tutorial_title">Emparelhe 白い熊 雫 com seu dispositivo</string>
     <string name="adb_pairing_tutorial_content_notification">Uma notificação de 白い熊 雫 ajudará você
         a concluir o emparelhamento.</string>
     <string name="adb_pairing_tutorial_content_steps">Aceda às \"Opções do programador\" e ative a
@@ -136,6 +134,8 @@
         desenvolvedor\". Leia a ajuda para obter detalhes sobre como fazer isso.
         \n
         \nPode ser necessário reiniciar o 白い熊 雫 para que a operação entre em vigor.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">A permissão do adb é limitada</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[É altamente possível que o fabricante do seu dispositivo limite a permissão do adb.<p>Pode haver uma solução para o seu sistema <b><a href="%1$s">neste documento</a></b>.]]></string>
@@ -178,7 +178,6 @@
     <string name="settings_watchdog">Cão de guarda</string>
     <string name="settings_watchdog_summary">Reiniciar 白い熊 雫 automaticamente se o programa
         bloquear</string>
-    <string name="settings_tcp_mode">Modo TCP</string>
     <string name="settings_tcp_mode_summary">"Permite que o 白い熊 雫 reinicie sem Wi-Fi. (O 白い熊 雫
         deve ter sido iniciado pelo menos uma vez desde o reinício)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A porta TCP será fechada imediatamente.
@@ -188,11 +187,6 @@
     <string name="settings_restart_dialog_message">A 白い熊 雫 precisa de reiniciar para poder aplicar
         esta definição.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>É obrigatório Wi-Fi. A 白い熊 雫 continua a funcionar e espera pela ligação Wi-Fi antes de reiniciar em segundo plano.</b>]]></string>
-    <string name="settings_tcp_port">porta TCP</string>
-    <string name="settings_tcp_port_default">Padrão (5555)</string>
-    <string name="settings_tcp_port_hint">Deixe em branco para utilizar o padrão (5555)</string>
-    <string name="settings_tcp_learn_more">Saiba mais sobre como utilizar aplicações de automação
-        para controlar o 白い熊 雫.</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_translation">Participe da tradução</string>
     <string name="settings_translation_summary">Ajude-nos a traduzir %s para o seu idioma</string>
@@ -200,7 +194,7 @@
     <string name="settings_legacy_pairing">Emparelhamento legado</string>
     <string name="settings_legacy_pairing_summary">Introduza o código de emparelhamento numa caixa
         de diálogo em vez de uma notificação.</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -240,26 +234,15 @@
     <string name="toast_no_email_app">Nenhuma aplicação de e-mail encontrada</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 já está a começar em segundo plano.</string>
     <string name="toast_accessibility_tv_only">Este serviço só é suportado em dispositivos de TV.</string>
-    <string name="toast_pairing_timeout">Serviço de emparelhamento 白い熊 雫 esgotado.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Sempre leve</string>
     <string name="dark_theme_on">Sempre escuro</string>
     <!-- About -->
-    <string name="action_about">Sobre</string>
-    <string name="about_dialog_button_close">Perto</string>
-    <string name="about_view_source_code"><![CDATA[Veja o código-fonte em %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Iniciar 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Parar 白い熊 雫</string>
     <string name="dialog_stop_message">O serviço de 白い熊 雫 será interrompido.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status de início do serviço</string>
-    <string name="notification_service_starting">O serviço de 白い熊 雫 está começando…</string>
-    <string name="notification_service_start_failed">Falha ao iniciar o serviço 白い熊 雫.</string>
-    <string name="notification_service_start_no_root">Falha ao solicitar permissão de root.</string>
-    <string name="notification_working">Trabalhando…</string>
     <string name="notification_channel_adb_pairing">Emparelhamento de depuração sem fio</string>
     <string name="notification_adb_pairing_input_paring_code">Digite o código de pareamento</string>
     <string name="notification_adb_pairing_searching_for_service_title">Procurando serviço de

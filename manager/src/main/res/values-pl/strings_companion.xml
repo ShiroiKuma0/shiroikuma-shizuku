@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">Wykryto oryginalnego Shizuku</string>
-    <string name="companion_conflict_description">Zainstalowanie oryginalnego Shizuku obok 白い熊 雫 może powodować konflikty uprawnień i awarie aplikacji. Aby zapewnić prawidłowe działanie 白い熊 雫, odinstaluj lub wyłącz oryginalną aplikację Shizuku.\n\nMożesz to zrobić poprzez:\n1. Ustawienia -> Aplikacje -> Shizuku -> Wyłącz/Odinstaluj\n2. Przyciski poniżej (jeśli usługa 白い熊 雫 jest uruchomiona)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">Zainstalowanie oryginalnego Shizuku obok 白い熊 雫 może powodować konflikty uprawnień i awarie aplikacji. Aby zapewnić prawidłowe działanie 白い熊 雫, odinstaluj lub wyłącz oryginalną aplikację Shizuku.\n\nMożesz to zrobić poprzez:\n1. Ustawienia -&gt; Aplikacje -&gt; Shizuku -&gt; Wyłącz/Odinstaluj\n2. Przyciski poniżej (jeśli usługa 白い熊 雫 jest uruchomiona)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">Wyłącz oryginał</string>
     <string name="companion_action_uninstall">Odinstaluj oryginał</string>
     <string name="companion_disable_success">Oryginalny Shizuku został pomyślnie wyłączony.</string>

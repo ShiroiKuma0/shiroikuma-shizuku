@@ -59,15 +59,15 @@
     <string name="icon_style_outlined">윤곽선</string>
     <string name="icon_style_twotone">투톤</string>
     <string name="home_edit_mode_banner">카드를 누르고 드래그하여 홈 레이아웃을 사용자 지정합니다</string>
-    <string name="home_adb_description_active"><![CDATA[Shizuku+가 컴퓨터 ADB를 통해 활성화되었습니다. 기기를 다시 시작한 후 명령을 다시 실행하여 다시 연결하세요. <b><a href=\"%1$s\">도움말을 읽어주세요</a></b>.]]></string>
+    <string name="home_adb_description_active"><![CDATA[白い熊 雫가 컴퓨터 ADB를 통해 활성화되었습니다. 기기를 다시 시작한 후 명령을 다시 실행하여 다시 연결하세요. <b><a href=\"%1$s\">도움말을 읽어주세요</a></b>.]]></string>
     <string name="home_wireless_adb_title_active">무선 디버깅</string>
-    <string name="home_wireless_adb_description_active"><![CDATA[Shizuku+가 무선 디버깅을 통해 실행 중입니다. 연결이 끊기면 다시 연결을 탭하세요.]]></string>
+    <string name="home_wireless_adb_description_active"><![CDATA[白い熊 雫가 무선 디버깅을 통해 실행 중입니다. 연결이 끊기면 다시 연결을 탭하세요.]]></string>
     <string name="adb_pairing_status_searching_text">무선 디버깅에서 "페어링 코드로 기기 페어링"을 열어주세요.</string>
     <string name="adb_pairing_status_found_text">설정에 표시된 코드를 Shizuku 알림에 입력하세요.</string>
     <string name="adb_pairing_tutorial_autofill">코드를 자동으로 입력</string>
     <string name="adb_pairing_tutorial_autofill_ready">이제 "페어링 코드로 기기 페어링"을 열어주세요. 화면에서 코드를 읽어 자동으로 입력합니다.</string>
     <string name="home_samsung_system_uid_title"><![CDATA[시작 (Samsung System UID)]]></string>
-    <string name="home_root_description_samsung"><![CDATA[Samsung 시스템 UID 에스컬레이션을 통해 실행 중입니다. Magisk 또는 root가 필요하지 않습니다 — Shizuku+는 Samsung 기기에서 사용 가능한 권한이 있는 시스템 계정을 사용합니다.]]></string>
+    <string name="home_root_description_samsung"><![CDATA[Samsung 시스템 UID 에스컬레이션을 통해 실행 중입니다. Magisk 또는 root가 필요하지 않습니다 — 白い熊 雫는 Samsung 기기에서 사용 가능한 권한이 있는 시스템 계정을 사용합니다.]]></string>
     <string name="onboarding_m3e_title">익스프레시브 외관 및 감각</string>
     <string name="onboarding_m3e_desc">적응형 아이콘 스타일, AMOLED+ 대비, 매끄러운 동작으로 경험을 개인 설정합니다.</string>
     <string name="onboarding_icon_style_title">아이콘 스타일</string>
@@ -176,18 +176,18 @@
     <string name="settings_update_app_database_up_to_date">앱 정보가 이미 최신 상태입니다</string>
     <string name="settings_plus_category_core">핵심</string>
     <string name="settings_crash_reporting_title">충돌 보고서 전송</string>
-    <string name="settings_crash_reporting_summary">Shizuku+가 충돌할 때 오류, 기기 모델, Android 버전 및 최근 앱 로그 라인(IP 주소 및 네트워크 이름 제거됨)을 개발자에게 전송합니다. 스크린샷 없음, 개인 데이터 없음.</string>
+    <string name="settings_crash_reporting_summary">白い熊 雫가 충돌할 때 오류, 기기 모델, Android 버전 및 최근 앱 로그 라인(IP 주소 및 네트워크 이름 제거됨)을 개발자에게 전송합니다. 스크린샷 없음, 개인 데이터 없음.</string>
     <string name="crash_reporting_prompt_title">충돌 문제 해결을 도우시겠습니까?</string>
-    <string name="crash_reporting_prompt_message">Shizuku+가 충돌할 경우 오류, 기기 모델, Android 버전 및 앱의 최근 로그 라인을 개발자에게 전송할 수 있습니다. IP 주소와 네트워크 이름은 제거되며, 동의하기 전에는 아무것도 전송되지 않습니다. 고급 &amp; 진단에서 언제든지 변경할 수 있습니다.</string>
+    <string name="crash_reporting_prompt_message">白い熊 雫가 충돌할 경우 오류, 기기 모델, Android 버전 및 앱의 최근 로그 라인을 개발자에게 전송할 수 있습니다. IP 주소와 네트워크 이름은 제거되며, 동의하기 전에는 아무것도 전송되지 않습니다. 고급 &amp; 진단에서 언제든지 변경할 수 있습니다.</string>
     <string name="crash_reporting_prompt_yes">보고서 전송</string>
     <string name="crash_reporting_prompt_no">전송 안 함</string>
     <string name="privileged_setting_tcp_mode">TCP 모드 (ADB 포트 열림 유지)</string>
     <string name="restore_privileged_title">이 설정들도 켤까요?</string>
-    <string name="restore_privileged_message">백업에 다음 민감한 설정들이 켜져 있습니다. 백업이 Shizuku+의 기능을 조용히 확장하지 못하도록 꺼진 상태로 두었습니다:\n\n%1$s</string>
+    <string name="restore_privileged_message">백업에 다음 민감한 설정들이 켜져 있습니다. 백업이 白い熊 雫의 기능을 조용히 확장하지 못하도록 꺼진 상태로 두었습니다:\n\n%1$s</string>
     <string name="restore_privileged_turn_on">켜기</string>
     <string name="restore_privileged_keep_off">꺼진 상태 유지</string>
     <string name="settings_allow_automation_plugin_title">자동화 앱 허용</string>
-    <string name="settings_allow_automation_plugin_summary">Tasker 및 기타 Locale 호환 앱이 Shizuku+를 시작하고 중지할 수 있도록 허용합니다. 설치된 모든 앱이 이를 사용할 수 있으므로 이러한 자동화를 사용하는 경우에만 켜세요.</string>
+    <string name="settings_allow_automation_plugin_summary">Tasker 및 기타 Locale 호환 앱이 白い熊 雫를 시작하고 중지할 수 있도록 허용합니다. 설치된 모든 앱이 이를 사용할 수 있으므로 이러한 자동화를 사용하는 경우에만 켜세요.</string>
     <string name="settings_usb_phone_switch_notify">USB 연결 &amp; 전환 알림</string>
     <string name="su_bridge_report_not_connected">Shizuku가 연결되지 않았습니다. 홈 화면에서 Shizuku 서비스를 시작한 다음 다시 시도하세요.</string>
     <string name="su_bridge_report_deploy_failed">❌ /data/local/tmp에 브리지를 배포할 수 없습니다.</string>
@@ -207,7 +207,7 @@
     <string name="su_bridge_report_app_exec_blocked">⚠️ 이 기기에서 차단됨 (SELinux 가능성 높음): %1$s</string>
     <string name="su_bridge_report_root_level">Root 수준 브리지: 진정한 root가 필요한 앱이 이를 통해 작동할 수 있습니다.</string>
     <string name="su_bridge_report_shell_level">Shell 수준 브리지 (ADB와 유사): shell/ADB만 필요한 앱 기능이 작동합니다. 다른 앱의 비공개 데이터 읽기와 같이 실제 root가 필요한 기능은 앱이 \"root\"를 감지하더라도 작동하지 않습니다.</string>
-    <string name="su_bridge_report_authorize_reminder">기억하세요: 브리지를 통한 자체 명령이 성공하기 전에 호출 앱이 Shizuku+에서 승인되어야 합니다.</string>
+    <string name="su_bridge_report_authorize_reminder">기억하세요: 브리지를 통한 자체 명령이 성공하기 전에 호출 앱이 白い熊 雫에서 승인되어야 합니다.</string>
     <string name="su_bridge_terminal_profile_title">터미널 &amp; 환경 설정</string>
     <string name="su_bridge_terminal_profile_desc">Termux 및 셸 스크립트의 경우, PATH 앞에 SU Bridge를 추가하거나 별칭을 추가하여 root 없이도 \'su\'가 원활하게 실행되도록 합니다.</string>
     <string name="su_bridge_copy_termux_setup">Termux 프로필 명령 복사</string>
@@ -226,10 +226,10 @@
     <string name="settings_about_category_updates">업데이트</string>
     <string name="notification_adb_pairing_succeed_starting">Shizuku 서비스 시작 중…</string>
     <string name="battery_exemption_channel_name">배터리 최적화</string>
-    <string name="battery_exemption_notification_title">Shizuku+가 백그라운드에서 실행되도록 허용</string>
-    <string name="battery_exemption_notification_text">Watchdog이 자동으로 켜졌습니다. 서비스가 중지될 때 다시 시작할 수 있도록 배터리 최적화에서 Shizuku+를 제외하세요.</string>
-    <string name="vendor_battery_notification_title">Shizuku+가 백그라운드에서 중지될 수 있습니다</string>
-    <string name="vendor_battery_notification_text">Watchdog이 %1$s에 의해 중지될 수 있습니다. Shizuku+가 계속 실행되도록 하는 설정을 열려면 탭하세요.</string>
+    <string name="battery_exemption_notification_title">白い熊 雫가 백그라운드에서 실행되도록 허용</string>
+    <string name="battery_exemption_notification_text">Watchdog이 자동으로 켜졌습니다. 서비스가 중지될 때 다시 시작할 수 있도록 배터리 최적화에서 白い熊 雫를 제외하세요.</string>
+    <string name="vendor_battery_notification_title">白い熊 雫가 백그라운드에서 중지될 수 있습니다</string>
+    <string name="vendor_battery_notification_text">Watchdog이 %1$s에 의해 중지될 수 있습니다. 白い熊 雫가 계속 실행되도록 하는 설정을 열려면 탭하세요.</string>
     <string name="vendor_battery_restriction_background_activity">백그라운드 활동 제한</string>
     <string name="vendor_battery_restriction_standby_bucket">거의 사용되지 않는 앱에 대한 Android 제한</string>
     <string name="vendor_battery_restriction_samsung_deep_sleep">Samsung 절전 상태 앱</string>
@@ -287,11 +287,11 @@
     <string name="settings_personalization_category_motion_haptics">모션 &amp; 햅틱</string>
     <string name="settings_personalization_category_layout_nav">텍스트 &amp; 레이아웃</string>
     <string name="settings_live_activity_summary">Watchdog 알림에 실시간 서비스 활동 표시</string>
-    <string name="settings_sync_peer_title_generic">다른 Shizuku+ 앱과 동기화</string>
-    <string name="settings_sync_peer_summary_generic">Shizuku+와 드롭인 버전 간에 설정 가져오기 또는 내보내기</string>
-    <string name="settings_auto_sync_peer_title_generic">다른 Shizuku+ 앱과 자동 동기화</string>
+    <string name="settings_sync_peer_title_generic">다른 白い熊 雫 앱과 동기화</string>
+    <string name="settings_sync_peer_summary_generic">白い熊 雫와 드롭인 버전 간에 설정 가져오기 또는 내보내기</string>
+    <string name="settings_auto_sync_peer_title_generic">다른 白い熊 雫 앱과 자동 동기화</string>
     <string name="su_bridge_kernelsu_upgrade_title">KernelSU 감지됨 — root 브리지로 업그레이드</string>
-    <string name="su_bridge_kernelsu_upgrade_body">KernelSU가 설치되어 이번 부팅에서 활성화되었습니다. 브리지에 uid=2000 (ADB shell) 대신 실제 uid=0 root를 부여하려면 KernelSU에서 Shizuku 서비스를 다시 시작하세요. Shizuku+와 KernelSU 모두에서 승인된 앱은 전체 root 권한으로 실행됩니다.</string>
+    <string name="su_bridge_kernelsu_upgrade_body">KernelSU가 설치되어 이번 부팅에서 활성화되었습니다. 브리지에 uid=2000 (ADB shell) 대신 실제 uid=0 root를 부여하려면 KernelSU에서 Shizuku 서비스를 다시 시작하세요. 白い熊 雫와 KernelSU 모두에서 승인된 앱은 전체 root 권한으로 실행됩니다.</string>
     <string name="su_bridge_kernelsu_restart_shizuku">Root로 Shizuku 다시 시작</string>
     <string name="settings_hide_launcher_icon">런처 아이콘 숨기기</string>
     <string name="settings_hide_launcher_icon_summary">런처에서 앱을 제거합니다. ADB 또는 다른 앱을 통해 열 수 있습니다.</string>
@@ -410,8 +410,8 @@
     <string name="server_metrics_server_not_running">Shizuku가 실행 중이지 않습니다</string>
     <string name="server_metrics_server_not_running_summary">실시간 서버 가동 시간, 메모리 사용량 및 활성 연결을 보려면 Shizuku를 시작하세요.</string>
     <string name="server_metrics_stock_server">순정 Shizuku 서버에 연결됨</string>
-    <string name="server_metrics_stock_server_summary">서버 지표 및 고급 진단 기능을 사용하려면 Shizuku+ 서버가 필요합니다.</string>
-    <string name="server_metrics_server_running">Shizuku+ 서버 활성화됨</string>
+    <string name="server_metrics_stock_server_summary">서버 지표 및 고급 진단 기능을 사용하려면 白い熊 雫 서버가 필요합니다.</string>
+    <string name="server_metrics_server_running">白い熊 雫 서버 활성화됨</string>
     <string name="server_metrics_patch_label">패치 v%d</string>
     <string name="settings_status_banner_title">서비스 상태</string>
     <string name="settings_status_banner_running_title">%1$s 실행 중</string>
@@ -436,10 +436,10 @@
     <string name="home_layout_sim_developer_guide">개발자 가이드</string>
     <string name="home_layout_sim_hint">목업 기기에서 시뮬레이션된 블록을 탭하여 기본 홈 화면에서의 표시 여부를 즉시 전환할 수 있습니다.</string>
     <string name="settings_legacy_rish_keepalive">기존 rish 호환성</string>
-    <string name="settings_legacy_rish_keepalive_summary">서버가 실행되는 동안 Shizuku+ 매니저를 백그라운드에 유지하여 MT 관리자와 같은 이전 rish 클라이언트가 셸 바인더를 요청할 수 있도록 합니다. 낮은 우선순위 알림을 표시합니다.</string>
+    <string name="settings_legacy_rish_keepalive_summary">서버가 실행되는 동안 白い熊 雫 매니저를 백그라운드에 유지하여 MT 관리자와 같은 이전 rish 클라이언트가 셸 바인더를 요청할 수 있도록 합니다. 낮은 우선순위 알림을 표시합니다.</string>
     <string name="legacy_rish_keepalive_channel_name">기존 rish 호환성</string>
     <string name="legacy_rish_keepalive_title">기존 rish 호환성 활성화됨</string>
-    <string name="legacy_rish_keepalive_text">레거시 rish 클라이언트가 셸 바인더를 요청할 수 있도록 Shizuku+를 백그라운드에 유지하는 중입니다.</string>
+    <string name="legacy_rish_keepalive_text">레거시 rish 클라이언트가 셸 바인더를 요청할 수 있도록 白い熊 雫를 백그라운드에 유지하는 중입니다.</string>
     <string name="settings_about_category_app_info">앱 정보</string>
     <string name="settings_about_category_project">프로젝트 정보</string>
     <string name="companion_uninstall_confirm_title">지금 제거하시겠습니까?</string>

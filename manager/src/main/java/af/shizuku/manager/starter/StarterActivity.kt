@@ -106,14 +106,56 @@ class StarterActivity : AppBarActivity() {
                     is TimeoutException -> message = R.string.adb_error_timeout
                 }
                 val dialogMessage = if (message != 0) message else R.string.adb_error_generic
-                MaterialAlertDialogBuilder(this)
-                    .setMessage(dialogMessage)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
-                    .setNegativeButton(R.string.starter_retry) { _, _ ->
-                        binding.progressIndicator.visibility = View.VISIBLE
-                        binding.cancelButton.visibility = View.VISIBLE
-                        viewModel.retry()
-                    }.showHouse()
+                val builder =
+                    MaterialAlertDialogBuilder(this)
+                        .setMessage(dialogMessage)
+                        .setPositiveButton(android.R.string.ok) { _, _ -> finish() }
+                        .setNegativeButton(R.string.starter_retry) { _, _ ->
+                            binding.progressIndicator.visibility = View.VISIBLE
+                            binding.cancelButton.visibility = View.VISIBLE
+                            viewModel.retry()
+                        }
+                when (result.error) {
+                    is SSLProtocolException -> {
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R &&
+                            af.shizuku.manager.adb.AdbPairingClient
+                                .isNativeAvailable()
+                        ) {
+                            builder.setNeutralButton(R.string.adb_pairing) { _, _ ->
+                                startActivity(android.content.Intent(this, af.shizuku.manager.adb.AdbPairingTutorialActivity::class.java))
+                                finish()
+                            }
+                        }
+                    }
+                    is NotRootedException -> {
+                        if (af.shizuku.manager.ShizukuSettings
+                                .isRootToAdbFallbackEnabled() &&
+                            (
+                                af.shizuku.manager.utils.EnvironmentUtils
+                                    .isTlsSupported() ||
+                                    af.shizuku.manager.utils.EnvironmentUtils
+                                        .getAdbTcpPort() > 0
+                            )
+                        ) {
+                            builder.setNeutralButton(R.string.home_wireless_adb_title) { _, _ ->
+                                // Not finish() first: with no known port, start() shows the
+                                // discovery dialog on this activity's fragment manager.
+                                af.shizuku.manager.home.StartWirelessAdbViewHolder.start(
+                                    this,
+                                    lifecycleScope,
+                                )
+                            }
+                        }
+                    }
+                    is ConnectException, is SocketTimeoutException -> {
+                        builder.setNeutralButton(R.string.settings_developer_options) { _, _ ->
+                            af.shizuku.manager.utils.SettingsPage.Developer.Options
+                                .launch(this)
+                            finish()
+                        }
+                    }
+                }
+                builder.showHouse()
             }
             binding.text1.text = output
             binding.scrollView.post { binding.scrollView.scrollTo(0, Int.MAX_VALUE) }
@@ -131,7 +173,7 @@ class StarterActivity : AppBarActivity() {
                     viewModel.confirmUnanswered()
                 }.setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
                 .setOnCancelListener { finish() }
-                .show()
+                .showHouse()
         }
     }
 
@@ -213,6 +255,11 @@ class ViewModel(
 
     val output = _output as LiveData<Resource<StringBuilder>>
 
+    private val _confirmUnanswered = MutableLiveData(false)
+
+    /** True while an ADB start is held for the user to confirm it (see [start]). */
+    val confirmUnanswered = _confirmUnanswered as LiveData<Boolean>
+
     private val handler =
         CoroutineExceptionHandler { _, throwable ->
             // The start is over and it failed — settle, not update: update() preserves STARTING, which
@@ -269,7 +316,7 @@ class ViewModel(
                     } catch (e: af.shizuku.manager.adb.AdbAuthPendingException) {
                         // Another start owns the authorisation dialog. Informational, not a failure:
                         // the generic handler would reset the owner's STARTING state to STOPPED and
-                        // file a spurious Sentry report. Leave the owner's state and wait alone.
+                        // log a spurious failure. Leave the owner's state and wait alone.
                         log(appContext.getString(af.shizuku.manager.R.string.wadb_notification_awaiting_auth) + "\n")
                         started = false
                         return@launch

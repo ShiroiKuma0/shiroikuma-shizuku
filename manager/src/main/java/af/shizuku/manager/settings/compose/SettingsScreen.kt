@@ -530,11 +530,9 @@ fun SearchResultItem(
     // when a legacy Indication was in scope, crashing settings search (#309 / SHIZUKUPLUS-72).
     val isBoldTypography = ShizukuSettings.isBoldTypographyEnabled()
     Card(
-        border =
-            af.shizuku.manager.utils
-                .cardBorder(),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
         // FORK: every surface role is the same pure black here, so a surfaceContainerLow fill is
         // indistinguishable from the page — a search result needs a border to exist at all.
         // Minor tier (grey): these are ordinary list rows, not sections.

@@ -19,20 +19,9 @@ abstract class M3ECardItemDecoration(
 ) : RecyclerView.ItemDecoration() {
     protected val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    // The "Card borders" setting, stroked inside each card's edge (null when off). Read at draw
-    // time, so switching it in Settings shows on the next frame.
-    private var borderCache: Paint? = null
-    protected val borderPaint: Paint?
-        get() =
-            if (!af.shizuku.manager.utils.CardBorder
-                    .isEnabled()
-            ) {
-                null
-            } else {
-                borderCache ?: af.shizuku.manager.utils.CardBorder
-                    .paint(context)
-                    .also { borderCache = it }
-            }
+    // Upstream's "Card borders" setting (utils/CardBorder) is not consulted here: in this theme
+    // every surface role is the page's own black, so the house border below is what makes a card
+    // visible at all, and it is governed by the UI page's own border sliders instead.
     protected val dividerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     protected val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
 

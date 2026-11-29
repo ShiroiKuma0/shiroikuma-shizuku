@@ -53,12 +53,11 @@
         USB\" dan \"Penyahpepijatan tanpa wayar\"\n- Ketik sebelah kiri \"Penyahpepijatan tanpa
         wayar\"\n- Ketik \"Pasangkan peranti dengan kod berpasangan\"\n- Masukkan kod gandingan
         dalam pemberitahuan</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Pada Android 14, memasang/mengemas
-        kini 白い熊 雫 dengan Package Installer akan membatalkan kebenaran ^1, yang diperlukan untuk
-        mendayakan perkhidmatan kebolehcapaian bagi pemasangan.\n\nUntuk memberikannya, jalankan
-        arahan ADB berikut:\n\n^2\n\nSelepas menjalankan arahan, anda boleh meneruskan proses
-        pemasangan.\n\nNota: anda boleh memintas ini dengan memasang/mengemas kini 白い熊 雫 dengan
-        ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Sila dayakan perkhidmatan kebolehaksesan
         untuk memulakan proses berpasangan. Ini membolehkan 白い熊 雫 mengesan kod
         berpasangan.\n\nPerkhidmatan kebolehaksesan akan dimatikan apabila kod ditemui atau selepas
@@ -80,7 +79,6 @@
     <string name="enable">Dayakan</string>
     <string name="development_settings">Pilihan pemaju</string>
     <string name="notification_settings">Pilihan pemberitahuan</string>
-    <string name="adb_pairing_tutorial_title">Gandingkan 白い熊 雫 dengan peranti anda</string>
     <string name="adb_pairing_tutorial_content_notification">Pemberitahuan daripada 白い熊 雫 akan
         membantu anda melengkapkan gandingan.</string>
     <string name="adb_pairing_tutorial_content_steps">Navigasi ke \"Pilihan Pembangun\", kemudian
@@ -131,6 +129,8 @@
         betul.\n\nBiasanya, had ini boleh ditarik balik dengan melaraskan beberapa pilihan dalam
         \"Pilihan pembangun\". Sila baca bantuan untuk mendapatkan butiran tentang cara melakukan
         ini.\n\nAnda mungkin perlu memulakan semula 白い熊 雫 untuk operasi berkuat kuasa.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Kebenaran adb adalah terhad</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Kemungkinan besar pengeluar peranti anda mengehadkan kebenaran adb.<p>Mungkin terdapat penyelesaian untuk sistem anda dalam <b><a href=\"%1$s\">dokumen ini</a></b>.]]></string>
@@ -173,7 +173,6 @@
     <string name="settings_use_system_color">Gunakan warna tema sistem</string>
     <string name="settings_watchdog">Pengawas</string>
     <string name="settings_watchdog_summary">Mulakan semula 白い熊 雫 secara automatik jika ia ranap</string>
-    <string name="settings_tcp_mode">mod TCP</string>
     <string name="settings_tcp_mode_summary">"Membenarkan 白い熊 雫 memulakan semula tanpa Wi-Fi.
         (白い熊 雫 mesti bermula sekali sejak but semula)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP akan ditutup serta-merta. Anda
@@ -183,11 +182,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 perlu memulakan semula untuk menggunakan
         tetapan ini.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. 白い熊 雫 akan terus berjalan dan menunggu sambungan Wi-Fi sebelum dimulakan semula di latar belakang.</b>]]></string>
-    <string name="settings_tcp_port">port TCP</string>
-    <string name="settings_tcp_port_default">Lalai (5555)</string>
-    <string name="settings_tcp_port_hint">Biarkan kosong untuk menggunakan lalai (5555)</string>
-    <string name="settings_tcp_learn_more">Ketahui lebih lanjut tentang menggunakan apl automasi
-        untuk mengawal 白い熊 雫</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_translation">Mengambil bahagian dalam terjemahan</string>
     <string name="settings_translation_summary">Bantu kami menterjemah %s ke dalam bahasa anda</string>
@@ -195,7 +189,7 @@
     <string name="settings_legacy_pairing">Gandingan warisan</string>
     <string name="settings_legacy_pairing_summary">Masukkan kod gandingan dalam dialog dan bukannya
         pemberitahuan</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -235,26 +229,15 @@
     <string name="toast_no_email_app">Tiada apl e-mel ditemui</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 sudah bermula di latar belakang</string>
     <string name="toast_accessibility_tv_only">Perkhidmatan ini hanya disokong pada peranti TV.</string>
-    <string name="toast_pairing_timeout">Perkhidmatan gandingan 白い熊 雫 tamat masa.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Sentiasa ringan</string>
     <string name="dark_theme_on">Sentiasa gelap</string>
     <!-- About -->
-    <string name="action_about">Tentang</string>
-    <string name="about_dialog_button_close">tutup</string>
-    <string name="about_view_source_code"><![CDATA[Lihat kod sumber di %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Mulakan 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Hentikan 白い熊 雫</string>
     <string name="dialog_stop_message">Perkhidmatan 白い熊 雫 akan dihentikan.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status permulaan perkhidmatan</string>
-    <string name="notification_service_starting">Perkhidmatan 白い熊 雫 bermula…</string>
-    <string name="notification_service_start_failed">Mulakan perkhidmatan 白い熊 雫 gagal.</string>
-    <string name="notification_service_start_no_root">Gagal meminta kebenaran root.</string>
-    <string name="notification_working">Bekerja…</string>
     <string name="notification_channel_adb_pairing">Penyahpepijatan berpasangan tanpa wayar</string>
     <string name="notification_adb_pairing_input_paring_code">Masukkan kod berpasangan</string>
     <string name="notification_adb_pairing_searching_for_service_title">Mencari perkhidmatan

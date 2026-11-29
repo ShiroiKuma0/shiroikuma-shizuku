@@ -104,6 +104,11 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
             }
         }
 
+        // FORK: Device policy powers — the delegation hand-off, in its own file so a rebase touches
+        // this one line rather than four hundred lines of fork code. It lived in the Feature Hub
+        // until upstream moved the Device Owner controls to this screen (r3424 sync).
+        DevicePolicyPowersSection.attach(this)
+
         findPreference<Preference>("install_dhizuku_compat")?.setOnPreferenceClickListener { pref ->
             installDhizukuCompat(pref)
             true
@@ -223,7 +228,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                                     ?.apply()
                                 ShizukuSettings.syncAllPlusFeaturesToServer()
                             }.setNegativeButton(android.R.string.cancel, null)
-                            .show()
+                            .showHouse()
                         false
                     } else {
                         preferenceManager.sharedPreferences
@@ -257,7 +262,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                                 RootCompatHelper.deployBridgeToTmp(appCtx)
                             }
                         }.setNegativeButton(android.R.string.cancel, null)
-                        .show()
+                        .showHouse()
                     return@setOnPreferenceChangeListener false
                 } else {
                     preferenceManager.sharedPreferences
@@ -285,49 +290,18 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
         ).forEach { (key, texts) ->
             val pref = findPreference<TwoStatePreference>(key)
             pref?.setOnPreferenceChangeListener { _, newValue ->
-                if (newValue is Boolean) {
-                    if (newValue && key == "bootloader_flash_ota_enabled") {
-                        val ctx = context ?: return@setOnPreferenceChangeListener false
-                        com.google.android.material.dialog
-                            .MaterialAlertDialogBuilder(ctx)
-                            .setTitle(R.string.ota_flash_danger_title)
-                            .setMessage(R.string.ota_flash_danger_message)
-                            .setPositiveButton(R.string.ota_flash_danger_confirm) { _, _ ->
-                                preferenceManager.sharedPreferences
-                                    ?.edit()
-                                    ?.putBoolean(key, true)
-                                    ?.apply()
-                                pref.isChecked = true
-                                ShizukuSettings.syncAllPlusFeaturesToServer()
-                            }.setNegativeButton(android.R.string.cancel, null)
-                            .showHouse()
-                        return@setOnPreferenceChangeListener false
-                    } else if (newValue && key == "root_magisk_mocking_enabled") {
-                        val ctx = context ?: return@setOnPreferenceChangeListener false
-                        com.google.android.material.dialog
-                            .MaterialAlertDialogBuilder(ctx)
-                            .setTitle(R.string.su_bridge_warning_wallet_title)
-                            .setMessage(R.string.su_bridge_warning_wallet_message)
-                            .setPositiveButton(R.string.action_continue) { _, _ ->
-                                preferenceManager.sharedPreferences
-                                    ?.edit()
-                                    ?.putBoolean(key, true)
-                                    ?.apply()
-                                pref.isChecked = true
-                                ShizukuSettings.syncAllPlusFeaturesToServer()
-                            }.setNegativeButton(android.R.string.cancel, null)
-                            .show()
-                        return@setOnPreferenceChangeListener false
-                    } else {
-                        preferenceManager.sharedPreferences
-                            ?.edit()
-                            ?.putBoolean(key, newValue)
-                            ?.apply()
-                        ShizukuSettings.syncAllPlusFeaturesToServer()
-                        return@setOnPreferenceChangeListener true
-                    }
-                }
-                true
+                if (newValue != true) return@setOnPreferenceChangeListener true
+                val ctx = context ?: return@setOnPreferenceChangeListener false
+                com.google.android.material.dialog
+                    .MaterialAlertDialogBuilder(ctx)
+                    .setTitle(texts.first)
+                    .setMessage(texts.second)
+                    .setPositiveButton(
+                        if (key == "bootloader_flash_ota_enabled") R.string.ota_flash_danger_confirm else R.string.action_continue,
+                    ) { _, _ -> pref.isChecked = true }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .showHouse()
+                false
             }
         }
 
@@ -345,12 +319,11 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
             // Empty = reset to default (always valid). Non-empty must be an absolute path
             // using only safe characters to prevent shell metacharacter injection.
             if (path.isNotEmpty() && !path.matches(Regex("^/[a-zA-Z0-9_./\\-]+$"))) {
-                Toast
-                    .makeText(
-                        context,
-                        getString(R.string.su_path_invalid),
-                        Toast.LENGTH_LONG,
-                    ).show()
+                ShiroikumaToast.show(
+                    context,
+                    getString(R.string.su_path_invalid),
+                    Toast.LENGTH_LONG,
+                )
                 return@setOnPreferenceChangeListener false
             }
             ShizukuSettings.syncAllPlusFeaturesToServer()
@@ -391,7 +364,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                         // so push the new path to the server explicitly.
                         suPathPref.text = chosen
                         ShizukuSettings.syncAllPlusFeaturesToServer()
-                        ShiroikumaToast.show(context, getString(R.string.su_path_preset_applied, presets[which]), Toast.LENGTH_SHORT)
+                        notifyUser(context?.getString(R.string.su_path_preset_applied, presets[which]))
                     }
                 }.showHouse()
             true // Intercept click to show presets dialog first
@@ -401,6 +374,13 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
     override fun onResume() {
         super.onResume()
         applyModeConstraints()
+        // FORK: Device Owner can be granted or dropped from outside this screen (the boot-setup
+        // card, `dpm` over adb), and the delegated scopes are read back from the platform rather
+        // than remembered — so both sections are rebuilt on every return.
+        if (isAdded) {
+            DevicePolicyPowersSection.refresh(this)
+            findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE)?.let { updateDhizukuDeviceOwnerStatus(it) }
+        }
     }
 
     /** Expressive controls preview: iptables, Magisk and BusyBox mocking as one multi-select group (Magisk's Wallet warning etc. stay on the real rows). */
@@ -524,7 +504,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                     updateDhizukuAllowedApps(isDeviceOwnerActive(ctx))
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     // The add-on answers apps on the older Dhizuku library; it claims the real Dhizuku app's
@@ -559,7 +539,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_compat_install_failed)
                     .setMessage(error)
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
@@ -585,46 +565,39 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_clear_owner_leftovers_title)
                     .setMessage(getString(R.string.dhizuku_clear_owner_leftovers_message, left.joinToString("\n") { "• $it" }))
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
 
+    /**
+     * FORK: the clear itself lives in [af.shizuku.manager.admin.DeviceOwnerHelper], because the home
+     * boot-setup card needs the very same operation and this is the only clean exit from Device
+     * Owner — it puts Cancel in the positive slot, verifies the clear took effect and reports the
+     * real reason when it did not. Upstream's leftover report (Knox flags that outlive the owner)
+     * runs after a clear that succeeded.
+     */
     private fun showClearDeviceOwnerDialog(ctx: Context) {
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.dhizuku_clear_owner_title)
-            .setMessage(R.string.dhizuku_clear_owner_message)
-            .setPositiveButton(R.string.dhizuku_clear_owner_confirm) { _, _ ->
-                clearDeviceOwner(ctx)
-            }.setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
-
-    private fun clearDeviceOwner(ctx: Context) {
-        try {
-            val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-            if (dpm.isDeviceOwnerApp(ctx.packageName)) {
-                dpm.clearDeviceOwnerApp(ctx.packageName)
-            } else if (dpm.isProfileOwnerApp(ctx.packageName)) {
-                val admin = ComponentName(ctx, af.shizuku.manager.admin.DhizukuAdminReceiver::class.java)
-                dpm.clearProfileOwner(admin)
-            }
-            notifyUser(R.string.dhizuku_clear_owner_success, long = true)
+        af.shizuku.manager.admin.DeviceOwnerHelper.confirmAndClear(ctx) {
+            if (!isAdded) return@confirmAndClear
             reportOwnerLeftovers(ctx)
-            val dhizukuPref = findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE)
-            if (dhizukuPref != null) {
-                ShizukuSettings.setDhizukuModeEnabled(false)
-                dhizukuPref.isChecked = false
-                updateDhizukuDeviceOwnerStatus(dhizukuPref)
-            }
-        } catch (_: Exception) {
-            notifyUser(R.string.dhizuku_clear_owner_failure, long = true)
+            val dhizukuPref = findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE) ?: return@confirmAndClear
+            dhizukuPref.isChecked = false
+            updateDhizukuDeviceOwnerStatus(dhizukuPref)
+            DevicePolicyPowersSection.refresh(this)
         }
     }
 
     private fun showDhizukuSetupDialog(ctx: Context) {
-        val component = "${ctx.packageName}/af.shizuku.manager.admin.DhizukuAdminReceiver"
-        val command = "adb shell dpm set-device-owner $component"
+        // FORK: derived, never spelled — applicationId and namespace differ here, and a wrong
+        // component in this command costs a factory reset (see CLAUDE.md).
+        val component =
+            af.shizuku.manager.admin.DeviceOwnerHelper
+                .component(ctx)
+                .flattenToString()
+        val command =
+            af.shizuku.manager.admin.DeviceOwnerHelper
+                .setupCommand(ctx)
         val builder =
             MaterialAlertDialogBuilder(ctx)
                 .setTitle(R.string.dhizuku_setup_title)
@@ -639,7 +612,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
         if (serverCanSetDeviceOwner()) {
             builder.setNeutralButton(R.string.dhizuku_setup_activate_now) { _, _ -> activateDeviceOwner(ctx, component) }
         }
-        builder.show()
+        builder.showHouse()
     }
 
     private fun serverCanSetDeviceOwner(): Boolean =
@@ -674,7 +647,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                             runActivation(appContext, af.shizuku.manager.admin.OwnerActivation.Mode.DEVICE_OWNER)
                         }
                     }.setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
@@ -694,7 +667,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
         if (others != null && ShizukuSettings.isDhizukuLimitedModeEnabled()) {
             builder.setNeutralButton(R.string.dhizuku_limited_mode_use) { _, _ -> confirmLimitedMode() }
         }
-        builder.show()
+        builder.showHouse()
     }
 
     private fun confirmLimitedMode() {
@@ -707,7 +680,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                     runActivation(appContext, af.shizuku.manager.admin.OwnerActivation.Mode.PROFILE_OWNER)
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private suspend fun runActivation(
@@ -737,7 +710,7 @@ class RootIntegrationSettingsFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_activate_failed_title)
                     .setMessage(getString(R.string.dhizuku_activate_failed_message, output.ifBlank { "-" }))
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }

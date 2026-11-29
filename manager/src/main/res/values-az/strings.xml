@@ -6,7 +6,7 @@
     <string name="server_memory_uncapped">Məhdudiyyətsiz</string>
     <string name="server_clients_connected">%1$d tətbiq qoşuldu</string>
     <!-- To translators: you can leave your here -->
-    <string name="translation_url">https://github.com/thejaustin/ShizukuPlus</string>
+    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">Ekspressiv İkon Formaları</string>
     <string name="settings_expressive_shapes_summary">İkonlar üçün asimmetrik yarpaq və damcı formalarından istifadə edin</string>
@@ -62,100 +62,117 @@
     <string name="home_status_service_user_adb">adb</string>
     <!-- %2$s is the Shizuku service API version (e.g. 13.6), not the app version. -->
     <string name="home_status_service_version">Xidmət API %2$s · %1$s</string>
-    <string name="home_status_service_version_update"><![CDATA[Xidmət API %2$s · %1$s<br>API %3$s versiyasına yeniləmək üçün Shizuku+-ı yenidən başladın]]></string>
+    <string name="home_status_service_version_update"><![CDATA[Xidmət API %2$s · %1$s<br>API %3$s versiyasına yeniləmək üçün 白い熊 雫-ı yenidən başladın]]></string>
     <!-- Home - Adb -->
-    <string name="home_adb_title"><![CDATA[Kompüterə qoşularaq başlayın]]></string>
-    <string name="home_adb_description"><![CDATA[Root olmayan cihazlarda 白い熊 雫-nu işə salmaq üçün adb-dən istifadə etməlisiniz (kompüter bağlantısı tələb olunur). Cihaz hər dəfə yenidən işə salındıqda bu proses təkrarlanmalıdır. Lütfən, <b><a href="%1$s">yardımı oxuyun</a></b>.]]></string>
-    <string name="home_adb_button_view_help">Yardım</string>
-    <string name="home_adb_button_view_command">Əmirə baxın</string>
-    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face=monospace>%1$s</font><br><br>* Bəzi başqa mülahizələr də var, lütfən, əvvəlcə yardımı oxuduğunuzu təsdiqləyin.]]></string>
+    <string name="home_adb_title"><![CDATA[Kompüterə qoşulmaqla başlayın]]></string>
+    <string name="home_adb_description"><![CDATA[Root-u olmayan cihazlar üçün Shizuku-nu işə salmaq üçün adb-dən istifadə etməlisiniz (kompüterə qoşulma tələb olunur). Bu proses cihaz hər dəfə yenidən başladıldıqda təkrar olunmalıdır. Zəhmət olmasa, <b><a href=\"%1$s\">köməkliyə baxın</a></b>.]]></string>
+    <string name="home_adb_button_view_help">Köməyə bax</string>
+    <string name="home_adb_button_view_command">Əmrə bax</string>
+    <string name="home_adb_description_active"><![CDATA[白い熊 雫 kompüter ADB vasitəsilə aktivdir. Cihaz yenidən başladıqdan sonra yenidən qoşulmaq üçün əmri yenidən icra edin. Zəhmət olmasa, <b><a href=\"%1$s\">köməkliyə baxın</a></b>.]]></string>
+    <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* Bəzi digər vacib məqamlar var, əvvəlcə köməkliyi oxuduğunuzu təsdiqləyin.]]></string>
     <string name="home_adb_dialog_view_command_copy_button">Kopyala</string>
     <string name="home_adb_dialog_view_command_button_send">Göndər</string>
     <!-- Home - Wireless Adb -->
-    <string name="home_wireless_adb_title"><![CDATA[Simsiz debaq ilə başladın]]></string>
-    <string name="home_wireless_adb_description"><![CDATA[Android 11 və ya daha yuxarı versiyalarda siz Simsiz debaqı aktivləşdirə və kompüterə qoşulmadan 白い熊 雫-nu birbaşa cihazınızdan başlada bilərsiniz.<p>Lütfən, əvvəlcə addım-addım təlimata baxın.]]></string>
-    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11 - dən aşağı android versiyalarında simsiz debaq üçün kompüterə bağlanmaq mütləqdir]]></string>
-    <string name="home_wireless_adb_view_guide_button">Addım-Addım Təlimat</string>
+    <string name="home_wireless_adb_title"><![CDATA[Simsiz sazlama vasitəsilə başladın]]></string>
+    <string name="home_wireless_adb_title_active">Simsiz sazlama</string>
+    <string name="home_wireless_adb_description"><![CDATA[Android 11 və ya daha yuxarı versiyalarda kompüterə qoşulmadan birbaşa cihazınızdan simsiz sazlamanı aktivləşdirə və Shizuku-nu işə sala bilərsiniz.<p>Zəhmət olmasa, əvvəlcə addım-addım bələdçiyə baxın.]]></string>
+    <string name="home_wireless_adb_description_pre_11"><![CDATA[Android 11-dən əvvəl simsiz sazlamanı aktivləşdirmək üçün kompüterə qoşulmaq tələb olunur.]]></string>
+    <string name="home_wireless_adb_view_guide_button">Addım-addım bələdçi</string>
+    <string name="home_wireless_adb_button_reconnect">Yenidən qoşul</string>
+    <string name="home_wireless_adb_description_active"><![CDATA[白い熊 雫 simsiz sazlama vasitəsilə işləyir. Bağlantı kəsilərsə, Yenidən qoşul düyməsinə toxunun.]]></string>
+    <string name="home_layout_sim_adb">ADB</string>
     <!-- Adb -->
-    <string name="dialog_adb_discovery">Simsiz debaq cihazı axtarılır</string>
-    <string name="dialog_adb_discovery_message">Lütfən, \"Tərtibatçı seçimləri\"ndə \"Simsiz Debaq\"
-        funksiyasını aktivləşdirin. Şəbəkə dəyişdikdə \"Simsiz Debaq\" avtomatik olaraq söndürülür.
-        \n
-        \nQeyd edək ki, Tərtibatçı seçimlərini, USB Debaqı və ya 白い熊 雫-nu söndürməyin</string>
-    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Əgər axtarış davam edirsə,
-        zəhmət olmasa \"Wireless debugging\" funksiyasını söndürüb aktiv etməyə çalışın.</string>
-    <string name="dialog_adb_port">Liman</string>
-    <string name="dialog_adb_invalid_port">Port 1 ilə 65535 arasında dəyişən tam ədəddir.</string>
+    <string name="dialog_adb_discovery">Simsiz sazlama xidməti axtarılır</string>
+    <string name="dialog_adb_discovery_message">Zəhmət olmasa, \"Tərtibatçı seçimləri\"ndə \"Simsiz sazlama\"nı aktivləşdirin. Şəbəkə dəyişdikdə \"Simsiz sazlama\" avtomatik olaraq söndürülür.\n\nNəzərə alın ki, \"Tərtibatçı seçimləri\"ni və ya \"USB sazlama\"nı söndürməyin, əks halda 白い熊 雫 dayandırılacaq.</string>
+    <string name="dialog_adb_discovery_message_toggle_wireless_debugging">Axtarış davam edərsə, \"Simsiz sazlama\"nı söndürüb yenidən aktivləşdirməyə çalışın.</string>
+    <string name="dialog_adb_wifi_disconnected_warning"><![CDATA[<b>Wi-Fi bağlantısı kəsilib.</b><br>Android mobil internet (5G/LTE) üzərindən Simsiz Sazlamanı tapa bilmir.]]></string>
+    <string name="dialog_adb_hotspot_tip"><![CDATA[💡 <b>İpucu:</b> Wi-Fi şəbəkəsi olmadan Simsiz Sazlamanı aktivləşdirmək üçün telefonunuzun <b>Mobil Hotspot</b>-unu yandırın və ya yerli 5555 portu vasitəsilə qoşulun.]]></string>
+    <string name="dialog_adb_samsung_hotspot_warning"><![CDATA[💡 <b>Samsung Qeydi:</b> Mobil Hotspot aktiv olarkən One UI Simsiz Sazlamanı söndürür. Başqa cihazın Wi-Fi nöqtəsinə qoşulun (oflayn olması da olar) və ya USB vasitəsilə bir dəfə <code>adb tcpip 5555</code> işlədin.]]></string>
+    <string name="dialog_adb_open_hotspot">Mobil Hotspot Tənzimləmələri</string>
+    <string name="dialog_adb_probing_loopback">Yerli port yoxlanılır (127.0.0.1:5555)...</string>
+    <string name="dialog_adb_loopback_found">%1$d portunda aktiv ADB xidməti tapıldı! Qoşulur...</string>
+    <string name="dialog_adb_port">Port</string>
+    <string name="dialog_adb_invalid_port">Port 1 ilə 65535 arasında tam ədəd olmalıdır.</string>
     <string name="adb_pairing">Cütləşmə</string>
     <string name="dialog_adb_pairing_title">Cihazla cütləşdir</string>
     <string name="dialog_adb_pairing_discovery">Cütləşmə xidməti axtarılır</string>
     <string name="dialog_adb_pairing_paring_code">Cütləşmə kodu</string>
-    <string name="paring_code_is_wrong">Cütləşmə kodu yanlışdır</string>
-    <string name="cannot_connect_port">Simsiz sazlama xidmətinə qoşulmaq mümkün deyil.\n\nŞəbəkəyə
-        girişi məhdudlaşdıra bilən bütün firewall, reklam bloku, VPN və ya oxşar tətbiqlərdə
-        白い熊 雫-nun ağ siyahıya salındığından əmin olun.</string>
-    <string name="dialog_wireless_adb_not_enabled">Simsiz debaq aktiv edilməyib.
-        \nQeyd edək ki, Android 11-dən əvvəl simsiz debaqı aktivləşdirmək üçün kompüter bağlantısı
-        mütləqdir.</string>
-    <string name="dialog_usb_debugging_not_enabled">USB debugging aktiv deyil.\nZəhmət olmasa, onu
-        \"İnkişaf etdirici seçimləri\" bölməsində aktiv edin.</string>
-    <string name="dialog_adb_pairing_message">Zəhmət olmasa, cütləşdirməyə aşağıdakı addımları
-        yerinə yetirməklə başlayın:\n- \"İnkişaf etdirici Seçimləri\"nə keçid edin\n- \"USB
-        debugging\" və \"Wireless debugging\"i aktiv edin\n- \"Simsiz debugging\" bölməsinin sol
-        tərəfinə toxunun\n- \"Cihazı cütləşdirmə kodu ilə qoş\" düyməsini basın\n- Bildirişdə
-        cütləşdirmə kodunu daxil edin</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14-də, Paket Quraşdırıcısı
-        ilə 白い熊 雫-nu quraşdırmaq/yeniləmək, cütləşmə üçün əlçatanlıq xidmətini aktivləşdirmək üçün
-        tələb olunan ^1 icazəsini ləğv edir.\n\nBunu etmək üçün aşağıdakı ADB əmrini
-        işlədin:\n\n^2\n\nƏmri işlətdikdən sonra cütləşmə prosesinə davam edə bilərsiniz.\n\nQeyd:
-        白い熊 雫-nu ADB ilə quraşdırmaq/yeniləməklə bunu keçə bilərsiniz.</string>
-    <string name="dialog_adb_pairing_accessibility_enable">Zəhmət olmasa, cütləşdirmə prosesini
-        başlatmaq üçün əlçatanlıq xidmətini aktiv edin. Bu, 白い熊 雫ya cütləşdirmə kodunu aşkar
-        etməyə imkan verir.\n\nƏlçatanlıq xidməti kod tapıldıqda və ya enerji qənaəti üçün 1 dəqiqə
-        sonra söndürüləcək.</string>
-    <string name="dialog_adb_pairing_accessibility_navigate">Zəhmət olmasa, cütləşdirməyə aşağıdakı
-        addımları yerinə yetirməklə başlayın:\n- \"İnkişaf etdirici Seçimləri\"nə keçid edin\n-
-        \"USB debugging\" və \"Wireless debugging\"i aktiv edin\n- \"Simsiz debugging\" bölməsinin
-        sol tərəfinə toxunun\n- \"Cihazı cütləşdirmə kodu ilə qoş\" düyməsini bas. 白い熊 雫
-        cütləşdirmə kodunu avtomatik aşkar edəcək.</string>
-    <string name="adb_pairing_requires_multi_window">Əvvəlcə bölünmüş ekran (çoxu pəncərə) rejiminə
-        daxil olun.</string>
-    <string name="adb_pairing_requires_multi_window_reason">Sistem cütləşdirmə dialoqunun həmişə
-        görünməsini tələb edir. Split ekran rejimindən istifadə bu tətbiqin və sistem dialoqunun
-        eyni vaxtda görünməsinə imkan verməyin yeganə yoludur.</string>
-    <string name="adb_error_key_store">Simsiz sazlama üçün açar yaratmaq mümkün deyil.\nBunun səbəbi
-        bu cihazın KeyStore mexanizminin xarab olması ola bilər.</string>
-    <string name="adb_stopping_tcp">TCP portunun bağlanması</string>
-    <string name="adb_error_stop_tcp">ADB-ni TCP üzərindən dayandırmaq uğursuz oldu</string>
-    <string name="adb_pair_required">Lütfən, əvvəlcə cütləşmə mərhələsini keçin.</string>
-    <string name="enable">Aktiv et</string>
+    <string name="paring_code_is_wrong">Cütləşmə kodu səhvdir.</string>
+    <string name="cannot_connect_port">Simsiz sazlama xidmətinə qoşulmaq mümkün deyil.\n\nZəhmət olmasa, Shizuku-nun bütün firewall, reklam bloku, VPN və ya şəbəkə girişini məhdudlaşdıra bilən oxşar tətbiqlərdə ağ siyahıya əlavə olunduğundan əmin olun.</string>
+    <string name="dialog_wireless_adb_not_enabled">Simsiz sazlama aktiv deyil.\nNəzərə alın ki, Android 11-dən əvvəl simsiz sazlamanı aktivləşdirmək üçün kompüter bağlantısı mütləqdir.</string>
+    <string name="dialog_usb_debugging_not_enabled">USB sazlama aktiv deyil.\nZəhmət olmasa, onu \"Tərtibatçı Seçimləri\"ndə aktivləşdirin.</string>
+    <string name="dialog_adb_pairing_message">Zəhmət olmasa, aşağıdakı addımları yerinə yetirərək cütləşməni başladın:\n- \"Tərtibatçı Seçimləri\"nə keçin\n- \"USB sazlama\" və \"Simsiz sazlama\"nı aktivləşdirin\n- \"Simsiz sazlama\"nın sol tərəfinə toxunun\n- \"Cihazı cütləşmə kodu ilə cütləşdir\" seçiminə toxunun\n- Bildirişdə cütləşmə kodunu daxil edin</string>
+    <string name="dialog_adb_pairing_accessibility_permission">Android 13+ versiyalarında kənardan quraşdırılmış tətbiqlərin təhlükəsizlik üçün defolt olaraq kilidlənmiş məhdudlaşdırılmış parametrləri olur ki, bu da cütləşmə əlçatanlıq xidmətinin aktivləşdirilməsini əngəlləyir.\n\nCihazınızda bunu asanlıqla icazə vermək üçün:\n1. Aşağıdakı \"Tətbiq məlumatı parametrlərini aç\" seçiminə toxunun\n2. Yuxarı sağ küncdəki ⋮ (üç nöqtə) menyusuna toxunun\n3. \"Məhdudlaşdırılmış parametrlərə icazə ver\" seçiminə toxunun və biometrik/PİN kodunuzu təsdiqləyin\n4. Bura qayıdın və Davam et seçiminə toxunun\n\nAlternativ olaraq, bu ADB əmrini işlədə bilərsiniz:\n\n%2$s</string>
+    <!-- Service Doctor -->
+    <string name="snackbar_samsung_auto_blocker">Samsung Avto Bloklayıcı One UI 7/8 üzərində ADB-ni bloklaya bilər. Təhlükəsizlik tənzimləmələrini yoxlayın.</string>
+    <string name="snackbar_action_check">Yoxla</string>
+    <string name="doctor_check_accessibility">ADB Cütləşmə Əlçatanlıq Xidməti</string>
+    <string name="doctor_check_samsung_autoblocker">Samsung Avto Bloklayıcı</string>
+    <string name="doctor_check_samsung_max_restrictions">Maksimum Məhdudiyyətlər (One UI 8+)</string>
+    <string name="doctor_check_secondary_user">İkinci İstifadəçi / Gizli Qovluq</string>
+    <string name="doctor_check_phantom_process">Fantom Proses Öldürən</string>
+    <string name="doctor_check_su_bridge_a16">SU Körpüsü (Android 16+ ADB)</string>
+    <string name="doctor_status_manual_check">Əl ilə Yoxlama Tələb Olunur</string>
+    <string name="doctor_status_detected">Aşkarlandı</string>
+    <string name="doctor_status_fix_available">Düzəliş Mövcuddur</string>
+    <string name="doctor_status_autoblocker_on">Aktivdir (SÖNDÜRÜN)</string>
+    <string name="doctor_status_samsung_max_restrictions_on">Aktivdir (SÖNDÜRÜLMəlidir)</string>
+    <string name="doctor_status_su_bridge_path_set">ixrac edilmiş qovluq təyin edilib</string>
+    <string name="doctor_status_su_bridge_no_path">İxrac edilmiş qovluq konfiqurasiya edilməyib</string>
+    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: Avto Bloklayıcıdakı \'Maksimum Məhdudiyyətlər\' ADB-ni deaktiv edir. Shizuku-dan istifadə etmək üçün onu söndürün.</string>
+    <string name="doctor_tip_su_bridge_a16">Android 16+ ADB qabığından /data/local/tmp yazılmasını məhdudlaşdırır. Root Uyğunluq Mərkəzini açın və cihazınızda işləyən SU Körpü yolunu təyin etmək üçün \"İxrac et\" düyməsinə toxunun.</string>
+    <string name="doctor_tip_samsung_autoblocker"><b>Samsung Avto Bloklayıcı</b>: Onun <b>SÖNDÜRÜLDÜYÜNDƏN</b> və ya \'Maksimum Məhdudiyyətlər\'-in deaktiv olduğundan əmin olun. O, One UI 7/8+ üzərində ADB əmrlərini səssizcə bloklayır.</string>
+    <string name="doctor_tip_oneui_connectivity"><b>One UI 7/8 Bağlantısı</b>: Simsiz Cütləşmə uğursuz olarsa, 白い熊 雫 və Tərtibatçı Seçimləri eyni vaxtda açıq şəkildə <b>Bölünmüş Ekran rejimindən</b> istifadə etməyə çalışın.</string>
+    <string name="doctor_tip_s22_ultra"><b>S22 Ultra İpucu</b>: Sabit ADB üçün bağlantı kəsilmələri ilə qarşılaşsanız, `*#0808#` yığın və `MTP + ADB` seçin.</string>
+    <string name="doctor_tip_secure_folder"><b>Gizli Qovluq Aşkarlandı</b>: 白い熊 雫 Əsas İstifadəçidə (Sahib) ən yaxşı işləyir. Gizli Qovluq və ya İş Profilində işləmək əvvəlcə serveri Əsas İstifadəçidən işə salmağı tələb edə bilər.</string>
+    <string name="doctor_tip_phantom_process"><b>Fantom Proses Qatili</b>: Çox sayda əmr icra olunarsa, Android 12-15+ 白い熊 雫-ı dayandıra bilər. \'Düzəlt\' düyməsi bu limiti söndürməyə çalışır.</string>
+    <string name="doctor_tip_samsung_optimization"><b>Samsung Avtomatik Optimallaşdırma</b>: 白い熊 雫-ın gecələr dayandırılmasının qarşısını almaq üçün Cihaz Qayğısında \'Avtomatik Yenidən Başlatma\'nı söndürün.</string>
+    <string name="doctor_tip_samsung_sleeping"><b>Samsung Yuxudakı Tətbiqlər</b>: Düzəlt düyməsinə toxunmaq birbaşa <b>\'Heç vaxt yatmayan tətbiqlər\'</b> siyahısını açır. Samsung-un fondakı xidməti dondurmasının qarşısını almaq üçün <b>+</b> düyməsinə toxunun və 白い熊 雫-ı əlavə edin.</string>
+    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: Xidmət cavabı yavaşdırsa, Cihaz Qayğısı &gt; Yaddaş bölməsində <b>\'RAM Plus\'</b> funksiyasını söndürməyə çalışın.</string>
+    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: Maksimum əmr ötürmə qabiliyyəti üçün Cəld Tənzimləmələrdə \'Təkmilləşdirilmiş Emal\'ın aktiv olduğundan əmin olun.</string>
+    <string name="doctor_system_well_configured">Cihazınız 白い熊 雫 üçün yaxşı konfiqurasiya edilmiş görünür.</string>
+    <!-- Root Compatibility -->
+    <string name="su_bridge_other_detected_apps">Digər Aşkarlanan Root Tətbiqləri</string>
+    <string name="su_bridge_installed_root_app">Quraşdırılmış Root Tətbiqi</string>
+    <string name="su_bridge_suggested_root_app">Təklif olunan Root Tətbiqi</string>
+    <!-- Shell Tutorial -->
+    <string name="terminal_tutorial_export_summary">Faylları (%1$s, %2$s, %3$s və %4$s) yeni qovluğa ixrac edin.</string>
+    <string name="terminal_tutorial_copy_summary">Bu, ixrac edilmiş faylları terminal tətbiqinizin şəxsi yaddaşına kopyalayır. Siz həmçinin &lt;font face=\"monospace\"&gt;.bashrc&lt;/font&gt; və ya &lt;font face=\"monospace\"&gt;.zshrc&lt;/font&gt; faylınızda %1$s, %2$s və %3$s üçün ləqəblər (alias) əlavə edə bilərsiniz.</string>
+    <string name="terminal_tutorial_run_command">sh /path/to/%1$s</string>
+    <string name="terminal_tutorial_run_plus_command">sh /path/to/plus [command]</string>
+    <!-- Adb Pairing Dialog -->
+    <string name="adb_pairing_searching">Cütləşmə xidməti axtarılır…</string>
+    <string name="adb_pairing_status_pairing">Cihazla cütləşdirilir…</string>
+    <string name="adb_pairing_status_failed">Cütləşmə uğursuz oldu.</string>
+    <!-- App Management -->
+    <string name="dialog_adb_pairing_accessibility_enable">Cütləşmə prosesinə başlamaq üçün əlçatanlıq xidmətini aktivləşdirin. Bu, Shizuku-ya cütləşmə kodunu aşkar etməyə imkan verir.\n\nKod tapıldıqdan sonra və ya enerjiyə qənaət etmək üçün 1 dəqiqədən sonra əlçatanlıq xidməti söndürüləcək.</string>
+    <string name="dialog_adb_pairing_accessibility_navigate">Zəhmət olmasa, aşağıdakı addımları yerinə yetirərək cütləşməni başladın:\n- \"Tərtibatçı Seçimləri\"nə keçin\n- \"USB sazlama\" və \"Simsiz sazlama\"nı aktivləşdirin\n- \"Simsiz sazlama\"nın sol tərəfinə toxunun\n- \"Cihazı cütləşmə kodu ilə cütləşdir\" seçiminə toxunun. 白い熊 雫 cütləşmə kodunu avtomatik aşkar edəcək.</string>
+    <string name="adb_pairing_requires_multi_window">Zəhmət olmasa, əvvəlcə bölünmüş ekran (çoxpəncərəli) rejiminə daxil olun.</string>
+    <string name="adb_pairing_requires_multi_window_reason">Sistem cütləşmə dialoqunun həmişə görünən olmasını tələb edir. Bölünmüş ekran rejimindən istifadə etmək bu tətbiqin və sistem dialoqunun eyni vaxtda görünməsinin yeganə yoludur.</string>
+    <string name="adb_error_key_store">Simsiz sazlama üçün açar yaradıla bilmədi.\nBunun səbəbi bu cihazın KeyStore mexanizminin zədələnməsi ola bilər.</string>
+    <string name="adb_error_stop_tcp">TCP üzərindən ADB dayandırıla bilmədi</string>
+    <string name="adb_pair_required">Zəhmət olmasa, əvvəlcə cütləşmə addımını tamamlayın.</string>
+    <string name="enable">Aktivləşdir</string>
     <string name="development_settings">Tərtibatçı seçimləri</string>
     <string name="notification_settings">Bildiriş seçimləri</string>
-    <string name="adb_pairing_tutorial_title">白い熊 雫-nu cihazınızla cütləşdirin</string>
-    <string name="adb_pairing_tutorial_content_notification">白い熊 雫dan gələn bildiriş cütləşdirməni
-        tamamlamağınız üçün sizə kömək edə bilər</string>
-    <string name="adb_pairing_tutorial_content_steps">\"Developer Options\"a keçin, sonra \"USB
-        debugging\" və \"Wireless debugging\" funksiyalarını aktivləşdirin.</string>
-    <string name="adb_pairing_tutorial_content_enter_pairing_code">\"Simsiz sazlama\"nın sol
-        tərəfinə toxunun, sonra \"Cihazı cütləşdirmə kodu ilə cütləşdirin\" üzərinə toxunun.
-        Qoşulmanı tamamlamaq üçün bildirişdə kodu daxil edin.</string>
-    <string name="adb_pairing_tutorial_content_notification_blocked">Cütləşmə prosesi 白い熊 雫dan
-        gələn bildirişi görməyinizi tələb edir. Zəhmət olmasa, 白い熊 雫-ya bildirişlər göndərməyə
-        icazə verin.</string>
-    <string name="adb_pairing_tutorial_content_miui">MIUI istifadəçiləri sistem parametrlərində
-        bildiriş tərzini \"Bildiriş\" - \"Bildiriş kölgəsi\"ndən \"Android\"ə keçirməli ola bilərlər</string>
-    <string name="adb_pairing_tutorial_content_miui_2">Əks halda, siz bildirişdəki cütləşdirmə
-        kodunu daxil edə bilməyəcəksiniz.</string>
-    <string name="adb_pairing_tutorial_content_finish">Şizukuya qayıdın və Şizukuya başlayın.</string>
-    <string name="adb_pairing_tutorial_content_network">白い熊 雫 yerli şəbəkəyə daxil olmalıdır.
-        Şəbəkə icazəsi ilə idarə olunur.</string>
-    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bəzi sistemlər
-        (məsələn, MIUI) proqramlar görünmədikdə, hətta proqram ön planda xidmətdən istifadə etsə
-        belə, onların şəbəkəyə daxil olmasına icazə vermir. Zəhmət olmasa belə sistemlərdə 白い熊 雫
-        üçün batareyanın optimallaşdırılması funksiyalarını söndürün.</string>
+    <string name="adb_pairing_tutorial_content_notification">Shizuku-dan gələn bildiriş cütləşməni tamamlamağa kömək edəcək.</string>
+    <string name="adb_pairing_tutorial_content_steps">\"Tərtibatçı Seçimləri\"nə keçin, sonra \"USB sazlama\" və \"Simsiz sazlama\"nı aktivləşdirin.</string>
+    <string name="adb_pairing_tutorial_content_enter_pairing_code">\"Simsiz sazlama\"nın sol tərəfinə toxunun, sonra \"Cihazı cütləşmə kodu ilə cütləşdir\" seçiminə toxunun. Cütləşməni tamamlamaq üçün kodu bildirişə daxil edin.</string>
+    <string name="adb_pairing_status_searching_text">Simsiz sazlamada \"Cihazı cütləşmə kodu ilə cütləşdir\" seçiminə toxunun.</string>
+    <string name="adb_pairing_status_found_text">Parametrlərdə göstərilən kodu Shizuku bildirişinə daxil edin.</string>
+    <string name="adb_pairing_tutorial_autofill">Kodu mənim üçün daxil et</string>
+    <string name="adb_pairing_tutorial_autofill_ready">İndi \"Cihazı cütləşmə kodu ilə cütləşdir\" seçiminə toxunun. Kod ekrandan oxunacaq və sizin üçün daxil ediləcək.</string>
+    <string name="adb_pairing_tutorial_content_notification_blocked">Cütləşmə prosesi üçün 白い熊 雫 bildirişi ilə qarşılıqlı əlaqədə olmalısınız. Zəhmət olmasa, Shizuku-ya bildiriş göndərməyə icazə verin.</string>
+    <string name="adb_pairing_tutorial_content_miui">MIUI istifadəçiləri sistem parametrlərində \"Bildiriş\" - \"Bildiriş paneli\" bölməsindən bildiriş üslubunu \"Android\" olaraq dəyişməli ola bilərlər.</string>
+    <string name="adb_pairing_tutorial_content_miui_2">Əks halda, bildirişdən cütləşmə kodunu daxil edə bilməyə bilərsiniz.</string>
+    <string name="adb_pairing_tutorial_content_finish">Shizuku-ya qayıdın və Shizuku-nu başladın.</string>
+    <string name="adb_pairing_tutorial_content_network">白い熊 雫 yerli şəbəkəyə daxil olmalıdır. O, şəbəkə icazəsi ilə idarə olunur.</string>
+    <string name="adb_pairing_tutorial_content_network_limation_not_foreground">Bəzi sistemlər (məsələn, MIUI) tətbiq ön planda xidmətdən istifadə etsə belə, görünmədikdə şəbəkəyə daxil olmağa icazə vermir. Belə sistemlərdə 白い熊 雫 üçün batareya optimizasiyası xüsusiyyətlərini söndürün.</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[Başlat (root edilmiş cihazlar üçün)]]></string>
-    <string name="home_root_description"><![CDATA[Magisk istifadə edirsinizsə, cəhd edə bilərsiniz %1$s. Kök istifadəçiləri üçün o, nəticədə 白い熊 雫-nu əvəz edəcək. Qeyd edək ki, %2$sistifadə etmək üçün mövcud proqramlar bir az dəyişməlidir.]]></string>
+    <string name="home_samsung_system_uid_title"><![CDATA[Başlat (Samsung Sistem UID)]]></string>
+    <string name="home_root_description"><![CDATA[Magisk istifadə edirsinizsə, %1$s sınaya bilərsiniz. Root istifadəçiləri üçün o, zamanla Shizuku-nu əvəz edəcək. Nəzərə alın ki, mövcud tətbiqlər %2$s-dən istifadə etmək üçün bir qədər dəyişməlidir.]]></string>
+    <string name="home_root_description_samsung"><![CDATA[Samsung sistem UID eskalasiyası vasitəsilə işləyir. Magisk və ya root tələb olunmur — 白い熊 雫 Samsung cihazlarında mövcud olan imtiyazlı sistem hesabından istifadə edir.]]></string>
     <string name="home_root_button_start">Başlat</string>
     <string name="home_root_button_restart">Yenidən başlat</string>
     <!-- Home - Application management -->
@@ -164,52 +181,75 @@
         <item quantity="one"><![CDATA[%d tətbiqə icazə verildi]]></item>
         <item quantity="other"><![CDATA[%d tətbiqə icazə verildi]]></item>
     </plurals>
-    <string name="home_app_management_view_authorized_apps"><![CDATA[İcazə verilmiş proqramları idarə etmək üçün toxunun]]></string>
-    <string name="home_app_management_empty">白い熊 雫 icazəsini tələb edən və ya bəyan edən tətbiqlər
-        burada göstəriləcək.</string>
+    <string name="home_app_management_view_authorized_apps"><![CDATA[İcazə verilmiş tətbiqləri idarə etmək üçün toxunun]]></string>
+    <string name="home_app_management_empty">白い熊 雫 icazəsi istəmiş və ya bəyan etmiş tətbiqlər burada görünəcək.</string>
     <!-- Home - Automation -->
-    <string name="home_automation_title">Avtomatlaşdırma proqramları ilə 白い熊 雫-ya nəzarət edin</string>
-    <string name="home_automation_description">Tasker və MacroDroid kimi proqramlar 白い熊 雫-nu
-        avtomatik başlatmaq/dayandırmaq niyyətlərini göndərə bilər.</string>
-    <string name="home_automation_button_view_intents">Niyyətlərə baxın</string>
-    <string name="home_automation_dialog_label_action">Fəaliyyət</string>
-    <string name="home_automation_dialog_label_package">Paket</string>
-    <string name="home_automation_dialog_label_class">Sinif</string>
-    <string name="home_automation_dialog_label_target">Hədəf</string>
+    <string name="home_automation_title">白い熊 雫-ı avtomatlaşdırma tətbiqləri ilə idarə edin</string>
+    <string name="home_automation_description">Tasker və MacroDroid kimi tətbiqlər 白い熊 雫-ı avtomatik olaraq başlatmaq/dayandırmaq üçün intentlər göndərə bilər.</string>
+    <string name="home_automation_description_device_restriction">Cihazınızda başlatma intentindən istifadə etmək üçün əvvəlcə Kompüterdən %1$s işlədərək TCP üzərindən ADB-ni aktivləşdirməlisiniz.</string>
+    <string name="home_automation_button_view_intents">Intentlərə bax</string>
+    <string name="home_automation_bottom_sheet_intents">Intentlər</string>
+    <string name="home_automation_bottom_sheet_label_action">Əməliyyat</string>
+    <string name="home_automation_bottom_sheet_label_package">Paket</string>
+    <string name="home_automation_bottom_sheet_label_target">Hədəf</string>
+    <string name="home_automation_bottom_sheet_label_extras">Əlavələr</string>
+    <string name="home_automation_regenerate_token">Token yenidən yaradılsın?</string>
+    <string name="home_automation_regenerate_token_message">Intentlərinizi yeni tokenlə yenidən konfiqurasiya etməli olacaqsınız.</string>
+    <string name="home_automation_token_encrypt_failed">Token-i təhlükəsizləşdirmək mümkün olmadı — yenidən cəhd edin</string>
     <!-- Home - Learn more -->
-    <string name="home_learn_more_title">Tərtibatçı təlimatı</string>
-    <string name="home_learn_more_description">Necə 白い熊 雫 dəstəkli proqram hazırlaya biləcəyinizi
-        öyrənin və ya 白い熊 雫 dəstəkli proqramları əldə edin</string>
+    <string name="home_learn_more_title">Tərtibatçı bələdçisi</string>
+    <string name="home_learn_more_description">白い熊 雫 ilə necə proqramlaşdırma aparmağı öyrənin</string>
     <!-- Home - Adb permissions limited -->
-    <string name="home_adb_is_limited_title">Əlavə bir addım atmalısan</string>
-    <string name="home_adb_is_limited_description">Cihaz istehsalçınız adb icazələrini
-        məhdudlaşdırıb və 白い熊 雫 istifadə edən tətbiqlər düzgün işləməyəcək.\n\nAdətən, bu
-        məhdudiyyət \"İnkişaf etdirici seçimləri\"ndə bəzi seçimləri tənzimləməklə aradan qaldırıla
-        bilər. Bunun necə ediləcəyi barədə ətraflı məlumat üçün zəhmət olmasa, köməkçi səhifəni
-        oxuyun.\n\nƏməliyyatın təsir etməsi üçün 白い熊 雫-nu yenidən başlatmaq lazım ola bilər.</string>
+    <string name="home_adb_is_limited_title">Əlavə bir addım atmalısınız</string>
+    <string name="home_adb_is_limited_description">Cihaz istehsalçınız adb icazələrini məhdudlaşdırıb və Shizuku-dan istifadə edən tətbiqlər düzgün işləməyəcək.\n\nAdətən, bu məhdudiyyət \"Tərtibatçı seçimləri\"ndə bəzi tənzimləmələri tənzimləməklə aradan qaldırıla bilər. Bunun necə ediləcəyi haqqında ətraflı məlumat üçün köməkliyə baxın.\n\nƏməliyyatın qüvvəyə minməsi üçün Shizuku-nu yenidən başlatmağınız lazım ola bilər.</string>
+    <!-- Application management - context menu -->
+    <string name="app_management_context_open_app">Tətbiqi aç</string>
+    <string name="app_management_context_app_info">Tətbiq məlumatı</string>
+    <string name="app_management_context_grant">İcazə ver</string>
+    <string name="app_management_context_revoke">İcazəni ləğv et</string>
+    <string name="app_management_context_hide">Siyahıdan gizlət</string>
+    <string name="app_management_no_launcher">Bu tətbiqin başladıcı ekranı yoxdur</string>
+    <string name="app_management_package_copied">Paket adı kopyalandı</string>
+    <string name="app_management_log_permission_toggle">İcazəni dəyiş: %s</string>
+    <string name="app_management_hidden">Tətbiq gizlədildi</string>
+    <string name="app_management_selected">%d seçildi</string>
+    <string name="app_management_undo">Geri al</string>
+    <!-- Application management - search / filter / sort -->
+    <string name="app_management_hint_search">Tətbiqləri axtar…</string>
+    <string name="app_management_filter_all">Hamısı</string>
+    <string name="app_management_filter_granted">Verilib</string>
+    <string name="app_management_filter_denied">Rədd edilib</string>
+    <string name="app_management_filter_hidden">Gizli</string>
+    <string name="app_management_action_sort">Çeşidlə</string>
+    <string name="app_management_action_hidden_apps">Gizli tətbiqlər</string>
+    <string name="app_management_sort_a_to_z">Ad (A–Z)</string>
+    <string name="app_management_sort_last_installed">Son quraşdırılan</string>
+    <string name="app_management_sort_last_updated">Son yenilənən</string>
+    <string name="app_management_sort_granted_first">Əvvəlcə icazə verilənlər</string>
+    <string name="app_management_sort_reverse">Əks sıra</string>
+    <string name="app_management_sort_chip_cd">Çeşidlə: %1$s</string>
+    <string name="app_management_sort_chip_cd_reversed">Çeşidlə: %1$s, əksinə</string>
     <!-- Application management -->
-    <string name="app_management_dialog_adb_is_limited_title">adb icazəsi məhduddur</string>
-    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Çox güman ki, cihazınızın istehsalçısı adb icazəsini məhdudlaşdırır.<p>Sisteminiz üçün <b><a href="%1$s">bu sənəddə</a></b> həll yolu ola bilər.]]></string>
-    <string name="app_management_item_summary_requires_root">* 白い熊 雫 rootla işləməsini tələb edir</string>
+    <string name="app_management_dialog_adb_is_limited_title">adb icazəsi məhdudlaşdırılıb</string>
+    <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Cihaz istehsalçınızın adb icazəsini məhdudlaşdırması çox mümkündür.<p>Sisteminiz üçün həll yolu <b><a href=\"%1$s\">bu sənəddə</a></b> ola bilər.]]></string>
+    <string name="app_management_item_summary_requires_root">* Shizuku-nun root ilə işləməsini tələb edir</string>
+    <string name="app_management_item_summary_partial_root">⚠ Qismən dəstəklənir — bəzi funksiyalar hələ də root ilə Shizuku tələb edir</string>
     <string name="app_management_toggle_all">Hamısını dəyiş</string>
     <string name="app_management_bulk_grant">Seçilənlərə icazə ver</string>
     <string name="app_management_bulk_revoke">Seçilənlərin icazəsini ləğv et</string>
     <string name="app_management_bulk_hide">Seçilənləri gizlət</string>
     <string name="app_management_bulk_select_all">Hamısını seç</string>
     <!-- Terminal -->
-    <string name="home_terminal_title">Shizikunu terminal proqramlarında istifadə edin</string>
-    <string name="home_terminal_description">白い熊 雫 vasitəsilə terminal proqramlarında qabıq
-        əmrlərini işlədin</string>
-    <string name="terminal_tutorial_miui">İstifadəçilər MIUI-nin ixrac funksiyası tərəfindən
-        istifadə edilən Yaddaş Giriş Çərçivəsini pozduğunu bildirdilər.</string>
-    <string name="terminal_tutorial_miui_2">Əgər MIUI istifadə edirsinizsə, faylı 白い熊 雫
-        APK-sindəki aktivlər qovluğundan çıxarmalı ola bilərsiniz.</string>
+    <string name="home_terminal_title">白い熊 雫-ı terminal tətbiqlərində istifadə edin</string>
+    <string name="home_terminal_description">白い熊 雫 vasitəsilə terminal tətbiqlərində shell əmrlərini işlədin</string>
+    <string name="terminal_tutorial_miui">İstifadəçilər bildiriblər ki, MIUI ixrac funksiyası tərəfindən istifadə edilən Yaddaş Girişi Çərçivəsini pozur.</string>
+    <string name="terminal_tutorial_miui_2">MIUI istifadə edirsinizsə, faylı 白い熊 雫 APK-sındakı \'assets\' qovluğundan çıxarmalı ola bilərsiniz.</string>
     <string name="terminal_tutorial_1">Faylları yeni qovluğa ixrac edin.</string>
     <string name="terminal_tutorial_1_description">İki fayl ixrac olunacaq: %1$s və %2$s. Əgər seçilmiş qovluqda fayllar onsuz da mövcuddursa, onlar silinəcək.</string>
     <string name="terminal_export_files">Faylları ixrac et</string>
     <string name="terminal_tutorial_2">Faylları şəxsi fayllar direktoriyasına kopyalamaq üçün terminal tətbiqinizdən istifadə edin.</string>
     <string name="terminal_tutorial_2_description">İpucu: Terminal tətbiqinizin əsas qovluğu (~) şəxsi fayllar direktoriyasındadırsa, faylları ora yerləşdirmək qovluq yolunu yazmadan %1$s işlətməyə imkan verəcək.\n\nƏks halda, terminal tətbiqinizin %3$s konfiqurasiya faylında %2$s üçün ləqəb (alias) yarada bilərsiniz.</string>
-    <string name="terminal_tutorial_3">Shell açın və ya Shizuku+ əmri icra edin:</string>
+    <string name="terminal_tutorial_3">Shell açın və ya 白い熊 雫 əmri icra edin:</string>
     <string name="rish_description"><![CDATA[%1$s ilə istənilən terminal tətbiqində shell əmrləri icra edə bilərsiniz.<p>Onun necə istifadə olunacağını öyrənmək üçün toxunun.]]></string>
     <!-- Settings — swipe customisation -->
     <string name="swipe_actions_right_title">Sağa sürüşdür</string>
@@ -241,20 +281,20 @@
     <string name="settings_lp_toggle_permission">Shizuku icazəsini dəyiş</string>
     <string name="settings_lp_hide_from_list">Siyahıdan gizlət</string>
     <!-- Onboarding -->
-    <string name="onboarding_welcome_title">Shizuku+ tətbiqinə xoş gəlmisiniz</string>
+    <string name="onboarding_welcome_title">白い熊 雫 tətbiqinə xoş gəlmisiniz</string>
     <string name="onboarding_welcome_desc">Güclü tətbiq idarəetmə xüsusiyyətlərinə malik təkmilləşdirilmiş Shizuku. Sürüşdürmə jestləri, sürətli əməliyyatlar və fərdiləşdirilə bilən təcrübələr — hamısı bir yerdə.</string>
     <string name="onboarding_swipe_title">İlkin Jestlər</string>
     <string name="onboarding_swipe_desc">İlkin olaraq, tətbiq idarəetmə siyahısında tətbiqi açmaq üçün sağa, sistem tənzimləmələri səhifəsinə baxmaq üçün sola sürüşdürün.</string>
     <string name="onboarding_gestures_title">Fərdi Jestlər</string>
     <string name="onboarding_gestures_desc">Tənzimləmələrdə bu sürüşdürmə əməliyyatlarını tamamilə fərdiləşdirə bilərsiniz. Tətbiqi Aç, Tətbiq Məlumatı, İcazəni Dəyiş və ya Siyahıdan Gizlət seçimlərindən birini seçin.</string>
     <string name="onboarding_longpress_title">Təcrübəni Fərdiləşdirin</string>
-    <string name="onboarding_longpress_desc">Tətbiqə uzun basdıqda hansı əməliyyatların görünəcəyini seçin və ya Dhizuku Rejimi kimi Shizuku+ eksklüziv xüsusiyyətlərini aktivləşdirin.</string>
+    <string name="onboarding_longpress_desc">Tətbiqə uzun basdıqda hansı əməliyyatların görünəcəyini seçin və ya Dhizuku Rejimi kimi 白い熊 雫 eksklüziv xüsusiyyətlərini aktivləşdirin.</string>
     <string name="onboarding_next">Növbəti</string>
     <string name="onboarding_skip">Keç</string>
     <string name="onboarding_get_started">Başlat</string>
-    <string name="onboarding_setup_title">Shizuku+-ı Başlat</string>
-    <string name="onboarding_setup_desc">Bu cihazda Shizuku+-ın necə başladılacağını seçin. Bunu sonradan əsas ekranda edə bilərsiniz.</string>
-    <string name="onboarding_setup_running">Shizuku+ işləyir</string>
+    <string name="onboarding_setup_title">白い熊 雫-ı Başlat</string>
+    <string name="onboarding_setup_desc">Bu cihazda 白い熊 雫-ın necə başladılacağını seçin. Bunu sonradan əsas ekranda edə bilərsiniz.</string>
+    <string name="onboarding_setup_running">白い熊 雫 işləyir</string>
     <string name="onboarding_setup_later">Bunu sonra edəcəyəm</string>
     <string name="onboarding_setup_wadb_desc">Android 11+, kompüter tələb olunmur. Simsiz sazlamadan istifadə edir.</string>
     <string name="onboarding_setup_root_desc">Cihazınız root-ludur. Shizuku-nu root giriş ilə başladın.</string>
@@ -273,7 +313,7 @@
     <string name="onboarding_watchdog_desc">Server dayandırılarsa, onu avtomatik bərpa edin və yenidən başladın</string>
     <string name="onboarding_take_tour">Xüsusiyyət Turu</string>
     <string name="onboarding_take_tour_summary">Yeni M3 Expressive görünüşünü, əsas ekran düzənini və şəbəkə etibar qalxanını kəşf edin</string>
-    <string name="onboarding_returning_welcome_title">Shizuku+ Tətbiqinə Yenidən Xoş Gəlmisiniz</string>
+    <string name="onboarding_returning_welcome_title">白い熊 雫 Tətbiqinə Yenidən Xoş Gəlmisiniz</string>
     <string name="onboarding_returning_welcome_desc">Mövcud icazələriniz, quraşdırmanız və səlahiyyətli tətbiqləriniz tamamilə qorunub saxlanılır. Bu buraxılışdakı yenilikləri kəşf edin:</string>
     <string name="onboarding_returning_status_preserved">Quraşdırma və tətbiqlər toxunulmazdır</string>
     <string name="onboarding_returning_feat_m3e_title">Material 3 Expressive UI</string>
@@ -377,28 +417,33 @@
     <string name="settings_title">Tənzimləmələr</string>
     <string name="settings_start_on_boot">Yüklənmədə başlat</string>
     <string name="settings_start_on_boot_summary">Android 11+ və ya root tələb edir</string>
-    <string name="settings_start_on_boot_bug">Android 11-12-də bir səhvə görə, simsiz sazlama heç
-        bir səlahiyyətli şəbəkəni xatırlamır.\n\nAvtorizasiya dialoqu açıldıqda \"İcazə verin\"
-        üzərinə klikləməklə, hər bir yenidən yükləmədə şəbəkəyə yenidən icazə verməli olacaqsınız.</string>
-    <string name="settings_use_system_color">Sistem teması rəngindən istifadə edin</string>
-    <string name="settings_watchdog">Nəzarətçi</string>
-    <string name="settings_watchdog_summary">白い熊 雫 qəzaya uğradıqda onu avtomatik olaraq yenidən
-        başladın</string>
-    <string name="settings_tcp_mode">TCP rejimi</string>
-    <string name="settings_tcp_mode_summary">"Bu, 白い熊 雫-nun Wi-Fi olmadan yenidən başlamasına
-        imkan verir. (白い熊 雫 yenidən başladıqdan sonra bir dəfə başlamış olmalıdır)"</string>
-    <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanacaq. TCP rejimini
-        yenidən aktivləşdirmək üçün Wi-Fi-a ehtiyacınız olacaq. Davam etmək istəyirsiniz?"</string>
+    <string name="settings_start_on_boot_bug">Android 11-12-dəki səhvə görə simsiz sazlama heç bir səlahiyyətli şəbəkəni saxlamır.\n\nHər yenidən başlatmada icazə dialoqu açıldıqda \"İcazə ver\" düyməsinə toxunmaqla şəbəkəyə yenidən icazə verməli olacaqsınız.</string>
+    <string name="settings_use_system_color">Sistem tema rəngindən istifadə et</string>
+    <string name="settings_watchdog">Gözətçi</string>
+    <string name="settings_watchdog_summary">Qəza və ya gözlənilməz dayanmadan sonra 白い熊 雫-ı avtomatik yenidən başladın. Əsas şəbəkə bağlantısı kəsildikdə yenidən qoşula bilməz (məsələn, RNDIS/USB ADB istifadə edərkən USB kabelin çıxarılması).</string>
+    <string name="settings_problems_on_home">Əsas ekranda problemləri göstər</string>
+    <string name="settings_problems_on_home_summary">Köməkçi bildirişləri söndürülsə belə, 白い熊 雫-ın status kartı nəyin səhv olduğunu göstərir</string>
+    <string name="settings_toasts_over_other_apps">Digər tətbiqlərin üzərində mesajlar</string>
+    <string name="settings_toasts_over_other_apps_summary">Başqa tətbiqdə olarkən 白い熊 雫-ın qısa mesajlarını göstərin. Söndürüldükdə, onlar yalnız 白い熊 雫 açıq olduqda göstərilir və cütləşmə nəticəsi bildiriş kimi gəlir</string>
+    <string name="settings_watchdog_auto_restart">Avtomatik yenidən başlat</string>
+    <string name="settings_watchdog_auto_restart_summary">Söndürüldükdə, Gözətçi yalnız status bildirişini göstərir və 白い熊 雫 dayandıqda sizə xəbər verir</string>
+    <string name="settings_watchdog_not_running">Aktivdir, hazırda işləmir</string>
+    <string name="settings_device_hardening">Cihazın Təhlükəsizləşdirilməsi və Canlı Saxlanılması</string>
+    <string name="settings_device_hardening_summary">Shizuku və terminal klientlərini Doze rejimindən istisna edin, WRITE_SECURE_SETTINGS hüququnu avtomatik verin, başladıcı binar fayllarını sinxronlaşdırın və Gözətçi aktiv olarkən bu tətbiqdəki arxa fon və batareya məhdudiyyətlərini qaldırın</string>
+    <string name="doctor_check_device_hardening">Cihazın Təhlükəsizləşdirilməsi və Doze İstisnası</string>
+    <string name="device_hardening_applied">Cihaz təhlükəsizliyi və Doze optimizasiyaları tətbiq edildi</string>
+    <string name="settings_tcp_mode_summary">"白い熊 雫-ın Wi-Fi olmadan yenidən başlamasına icazə verir. (白い熊 雫 yenidən başladıqdan sonra ən azı bir dəfə işə düşmüş olmalıdır)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"TCP portu dərhal bağlanacaq. TCP rejimini yenidən yandırmaq üçün Wi-Fi lazım olacaq. Davam edilsin?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu bağlanır...</string>
-    <string name="settings_restart_dialog_title">Yenidən başladın Tələb olunur</string>
-    <string name="settings_restart_dialog_message">Bu ayarı tətbiq etmək üçün 白い熊 雫 yenidən
-        başlamalıdır.</string>
-    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi tələb olunur. 白い熊 雫 işləməyə davam edəcək və arxa fonda yenidən başlamazdan əvvəl Wi-Fi bağlantısını gözləyəcək.</b>]]></string>
-    <string name="settings_tcp_port">TCP portu</string>
-    <string name="settings_tcp_port_default">Defolt (5555)</string>
-    <string name="settings_tcp_port_hint">Default (5555) istifadə etmək üçün boş buraxın</string>
-    <string name="settings_tcp_learn_more">白い熊 雫-nu idarə etmək üçün avtomatlaşdırma
-        tətbiqlərindən istifadə haqqında daha çox məlumat əldə edin</string>
+    <string name="settings_restart_dialog_title">Yenidən Başlatılma Tələb Olunur</string>
+    <string name="settings_restart_dialog_message">Bu parametri tətbiq etmək üçün 白い熊 雫 yenidən başladılmalıdır.</string>
+    <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi tələb olunur. 白い熊 雫 işləməyə davam edəcək və fonda yenidən başlamazdan əvvəl Wi-Fi bağlantısını gözləyəcək.</b>]]></string>
+    <string name="snackbar_tcp_port_randomized">TCP portu %1$d olaraq təsadüfi seçildi</string>
+    <string name="settings_tcp_auto_close_port">Dayandırıldıqda TCP portunu avtomatik bağla</string>
+    <string name="settings_auto_reconnect_mdns">Ağıllı Avtomatik Yenidən Qoşulma</string>
+    <string name="settings_auto_reconnect_mdns_summary">Simsiz ADB portu artıq aktivdirsə, tətbiq açıldıqda serveri avtomatik yenidən başladın</string>
+    <string name="settings_auto_disable_usb_debugging">USB sazlamanı avtomatik söndür</string>
+    <string name="settings_auto_disable_usb_debugging_summary">Shizuku dayandırıldıqda USB sazlamanı söndürün</string>
     <string name="settings_language">Dil</string>
     <string name="settings_translation">Tərcümədə iştirak et</string>
     <string name="settings_translation_summary">%s dilini öz dilinizə tərcümə etməyə kömək edin</string>
@@ -433,23 +478,23 @@
     <string name="settings_reset_adb_keys_summary">Mövcud ADB açarlarını və sertifikatlarını silin. Cütləşmə donubsa və ya KeyStore zədələnibsə faydalıdır.</string>
     <string name="settings_reset_adb_keys_success">ADB açarları təmizləndi</string>
     <string name="settings_reset_adb_keys_error">ADB açarlarını sıfırlamaq mümkün olmadı</string>
-    <!-- Shizuku+ Features -->
-    <string name="settings_shizuku_plus_features">Shizuku+ Xüsusiyyətləri</string>
+    <!-- 白い熊 雫 Features -->
+    <string name="settings_shizuku_plus_features">白い熊 雫 Xüsusiyyətləri</string>
     <string name="settings_dhizuku_mode">Dhizuku Rejimi</string>
     <string name="settings_dhizuku_mode_summary">Dhizuku-nu dəstəkləyən tətbiqlərə Cihaz Sahibinin imtiyazlarını təyin edin.</string>
-    <string name="dhizuku_device_owner_label">Shizuku+ (Dhizuku Rejimi)</string>
+    <string name="dhizuku_device_owner_label">白い熊 雫 (Dhizuku Rejimi)</string>
     <string name="dhizuku_device_owner_desc">Dhizuku Rejiminin səlahiyyətli tətbiqlərlə Cihaz Sahibi imtiyazlarını paylaşması üçün tələb olunur.</string>
     <string name="dhizuku_device_owner_enabled">Dhizuku Cihaz Sahibliyi Aktivdir</string>
     <string name="dhizuku_device_owner_disabled">Dhizuku Cihaz Sahibliyi Söndürülüb</string>
     <string name="settings_themed_icon">Temalı tətbiq ikonu</string>
-    <string name="settings_themed_icon_summary">Başlatıcınız temalı ikonları dəstəklədikdə Shizuku+ ikonunun Material You rəngli versiyasından istifadə edin.</string>
+    <string name="settings_themed_icon_summary">Başlatıcınız temalı ikonları dəstəklədikdə 白い熊 雫 ikonunun Material You rəngli versiyasından istifadə edin.</string>
     <string name="settings_themed_icon_open_settings">İkon tənzimləmələrini aç</string>
     <string name="settings_shell_interceptor">Shell Tutucu</string>
     <string name="settings_shell_interceptor_summary">Yerli API-lər vasitəsilə shell əmrlərini sürətləndirin. MacroDroid və Tasker tapşırıqları üçün performansını artırır.</string>
     <string name="settings_avf_manager_summary">Təcrid olunmuş Microdroid və ya Linux VM-ləri işlədin. Virtual mühitləri idarə etmək üçün Hyperbox və Termux-VM ilə birlikdə istifadə olunur.</string>
     <string name="settings_storage_proxy">Yaddaş Körpüsü</string>
     <string name="settings_storage_proxy_summary">Ehtiyat nüsxə və təmizləyici tətbiqlər üçün sürətli fayl girişi. Digər tətbiqlərin şəxsi məlumatları üçün Tərtibatçı seçimlərində Məhdudiyyətsiz tətbiq məlumatı girişi aktiv olmalıdır.</string>
-    <string name="settings_continuity_bridge_summary">Eyni şəbəkədəki Shizuku+ cihazları arasında tapşırıq vəziyyətlərini sinxronlaşdırın və imtiyazlı əməliyyatları ötürün. Telefonunuzla planşetiniz arasında avtomatlaşdırma tapşırıqlarının qüsursuz keçidini təmin edir.</string>
+    <string name="settings_continuity_bridge_summary">Eyni şəbəkədəki 白い熊 雫 cihazları arasında tapşırıq vəziyyətlərini sinxronlaşdırın və imtiyazlı əməliyyatları ötürün. Telefonunuzla planşetiniz arasında avtomatlaşdırma tapşırıqlarının qüsursuz keçidini təmin edir.</string>
     <string name="settings_ai_core_plus_summary">Prioritetləşdirilmiş NPU və ekran kontekst API-ləri. Ekran məlumatlılığı ilə Gemini və yerli LLM-ləri təkmilləşdirir.</string>
     <string name="settings_window_manager_plus">Pəncərə Tənzimləyicisi</string>
     <string name="settings_window_manager_plus_summary">Pəncərələşdirmə və Balon Panellərini idarə edin. Sərbəst pəncərələri və sistem örtüklərini idarə etmək üçün Taskbar və MacroDroid tərəfindən istifadə olunur.</string>
@@ -497,7 +542,7 @@
     <string name="diagnostics_dismiss">Rədd et</string>
     <string name="diagnostics_warning_dhizuku_not_owner">Dhizuku Rejimi aktivdir, lakin Cihaz Sahibinin komponenti aktiv deyil. Həll etmək üçün toxunun.</string>
     <string name="diagnostics_warning_shadow_binder_no_apps">Kölgə Bağlayıcısı aktivdir, lakin gizlədiləcək heç bir tətbiq seçilməyib. Seçmək üçün toxunun.</string>
-    <string name="diagnostics_warning_battery_optimization">Batareya optimizasiyası aktivdir. Shizuku+ fonda dayandırıla bilər. İstisna etmək üçün toxunun.</string>
+    <string name="diagnostics_warning_battery_optimization">Batareya optimizasiyası aktivdir. 白い熊 雫 fonda dayandırıla bilər. İstisna etmək üçün toxunun.</string>
     <string name="diagnostics_warning_automation_stopped">Şəbəkə avtomatlaşdırma qaydaları konfiqurasiya edilib, lakin xidmət dayandırılıb — Bağlayıcı Firewall avtomatik dəyişməyəcək. Yenidən başlatmaq üçün toxunun.</string>
     <string name="diagnostics_automation_start_failed">Avtomatlaşdırma xidməti başladıla bilmədi</string>
     <string name="diagnostics_battery_settings_open_failed">Batareya tənzimləmələrini açmaq mümkün olmadı</string>
@@ -510,7 +555,7 @@
     <string name="diagnostics_disable_confirm">Söndür</string>
     <string name="diagnostics_action_required">Tədbir Görülməsi Tələb Olunur</string>
     <string name="diagnostics_disable_button">Diaqnostikanı Söndür</string>
-    <string name="help_general_plus_summary"><![CDATA[<b>Shizuku+ digər tətbiqlərlə necə işləyir</b><br><br>Shizuku+ bu tətbiq və Shizuku+ API-sini (af.shizuku.plus.api) açıq şəkildə hədəfləyən istənilən üçüncü tərəf tətbiqi vasitəsilə əldə edilə bilən <i>eksklüziv Plus xüsusiyyətləri</i> (Yaddaş Körpüsü, AI Körpüsü, Tematika Körpüsü) təmin edir.<br><br><b>Vacib:</b> Shizuku+ orijinal Shizuku API ilə tam geriyə uyğundur. Standart Shizuku-dan istifadə edən mövcud tətbiqlər (SD Maid SE və SwiftBackup kimi) heç bir tərtibatçı yeniləməsi tələb olunmadan Shizuku+-ı avtomatik aşkar edəcək və onunla işləyəcək.<br><br><b>Orijinal Shizuku ilə birlikdə istifadə:</b> Eyni vaxtda yalnız bir xidmət işləyə bilər. Əsas ekrandakı Köməkçi kartı hələ də orijinal Shizuku quraşdırmısınızsa keçid etməyi asanlaşdırır, lakin orijinal Shizuku-nu silməyiniz və yalnız Shizuku+-dan istifadə etməyiniz tövsiyə olunur.]]></string>
+    <string name="help_general_plus_summary"><![CDATA[<b>白い熊 雫 digər tətbiqlərlə necə işləyir</b><br><br>白い熊 雫 bu tətbiq və 白い熊 雫 API-sini (shiroikuma.shizuku) açıq şəkildə hədəfləyən istənilən üçüncü tərəf tətbiqi vasitəsilə əldə edilə bilən <i>eksklüziv Plus xüsusiyyətləri</i> (Yaddaş Körpüsü, AI Körpüsü, Tematika Körpüsü) təmin edir.<br><br><b>Vacib:</b> 白い熊 雫 orijinal Shizuku API ilə tam geriyə uyğundur. Standart Shizuku-dan istifadə edən mövcud tətbiqlər (SD Maid SE və SwiftBackup kimi) heç bir tərtibatçı yeniləməsi tələb olunmadan 白い熊 雫-ı avtomatik aşkar edəcək və onunla işləyəcək.<br><br><b>Orijinal Shizuku ilə birlikdə istifadə:</b> Eyni vaxtda yalnız bir xidmət işləyə bilər. Əsas ekrandakı Köməkçi kartı hələ də orijinal Shizuku quraşdırmısınızsa keçid etməyi asanlaşdırır, lakin orijinal Shizuku-nu silməyiniz və yalnız 白い熊 雫-dan istifadə etməyiniz tövsiyə olunur.]]></string>
     <!-- Detailed Help Strings -->
     <string name="help_dhizuku_title">Dhizuku Rejimi Haqqında</string>
     <string name="help_dhizuku_detail">Dhizuku Shizuku-ya Cihaz Sahibinin imtiyazlarını üçüncü tərəf tətbiqləri ilə paylaşmağa imkan verir. Bu, Dhizuku Meneceri və ya tək Cihaz Sahibi olmadan sistem siyasətlərini idarə etməli olan müəyyən kiosk-rejim alətləri kimi tətbiqlər üçün vacibdir.</string>
@@ -521,7 +566,7 @@
     <string name="help_storage_proxy_title">Yaddaş Körpüsü Haqqında</string>
     <string name="help_storage_proxy_detail">Yaddaş Körpüsü səlahiyyətli tətbiqlərə paylaşılan yaddaşa sürətli girişi və quraşdırılmış APK-lara (/data/app/) yalnız oxumaq üçün girişi təmin edir. Digər tətbiqlərin şəxsi məlumatları (/data/data/, Android/data və Android/obb) Tərtibatçı seçimlərində Məhdudiyyətsiz tətbiq məlumatı girişini aktivləşdirmədiyiniz müddətcə kilidli qalır. Neo Backup və SD Maid tətbiq məlumatları üçün buna ehtiyac duyur.</string>
     <string name="help_continuity_bridge_title">Çox-Cihaz Davamlılığı Haqqında</string>
-    <string name="help_continuity_bridge_detail">Davamlılıq Körpüsü eyni şəbəkədəki Shizuku+ cihazlarına tapşırıqları ötürməyə və mübadilə buferini/tətbiq vəziyyətini sinxronlaşdırmağa imkan verir. Bu, telefonunuzla planşetiniz arasında avtomatlaşdırma tapşırıqlarının qüsursuz keçidini təmin etmək üçün Android 17 Handoff API-lərindən (mümkün olduqda geriyə uyğunlaşdırılmış) istifadə edir.</string>
+    <string name="help_continuity_bridge_detail">Davamlılıq Körpüsü eyni şəbəkədəki 白い熊 雫 cihazlarına tapşırıqları ötürməyə və mübadilə buferini/tətbiq vəziyyətini sinxronlaşdırmağa imkan verir. Bu, telefonunuzla planşetiniz arasında avtomatlaşdırma tapşırıqlarının qüsursuz keçidini təmin etmək üçün Android 17 Handoff API-lərindən (mümkün olduqda geriyə uyğunlaşdırılmış) istifadə edir.</string>
     <string name="help_ai_core_plus_title">Süni İntellekt Körpüsü Haqqında</string>
     <string name="help_ai_core_plus_detail">Süni İntellekt Körpüsü süni intellekt köməkçilərinə ekran məzmununa və NPU planlaşdırmasına imtiyazlı giriş hüququ verir. O, standart Android ekran yazma məhdudiyyətlərindən yan keçən yüksək performanslı, pəncərə məlumatlı kadr çəkilişi təmin etməklə yerli LLM-lər üçün \"Dairə ilə Axtar\" və ya ekran məlumatlı kontekst kimi xüsusiyyətləri aktivləşdirir.</string>
     <string name="help_window_manager_plus_title">Pəncərə Tənzimləyicisi Haqqında</string>
@@ -538,18 +583,18 @@
     <string name="settings_root_magisk_mocking_summary">Root-u aşkar edən tətbiqləri aldatmaq üçün Magisk binar fayllarını, xüsusiyyətlərini və daxili qovluqlarını saxtalaşdırır.</string>
     <string name="settings_root_auto_grant">Avtomatik Təsdiq Körpüsü</string>
     <string name="settings_crash_reporting_title">Qəza hesabatlarını göndər</string>
-    <string name="settings_crash_reporting_summary">Shizuku+ qəzaya uğradıqda xətanı, cihaz modelini, Android versiyasını və son tətbiq jurnalı sətirlərini (IP ünvanları və şəbəkə adları silinmiş şəkildə) tərtibatçıya göndərin. Heç bir ekran şəkli və ya şəxsi məlumat göndərilmir.</string>
+    <string name="settings_crash_reporting_summary">白い熊 雫 qəzaya uğradıqda xətanı, cihaz modelini, Android versiyasını və son tətbiq jurnalı sətirlərini (IP ünvanları və şəbəkə adları silinmiş şəkildə) tərtibatçıya göndərin. Heç bir ekran şəkli və ya şəxsi məlumat göndərilmir.</string>
     <string name="crash_reporting_prompt_title">Qəzaları düzəltməyə kömək edək?</string>
-    <string name="crash_reporting_prompt_message">Shizuku+ qəzaya uğradıqda xətanı, cihaz modelinizi, Android versiyanızı və tətbiqin son jurnal sətirlərini tərtibatçıya göndərə bilər. IP ünvanları və şəbəkə adları silinir və siz razılaşana qədər heç nə göndərilmir. Bunu istənilən vaxt Qabaqcıl və diaqnostika bölməsindən dəyişə bilərsiniz.</string>
+    <string name="crash_reporting_prompt_message">白い熊 雫 qəzaya uğradıqda xətanı, cihaz modelinizi, Android versiyanızı və tətbiqin son jurnal sətirlərini tərtibatçıya göndərə bilər. IP ünvanları və şəbəkə adları silinir və siz razılaşana qədər heç nə göndərilmir. Bunu istənilən vaxt Qabaqcıl və diaqnostika bölməsindən dəyişə bilərsiniz.</string>
     <string name="crash_reporting_prompt_yes">Hesabatları göndər</string>
     <string name="crash_reporting_prompt_no">Göndərmə</string>
     <string name="privileged_setting_tcp_mode">TCP rejimi (ADB portu açıq saxlanılır)</string>
     <string name="restore_privileged_title">Bunları da aktiv edək?</string>
-    <string name="restore_privileged_message">Ehtiyat nüsxədə bu həssas parametrlər aktivdir. Onlar söndürülmüş saxlanıldı ki, ehtiyat nüsxə Shizuku+-ın səlahiyyətlərini səssizcə genişləndirə bilməsin:\n\n%1$s</string>
+    <string name="restore_privileged_message">Ehtiyat nüsxədə bu həssas parametrlər aktivdir. Onlar söndürülmüş saxlanıldı ki, ehtiyat nüsxə 白い熊 雫-ın səlahiyyətlərini səssizcə genişləndirə bilməsin:\n\n%1$s</string>
     <string name="restore_privileged_turn_on">Aktivləşdir</string>
     <string name="restore_privileged_keep_off">Söndürülmüş saxla</string>
     <string name="settings_allow_automation_plugin_title">Avtomatlaşdırma tətbiqlərinə icazə ver</string>
-    <string name="settings_allow_automation_plugin_summary">Tasker və digər Locale ilə uyğun tətbiqlərə Shizuku+-ı başladıb dayandırmağa icazə verir. Quraşdırılmış istənilən tətbiq bundan istifadə edə bilər, ona görə də yalnız bu cür avtomatlaşdırmalardan istifadə edirsinizsə aktivləşdirin.</string>
+    <string name="settings_allow_automation_plugin_summary">Tasker və digər Locale ilə uyğun tətbiqlərə 白い熊 雫-ı başladıb dayandırmağa icazə verir. Quraşdırılmış istənilən tətbiq bundan istifadə edə bilər, ona görə də yalnız bu cür avtomatlaşdırmalardan istifadə edirsinizsə aktivləşdirin.</string>
     <string name="settings_root_auto_grant_summary">WRITE_SECURE_SETTINGS kimi həssas icazələr daxil olmaqla, əvvəlcədən icazə verdiyiniz tətbiqlərdən gələn \'pm grant\' sorğularını təsdiqləyir. Onu söndürmək verdiyi icazələri ləğv edir.</string>
     <string name="settings_root_file_interceptor">Ağıllı Fayl Tutucusu</string>
     <string name="settings_root_file_interceptor_summary">Həssas sistem yollarını hədəf alan fayl əməliyyatlarına icazə qorunması bayraqlarını avtomatik əlavə edir.</string>
@@ -568,7 +613,7 @@
     <string name="settings_experimental_root_experimental">Eksperimental Root Uyğunluğu</string>
     <string name="settings_spoof_device_experimental">Cihaz Kimliyini Saxtalaşdır</string>
     <string name="settings_open_source_licenses">Açıq mənbə lisenziyaları</string>
-    <string name="settings_open_source_licenses_summary">Shizuku+ tərəfindən istifadə edilən açıq mənbə kitabxanaları</string>
+    <string name="settings_open_source_licenses_summary">白い熊 雫 tərəfindən istifadə edilən açıq mənbə kitabxanaları</string>
     <string name="settings_spoof_target">Hədəf Cihaz</string>
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_adb_proxy">Yerli ADB Proksi Serveri</string>
@@ -579,9 +624,9 @@
     <string name="settings_force_start_wadb_summary">Wi-Fi bağlantısı kəsilsə belə Shizuku-nu ADB TCP vasitəsilə işə salmağa cəhd edin. Yerli döngə və ya mobil internet ADB üçün faydalıdır.</string>
     <string name="settings_usb_phone_switch_notify">USB bağlantısı və keçid bildirişi</string>
     <string name="settings_fake_su">Root Tətbiq Tərcüməçisi (SU Körpüsü)</string>
-    <string name="settings_fake_su_summary">Standard yalnız-root tətbiqlərinin (NeoBackup, AdAway və Swift Backup kimi) telefonunuzu həmişəlik root etmədən Shizuku+ vasitəsilə işləməsinə icazə verin.</string>
+    <string name="settings_fake_su_summary">Standard yalnız-root tətbiqlərinin (NeoBackup, AdAway və Swift Backup kimi) telefonunuzu həmişəlik root etmədən 白い熊 雫 vasitəsilə işləməsinə icazə verin.</string>
     <string name="settings_root_integration_hub">Root Uyğunluq Mərkəzi</string>
-    <string name="settings_root_integration_hub_summary">Root tətbiqlərini Shizuku+ imtiyazları ilə işləmək üçün konfiqurasiya edin və idarə edin.</string>
+    <string name="settings_root_integration_hub_summary">Root tətbiqlərini 白い熊 雫 imtiyazları ilə işləmək üçün konfiqurasiya edin və idarə edin.</string>
     <string name="su_bridge_title">SU Körpüsü</string>
     <string name="su_bridge_description">Xüsusi \'su\' binar faylı yaradaraq Shizuku-nu dəstəkləməyən tətbiqlərə root girişi təmin edin.</string>
     <string name="su_bridge_suggested_apps">Təklif Olunan Tətbiqlər</string>
@@ -590,8 +635,8 @@
     <string name="su_bridge_global_config_desc">SU körpü skripti üçün xüsusi yol təyin edin. Tətbiqlər root tələb edərkən bu yolu icra edəcək.</string>
     <string name="su_bridge_setup_all">Hamısını Quraşdır</string>
     <string name="su_bridge_magic_setup">Sehrli Quraşdırma</string>
-    <string name="su_bridge_magic_setup_success">Sehrli Quraşdırma tamamlandı! Shizuku+ sizin üçün %s konfiqurasiya etdi.</string>
-    <string name="su_bridge_magic_setup_all_summary">Shizuku+ sizin üçün %d tətbiq konfiqurasiya etdi!</string>
+    <string name="su_bridge_magic_setup_success">Sehrli Quraşdırma tamamlandı! 白い熊 雫 sizin üçün %s konfiqurasiya etdi.</string>
+    <string name="su_bridge_magic_setup_all_summary">白い熊 雫 sizin üçün %d tətbiq konfiqurasiya etdi!</string>
     <string name="su_bridge_magic_setup_all_no_apps">Avtomatlaşdırma üçün dəstəklənən root tətbiqi tapılmadı.</string>
     <string name="su_bridge_copy_open">Yolu kopyala və aç</string>
     <string name="su_bridge_no_export">SU yolu təyin edilməyib. Əvvəlcə Əsas ekrandan Shizuku fayllarını ixrac edin.</string>
@@ -630,7 +675,7 @@
     <string name="su_bridge_report_app_exec_blocked">⚠️ bu cihazda bloklanıb (çox ehtimal ki, SELinux): %1$s</string>
     <string name="su_bridge_report_root_level">Root səviyyəli körpü: əsl root tələb edən tətbiqlər bunun vasitəsilə işləyə bilər.</string>
     <string name="su_bridge_report_shell_level">Shell səviyyəli körpü (ADB kimi): yalnız shell/ADB tələb edən tətbiq xüsusiyyətləri işləyəcək. Əsl root tələb edən xüsusiyyətlər, məsələn, başqa tətbiqin şəxsi məlumatlarını oxumaq, tətbiq \"root\" aşkar etsə belə işləyə bilməz.</string>
-    <string name="su_bridge_report_authorize_reminder">Unutmayın: çağırış edən tətbiq körpü vasitəsilə olan əmrləri uğurlu olmasından əvvəl Shizuku+-da səlahiyyətləndirilməlidir.</string>
+    <string name="su_bridge_report_authorize_reminder">Unutmayın: çağırış edən tətbiq körpü vasitəsilə olan əmrləri uğurlu olmasından əvvəl 白い熊 雫-da səlahiyyətləndirilməlidir.</string>
     <string name="su_bridge_terminal_profile_title">Terminal və mühit quraşdırması</string>
     <string name="su_bridge_terminal_profile_desc">Termux və shell skriptləri üçün SU Bridge-i PATH-ın əvvəlinə əlavə edin və ya \'su\' əmrinin root olmadan problemsiz işləməsi üçün ləqəb təyin edin.</string>
     <string name="su_bridge_copy_termux_setup">Termux profil əmrini kopyala</string>
@@ -642,8 +687,6 @@
     <string name="su_bridge_device_identity_spoofed">Saxtalaşdırılmış: %s</string>
     <string name="su_bridge_device_identity_none">Heç biri (Real cihaz göstərilir)</string>
     <!-- Sentry Offline Notice -->
-    <string name="sentry_offline_notice_title">Qəza Hesabatı Oflayndır</string>
-    <string name="sentry_offline_notice_summary">Kvotalar bitdiyi üçün Sentry vasitəsilə avtomatik qəza hesabatı hazırda söndürülüb (Mayın 1-də sıfırlanır). Zəhmət olmasa, hər hansı qəza barədə əl ilə məlumat verin.</string>
     <string name="sentry_offline_report_github">GitHub-da Məlumat Ver</string>
     <string name="manual_report_title">Əl ilə Qəza Hesabatı</string>
     <string name="manual_report_summary">Problemləri əl ilə həll etməyimizə kömək etmək üçün jurnallarla ətraflı hesabat yaradın.</string>
@@ -654,7 +697,7 @@
     <string name="manual_report_clipboard_label">Qəza Hesabatı</string>
     <string name="manual_report_copied_dialog_share">Faylı Paylaş</string>
     <string name="manual_report_pick_crashes_title">Daxil ediləcək qəzalar</string>
-    <string name="crash_detected_dialog_message">Shizuku+ son sessiyanızdan bir qəza aşkar etdi. Onu düzəltməyimizə kömək etmək üçün hesabat yaratmaq istəyirsinizmi?</string>
+    <string name="crash_detected_dialog_message">白い熊 雫 son sessiyanızdan bir qəza aşkar etdi. Onu düzəltməyimizə kömək etmək üçün hesabat yaratmaq istəyirsinizmi?</string>
     <string name="crash_detected_dialog_ignore">Məhəl qoyma</string>
     <string name="shortcut_open_terminal">Terminalı Aç</string>
     <!-- Bug Report Dialog -->
@@ -670,7 +713,7 @@
     <string name="bug_report_dialog_button_email">E-poçt</string>
     <!-- Service Doctor -->
     <string name="home_service_doctor_title">Xidmət Həkimi</string>
-    <string name="home_service_doctor_summary">Shizuku+-ı işə salmaqda çətinlik çəkirsiniz? Diaqnostika yoxlaması aparmaq üçün toxunun.</string>
+    <string name="home_service_doctor_summary">白い熊 雫-ı işə salmaqda çətinlik çəkirsiniz? Diaqnostika yoxlaması aparmaq üçün toxunun.</string>
     <string name="doctor_tips_title">İpucları &amp; həllər</string>
     <string name="doctor_action_rerun">Yenidən icra et</string>
     <string name="doctor_action_auto_fix_all">Adaptiv Avtomatik Bərpa</string>
@@ -687,7 +730,7 @@
     <string name="doctor_check_adb">Simsiz sazlama</string>
     <string name="doctor_check_root">Root girişi</string>
     <string name="doctor_check_secure_settings">Təhlükəsiz Tənzimləmələr</string>
-    <string name="doctor_check_server">Shizuku+ serveri</string>
+    <string name="doctor_check_server">白い熊 雫 serveri</string>
     <string name="doctor_check_background">Fon limitləri</string>
     <string name="doctor_status_ok">Yaxşı</string>
     <string name="doctor_status_running">İşləyir</string>
@@ -699,20 +742,20 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: Tərtibatçı Seçimlərində \"USB Sazlama (Təhlükəsizlik Parametrləri)\"ni aktivləşdirin.</string>
     <string name="doctor_check_xiaomi_autostart">Xiaomi/HyperOS Avtomatik Başlatma</string>
     <string name="doctor_status_xiaomi_autostart_unknown">Xidməti canlı saxlamaq üçün Avtomatik Başlatma icazəsi verin</string>
-    <string name="doctor_tip_xiaomi_battery"><b>HyperOS Batareya</b>: Batareya tənzimləmələrini açın və Shizuku+-ı <b>Heç bir məhdudiyyət yoxdur</b> olaraq təyin edin. Bu təyin edilməsə, HyperOS fon proseslərini Doze intervalında (~30 dəq) sonlandırır.</string>
+    <string name="doctor_tip_xiaomi_battery"><b>HyperOS Batareya</b>: Batareya tənzimləmələrini açın və 白い熊 雫-ı <b>Heç bir məhdudiyyət yoxdur</b> olaraq təyin edin. Bu təyin edilməsə, HyperOS fon proseslərini Doze intervalında (~30 dəq) sonlandırır.</string>
     <string name="doctor_check_oppo_permission">ColorOS/OxygenOS İcazə Nəzarəti</string>
     <string name="doctor_tip_oppo_permission">Oppo/Realme/OnePlus: Fondakı xidmətin dayandırılmasının qarşısını almaq üçün Tərtibatçı Seçimlərində \"İcazə Nəzarəti\"ni söndürün.</string>
     <string name="doctor_check_oppo_battery">ColorOS/OxygenOS Avtomatik İşə Salma</string>
     <string name="doctor_status_oppo_battery_unknown">Xidməti canlı saxlamaq üçün Avtomatik İşə Salmanı aktivləşdirin</string>
-    <string name="doctor_tip_oppo_battery"><b>ColorOS Avtomatik İşə Salma</b>: Batareya tənzimləmələrini açmaq üçün Düzəlt düyməsinə toxunun. ColorOS-un fondakı xidməti dayandırmasının qarşısını almaq üçün <b>Avtomatik İşə Salma</b>-nı aktivləşdirin və Shizuku+-ı <b>Heç bir məhdudiyyət yoxdur</b> olaraq təyin edin.</string>
+    <string name="doctor_tip_oppo_battery"><b>ColorOS Avtomatik İşə Salma</b>: Batareya tənzimləmələrini açmaq üçün Düzəlt düyməsinə toxunun. ColorOS-un fondakı xidməti dayandırmasının qarşısını almaq üçün <b>Avtomatik İşə Salma</b>-nı aktivləşdirin və 白い熊 雫-ı <b>Heç bir məhdudiyyət yoxdur</b> olaraq təyin edin.</string>
     <string name="doctor_check_tcl_autostart">TCL Avtomatik Başlatma</string>
     <string name="doctor_status_tcl_autostart_unknown">Avtomatik Başlatma ağ siyahısına əlavə edin</string>
-    <string name="doctor_tip_tcl_background">TCL: Tənzimləmələrdə Shizuku+-ın \"Avtomatik başlatma\" və \"Yüksək fon enerji sərfiyyatı\" ağ siyahılarına əlavə olunduğundan əmin olun.</string>
-    <string name="doctor_tip_battery">Fonda dayandırılmasının qarşısını almaq üçün Shizuku+ üçün batareya optimizasiyasını söndürün.</string>
-    <string name="doctor_tip_background_restricted"><b>Fon Məhdudlaşdırılıb</b>: Android Shizuku+-ı fon tərəfindən məhdudlaşdırılmış rejimə qoyub. Xidmətin etibarlılığını bərpa etmək üçün Tətbiq Məlumatı → Batareya bölməsinə keçin və Məhdudiyyətsiz olaraq təyin edin.</string>
-    <string name="doctor_tip_adb">Yenidən başladıqdan sonra Shizuku+-ın root olmayan rejimdə işə düşməsi üçün simsiz sazlama aktiv olmalıdır.</string>
+    <string name="doctor_tip_tcl_background">TCL: Tənzimləmələrdə 白い熊 雫-ın \"Avtomatik başlatma\" və \"Yüksək fon enerji sərfiyyatı\" ağ siyahılarına əlavə olunduğundan əmin olun.</string>
+    <string name="doctor_tip_battery">Fonda dayandırılmasının qarşısını almaq üçün 白い熊 雫 üçün batareya optimizasiyasını söndürün.</string>
+    <string name="doctor_tip_background_restricted"><b>Fon Məhdudlaşdırılıb</b>: Android 白い熊 雫-ı fon tərəfindən məhdudlaşdırılmış rejimə qoyub. Xidmətin etibarlılığını bərpa etmək üçün Tətbiq Məlumatı → Batareya bölməsinə keçin və Məhdudiyyətsiz olaraq təyin edin.</string>
+    <string name="doctor_tip_adb">Yenidən başladıqdan sonra 白い熊 雫-ın root olmayan rejimdə işə düşməsi üçün simsiz sazlama aktiv olmalıdır.</string>
     <string name="doctor_check_local_network">Yerli Şəbəkə Girişi</string>
-    <string name="doctor_tip_local_network"><b>Yerli Şəbəkə Girişi (%1$s)</b>: Android 16/17 simsiz sazlama xidmətini tapmaq və ona qoşulmaq üçün bu icazəni tələb edir. Bu olmadan Shizuku+ ADB rejimində səssizcə işə düşə bilmir. Grant etmək üçün Düzəlt düyməsinə toxunun.</string>
+    <string name="doctor_tip_local_network"><b>Yerli Şəbəkə Girişi (%1$s)</b>: Android 16/17 simsiz sazlama xidmətini tapmaq və ona qoşulmaq üçün bu icazəni tələb edir. Bu olmadan 白い熊 雫 ADB rejimində səssizcə işə düşə bilmir. Grant etmək üçün Düzəlt düyməsinə toxunun.</string>
     <string name="doctor_button_fix">Düzəlt</string>
     <string name="doctor_wallet_risk_tmp_su">Təhlükəsizlik Riski (su binar faylı aşkarlandı)</string>
     <!--
@@ -741,50 +784,85 @@
     <string name="snackbar_battery_optimization_home">Yüklənmədə başlat / watchdog düzgün işləməsi üçün batareya optimizasiyası söndürülməlidir.</string>
     <string name="snackbar_battery_optimization_settings">Bu xüsusiyyətdən istifadə etmək üçün zəhmət olmasa batareya optimizasiyasını söndürün.</string>
     <string name="snackbar_action_fix">Düzəlt</string>
-    <string name="snackbar_server_version_skew">Shizuku+ yeniləndi, lakin işləyən xidmət hələ də köhnə versiyadadır. Qoşulmuş tətbiqlərin işləməyə davam etməsi üçün onu yenidən başladın.</string>
+    <string name="snackbar_server_version_skew">白い熊 雫 yeniləndi, lakin işləyən xidmət hələ də köhnə versiyadadır. Qoşulmuş tətbiqlərin işləməyə davam etməsi üçün onu yenidən başladın.</string>
     <string name="snackbar_action_restart">Yenidən başlat</string>
     <!-- Toast -->
     <string name="toast_no_email_app">Heç bir e-poçt tətbiqi tapılmadı</string>
-    <string name="toast_shizuku_already_starting">白い熊 雫 artıq arxa planda başlayır</string>
-    <string name="toast_accessibility_tv_only">Bu xidmət yalnız TV cihazlarında dəstəklənir.</string>
-    <string name="toast_pairing_timeout">白い熊 雫 cütləşdirmə xidmətinin vaxtı bitdi.</string>
+    <string name="toast_app_frozen">Tətbiq donduruldu</string>
+    <string name="toast_app_unfrozen">Tətbiqin dondurulması açıldı</string>
+    <string name="toast_operation_failed">Əməliyyat uğursuz oldu</string>
+    <string name="toast_error_with_message">Xəta: %1$s</string>
+    <string name="lp_action_freeze_app">Tətbiqi Dondur (Deaktiv et)</string>
+    <string name="lp_action_unfreeze_app">Tətbiqin Dondurulmasını Aç (Aktiv et)</string>
+    <string name="su_path_preset_applied">SU yolu ilkin təyini tətbiq edildi: %1$s</string>
+    <string name="su_path_invalid">Yanlış yol. Yalnız həriflərdən, rəqəmlərdən, əyri xətlərdən (/), aşağı xətlərdən (_), nöqtələrdən və defislərdən istifadə edən mütləq yol olmalıdır (/ ilə başlayır).</string>
+    <string name="stock_shizuku_conflict_title">Uyğunsuz Server Aşkarlandı</string>
+    <string name="stock_shizuku_conflict_description">Orijinal Shizuku serveri fonda işləyir. O, 白い熊 雫 ilə uyğun gəlmir və onun başlamasının qarşısını alır.</string>
+    <string name="stock_shizuku_conflict_fix_button">Ziddiyyəti Aradan Qaldır</string>
+    <string name="stock_shizuku_conflict_dialog_title">Uyğunsuz Server İşləyir</string>
+    <string name="stock_shizuku_conflict_dialog_message">Orijinal Shizuku serveri hazırda fonda işləyir. Android təhlükəsizlik məhdudiyyətlərinə görə, 白い熊 雫 orijinal serverlə əlaqə qura bilməz və ya onu dayandıra bilməz.\n\nZəhmət olmasa, orijinal serveri dayandırmaq üçün cihazınızı tamamilə yenidən başladın, sonra ADB və ya Root istifadə edərək 白い熊 雫-ı başladın.</string>
+    <string name="stock_shizuku_restarting_via_root">Root vasitəsilə yenidən başladılır…</string>
+    <string name="stock_shizuku_restarting">Yenidən başladılır…</string>
+    <string name="backup_plain_exported">Sadə ehtiyat nüsxə ixrac edildi. O şifrələnməyib, ona görə də API açarları, etibarlı Wi-Fi adları və gizli tətbiqlər siyahısı daxil edilmədi. Yenə də faylı gizli saxlayın.</string>
+    <string name="restore_summary_title">Tənzimləmələr bərpa edildi</string>
+    <string name="restore_summary_message">Tənzimləmələriniz geri qayıtdı. Təhlükəsizliyiniz üçün ehtiyat nüsxə heç vaxt bunları bərpa etmir:\n\n• Hansı tətbiqlərə icazə verdiyiniz. Hər tətbiq 白い熊 雫-a ilk ehtiyacı olanda yenidən soruşur.\n• 白い熊 雫-ın ADB açarı. \"USB sazlamasına icazə verilsin\" sorğusunu bir dəfə təsdiqləyin.\n• Qəza hesabatı və əlçatanlıq razılığı. Bu cihazda sizdən yenidən soruşulur.\n• Tənzimləmələrdə hazırlanmış şifrələnmiş ehtiyat nüsxə olmadığı təqdirdə API açarları, etibarlı Wi-Fi adları və gizli tətbiqlər.\n\nMəhdudiyyətsiz giriş, tərtibatçı seçimləri kimi həssas keçidlər siz onları yandırmağı seçənə qədər söndürülü qalır.</string>
+    <string name="backup_exported_success">Ehtiyat nüsxə uğurla ixrac edildi</string>
+    <string name="backup_restored_success">Ehtiyat nüsxə uğurla bərpa edildi</string>
+    <string name="backup_restored_restart_hint">Tənzimləmələr bərpa edildi. Tema/dil dəyişikliklərini tətbiq etmək üçün yenidən başladın.</string>
+    <string name="backup_restored_restart_now">Yenidən başlat</string>
+    <string name="backup_menu_search">Tətbiqləri axtar</string>
+    <string name="backup_menu_backup_all">Bütün tətbiqlərin ehtiyat nüsxəsini çıxar</string>
+    <string name="backup_batch_complete">%1$d tətbiqin ehtiyat nüsxəsi %3$s ünvanına çıxarıldı (%2$d uğursuz oldu)</string>
+    <string name="backup_menu_show_system">Sistem tətbiqlərini göstər</string>
+    <string name="backup_badge_no_backup">ehtiyat-nüsxə-yoxdur</string>
+    <string name="backup_failed_generic">Ehtiyat nüsxə çıxarıla bilmədi: %1$s</string>
+    <string name="restore_failed_generic">Bərpa uğursuz oldu: %1$s</string>
+    <string name="backup_auth_failed">Autentifikasiya uğursuz oldu (%1$s)</string>
+    <string name="toast_shizuku_already_starting">白い熊 雫 artıq fonda işə düşür</string>
+    <string name="toast_accessibility_tv_only">Bu avtomatlaşdırma TLS dəstəyi olan TV və ya Samsung One UI cihazları üçündür.</string>
+    <string name="adb_error_ssl_title">Bağlantı Xətası</string>
+    <string name="adb_error_ssl_message">Simsiz ADB əl sıxılması uğursuz oldu (SSL protokol xətası). Bu, adətən ADB açarları zədələndikdə baş verir. Tərtibatçı Seçimlərində onları sıfırlamaq istəyirsinizmi?</string>
+    <string name="adb_error_ssl_button_reset">Tərtibatçı Seçimlərinə Get</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Həmişə işıqlı</string>
     <string name="dark_theme_on">Həmişə qaranlıq</string>
     <string name="follow_system">Sistemi izlə</string>
     <!-- About -->
-    <string name="action_about">Haqqında</string>
-    <string name="about_dialog_button_close">Bağlan</string>
-    <string name="about_view_source_code"><![CDATA[Qaynaq kodlarına buradan baxın %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Şizukuya başlayın</string>
-    <!-- Stop -->
-    <string name="action_stop">Shizikunu dayandır</string>
+    <string name="settings_about">Haqqında</string>
+    <string name="settings_about_category_updates">Yeniləmələr</string>
+    <string name="about_view_source_code_title">Mənbə kodu</string>
+    <!-- Start/Stop -->
+    <string name="start">Başlat</string>
+    <string name="stop">Dayandır</string>
+    <string name="action_stop">白い熊 雫-ı Dayandır</string>
     <string name="dialog_stop_message">白い熊 雫 xidməti dayandırılacaq.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Xidmətin başlama statusu</string>
-    <string name="notification_service_starting">白い熊 雫 servisi başladılır…</string>
-    <string name="notification_service_start_failed">白い熊 雫 servisini başlatmaq mümkün olmadı</string>
-    <string name="notification_service_start_no_root">Root icazəsini tələb etmək alınmadı.</string>
-    <string name="notification_working">İşləyir…</string>
-    <string name="notification_channel_adb_pairing">Simsiz debaq qoşulur...</string>
+    <string name="notification_channel_automation">Avtomatlaşdırma</string>
+    <string name="notification_automation_title">Avtomatlaşdırma işləyir</string>
+    <string name="notification_channel_adb_pairing">Simsiz sazlama cütləşməsi</string>
     <string name="notification_adb_pairing_input_paring_code">Cütləşmə kodunu daxil edin</string>
-    <string name="notification_adb_pairing_searching_for_service_title">Qoşulma xidməti axtarılır</string>
-    <string name="notification_adb_pairing_service_found_title">Qoşulma xidməti tapıldı</string>
-    <string name="notification_adb_pairing_stop_searching">Axtarışı dayandırın</string>
-    <string name="notification_adb_pairing_working_title">Axtarış davam edir</string>
-    <string name="notification_adb_pairing_succeed_title">Qoşulma uğurludur</string>
-    <string name="notification_adb_pairing_succeed_text">Siz indi 白い熊 雫 xidmətini başlata
-        bilərsiniz.</string>
-    <string name="notification_adb_pairing_failed_title">Qoşulma uğursuz oldu</string>
-    <string name="notification_adb_pairing_retry">Yenidən cəhd edin</string>
+    <string name="notification_adb_pairing_searching_for_service_title">Cütləşmə xidməti axtarılır</string>
+    <string name="notification_adb_pairing_service_found_title">Cütləşmə xidməti tapıldı</string>
+    <string name="notification_adb_pairing_stop_searching">Axtarışı dayandır</string>
+    <string name="notification_adb_pairing_working_title">Cütləşmə gedir</string>
+    <string name="notification_adb_pairing_succeed_title">Cütləşmə uğurludur</string>
+    <string name="notification_adb_pairing_succeed_text">İndi 白い熊 雫 xidmətini başlada bilərsiniz.</string>
+    <string name="notification_adb_pairing_succeed_starting">Shizuku xidməti başladılır…</string>
+    <string name="notification_adb_pairing_failed_title">Cütləşmə uğursuz oldu</string>
+    <string name="notification_adb_pairing_retry">Yenidən cəhd et</string>
+    <string name="notification_auth_missing_title">Avtorizasiya tokeni tələb olunur</string>
+    <string name="notification_auth_missing_message">Intent-inizə “auth” əlavəsini daxil edin. Tokeninizi tətbiqdə “İntentlərə bax” üzərinə toxunmaqla tapa bilərsiniz.</string>
+    <string name="notification_auth_invalid_title">Yanlış avtorizasiya tokeni</string>
+    <string name="notification_auth_invalid_message">Intent-inizdəki tokenin tətbiqdə “İntentlərə bax” altında göstərilənə uyğun olduğundan əmin olun.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">白い熊 雫ya daxil olun</string>
-    <string name="permission_description">Proqramın 白い熊 雫dan istifadə etməsinə icazə verin</string>
-    <string name="permission_warning_template"><![CDATA[<b>%1$s</b> - ya %2$s üçün icazə verilsin\?]]></string>
-    <string name="grant_dialog_button_allow_always">Hər zaman icazə ver</string>
-    <string name="grant_dialog_button_deny">"Ləğv et"</string>
+    <string name="permission_label">Shizuku-ya daxil ol</string>
+    <string name="permission_description">Tətbiqə Shizuku-dan istifadə etməyə icazə verin.</string>
+    <string name="permission_label_plus">白い熊 雫-ə daxil ol</string>
+    <string name="permission_description_plus">Tətbiqə 白い熊 雫-dən istifadə etməyə icazə verin.</string>
+    <string name="permission_warning_template"><![CDATA[<b>%1$s</b> tətbiqinə %2$s üçün icazə verilsin?]]></string>
+    <string name="grant_dialog_button_allow_always">Həmişə icazə ver</string>
+    <string name="grant_dialog_button_deny">"Rədd et"</string>
     <!-- Starter -->
     <string name="starter">Başladıcı</string>
     <string name="start_with_root_failed">Root icazəsi verilmədiyi və ya bu cihaz root-lu olmadığı üçün xidmət başladılabilmir.</string>
@@ -793,36 +871,66 @@
     <string name="adb_error_timeout">Xidmət vaxtında başlamadı. Simsiz Sazlamanın aktiv olduğundan əmin olun və yenidən cəhd edin.</string>
     <string name="adb_error_generic">Gözlənilməz xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">白い熊 雫-nun başlanğıcı…</string>
-    <string name="wadb_notification_wifi_required">Davam etməzdən əvvəl Wi-Fi bağlantısını
-        gözləyirəm</string>
-    <string name="wadb_notification_retry">Yenidən cəhd gözlənilir</string>
-    <string name="wadb_error_title">Yükləmə zamanı xəta</string>
-    <string name="wadb_error_notify_dev">İnkişafıçıya xəbər vermək üçün toxunun.</string>
-    <string name="wadb_permission_error_notification_title">İcazə xətası</string>
-    <string name="wadb_permission_error_notification_content">白い熊 雫 işə başlamaq üçün
-        WRITE_SECURE_SETTINGS lazımdır. Onu necə vermək lazım olduğunu öyrənmək üçün toxun.</string>
-    <string name="wadb_notification_channel">ADB avtomatik işə salma xidməti</string>
+    <string name="wadb_notification_title">Shizuku-nu başladır…</string>
+    <string name="wadb_notification_wifi_required">Davam etməzdən əvvəl Wi-Fi bağlantısı gözlənilir</string>
+    <string name="wadb_notification_retry">Yenidən cəhd etmək üçün gözlənilir</string>
+    <string name="wadb_mdns_blocked_title">mDNS aşkarlanması dəfələrlə uğursuz olur</string>
+    <string name="wadb_mdns_blocked_text">Port aşkarlanmasının vaxtı bitməkdə davam edir. Cihazınız multicast trafikini bloklayır ola bilər (Vivo/FunTouchOS-da ümumi haldır). Wi-Fi olmadan etibarlı bağlantı üçün tənzimləmələrdə TCP Rejimi aktiv etməyə çalışın.</string>
+    <string name="wadb_mdns_switch_tcp_action">TCP Tənzimləmələrini Aç</string>
+    <string name="wadb_error_title">Yüklənmədə başlama zamanı xəta</string>
+    <string name="wadb_error_cannot_connect">ADB xidmətinə qoşulmaq mümkün olmadı — Simsiz Sazlamanın aktiv olduğunu yoxlayın</string>
+    <string name="wadb_error_discovery_timeout">ADB aşkarlanmasının vaxtı bitdi — Wi-Fi-ın qoşulduğundan əmin olun və yenidən cəhd edin</string>
+    <string name="wadb_error_ssl_mismatch">SSL/TLS xətası — Tərtibatçı Seçimlərində ADB açarlarını ləğv edin və yenidən cütləşdirin</string>
+    <string name="wadb_error_not_authorized">Simsiz sazlama avtorizasiyası tələb olunur</string>
+    <string name="wadb_error_generic_short">ADB bağlantısı uğursuz oldu</string>
+    <string name="wadb_permission_error_notification_title">İcazə Xətası</string>
+    <string name="wadb_permission_error_notification_content">Shizuku-nun yüklənmədə başlaması üçün WRITE_SECURE_SETTINGS tələb olunur. Necə veriləcəyini öyrənmək üçün toxunun.</string>
     <!-- Watchdog -->
-    <string name="watchdog_running">Watchdog qaçır</string>
-    <string name="watchdog_turn_off">Söndürün</string>
-    <string name="watchdog_shizuku_crashed_title">白い熊 雫 yaxınlarda çökdü</string>
-    <string name="watchdog_shizuku_crashed_text">Watchdog xidməti yenidən başladıb. Gələcək
-        çöküşlərin qarşısını almaq üçün mümkün düzəlişlər barədə məlumat almaq üçün toxunun.</string>
-    <string name="watchdog_shizuku_crashed_action_turn_off_alerts">Siqnalları Söndür</string>
+    <string name="watchdog_running">Gözətçi işləyir</string>
+    <string name="watchdog_status_running">白い熊 雫 işləyir</string>
+    <string name="watchdog_status_stopped">白い熊 雫 işləmir</string>
+    <string name="helper_notifications_channel">Köməkçi bildirişləri</string>
+    <string name="settings_helper_notifications">Köməkçi bildirişləri</string>
+    <string name="settings_helper_notifications_off">Söndürülüb</string>
+    <string name="settings_helper_notifications_stopped">白い熊 雫 dayandıqda və ya sizə ehtiyac duyulduqda</string>
+    <string name="settings_helper_notifications_all">Hər bir problem üçün</string>
+    <string name="issue_stopped_title">白い熊 雫 dayandırıldı</string>
+    <string name="issue_stopped_text">O, gözlənilmədən dayandı və geri gəlmədi. Yenidən başlatmaq üçün Yenidən cəhd et düyməsinə toxunun.</string>
+    <string name="issue_start_failed_title">白い熊 雫 başladıla bilmədi</string>
+    <string name="issue_turn_on_tcp_mode">TCP Rejimini Yandır</string>
+    <string name="issue_open_doctor">Xidmət Həkimini Aç</string>
+    <plurals name="issue_doctor_failed_title">
+        <item quantity="one">Özünübərpa %d problemi düzəldə bilmədi</item>
+        <item quantity="other">Özünübərpa %d problemi düzəldə bilmədi</item>
+    </plurals>
+    <string name="doctor_heal_pairing_helper_title">Cütləşmə Köməkçisini Yandır</string>
+    <string name="doctor_heal_pairing_helper_desc">Özünübərpanın Cütləşmə Köməkçisini yenidən yandırmasına icazə verin. Tənzimləmələri tərk etdikdən bir dəqiqə sonra özü sönür, buna görə də bu əsasən onu yenidən işə salır.</string>
+    <string name="doctor_report_failed_fixes_title">Nəyi düzəldə bilmədiyini mənə de</string>
+    <string name="doctor_report_failed_fixes_desc">Özünübərpa arxa fonda düzəliş etməyə çalışdıqda və bu işləmədikdə, onu köməkçi bildirişlərində göstərin</string>
+    <string name="watchdog_turn_off">Söndür</string>
+    <string name="watchdog_shizuku_crashed_title">白い熊 雫 bu yaxınlarda qəzaya uğrayıb</string>
+    <string name="watchdog_shizuku_crashed_text">Gözətçi xidməti yenidən başladı. Gələcək qəzaların qarşısını almaq üçün potensial düzəlişlər haqqında öyrənmək üçün toxunun.</string>
+    <string name="battery_exemption_channel_name">Batareya optimizasiyası</string>
+    <string name="battery_exemption_notification_title">白い熊 雫-ın arxa fonda işləməsinə icazə verin</string>
+    <string name="battery_exemption_notification_text">Gözətçi avtomatik işə salındı. Xidmət dayandıqda onun yenidən başladılması üçün 白い熊 雫 batareya optimizasiyasından istisna edin.</string>
+    <string name="vendor_battery_notification_title">白い熊 雫-ın arxa fonda dayandırıla bilər</string>
+    <string name="vendor_battery_notification_text">Gözətçi %1$s tərəfindən dayandırıla bilər. 白い熊 雫 işləməyə davam etməsinə imkan verən parametri açmaq üçün toxunun.</string>
+    <string name="vendor_battery_restriction_background_activity">arxa fon fəaliyyətinin məhdudlaşdırılması</string>
+    <string name="vendor_battery_restriction_standby_bucket">Az istifadə olunan tətbiqlər üçün Android məhdudiyyətləri</string>
+    <string name="vendor_battery_restriction_samsung_deep_sleep">Samsung Dərin yuxu rejimi tətbiqləri</string>
+    <string name="vendor_battery_restriction_xiaomi_autostart">Xiaomi avto-başlatma parametri</string>
+    <string name="vendor_battery_restriction_xiaomi_no_restrict">Xiaomi batareya qənaəti (Heç bir məhdudiyyət yoxduya təyin edilməyib)</string>
     <!-- Misc -->
-    <string name="dialog_cannot_open_browser_title">Brauzeri başlatmaq mümkün deyil</string>
-    <string name="toast_copied_to_clipboard">Buferə kopyalandı</string>
-    <string name="accessibility_service_description">Bildirişlərin və ya bölünmüş ekranın istifadə
-        olunmadığı cihazlar (məsələn, Android 14+ işləyən televizorlar) üçün cütləşdirmə dəstəyi
-        təmin edir.\n\n白い熊 雫-ya simsiz debugging cütləşdirmə ekranından cütləşdirmə kodunu
-        çıxarmağa imkan verir. Cütləşdirmə kodu tapıldıqdan sonra özünü deaktiv edəcək.</string>
+    <string name="dialog_cannot_open_browser_title">Veb-brauzer açıla bilmir</string>
+    <string name="toast_copied_to_clipboard">Mübadilə buferinə kopyalandı</string>
+    <string name="accessibility_service_label">白い熊 雫 Cütləşmə Köməkçisi</string>
+    <string name="accessibility_service_description">Bildirişlərin və ya bölünmüş ekranın asanlıqla istifadə edilə bilmədiyi cihazlar (məsələn, televizorlar və Samsung One UI telefonları) üçün cütləşmə dəstəyi təmin edir.\n\n白い熊 雫-u simsiz sazlama cütləşmə ekranından qoşma kodunu çıxarmaq üçün aktivləşdirir. Cütləşmə kodu tapıldıqdan sonra özünü qapadacaq.</string>
     <!-- Messages for legacy -->
-    <string name="dialog_legacy_not_support_title">%1$s müasir 白い熊 雫nu dəstəkləmir</string>
-    <string name="dialog_legacy_not_support_message"><![CDATA[Köhnə 白い熊 雫 2019-cu ilin mart ayından ləğv edilib. Həmçinin, köhnə 白い熊 雫 daha yeni Android sistemlərində işləmir.<p>Lütfən, <b>%1$s</b> tərtibatçısından yeniləməsini xahiş edin.]]></string>
-    <string name="dialog_requesting_legacy_title">%1$s köhnə Şizuku tələb edir</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> müasir 白い熊 雫 dəstəyinə malikdir, lakin o, köhnə Şizuku tələb edir. Bu, 白い熊 雫 işləmədiyinə görə ola bilər, lütfən, 白い熊 雫 proqramında yoxlayın.<p>Legacy 白い熊 雫 2019-cu ilin mart ayından etibarən köhnəlib]]></string>
-    <string name="dialog_requesting_legacy_button_open_shizuku">白い熊 雫nu aç</string>
+    <string name="dialog_legacy_not_support_title">%1$s müasir Shizuku-nu dəstəkləmir</string>
+    <string name="dialog_legacy_not_support_message"><![CDATA[Köhnə 白い熊 雫 2019-cu ilin mart ayından bəri köhnəlmiş hesab olunur. Həmçinin, köhnə 白い熊 雫 yeni Android sistemlərində işləmir.<p>Zəhmət olmasa <b>%1$s</b> tətbiqinin tərtibatçısından yeniləməsini xahiş edin.]]></string>
+    <string name="dialog_requesting_legacy_title">%1$s köhnə Shizuku tələb edir</string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[<b>%1$s</b> müasir 白い熊 雫 dəstəyinə malikdir, lakin o, köhnə 白い熊 雫 tələb edir. Bu, 白い熊 雫 işləmədiyi üçün ola bilər, zəhmət olmasa 白い熊 雫 tətbiqində yoxlayın.<p>Köhnə 白い熊 雫 2019-cu ilin mart ayından bəri köhnəlmiş hesab olunur.]]></string>
+    <string name="dialog_requesting_legacy_button_open_shizuku">Shizuku-nu Aç</string>
     <string name="wadb_notification_attempt_now">İndi cəhd et</string>
     <string name="wadb_notification_ask_again">Yenidən soruş</string>
     <string name="wadb_notification_awaiting_auth">Bu telefonda \"USB sazlamasına icazə verilsin\" sorğusunu qəbul etməyiniz gözlənilir</string>
@@ -854,7 +962,7 @@
     <string name="settings_accent_slate_applied">Gecə Şist rəngi tətbiq edildi</string>
     <string name="settings_accent_default_applied">Standart Mavi (İlkin)</string>
     <string name="fake_adb_pairing_title">Saxta ADB bağlantısına icazə verilsin?</string>
-    <string name="fake_adb_pairing_message">Bir tətbiq Saxta Yerli ADB serveri vasitəsilə Shizuku+-a qoşulmağa çalışır.\n\nRSA açarının barmaq izi:\n%1$s</string>
+    <string name="fake_adb_pairing_message">Bir tətbiq Saxta Yerli ADB serveri vasitəsilə 白い熊 雫-a qoşulmağa çalışır.\n\nRSA açarının barmaq izi:\n%1$s</string>
     <string name="fake_adb_pairing_allow">İcazə ver</string>
     <string name="fake_adb_pairing_deny">Rədd et</string>
     <!-- Accessibility - Content Descriptions -->
@@ -877,7 +985,7 @@
     <string name="accessibility_permission_granted">İcazə verildi</string>
     <!-- Empty State Views -->
     <string name="empty_state_title_service_starting">Başladılır…</string>
-    <string name="empty_state_description_service_starting">Shizuku+-ın başlaması gözlənilir. Bu, adətən bir az vaxt alır.</string>
+    <string name="empty_state_description_service_starting">白い熊 雫-ın başlaması gözlənilir. Bu, adətən bir az vaxt alır.</string>
     <string name="empty_state_title_no_results">Heç bir nəticə tapılmadı</string>
     <string name="empty_state_description_no_results">Cari filtrinizə və ya axtarış meyarlarınıza heç bir tətbiq uyğun gəlmir.</string>
     <string name="empty_state_title_no_home_cards">Bütün kartlar gizlədilib</string>
@@ -1032,13 +1140,13 @@
     <string name="settings_unrestricted_personal_data_title">Şəxsi məlumatlar və cihaz nəzarəti</string>
     <string name="settings_unrestricted_personal_data_summary">Səlahiyyətli tətbiqlərə SMS, kontaktlar, zəng tarixçəsi, məkan, mübadilə buferi, bildirişlər, ekran şəkilləri, giriş inyeksiyası, logcat, heap dumper və yenidən başlatma üçün Plus API-lərindən istifadə etməyə icazə verin.</string>
     <string name="settings_unrestricted_confirm_title">Riskli giriş aktivləşdirilsin?</string>
-    <string name="settings_unrestricted_confirm_message">Shizuku+-da icazə verdiyiniz hər bir tətbiq bu girişi əldə edəcək, yalnız nəzərinizdə olan tətbiq deyil. Yalnız hamısına etibar etdiyiniz təqdirdə onu aktivləşdirin.</string>
+    <string name="settings_unrestricted_confirm_message">白い熊 雫-da icazə verdiyiniz hər bir tətbiq bu girişi əldə edəcək, yalnız nəzərinizdə olan tətbiq deyil. Yalnız hamısına etibar etdiyiniz təqdirdə onu aktivləşdirin.</string>
     <string name="settings_unrestricted_confirm_positive">Aktivləşdir</string>
     <string name="settings_plus_category_device_owner_tools">Cihaz Sahibi Alətləri</string>
     <!-- Developer Options -->
     <string name="settings_developer_options">Tərtibatçı Seçimləri</string>
     <string name="settings_notification_system_title">Bildiriş sistemi</string>
-    <string name="settings_notification_system_summary">Shizuku+-ın status, diaqnostika və qəza bərpası bildirişləri göndərməsinə icazə verin</string>
+    <string name="settings_notification_system_summary">白い熊 雫-ın status, diaqnostika və qəza bərpası bildirişləri göndərməsinə icazə verin</string>
     <string name="settings_auto_update_title">Yeniləmələri avtomatik yoxla</string>
     <string name="settings_auto_update_summary">Tətbiq işə düşərkən avtomatik olaraq yeni versiyaları yoxlayın</string>
     <string name="settings_auto_install_title">Yeniləmələri avtomatik quraşdır</string>
@@ -1054,10 +1162,10 @@
     <string name="update_notification_channel">Yeniləmə Bildirişləri</string>
     <string name="update_notification_channel_description">Tətbiq yeniləməsinin yüklənməsi və quraşdırılması üçün bildirişlər</string>
     <string name="update_downloading_title">Yeniləmə yüklənir</string>
-    <string name="update_downloading_description">Shizuku+ %1$s yüklənir…</string>
+    <string name="update_downloading_description">白い熊 雫 %1$s yüklənir…</string>
     <string name="update_downloading_progress">%1$s yüklənir - %2$d%%</string>
     <string name="update_ready_title">Yeniləmə quraşdırmağa hazırdır</string>
-    <string name="update_ready_description">Shizuku+ %1$s quraşdırmağa hazırdır</string>
+    <string name="update_ready_description">白い熊 雫 %1$s quraşdırmağa hazırdır</string>
     <string name="update_install_now">İndi quraşdır</string>
     <string name="update_download_failed_title">Yükləmə uğursuz oldu</string>
     <string name="update_download_failed_message">Yeniləmə yüklənə bilmədi. Zəhmət olmasa yenidən cəhd edin.</string>
@@ -1066,11 +1174,11 @@
     <string name="update_download_failed_cannot_resume">Fasilədən sonra yükləmə davam etdirilə bilmədi. Zəhmət olmasa yenidən cəhd edin.</string>
     <string name="update_download_failed_http">Şəbəkə xətası yükləməni kəsdi. Zəhmət olmasa əlaqənizi yoxlayın və yenidən cəhd edin.</string>
     <string name="update_installing_title">Yeniləmə quraşdırılır…</string>
-    <string name="update_installing_progress">Shizuku+ %1$s quraşdırılır…</string>
+    <string name="update_installing_progress">白い熊 雫 %1$s quraşdırılır…</string>
     <string name="update_run_in_background">Fonda işlət</string>
     <string name="update_installed_success">Yeniləmə uğurla quraşdırıldı!</string>
     <string name="update_signature_mismatch_title">İmza Uyğunsuzluğu</string>
-    <string name="update_signature_mismatch_migrate_message">Hazırda quraşdırılmış tətbiqiniz bu rəsmi buraxılışdan fərqli açarla imzalanıb (yerli debug qurğusu kimi). İmza açarları fərqli olduqda Android standart yerində yeniləmələrin qarşısını alır.\n\nShizuku aktiv olduğundan, Shizuku+ tənzimləmələrinizin ehtiyat nüsxəsini çıxara, yeniləməni yenidən quraşdıra və konfiqurasiyanızı avtomatik bərpa edə bilər.\n\nİndi köçürülsün?</string>
+    <string name="update_signature_mismatch_migrate_message">Hazırda quraşdırılmış tətbiqiniz bu rəsmi buraxılışdan fərqli açarla imzalanıb (yerli debug qurğusu kimi). İmza açarları fərqli olduqda Android standart yerində yeniləmələrin qarşısını alır.\n\nShizuku aktiv olduğundan, 白い熊 雫 tənzimləmələrinizin ehtiyat nüsxəsini çıxara, yeniləməni yenidən quraşdıra və konfiqurasiyanızı avtomatik bərpa edə bilər.\n\nİndi köçürülsün?</string>
     <string name="update_signature_mismatch_manual_message">Yüklənmiş yeniləmə rəsmi buraxılış açarı ilə imzalanıb, lakin hazırda quraşdırılmış tətbiqinizin başqa imza açarı var (yerli debug qurğusu kimi). Açarlar fərqli olduqda Android yerində yeniləmələrin qarşısını alır.\n\nYeniləmək üçün Tənzimləmələr → Ehtiyat Nüsxə və Bərpa bölməsində tənzimləmələrinizin ehtiyat nüsxəsini çıxarın, bu versiyanı silin və yeni yeniləməni quraşdırın.</string>
     <string name="update_migrate_now">İndi Köçür</string>
     <string name="update_open_backup_settings">Ehtiyat Nüsxə və Bərpa</string>
@@ -1143,7 +1251,7 @@
         <item quantity="other">%d dəyişiklik</item>
     </plurals>
     <string name="aicore_plus_label">AICore+ Avtomatlaşdırma Körpüsü</string>
-    <string name="aicore_plus_description">Shizuku+ AICore+ xüsusiyyətləri üçün tələb olunur. Süni intellekt tərəfindən idarə olunan avtomatlaşdırma üçün imtiyazlı UI hiyerarxiyası daxil edilməsini və fiziki giriş simulyasiyasını təmin edir. Parolları və ya şəxsi məlumatları izləmir.</string>
+    <string name="aicore_plus_description">白い熊 雫 AICore+ xüsusiyyətləri üçün tələb olunur. Süni intellekt tərəfindən idarə olunan avtomatlaşdırma üçün imtiyazlı UI hiyerarxiyası daxil edilməsini və fiziki giriş simulyasiyasını təmin edir. Parolları və ya şəxsi məlumatları izləmir.</string>
     <!-- Common action labels -->
     <string name="action_clear_all">Hamısını Təmizlə</string>
     <string name="action_continue">Davam et</string>
@@ -1161,18 +1269,18 @@
     <!-- Accessibility service status -->
     <!-- Dhizuku Device Owner Setup -->
     <string name="dhizuku_setup_title">Cihaz Sahibini Quraşdır</string>
-    <string name="dhizuku_setup_message">Dhizuku Rejimi Shizuku+-ın Cihaz Sahibi kimi təyin olunmasını tələb edir. USB sazlama aktiv olarkən PC-dən bir dəfə bu əmri işlədin:\n\n%1$s\n\nƏmri işlətdikdən sonra Shizuku-nu yenidən başladın.</string>
+    <string name="dhizuku_setup_message">Dhizuku Rejimi 白い熊 雫-ın Cihaz Sahibi kimi təyin olunmasını tələb edir. USB sazlama aktiv olarkən PC-dən bir dəfə bu əmri işlədin:\n\n%1$s\n\nƏmri işlətdikdən sonra Shizuku-nu yenidən başladın.</string>
     <string name="dhizuku_setup_copy">Əmri Kopyala</string>
     <string name="dhizuku_setup_copied">Əmr mübadilə buferinə kopyalandı</string>
     <string name="dhizuku_status_active">Cihaz Sahibi: Aktiv</string>
     <string name="dhizuku_status_not_set">Cihaz Sahibi təyin edilməyib — quraşdırma təlimatları üçün toxunun</string>
     <!-- Clear Device Owner (Issue #237) -->
     <string name="settings_clear_device_owner">Cihaz Sahibini Sil</string>
-    <string name="settings_clear_device_owner_summary">Shizuku+-ı Cihaz Sahibi statusundan azad edin. Silməzdən və ya versiyanı aşağı salmazdan əvvəl tələb olunur.</string>
+    <string name="settings_clear_device_owner_summary">白い熊 雫-ı Cihaz Sahibi statusundan azad edin. Silməzdən və ya versiyanı aşağı salmazdan əvvəl tələb olunur.</string>
     <string name="dhizuku_clear_owner_title">Cihaz Sahibi Silinsin?</string>
-    <string name="dhizuku_clear_owner_message">Bu, Shizuku+-ı Cihaz Sahibi kimi siləcək. Dhizuku Rejimi söndürüləcək və səlahiyyətli Cihaz Sahibi imtiyazlarına etibar edən tətbiqlər girişini itirəcək.\n\nQuraşdırma dialoqunda göstərilən ADB əmrini işlətməklə istənilən vaxt Cihaz Sahibini yenidən aktivləşdirə bilərsiniz.</string>
+    <string name="dhizuku_clear_owner_message">Bu, 白い熊 雫-ı Cihaz Sahibi kimi siləcək. Dhizuku Rejimi söndürüləcək və səlahiyyətli Cihaz Sahibi imtiyazlarına etibar edən tətbiqlər girişini itirəcək.\n\nQuraşdırma dialoqunda göstərilən ADB əmrini işlətməklə istənilən vaxt Cihaz Sahibini yenidən aktivləşdirə bilərsiniz.</string>
     <string name="dhizuku_clear_owner_confirm">Sil</string>
-    <string name="dhizuku_clear_owner_success">Cihaz Sahibi statusu silindi. İndi Shizuku+-ı silə bilərsiniz və ya versiyasını aşağı sala bilərsiniz.</string>
+    <string name="dhizuku_clear_owner_success">Cihaz Sahibi statusu silindi. İndi 白い熊 雫-ı silə bilərsiniz və ya versiyasını aşağı sala bilərsiniz.</string>
     <string name="dhizuku_clear_owner_failure">Cihaz Sahibi statusunu silmək mümkün olmadı. Əvvəlcə xidmət işlək vəziyyətdə ola bilər.</string>
     <!-- Pairing fallback (Issue #204) -->
     <string name="dialog_notif_permission_denied">Bildiriş icazəsi rədd edildi. Onu Tənzimləmələrdən aktivləşdirə və ya əl ilə cütləşdirə bilərsiniz.</string>
@@ -1181,7 +1289,7 @@
     <string name="settings_binder_firewall">Tətbiq bağlantısı şəbəkə ekranı (Binder Shield)</string>
     <string name="settings_binder_firewall_summary">Tətbiqlərin icazəniz olmadan məhdudlaşdırılmış Android sistem xidmətlərinə giriş cəhdləri zamanı gizli arxa fon sorğularını yoxlayın və bloklayın</string>
     <string name="settings_shadow_binder">Tətbiq gizlətmə və məxfilik mühafizəsi</string>
-    <string name="settings_shadow_binder_summary">Shizuku+ və seçilmiş həssas tətbiqləri root yoxlayıcıları, bank tətbiqləri və oyun skanerləri tərəfindən aşkar edilməkdən gizlədin</string>
+    <string name="settings_shadow_binder_summary">白い熊 雫 və seçilmiş həssas tətbiqləri root yoxlayıcıları, bank tətbiqləri və oyun skanerləri tərəfindən aşkar edilməkdən gizlədin</string>
     <string name="settings_shadow_binder_hidden_packages">Gizli Paketlər</string>
     <!-- Automation Engine (Issue #435) -->
     <string name="settings_automation_trusted_networks">Etibarlı Şəbəkələr</string>
@@ -1218,7 +1326,7 @@
     <string name="scripting_title">Skriptlər</string>
     <string name="scripting_summary">İmtiyazlı shell skriptlərini yadda saxlayın, paylaşın və işlədin</string>
     <string name="scripting_empty_title">Hələ heç bir skript yoxdur</string>
-    <string name="scripting_empty_description">Shizuku+ vasitəsilə istənilən vaxt işlətmək üçün imtiyazlı shell skriptini yadda saxlayın.</string>
+    <string name="scripting_empty_description">白い熊 雫 vasitəsilə istənilən vaxt işlətmək üçün imtiyazlı shell skriptini yadda saxlayın.</string>
     <string name="scripting_add">Skript əlavə et</string>
     <string name="scripting_edit">Skripti redaktə et</string>
     <string name="scripting_run">İşlət</string>
@@ -1236,16 +1344,16 @@
     <string name="scripting_auto_run_label">Xidmət başladıldıqda avtomatik işlət</string>
     <string name="scripting_auto_run_badge_desc">Xidmət işə düşərkən avtomatik işləyir</string>
     <!-- Tasker/Locale automation plugin (#6) -->
-    <string name="automation_plugin_action_label">Shizuku+ Xidməti</string>
+    <string name="automation_plugin_action_label">白い熊 雫 Xidməti</string>
     <string name="automation_plugin_action_edit_title">Fəaliyyət seç</string>
-    <string name="automation_plugin_action_start">Shizuku+ xidmətini başlat</string>
-    <string name="automation_plugin_action_stop">Shizuku+ xidmətini dayandır</string>
-    <string name="automation_plugin_blurb_start">Shizuku+ xidmətini başlat</string>
-    <string name="automation_plugin_blurb_stop">Shizuku+ xidmətini dayandır</string>
-    <string name="automation_plugin_condition_label">Shizuku+ Xidməti İşləyir</string>
-    <string name="automation_plugin_condition_title">Shizuku+ xidməti işləyir</string>
-    <string name="automation_plugin_condition_description">Bu şərt Shizuku+ xidməti işlədiyi müddətcə ödənilir.</string>
-    <string name="automation_plugin_condition_blurb">Shizuku+ xidməti işləyir</string>
+    <string name="automation_plugin_action_start">白い熊 雫 xidmətini başlat</string>
+    <string name="automation_plugin_action_stop">白い熊 雫 xidmətini dayandır</string>
+    <string name="automation_plugin_blurb_start">白い熊 雫 xidmətini başlat</string>
+    <string name="automation_plugin_blurb_stop">白い熊 雫 xidmətini dayandır</string>
+    <string name="automation_plugin_condition_label">白い熊 雫 Xidməti İşləyir</string>
+    <string name="automation_plugin_condition_title">白い熊 雫 xidməti işləyir</string>
+    <string name="automation_plugin_condition_description">Bu şərt 白い熊 雫 xidməti işlədiyi müddətcə ödənilir.</string>
+    <string name="automation_plugin_condition_blurb">白い熊 雫 xidməti işləyir</string>
     <string name="cd_navigate_back">Geri</string>
     <string name="cd_settings_search">Axtar</string>
     <string name="cd_settings_search_clear">Təmizlə</string>
@@ -1253,7 +1361,7 @@
     <string name="settings_search_empty_state">Heç bir tənzimləmə tapılmadı</string>
     <!-- Network Firewall automation trusted networks -->
     <!-- Biometric lock -->
-    <string name="biometric_prompt_title">Shizuku+-ın kilidini aç</string>
+    <string name="biometric_prompt_title">白い熊 雫-ın kilidini aç</string>
     <string name="biometric_prompt_subtitle">Həssas tənzimləmələrə daxil olmaq üçün təsdiqləyin</string>
     <!-- Stealth mode -->
     <string name="stealth_mode_enable_title">Gizli Rejim Aktivləşdirilsin?</string>
@@ -1283,9 +1391,9 @@
     <string name="backup_no_file_manager_open">Ehtiyat nüsxəni açmaq üçün heç bir fayl meneceri tətbiqi tapılmadı</string>
     <!-- Peer Settings Sharing / Drop-In Sync -->
     <string name="settings_sync_peer_title">%1$s ilə Sinxronlaşdır</string>
-    <string name="settings_sync_peer_title_generic">Digər Shizuku+ tətbiqi ilə sinxronlaşdır</string>
-    <string name="settings_sync_peer_summary_generic">Shizuku+ və onun drop-in versiyası arasında tənzimləmələri idxal və ya ixrac edin</string>
-    <string name="settings_auto_sync_peer_title_generic">Digər Shizuku+ tətbiqi ilə avtomatik sinxronlaşdır</string>
+    <string name="settings_sync_peer_title_generic">Digər 白い熊 雫 tətbiqi ilə sinxronlaşdır</string>
+    <string name="settings_sync_peer_summary_generic">白い熊 雫 və onun drop-in versiyası arasında tənzimləmələri idxal və ya ixrac edin</string>
+    <string name="settings_auto_sync_peer_title_generic">Digər 白い熊 雫 tətbiqi ilə avtomatik sinxronlaşdır</string>
     <string name="settings_sync_peer_summary_installed">%1$s quraşdırılıb • Tənzimləmələri sinxronlaşdırmaq üçün toxunun</string>
     <string name="settings_sync_peer_import">Tənzimləmələri %1$s-dən idxal et</string>
     <string name="settings_sync_peer_export">Tənzimləmələri %1$s-ə ixrac et</string>
@@ -1325,7 +1433,7 @@
     <string name="su_bridge_api36_adb_warning_body">ADB shell prosesi Android 16+-da /data/local/tmp qovluğuna yaza bilməz. Shizuku fayllarını əvəzinə qovluğa ixrac edin — SU Körpüsü həmin ixrac edilmiş yoldan istifadə edəcək.</string>
     <string name="su_bridge_export_files">Faylları İxrac Et…</string>
     <string name="su_bridge_kernelsu_upgrade_title">KernelSU aşkar edildi — root körpüsünə yüksəldin</string>
-    <string name="su_bridge_kernelsu_upgrade_body">KernelSU quraşdırılıb və bu açılışda aktivdir. Körpüyə uid=2000 (ADB shell) əvəzinə tam uid=0 root səlahiyyəti vermək üçün Shizuku xidmətini KernelSU altında yenidən başladın. Həm Shizuku+, həm də KernelSU-da icazə verilmiş tətbiqlər tam root imtiyazları ilə işləyəcək.</string>
+    <string name="su_bridge_kernelsu_upgrade_body">KernelSU quraşdırılıb və bu açılışda aktivdir. Körpüyə uid=2000 (ADB shell) əvəzinə tam uid=0 root səlahiyyəti vermək üçün Shizuku xidmətini KernelSU altında yenidən başladın. Həm 白い熊 雫, həm də KernelSU-da icazə verilmiş tətbiqlər tam root imtiyazları ilə işləyəcək.</string>
     <string name="su_bridge_kernelsu_restart_shizuku">Shizuku-nu Root olaraq yenidən başlat</string>
     <string name="settings_status_bar_governor_plus_summary">Status bar və Sürətli Tənzimləmələr panelinə nəzarət edin: paneli yığın/genişləndirin, genişləndirmə kilidini dəyişin və tile düzənini idarə edin — hamısı istifadəçi qarşılıqlı əlaqəsi olmadan.</string>
     <string name="help_status_bar_governor_plus_title">Status Bar Nəzarəti</string>
@@ -1445,12 +1553,12 @@
     <string name="trusted_networks_connected">İndi qoşulub</string>
     <string name="trusted_networks_saved_label">Bu cihazda saxlanılıb</string>
     <string name="trusted_networks_not_saved">Bu cihazda saxlanılmayıb</string>
-    <string name="trusted_networks_needs_service">Bu cihazda saxlanılan şəbəkələri sadalamaq üçün Shizuku+-ı başladın.</string>
+    <string name="trusted_networks_needs_service">Bu cihazda saxlanılan şəbəkələri sadalamaq üçün 白い熊 雫-ı başladın.</string>
     <string name="trusted_networks_type_name">Şəbəkə adını daxil edin</string>
     <string name="trusted_networks_add">Əlavə et</string>
     <string name="trusted_networks_choose">Şəbəkələri seçin</string>
     <string name="trusted_networks_trust_current">%1$s şəbəkəsinə etibar et</string>
-    <string name="update_migrate_failed">Bu qurğuya avtomatik keçmək mümkün olmadı. Shizuku+-ı silin və əl ilə quraşdırın.</string>
+    <string name="update_migrate_failed">Bu qurğuya avtomatik keçmək mümkün olmadı. 白い熊 雫-ı silin və əl ilə quraşdırın.</string>
     <string name="app_picker_names_and_more">%1$s + daha %2$d</string>
     <string name="trusted_networks_comma">Vergül olan adlar bu siyahı üçün istifadə edilə bilməz</string>
     <string name="tcp_protection_off">Söndürülüb</string>
@@ -1552,8 +1660,8 @@
     <string name="server_metrics_server_not_running">Shizuku işləmir</string>
     <string name="server_metrics_server_not_running_summary">Canlı server işləmə müddətini, yaddaş istifadəsini və aktiv bağlantıları görmək üçün Shizuku-nu başladın.</string>
     <string name="server_metrics_stock_server">Orijinal Shizuku serverinə qoşulub</string>
-    <string name="server_metrics_stock_server_summary">Server göstəriciləri və qabaqcıl diaqnostika imkanları Shizuku+ serverini tələb edir.</string>
-    <string name="server_metrics_server_running">Shizuku+ Serveri Aktivdir</string>
+    <string name="server_metrics_stock_server_summary">Server göstəriciləri və qabaqcıl diaqnostika imkanları 白い熊 雫 serverini tələb edir.</string>
+    <string name="server_metrics_server_running">白い熊 雫 Serveri Aktivdir</string>
     <string name="server_metrics_patch_label">Yamaq v%d</string>
     <!-- Adaptive settings & tiered complexity -->
     <string name="settings_status_banner_title">Xidmət Statusu</string>
@@ -1580,10 +1688,10 @@
     <string name="home_layout_sim_developer_guide">Tərtibatçı Bələdçisi</string>
     <string name="home_layout_sim_hint">Əsas ana ekranda onların görünürlüyünü dərhal dəyişmək üçün maket cihazdakı simulyasiya edilmiş bloklara toxunun.</string>
     <string name="settings_legacy_rish_keepalive">Köhnə rish uyğunluğu</string>
-    <string name="settings_legacy_rish_keepalive_summary">MT Manager kimi köhnə rish klientlərinin shell binder sorğusu göndərə bilməsi üçün server işləyərkən Shizuku+ menecerini arxa fonda saxlayın. Aşağı prioritetli bildiriş göstərir.</string>
+    <string name="settings_legacy_rish_keepalive_summary">MT Manager kimi köhnə rish klientlərinin shell binder sorğusu göndərə bilməsi üçün server işləyərkən 白い熊 雫 menecerini arxa fonda saxlayın. Aşağı prioritetli bildiriş göstərir.</string>
     <string name="legacy_rish_keepalive_channel_name">Köhnə rish uyğunluğu</string>
     <string name="legacy_rish_keepalive_title">Köhnə rish uyğunluğu aktivdir</string>
-    <string name="legacy_rish_keepalive_text">Köhnə rish klientlərinin shell binder sorğusu göndərə bilməsi üçün Shizuku+ arxa fonda saxlanılır.</string>
+    <string name="legacy_rish_keepalive_text">Köhnə rish klientlərinin shell binder sorğusu göndərə bilməsi üçün 白い熊 雫 arxa fonda saxlanılır.</string>
     <string name="settings_about_category_app_info">Tətbiq məlumatı</string>
     <string name="settings_about_category_project">Layihə məlumatı</string>
     <string name="settings_check_for_update_title">Yeniləməni yoxla</string>
@@ -1593,13 +1701,13 @@
     <string name="recommendation_dont_show_again">Bu tövsiyəni bir daha göstərmə</string>
     <string name="recommendation_not_now">İndi deyil</string>
     <string name="recommendation_tcp_mode_title">TCP Rejimi (Port 5555) aktivləşdirilsin?</string>
-    <string name="recommendation_tcp_mode_message">TCP rejiminin aktivləşdirilməsi Simsiz Sazlamanı 5555 portunda dinlənilən vəziyyətdə saxlayır, beləliklə Shizuku+ Wi-Fi və ya mDNS port aşkarlanması olmadan dərhal işə düşə, yenidən qoşula və avtomatik bərpa oluna bilər.\n\nTCP Rejimini aktivləşdirmək və Wi-Fi olmadan Məcburi Başlatmaq istəyirsiniz?</string>
+    <string name="recommendation_tcp_mode_message">TCP rejiminin aktivləşdirilməsi Simsiz Sazlamanı 5555 portunda dinlənilən vəziyyətdə saxlayır, beləliklə 白い熊 雫 Wi-Fi və ya mDNS port aşkarlanması olmadan dərhal işə düşə, yenidən qoşula və avtomatik bərpa oluna bilər.\n\nTCP Rejimini aktivləşdirmək və Wi-Fi olmadan Məcburi Başlatmaq istəyirsiniz?</string>
     <string name="recommendation_tcp_mode_enable">TCP Rejimini Aktivləşdir</string>
-    <string name="tip_tcp_mode_desc">Shizuku+-ın Wi-Fi və ya mDNS aşkarlanması olmadan yenidən qoşulub başlaya bilməsi üçün ADB-ni 5555 portunda dinlənilən saxlayın</string>
+    <string name="tip_tcp_mode_desc">白い熊 雫-ın Wi-Fi və ya mDNS aşkarlanması olmadan yenidən qoşulub başlaya bilməsi üçün ADB-ni 5555 portunda dinlənilən saxlayın</string>
     <string name="tip_device_hardening_desc">Fantom proses öldürülməsinin və arxa fon donmalarının qarşısını almaq üçün imtiyazlı ƏS optimizasiyalarını tətbiq edin</string>
     <string name="diagnostics_warning_tcp_mode_disabled">TCP Rejimi (port 5555) söndürülüb. Wi-Fi olmadan dərhal Simsiz ADB yenidən qoşulmasını aktivləşdirmək üçün toxunun.</string>
-    <string name="diagnostics_warning_device_hardening_disabled">Cihazın Təhlükəsizləşdirilməsi söndürülüb. Shizuku+-ı arxa fon prosesləri öldürülməsindən qorumaq üçün toxunun.</string>
-    <string name="diagnostics_tcp_mode_enabled_toast">TCP rejimi (port 5555) aktivləşdirildi. O, Shizuku+ növbəti dəfə işə düşəndə tətbiq olunacaq.</string>
+    <string name="diagnostics_warning_device_hardening_disabled">Cihazın Təhlükəsizləşdirilməsi söndürülüb. 白い熊 雫-ı arxa fon prosesləri öldürülməsindən qorumaq üçün toxunun.</string>
+    <string name="diagnostics_tcp_mode_enabled_toast">TCP rejimi (port 5555) aktivləşdirildi. O, 白い熊 雫 növbəti dəfə işə düşəndə tətbiq olunacaq.</string>
     <string name="settings_reset_recommendations_title">Rədd edilmiş tövsiyələri sıfırla</string>
     <string name="settings_reset_recommendations_summary">Bütün rədd edilmiş adaptiv ipuclarını və diaqnostika xəbərdarlıqlarını bərpa edin</string>
     <string name="settings_reset_recommendations_toast">Rədd edilmiş tövsiyələr sıfırlandı</string>
@@ -1626,7 +1734,7 @@
     <string name="recommendation_tcp_guard_enabled_toast">Açıq və İctimai Wi-Fi Mühafizəsi aktivləşdirildi</string>
     <string name="recommendation_tcp_mode_enabled_toast">TCP Rejimi (port 5555) aktivləşdirildi</string>
     <string name="adb_pairing_fallback_title">Yerli Cütləşmə Əlçatan Deyil</string>
-    <string name="adb_pairing_fallback_message">Cihazınızın proqram təminatı yerli simsiz cütləşmə kitabxanasını (libadb.so) məhdudlaşdırıb. TCP Rejimini (port 5555) aktivləşdirərək və ya ADB-dən bir dəfə başladıcı əmri işlədərək Shizuku+-ı etibarlı şəkildə başlada və istifadə edə bilərsiniz.</string>
+    <string name="adb_pairing_fallback_message">Cihazınızın proqram təminatı yerli simsiz cütləşmə kitabxanasını (libadb.so) məhdudlaşdırıb. TCP Rejimini (port 5555) aktivləşdirərək və ya ADB-dən bir dəfə başladıcı əmri işlədərək 白い熊 雫-ı etibarlı şəkildə başlada və istifadə edə bilərsiniz.</string>
     <string name="adb_pairing_fallback_enable_tcp">TCP Rejimini İstifadə Et (5555)</string>
     <string name="app_management_context_plus_benefits">Bu tətbiqin faydalandığı Plus funksiyaları…</string>
     <string name="plus_benefits_dialog_title">Plus Funksiyaları · %1$s</string>
@@ -1648,7 +1756,7 @@
     <string name="settings_show_plus_feature_hints">Plus funksiya ipuclarını göstər</string>
     <string name="settings_show_plus_feature_hints_summary">Tətbiqin faydalana biləcəyi, lakin deaktiv olan qlobal Plus funksiyalarını vurğula</string>
     <string name="settings_dpm_freeze_title">Cihaz Sahibi ilə dondur</string>
-    <string name="settings_dpm_freeze_summary">Shizuku+ cihaz və ya profil sahibi olduqda, dondurma əməliyyatı onu deaktiv etmək əvəzinə cihaz siyasəti vasitəsilə dayandırır. Dayandırılmış tətbiqlər məlumatlarını qoruyur və Dondurmanı Açmaq üçün siyahıda qalır.</string>
+    <string name="settings_dpm_freeze_summary">白い熊 雫 cihaz və ya profil sahibi olduqda, dondurma əməliyyatı onu deaktiv etmək əvəzinə cihaz siyasəti vasitəsilə dayandırır. Dayandırılmış tətbiqlər məlumatlarını qoruyur və Dondurmanı Açmaq üçün siyahıda qalır.</string>
     <string name="settings_lp_api_scopes">API Əhatə dairələri</string>
     <string name="settings_lp_select_multiple">Çoxlu Seç</string>
     <string name="settings_lp_freeze_app">Dondur / Donunu aç</string>

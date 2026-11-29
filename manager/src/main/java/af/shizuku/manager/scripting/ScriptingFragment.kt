@@ -141,7 +141,10 @@ class ScriptingFragment : Fragment() {
                 .setPositiveButton(android.R.string.ok, null)
                 .setNeutralButton(R.string.scripting_copy_output) { _, _ ->
                     val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText(snippet.title, output))
+                    cm.setPrimaryClip(
+                        af.shizuku.manager.utils
+                            .sensitivePlainText(snippet.title, output),
+                    )
                     ShiroikumaToast.show(ctx, R.string.scripting_output_copied, Toast.LENGTH_SHORT)
                 }.showHouse()
         }

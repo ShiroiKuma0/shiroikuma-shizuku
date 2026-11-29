@@ -52,12 +52,11 @@
         voeren:\n- Navigeer naar \"Ontwikkelaarsopties\"\n- Schakel \"USB-foutopsporing\" en
         \"Draadloze foutopsporing\" in\n- Klik op de linkerkant van \"Draadloze foutopsporing\"\n-
         Tik op \"Apparaat koppelen met koppelingscode\"\n- Voer de koppelingscode in de melding in</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Op Android 14 wordt de ^1-machtiging
-        ingetrokken wanneer 白い熊 雫 wordt geïnstalleerd/bijgewerkt met de pakketinstallateur. Deze
-        toestemming is nodig om de toegankelijkheidsservice voor het koppelen in te schakelen.\n\nOm
-        deze machtiging te verlenen, voer je de volgende ADB-opdracht uit:\n\n^2\n\nNa het uitvoeren
-        van de opdracht kun je doorgaan met het koppelingsproces.\n\nOpmerking: Je kan dit omzeilen
-        door 白い熊 雫 te installeren/bijwerken met ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Schakel alsjeblieft de
         toegankelijkheidsservice in om het koppelingsproces te starten. Hierdoor kan 白い熊 雫 de
         koppelingscode detecteren.\n\nDe toegankelijkheidsservice wordt uitgeschakeld zodra de code
@@ -79,7 +78,6 @@
     <string name="enable">Inschakelen</string>
     <string name="development_settings">Ontwikkelaarsopties</string>
     <string name="notification_settings">Meldingsopties</string>
-    <string name="adb_pairing_tutorial_title">Koppel 白い熊 雫 met je apparaat</string>
     <string name="adb_pairing_tutorial_content_notification">Een melding van 白い熊 雫 zal je helpen
         om de koppeling te voltooien.</string>
     <string name="adb_pairing_tutorial_content_steps">Ga naar \'Ontwikkelaarsopties\' en schakel
@@ -173,7 +171,6 @@
     <string name="settings_use_system_color">Gebruik systeemthemakleur</string>
     <string name="settings_watchdog">Bewaker</string>
     <string name="settings_watchdog_summary">白い熊 雫 automatisch opnieuw opstarten als het vastloopt</string>
-    <string name="settings_tcp_mode">TCP-modus</string>
     <string name="settings_tcp_mode_summary">"Staat 白い熊 雫 toe om te herstarten zonder Wi-Fi.
         (白い熊 雫 moet sinds het herstarten al begonnen zijn)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"De TCP-poort zal onmiddellijk gesloten
@@ -183,11 +180,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 moet opnieuw worden opgestart om deze
         instelling toe te passen.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wifi is vereist. 白い熊 雫 blijft draaien en wacht op een wifi-verbinding voordat het op de achtergrond opnieuw opstart.</b>]]></string>
-    <string name="settings_tcp_port">TCP-poort</string>
-    <string name="settings_tcp_port_default">Standaard (5555)</string>
-    <string name="settings_tcp_port_hint">Laat leeg om de standaard (5555) te gebruiken</string>
-    <string name="settings_tcp_learn_more">Lees meer over het gebruik van automatiseringsapps om
-        白い熊 雫 te bedienen</string>
     <string name="settings_language">Taal</string>
     <string name="settings_translation">Deelnemen aan vertaling</string>
     <string name="settings_translation_summary">Help ons %s te vertalen in uw taal</string>
@@ -195,7 +187,7 @@
     <string name="settings_legacy_pairing">Oude koppeling</string>
     <string name="settings_legacy_pairing_summary">Voer de koppelcode in via een dialoogvenster in
         plaats van via een melding</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -237,28 +229,15 @@
     <string name="toast_shizuku_already_starting">白い熊 雫 begint al op de achtergrond</string>
     <string name="toast_accessibility_tv_only">Deze service wordt alleen ondersteund op
         tv-apparaten.</string>
-    <string name="toast_pairing_timeout">Er is een time-out opgetreden bij de
-        白い熊 雫-koppelingsservice.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Thema</string>
     <string name="dark_theme_off">Altijd licht</string>
     <string name="dark_theme_on">Altijd donker</string>
     <!-- About -->
-    <string name="action_about">Over</string>
-    <string name="about_dialog_button_close">Sluiten</string>
-    <string name="about_view_source_code"><![CDATA[Bekijk de broncode op %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Begin met 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Stop 白い熊 雫</string>
     <string name="dialog_stop_message">De 白い熊 雫-service zal stopgezet worden.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Startstatus van de service</string>
-    <string name="notification_service_starting">De 白い熊 雫-service is aan het starten…</string>
-    <string name="notification_service_start_failed">Start 白い熊 雫-service faalde.</string>
-    <string name="notification_service_start_no_root">Niet geslaagd om root-toestemming aan te
-        vragen.</string>
-    <string name="notification_working">Werkend…</string>
     <string name="notification_channel_adb_pairing">Draadloos debugging-koppeling</string>
     <string name="notification_adb_pairing_input_paring_code">Voer de koppelingscode in</string>
     <string name="notification_adb_pairing_searching_for_service_title">Zoeken naar koppelingsdienst</string>

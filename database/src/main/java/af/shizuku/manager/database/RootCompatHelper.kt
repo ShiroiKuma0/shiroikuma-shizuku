@@ -668,17 +668,7 @@ object RootCompatHelper {
             BridgeSelfTest.AppExec.Blocked(e.message?.take(160).orEmpty())
         }
 
-        if (uid == 0) {
-            sb.append("Root-level bridge: apps needing true root can work through it.")
-        } else {
-            sb.append("Shell-level bridge (like ADB): app features needing only shell/ADB will work; " +
-                "features that require true root — e.g. reading another app's private data — cannot, " +
-                "even though the app may detect \"root\".")
-        }
-        sb.append("\n\nRemember: the calling app must be authorized in 白い熊 雫 before its own commands " +
-            "through the bridge succeed.")
-
-        BridgeSelfTest(deployed && uid != null, sb.toString())
+        BridgeSelfTest(deployed && uid != null, tmpDir = tmpDir, deployed = deployed, uid = uid, appExec = appExec)
     }
 
     /** Runs a privileged command and returns (exitCode, stdout, stderr) via the shared

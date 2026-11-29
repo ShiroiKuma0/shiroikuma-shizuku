@@ -9,6 +9,7 @@ import af.shizuku.manager.utils.ActivityLogSettingsImpl
 import af.shizuku.manager.utils.AppContextSettingsImpl
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.utils.ThemeDelegateImpl
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -405,12 +406,24 @@ class ShizukuApplication :
             ActivityLogManager.log(resolvedName, packageName, action)
         }
 
-        // FORK: the periodic remote-database sync is NOT scheduled. Upstream enqueues a
-        // 24-hourly WorkManager job that fetches app-context-db.json from the upstream author's
-        // GitHub repo — a recurring, fully automatic call-out from this device that we do not
-        // want. The worker class itself is also neutered (see RemoteDbSyncWorker), so a rebase
-        // that restores this call still results in no network traffic.
-        // This app sends nothing anywhere. See CLAUDE.md, "No phone-home".
+        // FORK: the periodic remote-database sync is NOT scheduled. Upstream enqueues a daily
+        // WorkManager job that fetches the app database from the upstream author's GitHub repo —
+        // a recurring, fully automatic call-out from this device that we do not want. The worker
+        // class itself is also neutered (see RemoteDbSyncWorker), so a rebase that restores this
+        // call still results in no network traffic.
+        // The server-to-manager Sentry event listener is not subscribed either: there is no
+        // Sentry here. This app sends nothing anywhere. See CLAUDE.md, "No phone-home".
+
+        // FORK: upstream's optional background update check. schedule() CANCELS the work unless
+        // an interval is chosen AND isAutoUpdateEnabled() is on — and that defaults false here,
+        // so nothing is polled until 白い熊 switches it on. It reads our own releases only.
+        val userManager = getSystemService(Context.USER_SERVICE) as? UserManager
+        if (userManager == null || userManager.isUserUnlocked) {
+            runCatching {
+                af.shizuku.manager.worker.UpdateCheckWorker
+                    .schedule(this)
+            }.onFailure { Timber.e(it, "Failed to schedule UpdateCheckWorker") }
+        }
     }
 
     override fun onCreate() {
@@ -505,19 +518,9 @@ class ShizukuApplication :
         // 5. Initialize settings and managers
         try {
             initializeManagers()
-            if (ShizukuSettings.getWatchdog() && ShizukuSettings.isLiveActivityEnabled()) {
-                try {
-                    // startForegroundService() is required on API 26+ to start from background;
-                    // plain startService() throws BackgroundServiceStartNotAllowedException on API 31+.
-                    val liveServiceIntent = Intent(this, af.shizuku.manager.service.ShizukuLiveService::class.java)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        startForegroundService(liveServiceIntent)
-                    } else {
-                        startService(liveServiceIntent)
-                    }
-                } catch (e: Exception) {
-                    Timber.w(e, "Failed to start ShizukuLiveService")
-                }
+            initSettingsAutoBackup()
+            if (ShizukuSettings.isAdbProxyEnabled()) {
+                startService(Intent(this, af.shizuku.manager.service.AdbProxyService::class.java))
             }
         } catch (e: Throwable) {
             Timber.e(e, "Failed to initialize managers")
@@ -531,7 +534,60 @@ class ShizukuApplication :
             Timber.e(e, "Failed to update state machine")
         }
 
+        // Retry the startup connection when Wi-Fi returns (opt-in via start on boot). Registered
+        // only now: its callback fires straight away, and a start from it needs the shell builder,
+        // Starter and the first state update in place.
+        af.shizuku.manager.utils.ReconnectTrigger
+            .install(this)
+        // Network-aware TCP protection (#518): registers a callback only when enabled. Same reason:
+        // its callback can close the port, which moves the state machine.
+        af.shizuku.manager.utils.TcpNetworkGuard
+            .sync(this)
+
         Timber.d("白い熊 雫 ${BuildConfig.VERSION_NAME} initialization complete")
+    }
+
+    /**
+     * FORK: what is left of upstream's initPeerSettingsSync() once the Drop-In <-> Plus peer sync
+     * is removed (see CLAUDE.md, "Drop-In ↔ Plus settings sync is removed"): the local reinstall
+     * copy of the settings and the clean-up of old files. Nothing here leaves the device.
+     */
+    private fun initSettingsAutoBackup() {
+        val prefs = ShizukuSettings.getPreferences() ?: return
+        peerSyncPrefsListener =
+            SharedPreferences
+                .OnSharedPreferenceChangeListener { _, key ->
+                    if (key != null) {
+                        af.shizuku.manager.utils.SettingsBackupManager
+                            .requestAutoBackup(this@ShizukuApplication)
+                    }
+                }.also { prefs.registerOnSharedPreferenceChangeListener(it) }
+
+        // On startup: persist the current settings backup and clean up old files
+        appScope.launch {
+            try {
+                // Past onboarding this install has its own settings: keep its reinstall copy
+                // current even if no screen is opened, and once remove the copies older builds
+                // left in app storage and public Downloads (they held API keys).
+                if (ShizukuSettings.isOnboardingSeen() &&
+                    !af.shizuku.manager.utils.SettingsBackupManager
+                        .isRestoreChecked()
+                ) {
+                    af.shizuku.manager.utils.SettingsBackupManager
+                        .markRestoreChecked()
+                    af.shizuku.manager.update.UpdateInstaller
+                        .deleteAllBackupCopies(this@ShizukuApplication)
+                }
+                af.shizuku.manager.utils.SettingsBackupManager
+                    .saveAutoBackup(this@ShizukuApplication)
+                // Downloaded update APKs were never removed after installing (~16 MB each).
+                af.shizuku.manager.update
+                    .UpdateManager(this@ShizukuApplication)
+                    .cleanup()
+            } catch (e: Exception) {
+                Timber.tag("ShizukuApplication").w(e, "Settings backup or clean-up failed")
+            }
+        }
     }
 }
 

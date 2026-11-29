@@ -3,21 +3,31 @@ import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.ShizukuSettings.Keys.*
 import af.shizuku.manager.activitylog.ActivityLogActivity
-import af.shizuku.manager.ktx.setComponentEnabled
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.backup.BackupKeyUnavailableException
+import af.shizuku.manager.backup.BackupRestoreManager
+import af.shizuku.manager.backup.CryptoUtils
+import af.shizuku.manager.ktx.startWithSceneTransition
+import af.shizuku.manager.security.BiometricLock
 import af.shizuku.manager.shiroikuma.showHouse
-import af.shizuku.manager.utils.CustomTabsHelper
-import af.shizuku.manager.utils.EnvironmentUtils
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Bundle
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.biometric.BiometricPrompt
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import timber.log.Timber
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.InputStreamReader
+import java.io.OutputStreamWriter
+import javax.crypto.AEADBadTagException
 
 class AdvancedSettingsFragment : BaseSettingsFragment() {
     override fun getTitle(): CharSequence? = getString(R.string.settings_main_nav_advanced_diagnostics_title)
@@ -38,7 +48,7 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
             is BackupKeyUnavailableException -> "$prefix: ${e.message}"
             is AEADBadTagException ->
                 "$prefix: this backup could not be decrypted. It was most likely created by a different " +
-                    "installation of Shizuku+ — backups are encrypted per-install and can't be restored " +
+                    "installation of 白い熊 雫 — backups are encrypted per-install and can't be restored " +
                     "after reinstalling or clearing the app's data."
             else -> "$prefix: ${e.message ?: e.javaClass.simpleName}"
         }
@@ -158,13 +168,16 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
         setPreferencesFromResource(R.xml.settings_advanced, rootKey)
         val context = requireContext()
 
-        // FORK: the "update app database" action no longer fetches anything. Upstream pulled
-        // database/apps.json straight from the upstream author's GitHub repo; this fork does not
-        // call out to upstream (or anywhere else), so the row now just says so. The bundled
-        // database still works — it simply is not refreshed over the network.
-        // This app sends nothing anywhere. See CLAUDE.md, "No phone-home".
-        findPreference<Preference>("update_app_database")?.setOnPreferenceClickListener {
-            ShiroikumaToast.show(context, R.string.settings_update_app_database_disabled, Toast.LENGTH_SHORT)
+        // FORK: no crash-reporting row — the Sentry SDK is not a dependency here, so there is no
+        // consent to ask for and nothing to switch. See CLAUDE.md, "No phone-home".
+
+        findPreference<Preference>("service_doctor")?.setOnPreferenceClickListener {
+            val act = activity
+            if (act != null) {
+                act.startWithSceneTransition(Intent(context, ServiceDoctorActivity::class.java))
+            } else {
+                startActivity(Intent(context, ServiceDoctorActivity::class.java))
+            }
             true
         }
 
@@ -213,20 +226,13 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
                 .setTitle(R.string.settings_reset_adb_keys)
                 .setMessage(R.string.settings_reset_adb_keys_summary)
                 .setPositiveButton(R.string.settings_reset_adb_keys) { _, _ ->
-                    try {
-                        ShizukuSettings
-                            .getPreferences()
-                            .edit()
-                            .remove("adbkey")
-                            .apply()
-                        val keyStore = java.security.KeyStore.getInstance("AndroidKeyStore")
-                        keyStore.load(null)
-                        keyStore.deleteEntry("_adbkey_encryption_key_")
-                        ShiroikumaToast.show(context, R.string.settings_reset_adb_keys_success, Toast.LENGTH_SHORT)
+                    if (af.shizuku.manager.adb.AdbKeyReset
+                            .reset()
+                    ) {
+                        notifyUser(R.string.settings_reset_adb_keys_success)
                         (activity as? SettingsActivity)?.onThemeChanged()
-                    } catch (e: Exception) {
-                        Timber.tag("AdvancedSettings").e(e, "Failed to reset ADB keys")
-                        ShiroikumaToast.show(context, R.string.settings_reset_adb_keys_error, Toast.LENGTH_LONG)
+                    } else {
+                        notifyUser(R.string.settings_reset_adb_keys_error, long = true)
                     }
                 }.setNegativeButton(android.R.string.cancel, null)
                 .showHouse()
@@ -250,40 +256,47 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
                         clipboard.setPrimaryClip(ClipData.newPlainText("package", context.packageName))
                         notifyUser(R.string.app_management_package_copied)
-                    }.show()
+                    }.showHouse()
                 true
             }
         }
 
-        // The manifest's namespace (af.shizuku.manager) differs from the per-flavor applicationId
-        // (context.packageName), so ".LauncherAlias" must resolve against the namespace, not the
-        // package name, or ComponentName construction throws "Component class ... does not exist"
-        // (SHIZUKUPLUS-7R).
-        val launcherAlias = ComponentName(context, "af.shizuku.manager.LauncherAlias")
-        findPreference<TwoStatePreference>("stealth_mode")?.apply {
-            isChecked = ShizukuSettings.isStealthModeEnabled()
-            setOnPreferenceChangeListener { pref, newValue ->
-                val enable = newValue as Boolean
-                if (enable) {
-                    MaterialAlertDialogBuilder(context)
-                        .setTitle(R.string.stealth_mode_enable_title)
-                        .setMessage(getString(R.string.stealth_mode_enable_message, context.packageName))
-                        .setPositiveButton(R.string.stealth_mode_enable_button) { _, _ ->
-                            context.packageManager.setComponentEnabled(launcherAlias, false)
-                            ShizukuSettings.setStealthModeEnabled(true)
-                            (pref as? TwoStatePreference)?.isChecked = true
-                        }.setNegativeButton(android.R.string.cancel) { _, _ ->
-                            (pref as? TwoStatePreference)?.isChecked = false
-                        }.showHouse()
-                    false
-                } else {
-                    context.packageManager.setComponentEnabled(launcherAlias, true)
-                    ShizukuSettings.setStealthModeEnabled(false)
-                    true
-                }
-                true
-            }
+        // Backup & Restore
+        val backupSettingsPref = findPreference<Preference>("backup_settings")
+        backupSettingsPref?.setOnPreferenceClickListener {
+            val dateStr = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(java.util.Date())
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.backup_export_title)
+                .setItems(
+                    arrayOf(
+                        getString(R.string.backup_type_encrypted),
+                        getString(R.string.backup_type_plain),
+                    ),
+                ) { _, which ->
+                    try {
+                        when (which) {
+                            0 -> createBackupLauncher.launch("shiroikuma-shizuku_settings_$dateStr.json")
+                            1 -> createPlainBackupLauncher.launch("shiroikuma-shizuku_settings_plain_$dateStr.json")
+                        }
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        notifyUser(R.string.backup_no_file_manager_save, long = true)
+                    }
+                }.showHouse()
+            true
         }
+
+        val restoreSettingsPref = findPreference<Preference>("restore_settings")
+        restoreSettingsPref?.setOnPreferenceClickListener {
+            try {
+                restoreBackupLauncher.launch(arrayOf("application/json", "*/*"))
+            } catch (_: android.content.ActivityNotFoundException) {
+                notifyUser(R.string.backup_no_file_manager_open, long = true)
+            }
+            true
+        }
+
+        // FORK: no peer-sync rows. Upstream pairs its own two flavors (Plus and Drop-In); this
+        // build is neither, and SettingsShareManager / SettingsSharingProvider are deleted.
 
         applyBackupCategoryVisibility()
     }
@@ -324,7 +337,7 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
                 af.shizuku.manager.utils.SettingsBackupManager
                     .applyHeldBack()
             }.setCancelable(false)
-            .show()
+            .showHouse()
     }
 
     private fun onRestoreSuccess() {

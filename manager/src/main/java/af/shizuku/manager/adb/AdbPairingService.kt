@@ -337,7 +337,7 @@ class AdbPairingService : Service() {
     // The system's limit for this service type. Removing the notification is the only sign: a
     // toast would show over whatever app the user is in.
     override fun onTimeout(startId: Int) {
-        ShiroikumaToast.show(this, R.string.toast_pairing_timeout, Toast.LENGTH_SHORT)
+        if (!pairingSubmitted) setState(Phase.FAILED, reason = Reason.TIMED_OUT)
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }

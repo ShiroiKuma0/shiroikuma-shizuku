@@ -431,6 +431,9 @@ class AdbStartWorker(
             // STOPPED — and between WorkManager retries the UI should say so rather than claim a
             // start is still running.
             if (ShizukuStateMachine.settle() == ShizukuStateMachine.State.RUNNING) {
+                // A server is up despite the exception (e.g. the connection dropped after the
+                // starter command ran). That does not show the key was accepted, so the
+                // unanswered marker is left to AdbClient, which clears it on acceptance.
                 return Result.success()
             } else {
                 // After repeated mDNS timeouts, suggest TCP Mode — the device may be

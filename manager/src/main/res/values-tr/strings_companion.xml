@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">Orijinal Shizuku Algılandı</string>
-    <string name="companion_conflict_description">Orijinal Shizuku\'nun 白い熊 雫 ile birlikte yüklü olması izin çakışmalarına ve uygulama çökmelerine neden olabilir. 白い熊 雫\'nın düzgün çalışmasını sağlamak için lütfen orijinal Shizuku uygulamasını kaldırın veya devre dışı bırakın.\n\nBunu şu yollarla yapabilirsiniz:\n1. Ayarlar -> Uygulamalar -> Shizuku -> Devre Dışı Bırak/Kaldır\n2. Aşağıdaki düğmeler (白い熊 雫 hizmeti çalışıyorsa)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">Orijinal Shizuku\'nun 白い熊 雫 ile birlikte yüklü olması izin çakışmalarına ve uygulama çökmelerine neden olabilir. 白い熊 雫\'nın düzgün çalışmasını sağlamak için lütfen orijinal Shizuku uygulamasını kaldırın veya devre dışı bırakın.\n\nBunu şu yollarla yapabilirsiniz:\n1. Ayarlar -&gt; Uygulamalar -&gt; Shizuku -&gt; Devre Dışı Bırak/Kaldır\n2. Aşağıdaki düğmeler (白い熊 雫 hizmeti çalışıyorsa)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">Orijinali Devre Dışı Bırak</string>
     <string name="companion_action_uninstall">Orijinali Kaldır</string>
     <string name="companion_disable_success">Orijinal Shizuku başarıyla devre dışı bırakıldı.</string>

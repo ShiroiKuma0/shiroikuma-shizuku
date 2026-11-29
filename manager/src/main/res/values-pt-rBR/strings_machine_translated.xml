@@ -60,13 +60,13 @@
     <string name="icon_style_twotone">Duas Cores</string>
     <string name="home_edit_mode_banner">Mantenha pressionado e arraste os cards para personalizar o layout da tela inicial</string>
     <string name="home_wireless_adb_title_active">Depuração sem fio</string>
-    <string name="home_wireless_adb_description_active"><![CDATA[Shizuku+ está em execução via Depuração sem fio. Toque em Reconectar se a conexão cair.]]></string>
+    <string name="home_wireless_adb_description_active"><![CDATA[白い熊 雫 está em execução via Depuração sem fio. Toque em Reconectar se a conexão cair.]]></string>
     <string name="adb_pairing_status_searching_text">Abra \"Parear dispositivo com código de pareamento\" em Depuração sem fio.</string>
     <string name="adb_pairing_status_found_text">Digite o código exibido em Configurações na notificação do Shizuku.</string>
     <string name="adb_pairing_tutorial_autofill">Preencher o código para mim</string>
     <string name="adb_pairing_tutorial_autofill_ready">Abra \"Parear dispositivo com código de pareamento\". O código será lido da tela e inserido automaticamente para você.</string>
     <string name="home_samsung_system_uid_title"><![CDATA[Iniciar (Samsung System UID)]]></string>
-    <string name="home_root_description_samsung"><![CDATA[Em execução via escalonamento de UID do sistema Samsung. Nenhum Magisk ou root necessário — Shizuku+ usa uma conta de sistema privilegiada disponível em dispositivos Samsung.]]></string>
+    <string name="home_root_description_samsung"><![CDATA[Em execução via escalonamento de UID do sistema Samsung. Nenhum Magisk ou root necessário — 白い熊 雫 usa uma conta de sistema privilegiada disponível em dispositivos Samsung.]]></string>
     <string name="onboarding_m3e_title">Aparência e Sensação Expressivas</string>
     <string name="onboarding_m3e_desc">Personalize sua experiência com estilos de ícones adaptativos, contraste AMOLED+ e movimento fluido.</string>
     <string name="onboarding_icon_style_title">Estilo de Ícone</string>
@@ -102,7 +102,7 @@
     <string name="custom_icon_studio_shape">Forma</string>
     <string name="custom_icon_studio_bg">Plano de Fundo</string>
     <string name="custom_icon_studio_pin_shortcut">Adicionar à tela inicial</string>
-    <string name="home_adb_description_active"><![CDATA[Shizuku+ está ativo via ADB por computador. Execute novamente o comando para reconectar após reiniciar o dispositivo. Por favor <b><a href=\"%1$s\">leia a ajuda</a></b>.]]></string>
+    <string name="home_adb_description_active"><![CDATA[白い熊 雫 está ativo via ADB por computador. Execute novamente o comando para reconectar após reiniciar o dispositivo. Por favor <b><a href=\"%1$s\">leia a ajuda</a></b>.]]></string>
     <string name="custom_icon_studio_pinned_success">Ícone personalizado fixado na sua Tela Inicial!</string>
     <string name="custom_icon_studio_pinned_error">Falha ao fixar atalho de ícone</string>
     <string name="custom_icon_studio_shape_circle">Círculo</string>
@@ -176,18 +176,18 @@
     <string name="settings_update_app_database_up_to_date">As informações do aplicativo já estão atualizadas</string>
     <string name="settings_plus_category_core">Núcleo</string>
     <string name="settings_crash_reporting_title">Enviar relatórios de travamento</string>
-    <string name="settings_crash_reporting_summary">Quando Shizuku+ falha, envie o erro, modelo do dispositivo, versão do Android e linhas recentes do log do aplicativo (com endereços IP e nomes de rede removidos) ao desenvolvedor. Sem capturas de tela, sem dados pessoais.</string>
+    <string name="settings_crash_reporting_summary">Quando 白い熊 雫 falha, envie o erro, modelo do dispositivo, versão do Android e linhas recentes do log do aplicativo (com endereços IP e nomes de rede removidos) ao desenvolvedor. Sem capturas de tela, sem dados pessoais.</string>
     <string name="crash_reporting_prompt_title">Ajudar a corrigir travamentos?</string>
-    <string name="crash_reporting_prompt_message">Se Shizuku+ falhar, ele pode enviar o erro, seu modelo de dispositivo, versão do Android e linhas recentes do log do aplicativo ao desenvolvedor. Endereços IP e nomes de rede são removidos, e nada é enviado até que você concorde. Você pode alterar isso a qualquer momento em Avançado &amp; diagnósticos.</string>
+    <string name="crash_reporting_prompt_message">Se 白い熊 雫 falhar, ele pode enviar o erro, seu modelo de dispositivo, versão do Android e linhas recentes do log do aplicativo ao desenvolvedor. Endereços IP e nomes de rede são removidos, e nada é enviado até que você concorde. Você pode alterar isso a qualquer momento em Avançado &amp; diagnósticos.</string>
     <string name="crash_reporting_prompt_yes">Enviar relatórios</string>
     <string name="crash_reporting_prompt_no">Não enviar</string>
     <string name="privileged_setting_tcp_mode">Modo TCP (porta ADB mantida aberta)</string>
     <string name="restore_privileged_title">Ativar estes também?</string>
-    <string name="restore_privileged_message">O backup tem essas configurações sensíveis ativadas. Elas foram deixadas desligadas para que um backup não amplie silenciosamente o que Shizuku+ pode fazer:\n\n%1$s</string>
+    <string name="restore_privileged_message">O backup tem essas configurações sensíveis ativadas. Elas foram deixadas desligadas para que um backup não amplie silenciosamente o que 白い熊 雫 pode fazer:\n\n%1$s</string>
     <string name="restore_privileged_turn_on">Ativar</string>
     <string name="restore_privileged_keep_off">Manter desligado</string>
     <string name="settings_allow_automation_plugin_title">Permitir aplicativos de automação</string>
-    <string name="settings_allow_automation_plugin_summary">Permite que Tasker e outros aplicativos compatíveis com Locale iniciem e parem Shizuku+. Qualquer aplicativo instalado pode usar isso, portanto, ative-o apenas se usar essas automações.</string>
+    <string name="settings_allow_automation_plugin_summary">Permite que Tasker e outros aplicativos compatíveis com Locale iniciem e parem 白い熊 雫. Qualquer aplicativo instalado pode usar isso, portanto, ative-o apenas se usar essas automações.</string>
     <string name="settings_usb_phone_switch_notify">Notificação de conexão USB &amp; alternador</string>
     <string name="su_bridge_report_not_connected">Shizuku não está conectado. Inicie o serviço Shizuku na tela inicial e tente novamente.</string>
     <string name="su_bridge_report_deploy_failed">❌ Não foi possível implantar a ponte em /data/local/tmp.</string>
@@ -207,7 +207,7 @@
     <string name="su_bridge_report_app_exec_blocked">⚠️ bloqueado neste dispositivo (provavelmente SELinux): %1$s</string>
     <string name="su_bridge_report_root_level">Ponte de nível root: aplicativos que precisam de root verdadeiro podem funcionar através dela.</string>
     <string name="su_bridge_report_shell_level">Ponte de nível shell (como ADB): recursos de aplicativo que precisam apenas de shell/ADB funcionarão. Recursos que exigem root verdadeiro, como ler dados privados de outro aplicativo, não funcionarão, mesmo que o aplicativo detecte \"root\".</string>
-    <string name="su_bridge_report_authorize_reminder">Lembre-se: o aplicativo de chamada deve ser autorizado em Shizuku+ antes que seus próprios comandos através da ponte sejam executados com sucesso.</string>
+    <string name="su_bridge_report_authorize_reminder">Lembre-se: o aplicativo de chamada deve ser autorizado em 白い熊 雫 antes que seus próprios comandos através da ponte sejam executados com sucesso.</string>
     <string name="su_bridge_terminal_profile_title">Terminal &amp; Configuração de Ambiente</string>
     <string name="su_bridge_terminal_profile_desc">Para Termux e scripts de shell, coloque o SU Bridge no início do PATH ou adicione um alias para que \'su\' seja executado perfeitamente sem root.</string>
     <string name="su_bridge_copy_termux_setup">Copiar Comando de Perfil Termux</string>
@@ -226,10 +226,10 @@
     <string name="settings_about_category_updates">Atualizações</string>
     <string name="notification_adb_pairing_succeed_starting">Iniciando o serviço Shizuku…</string>
     <string name="battery_exemption_channel_name">Otimização de bateria</string>
-    <string name="battery_exemption_notification_title">Permitir que Shizuku+ seja executado em plano de fundo</string>
-    <string name="battery_exemption_notification_text">O Watchdog foi ativado automaticamente. Isentar Shizuku+ da otimização de bateria para que ele possa reiniciar o serviço quando parar.</string>
-    <string name="vendor_battery_notification_title">Shizuku+ pode ser parado em plano de fundo</string>
-    <string name="vendor_battery_notification_text">O Watchdog pode ser parado por %1$s. Toque para abrir a configuração que permite Shizuku+ continuar em execução.</string>
+    <string name="battery_exemption_notification_title">Permitir que 白い熊 雫 seja executado em plano de fundo</string>
+    <string name="battery_exemption_notification_text">O Watchdog foi ativado automaticamente. Isentar 白い熊 雫 da otimização de bateria para que ele possa reiniciar o serviço quando parar.</string>
+    <string name="vendor_battery_notification_title">白い熊 雫 pode ser parado em plano de fundo</string>
+    <string name="vendor_battery_notification_text">O Watchdog pode ser parado por %1$s. Toque para abrir a configuração que permite 白い熊 雫 continuar em execução.</string>
     <string name="vendor_battery_restriction_background_activity">a restrição de atividade em plano de fundo</string>
     <string name="vendor_battery_restriction_standby_bucket">Limites do Android para aplicativos raramente usados</string>
     <string name="vendor_battery_restriction_samsung_deep_sleep">Aplicativos com sono profundo da Samsung</string>
@@ -287,11 +287,11 @@
     <string name="settings_personalization_category_motion_haptics">Movimento &amp; háptica</string>
     <string name="settings_personalization_category_layout_nav">Texto &amp; layout</string>
     <string name="settings_live_activity_summary">Mostrar atividade de serviço em tempo real na notificação do Watchdog</string>
-    <string name="settings_sync_peer_title_generic">Sincronizar com o outro aplicativo Shizuku+</string>
-    <string name="settings_sync_peer_summary_generic">Importar ou exportar configurações entre Shizuku+ e sua versão substituta</string>
-    <string name="settings_auto_sync_peer_title_generic">Sincronização automática com o outro aplicativo Shizuku+</string>
+    <string name="settings_sync_peer_title_generic">Sincronizar com o outro aplicativo 白い熊 雫</string>
+    <string name="settings_sync_peer_summary_generic">Importar ou exportar configurações entre 白い熊 雫 e sua versão substituta</string>
+    <string name="settings_auto_sync_peer_title_generic">Sincronização automática com o outro aplicativo 白い熊 雫</string>
     <string name="su_bridge_kernelsu_upgrade_title">KernelSU detectado — atualizar para ponte root</string>
-    <string name="su_bridge_kernelsu_upgrade_body">KernelSU está instalado e ativo neste boot. Reinicie o serviço Shizuku em KernelSU para dar à ponte uid=0 root verdadeiro em vez de uid=2000 (shell ADB). Aplicativos autorizados em Shizuku+ e KernelSU então serão executados com privilégios root completos.</string>
+    <string name="su_bridge_kernelsu_upgrade_body">KernelSU está instalado e ativo neste boot. Reinicie o serviço Shizuku em KernelSU para dar à ponte uid=0 root verdadeiro em vez de uid=2000 (shell ADB). Aplicativos autorizados em 白い熊 雫 e KernelSU então serão executados com privilégios root completos.</string>
     <string name="su_bridge_kernelsu_restart_shizuku">Reiniciar Shizuku como Root</string>
     <string name="settings_hide_launcher_icon">Ocultar Ícone do Launcher</string>
     <string name="settings_hide_launcher_icon_summary">Remover o app do launcher. Abrir via ADB ou outro app.</string>
@@ -410,8 +410,8 @@
     <string name="server_metrics_server_not_running">Shizuku não está em execução</string>
     <string name="server_metrics_server_not_running_summary">Inicie Shizuku para visualizar tempo de atividade do servidor ao vivo, uso de memória e conexões ativas.</string>
     <string name="server_metrics_stock_server">Conectado ao servidor Shizuku padrão</string>
-    <string name="server_metrics_stock_server_summary">Métricas do servidor e capacidades avançadas de diagnóstico requerem o servidor Shizuku+.</string>
-    <string name="server_metrics_server_running">Servidor Shizuku+ Ativo</string>
+    <string name="server_metrics_stock_server_summary">Métricas do servidor e capacidades avançadas de diagnóstico requerem o servidor 白い熊 雫.</string>
+    <string name="server_metrics_server_running">Servidor 白い熊 雫 Ativo</string>
     <string name="server_metrics_patch_label">Patch v%d</string>
     <string name="settings_status_banner_title">Status do Serviço</string>
     <string name="settings_status_banner_running_title">%1$s está em execução</string>
@@ -436,10 +436,10 @@
     <string name="home_layout_sim_developer_guide">Guia do Desenvolvedor</string>
     <string name="home_layout_sim_hint">Toque em blocos simulados na tela fictícia para alternar instantaneamente sua visibilidade na tela inicial principal.</string>
     <string name="settings_legacy_rish_keepalive">Compatibilidade rish herdada</string>
-    <string name="settings_legacy_rish_keepalive_summary">Manter o gerenciador Shizuku+ em plano de fundo enquanto o servidor é executado, para que clientes rish mais antigos, como MT Manager, possam solicitar o binder shell. Mostra uma notificação de baixa prioridade.</string>
+    <string name="settings_legacy_rish_keepalive_summary">Manter o gerenciador 白い熊 雫 em plano de fundo enquanto o servidor é executado, para que clientes rish mais antigos, como MT Manager, possam solicitar o binder shell. Mostra uma notificação de baixa prioridade.</string>
     <string name="legacy_rish_keepalive_channel_name">Compatibilidade rish herdada</string>
     <string name="legacy_rish_keepalive_title">A compatibilidade rish herdada está ativa</string>
-    <string name="legacy_rish_keepalive_text">Mantendo Shizuku+ em plano de fundo para que clientes rish herdados possam solicitar o binder shell.</string>
+    <string name="legacy_rish_keepalive_text">Mantendo 白い熊 雫 em plano de fundo para que clientes rish herdados possam solicitar o binder shell.</string>
     <string name="settings_about_category_app_info">Informações do app</string>
     <string name="settings_about_category_project">Informações do projeto</string>
     <string name="companion_uninstall_confirm_title">Desinstalá-lo agora?</string>

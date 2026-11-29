@@ -3,13 +3,13 @@ import af.shizuku.manager.MainActivity
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.home.HomeActivity
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.utils.AppToast
 import af.shizuku.manager.utils.EnvironmentUtils
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
-import android.widget.Toast
+import android.view.accessibility.AccessibilityNodeInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -59,10 +59,13 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
 
+
         val isTv = EnvironmentUtils.isTelevision()
 
         if (!EnvironmentUtils.isTlsSupported()) {
-            ShiroikumaToast.show(this, getString(R.string.toast_accessibility_tv_only), Toast.LENGTH_SHORT)
+            if (!AppToast.show(this, getString(R.string.toast_accessibility_tv_only))) {
+                AdbPairingService.notifyResult(this, getString(R.string.toast_accessibility_tv_only))
+            }
             disableSelf()
             return
         }
@@ -78,8 +81,6 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                     putExtra(HomeActivity.EXTRA_SHOW_PAIRING_DIALOG, true)
                 }
             startActivity(intent)
-        } else {
-            ShiroikumaToast.show(this, R.string.accessibility_service_monitoring, Toast.LENGTH_SHORT)
         }
         // No "monitoring" toast: the service can be switched on from outside Shizuku+, and the
         // pairing notification already says it is waiting for a code.
@@ -89,11 +90,23 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         // Turn off when the user stops using Settings for a minute (or after five minutes at most),
         // so the service never lingers in the background.
         serviceScope.launch(Dispatchers.Main) {
-            delay(60_000)
-            if (port == null || password == null) {
-                Timber.tag("AdbAccessibility").w("Pairing discovery timed out")
-                ShiroikumaToast.show(this@AdbPairingAccessibilityService, getString(R.string.toast_pairing_timeout), Toast.LENGTH_LONG)
-                disableSelf()
+            while (true) {
+                delay(5_000)
+                if (pairingStarted) return@launch
+                // The dialog may show the code before mDNS resolves its port and then send no
+                // further events: look again once the port is known.
+                if (AdbPairingService.discoveredPairingPort > 0) {
+                    rootInActiveWindow?.let { scan(it) }
+                    if (pairingStarted) return@launch
+                }
+                val now = SystemClock.elapsedRealtime()
+                val idleTimeout = if (isTv) 180_000L else IDLE_TIMEOUT_MS
+                if (now - lastEventAt > idleTimeout || now - connectedAt > MAX_LIFETIME_MS) {
+                    Timber.tag(TAG).w("Pairing discovery timed out")
+                    // No toast: by now the user has left Settings, so it would land on another app.
+                    disableSelf()
+                    return@launch
+                }
             }
         }
     }
@@ -108,45 +121,36 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         scan(root)
     }
 
-        // Debug Samsung-specific dialog titles
-        if (EnvironmentUtils.isSamsung() && event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
-            val className = event.className?.toString() ?: ""
-            if (className.contains("AlertDialog") || className.contains("Dialog")) {
-                Timber.tag("AdbAccessibility").d("Samsung Dialog detected: $text")
+    private fun scan(root: AccessibilityNodeInfo) {
+        if (pairingStarted) return
+        var port: Int? = null
+        var code: String? = null
+        walk(root, 0) { text ->
+            if (code == null) {
+                val compact = text.trim()
+                if (codeRegex.matches(compact)) code = compact.replace(" ", "")
             }
-        }
-
-        val ipPortRegex = Regex("""(?:\d{1,3}\.){3}\d{1,3}:(\d{2,5})""")
-        val passwordRegex = Regex("""\d{6}""")
-
-        // Standard IP:Port check
-        ipPortRegex.find(text)?.groupValues?.get(1)?.toIntOrNull()?.let {
-            port = it
-        }
-
-        // Samsung specific: sometimes the port is in a different view or has specific labels
-        if (port == null && text.contains("Port", ignoreCase = true)) {
-            val portMatch = Regex("""\d{5}""").find(text)
-            portMatch?.value?.toIntOrNull()?.let {
-                port = it
+            if (port == null) {
+                ipPortRegex
+                    .find(text)
+                    ?.groupValues
+                    ?.get(1)
+                    ?.toIntOrNull()
+                    ?.let { port = it }
             }
             code != null && port != null
         }
 
-        passwordRegex.find(text)?.value?.let {
-            password = it
-        }
-
-        // Recursive search for children if text is empty on parent (Samsung UI optimization)
-        if (port == null || password == null) {
-            findPortAndPasswordInNode(source)
-        }
-
-        val currentPort = port
-        val currentPassword = password
-        if (currentPort != null && currentPassword != null) {
-            val portValue = currentPort
-            val passwordValue = currentPassword
+        val foundCode = code ?: return
+        // The port mDNS discovered for the open dialog is authoritative; the on-screen one is the
+        // fallback when the notification flow is not running.
+        val pairingPort =
+            AdbPairingService.discoveredPairingPort.takeIf { it > 0 } ?: port ?: return
+        pairingStarted = true
+        isPairing = true
+        AdbPairingService.setState(AdbPairingService.Phase.PAIRING)
+        pair(pairingPort, foundCode)
+    }
 
     private fun pair(
         port: Int,
@@ -154,16 +158,16 @@ class AdbPairingAccessibilityService : AccessibilityService() {
     ) {
         serviceScope.launch {
             var toastMsg = getString(R.string.notification_adb_pairing_failed_title)
-
-            serviceScope.launch {
-                val host = "127.0.0.1"
-
+            var succeeded = false
+            var reason = AdbPairingService.Reason.UNKNOWN
+            try {
                 val key =
                     try {
                         AdbKey(PreferenceAdbKeyStore(ShizukuSettings.getPreferences()), "shizuku+")
                     } catch (e: Throwable) {
-                        Timber.tag("AdbAccessibility").e(e, "Failed to load AdbKey")
+                        Timber.tag(TAG).e(e, "Failed to load AdbKey")
                         toastMsg = getString(R.string.adb_error_key_store)
+                        reason = AdbPairingService.Reason.KEY_STORE
                         return@launch
                     }
 
@@ -177,22 +181,50 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                             is ConnectException -> toastMsg = getString(R.string.cannot_connect_port)
                             is AdbInvalidPairingCodeException -> toastMsg = getString(R.string.paring_code_is_wrong)
                             is AdbKeyException -> toastMsg = getString(R.string.adb_error_key_store)
+                            else -> Unit
                         }
-                    }.onSuccess {
-                        if (it) {
-                            toastMsg = "${getString(R.string.notification_adb_pairing_succeed_title)}. ${getString(R.string.notification_adb_pairing_succeed_text)}"
-
-                            val intent =
-                                Intent(this@AdbPairingAccessibilityService, MainActivity::class.java).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                                    putExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, true)
+                    }.onSuccess { paired ->
+                        if (paired) {
+                            toastMsg = getString(R.string.notification_adb_pairing_succeed_title)
+                            // The notification flow has nothing left to do.
+                            AdbPairingService.dismiss(this@AdbPairingAccessibilityService)
+                            val queued = AdbPairingService.onPaired(this@AdbPairingAccessibilityService)
+                            succeeded = true
+                            AdbPairingService.setState(
+                                if (queued) AdbPairingService.Phase.STARTING else AdbPairingService.Phase.PAIRED,
+                            )
+                            if (!queued) {
+                                // An accessibility service may start activities from the
+                                // background; Home starts the server from this extra. If the
+                                // platform still blocks it, the pairing screen starts it on return.
+                                val intent =
+                                    Intent(this@AdbPairingAccessibilityService, MainActivity::class.java).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                        putExtra(HomeActivity.EXTRA_START_SERVICE_VIA_WADB, true)
+                                    }
+                                try {
+                                    startActivity(intent)
+                                } catch (e: Throwable) {
+                                    Timber.tag(TAG).w(e, "Could not open Home after pairing")
                                 }
                             }
                         } else {
                         }
                     }
+            } finally {
+                if (!succeeded) {
+                    AdbPairingService.setState(
+                        AdbPairingService.Phase.FAILED,
+                        toastMsg.takeIf { it != getString(R.string.notification_adb_pairing_failed_title) },
+                        reason,
+                    )
+                }
+                isPairing = false
                 withContext(Dispatchers.Main) {
-                    ShiroikumaToast.show(this@AdbPairingAccessibilityService, toastMsg, Toast.LENGTH_LONG)
+                    if (!AppToast.show(this@AdbPairingAccessibilityService, toastMsg, long = true)) {
+                        AdbPairingService.notifyResult(this@AdbPairingAccessibilityService, toastMsg)
+                    }
+                    disableSelf()
                 }
             }
         }

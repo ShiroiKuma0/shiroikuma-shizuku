@@ -51,11 +51,11 @@
         «گزینه‌های توسعه‌دهنده» بروید\n- «اشکال‌زدایی USB» و «اشکال‌زدایی بی‌سیم» را فعال کنید\n-
         روی سمت چپ «اشکال‌زدایی بی‌سیم» ضربه بزنید\n- روی «جفت کردن دستگاه با کد جفت‌سازی» ضربه
         بزنید\n- کد جفت‌سازی را در اعلان وارد کنید</string>
-    <string name="dialog_adb_pairing_accessibility_permission">در اندروید ۱۴، نصب/به‌روزرسانی
-        白い熊 雫 با استفاده از Package Installer، مجوز ^1 را که برای فعال کردن سرویس دسترسی برای
-        جفت‌سازی لازم است، لغو می‌کند.\n\nبرای اعطای آن، دستور ADB زیر را اجرا کنید:\n\n^2\n\nپس از
-        اجرای دستور، می‌توانید فرآیند جفت‌سازی را ادامه دهید.\n\nتوجه: می‌توانید با نصب/به‌روزرسانی
-        白い熊 雫 با ADB، از این مرحله عبور کنید.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">لطفاً برای شروع فرآیند جفت‌سازی، سرویس
         دسترسی را فعال کنید. این به شیزوکو اجازه می‌دهد تا کد جفت‌سازی را تشخیص دهد.\n\nسرویس دسترسی
         هنگام یافتن کد یا پس از ۱ دقیقه برای صرفه‌جویی در مصرف انرژی خاموش می‌شود.</string>
@@ -75,7 +75,6 @@
     <string name="enable">فعال کردن</string>
     <string name="development_settings">گزینه های توسعه دهنده</string>
     <string name="notification_settings">گزینه های اعلان</string>
-    <string name="adb_pairing_tutorial_title">برنامه 白い熊 雫 را با دستگاه خود مرتبط کنید</string>
     <string name="adb_pairing_tutorial_content_notification">یک اعلان از 白い熊 雫 به شما امکان می دهد
         مرتبط کردن را تکمیل کنید.</string>
     <string name="adb_pairing_tutorial_content_steps">به «گزینه‌های توسعه‌دهنده» بروید، سپس
@@ -170,7 +169,6 @@
     <string name="settings_watchdog">دیده‌بان</string>
     <string name="settings_watchdog_summary">در صورت خرابی، شیزوکو را به طور خودکار مجدداً راه
         اندازی کنید</string>
-    <string name="settings_tcp_mode">حالت TCP</string>
     <string name="settings_tcp_mode_summary">"به 白い熊 雫 اجازه می‌دهد بدون Wi-Fi دوباره راه‌اندازی
         شود. (白い熊 雫 باید یک بار از زمان راه‌اندازی مجدد شروع شده باشد)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"پورت TCP فوراً بسته خواهد شد. برای فعال کردن
@@ -187,7 +185,7 @@
     <string name="settings_legacy_pairing">جفت‌سازی قدیمی</string>
     <string name="settings_legacy_pairing_summary">کد جفت‌سازی را به جای اعلان، در یک کادر محاوره‌ای
         وارد کنید</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -233,20 +231,10 @@
     <string name="dark_theme_off">همیشه روشن</string>
     <string name="dark_theme_on">همیشه تاریک</string>
     <!-- About -->
-    <string name="action_about">درباره</string>
-    <string name="about_dialog_button_close">بستن</string>
-    <string name="about_view_source_code"><![CDATA[کد منبع را در %s مشاهده کنید]]></string>
-    <!-- Start -->
-    <string name="action_start">白い熊 雫 را شروع کنید</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">توقف 白い熊 雫</string>
     <string name="dialog_stop_message">خدمات 白い熊 雫 متوقف خواهد شد.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">وضعیت شروع خدمات</string>
-    <string name="notification_service_starting">خدمات 白い熊 雫 شروع می شود…</string>
-    <string name="notification_service_start_failed">راه‌اندازی خدمات 白い熊 雫 ناموفق بود.</string>
-    <string name="notification_service_start_no_root">درخواست مجوز دسترسی ریشه (روت) انجام نشد.</string>
-    <string name="notification_working">در حال کار کردن…</string>
     <string name="notification_channel_adb_pairing">مرتبط سازی اشکال‌زدایی بی‌سیم</string>
     <string name="notification_adb_pairing_input_paring_code">وارد کردن رمز مرتبط سازی</string>
     <string name="notification_adb_pairing_searching_for_service_title">جستجوی خدمات مرتبط سازی</string>

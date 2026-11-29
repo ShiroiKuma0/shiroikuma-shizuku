@@ -67,7 +67,7 @@ class UpdateCheckWorker(
         private const val WORK_NAME = "background_update_check"
         private const val CHANNEL_ID = "update_available"
         private const val NOTIFICATION_ID = 1004
-        private const val RELEASES_URL = "https://github.com/thejaustin/ShizukuPlus/releases"
+        private const val RELEASES_URL = "https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases"
 
         /** Starts, changes or cancels the periodic check to match the setting. */
         fun schedule(context: Context) {

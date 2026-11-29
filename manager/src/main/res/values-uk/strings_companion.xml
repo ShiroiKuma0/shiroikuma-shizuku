@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">Виявлено оригінальний Shizuku</string>
-    <string name="companion_conflict_description">Наявність оригінального Shizuku поруч із 白い熊 雫 може спричинити конфлікти дозволів та збої програм. Щоб забезпечити правильну роботу 白い熊 雫, будь ласка, видаліть або вимкніть оригінальний Shizuku.\n\nЦе можна зробити через:\n1. Налаштування -> Програми -> Shizuku -> Вимкнути/Видалити\n2. Кнопки нижче (якщо служба 白い熊 雫 запущена)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">Наявність оригінального Shizuku поруч із 白い熊 雫 може спричинити конфлікти дозволів та збої програм. Щоб забезпечити правильну роботу 白い熊 雫, будь ласка, видаліть або вимкніть оригінальний Shizuku.\n\nЦе можна зробити через:\n1. Налаштування -&gt; Програми -&gt; Shizuku -&gt; Вимкнути/Видалити\n2. Кнопки нижче (якщо служба 白い熊 雫 запущена)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">Вимкнути оригінальний</string>
     <string name="companion_action_uninstall">Видалити оригінальний</string>
     <string name="companion_disable_success">Оригінальний Shizuku успішно вимкнено.</string>

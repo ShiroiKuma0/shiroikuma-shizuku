@@ -3,7 +3,7 @@
 
     <!-- Forwards go to the Shizuku+ manager by package, so it must be visible on Android 11+. -->
     <queries>
-        <package android:name="af.shizuku.plus.api" />
+        <package android:name="shiroikuma.shizuku" />
         <package android:name="moe.shizuku.privileged.api" />
     </queries>
 

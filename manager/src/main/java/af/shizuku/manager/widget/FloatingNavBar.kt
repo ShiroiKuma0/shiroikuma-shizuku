@@ -12,10 +12,14 @@ import af.shizuku.manager.settings.RootCompatibilityActivity
 import af.shizuku.manager.settings.ServiceDoctorActivity
 import af.shizuku.manager.settings.SettingsActivity
 import af.shizuku.manager.shell.ShellTutorialActivity
+import af.shizuku.manager.shiroikuma.chrome.MenuPills
+import af.shizuku.manager.shiroikuma.chrome.Pills
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.chrome.SkPopupMenu
+import af.shizuku.manager.shiroikuma.chrome.SkRole
+import af.shizuku.manager.shiroikuma.chrome.SkRoles
 import af.shizuku.manager.utils.HapticUtils
 import af.shizuku.manager.utils.MotionUtils.applySpringTouch
-import af.shizuku.manager.utils.MotionUtils.cancelAllSprings
-import af.shizuku.manager.utils.MotionUtils.springTo
 import android.app.Activity
 import android.app.ActivityOptions
 import android.app.Application
@@ -33,17 +37,13 @@ import android.widget.ScrollView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.graphics.ColorUtils
-import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.NestedScrollView
-import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.color.MaterialColors
 import rikka.core.util.ResourceUtils
 import timber.log.Timber
 import kotlin.math.min
@@ -78,19 +78,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             .apply()
     }
 
-    /** One entry of a tab's long-press menu: an existing screen reachable from that tab. */
-    data class Shortcut(
-        @StringRes val titleRes: Int,
-        @DrawableRes val iconRes: Int,
-        val target: Class<out Activity>,
-    )
-
-    private val SC_DOCTOR = Shortcut(R.string.home_service_doctor_title, R.drawable.ic_medical_services_24, ServiceDoctorActivity::class.java)
-    private val SC_TERMINAL = Shortcut(R.string.home_terminal_title, R.drawable.ic_terminal_24, ShellTutorialActivity::class.java)
-    private val SC_ROOT = Shortcut(R.string.settings_main_nav_root_compat_title, R.drawable.ic_root_24, RootCompatibilityActivity::class.java)
-    private val SC_SCRIPTING =
-        Shortcut(R.string.scripting_title, R.drawable.ic_code_24, af.shizuku.manager.scripting.ScriptingActivity::class.java)
-
     data class TabSpec(
         val key: String,
         val id: Int,
@@ -98,7 +85,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         @StringRes val descRes: Int,
         @DrawableRes val iconRes: Int,
         val targetClass: Class<out Activity>,
-        val shortcuts: List<Shortcut> = emptyList(),
     )
 
     val PRESET_CENTER_5 = listOf("apps", "hub", "home", "doctor", "settings")
@@ -109,37 +95,12 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
 
     val ALL_TABS: List<TabSpec> =
         listOf(
-            TabSpec("home", R.id.nav_home, R.string.nav_home, R.string.nav_tab_home_desc, R.drawable.ic_nav_home_24, MainActivity::class.java, shortcuts = listOf(SC_DOCTOR, SC_TERMINAL)),
-            TabSpec(
-                "apps",
-                R.id.nav_apps,
-                R.string.nav_apps,
-                R.string.nav_tab_apps_desc,
-                R.drawable.ic_nav_apps_24,
-                ApplicationManagementActivity::class.java,
-                shortcuts =
-                    listOf(
-                        Shortcut(R.string.home_permission_manager_title, R.drawable.ic_permission_shizuku, af.shizuku.manager.permissionmanager.PermissionManagerActivity::class.java),
-                        Shortcut(R.string.app_profiles_title, R.drawable.ic_settings_suggest_24, af.shizuku.manager.automation.AppProfilesActivity::class.java),
-                        Shortcut(R.string.home_backup_title, R.drawable.ic_restore_24, af.shizuku.manager.backup.AppBackupActivity::class.java),
-                    ),
-            ),
-            TabSpec(
-                "hub",
-                R.id.nav_hub,
-                R.string.nav_hub,
-                R.string.nav_tab_hub_desc,
-                R.drawable.ic_nav_hub_24,
-                SystemHubActivity::class.java,
-                shortcuts =
-                    listOf(
-                        Shortcut(R.string.home_device_control_title, R.drawable.ic_devices_24, af.shizuku.manager.devicecontrol.DeviceControlActivity::class.java),
-                        SC_SCRIPTING,
-                    ),
-            ),
-            TabSpec("doctor", R.id.nav_doctor, R.string.home_service_doctor_title, R.string.nav_tab_doctor_desc, R.drawable.ic_medical_services_24, ServiceDoctorActivity::class.java, shortcuts = listOf(SC_ROOT)),
-            TabSpec("terminal", R.id.nav_terminal, R.string.home_terminal_title, R.string.nav_tab_terminal_desc, R.drawable.ic_terminal_24, ShellTutorialActivity::class.java, shortcuts = listOf(SC_SCRIPTING)),
-            TabSpec("settings", R.id.nav_settings, R.string.nav_settings, R.string.nav_tab_settings_desc, R.drawable.ic_settings_outline_24, SettingsActivity::class.java, shortcuts = listOf(SC_ROOT, SC_DOCTOR)),
+            TabSpec("home", R.id.nav_home, R.string.nav_home, R.string.nav_tab_home_desc, R.drawable.ic_nav_home_24, MainActivity::class.java),
+            TabSpec("apps", R.id.nav_apps, R.string.nav_apps, R.string.nav_tab_apps_desc, R.drawable.ic_nav_apps_24, ApplicationManagementActivity::class.java),
+            TabSpec("hub", R.id.nav_hub, R.string.nav_hub, R.string.nav_tab_hub_desc, R.drawable.ic_nav_hub_24, SystemHubActivity::class.java),
+            TabSpec("doctor", R.id.nav_doctor, R.string.home_service_doctor_title, R.string.nav_tab_doctor_desc, R.drawable.ic_medical_services_24, ServiceDoctorActivity::class.java),
+            TabSpec("terminal", R.id.nav_terminal, R.string.home_terminal_title, R.string.nav_tab_terminal_desc, R.drawable.ic_terminal_24, ShellTutorialActivity::class.java),
+            TabSpec("settings", R.id.nav_settings, R.string.nav_settings, R.string.nav_tab_settings_desc, R.drawable.ic_settings_outline_24, SettingsActivity::class.java),
         )
 
     fun tabForKey(key: String): TabSpec? = ALL_TABS.firstOrNull { it.key == key }
@@ -203,8 +164,7 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == KEY_ENABLED ||
                 key == KEY_STYLE ||
-                // KEY_TABS is the legacy mirror written together with KEY_TAB_ORDER; reacting to
-                // both made every reorder rebuild the bar twice.
+                key == KEY_TABS ||
                 key == KEY_TAB_ORDER ||
                 key == ShizukuSettings.Keys.KEY_FLOATING_NAV_LABEL_MODE ||
                 key == ShizukuSettings.Keys.KEY_FLOATING_NAV_AUTOHIDE ||
@@ -290,14 +250,13 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         // Ensure menu contains the active tabs in exact order
         val currentMenuIds = (0 until nav.menu.size()).map { nav.menu.getItem(it).itemId }
         if (currentMenuIds != order) {
-            // Item views are about to be replaced; stop springs so none writes to a dead view.
-            (nav.getChildAt(0) as? ViewGroup)?.let { menuView ->
-                for (i in 0 until menuView.childCount) menuView.getChildAt(i).cancelAllSprings()
-            }
             nav.menu.clear()
             activeTabs.forEach { tab ->
                 val item = nav.menu.add(android.view.Menu.NONE, tab.id, android.view.Menu.NONE, tab.titleRes)
                 item.setIcon(tab.iconRes)
+                // FORK: each tab's icon in the colour of what the tab is for (no shared tint list)
+                nav.itemIconTintList = null
+                item.icon = item.icon?.mutate()?.also { it.setTint(tabColor(tab.id)) }
             }
         }
 
@@ -320,7 +279,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             attachLongPressListeners(activity, nav)
         }
         updateBadges(activity, nav)
-        restoreA11yFocus(nav)
         if (isNew && from == 0 && ShizukuSettings.isExpressiveAnimationsEnabled()) playEntrance(root)
         if (isNew) watchScrolling(content, root)
 
@@ -344,8 +302,9 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             val badge = nav.getOrCreateBadge(R.id.nav_apps)
             badge.number = grantedCount
             badge.maxCharacterCount = 3
-            badge.backgroundColor = MaterialColors.getColor(activity, androidx.appcompat.R.attr.colorError, 0xFFB3261E.toInt())
-            badge.badgeTextColor = MaterialColors.getColor(activity, com.google.android.material.R.attr.colorOnError, Color.WHITE)
+            // FORK: from roles
+            badge.backgroundColor = SkRoles[SkRole.BOTTOM_NAV_ACTIVE]
+            badge.badgeTextColor = SkRoles[SkRole.ON_ACCENT]
             badge.isVisible = true
         } else {
             nav.removeBadge(R.id.nav_apps)
@@ -364,23 +323,99 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             val itemView = nav.findViewById<View>(tab.id) ?: return@forEach
             itemView.setOnLongClickListener { view ->
                 HapticUtils.gestureThreshold(view)
-                val popup = androidx.appcompat.widget.PopupMenu(activity, view, android.view.Gravity.TOP)
-                popup.setForceShowIcon(true)
-                // Shortcuts in group 0; "Customize" sits alone in group 1 below a divider.
-                @Suppress("RestrictedApi")
-                (popup.menu as? androidx.core.internal.view.SupportMenu)?.setGroupDividerEnabled(true)
-                val shortcuts = tab.shortcuts
-                shortcuts.forEachIndexed { i, sc ->
-                    popup.menu.add(0, i, i, sc.titleRes).setIcon(sc.iconRes)
+                // FORK: the pill menu, shifted up before it scrolls; each row says what it opens.
+                val popup = SkPopupMenu(activity, view, android.view.Gravity.TOP)
+
+                fun row(
+                    id: Int,
+                    order: Int,
+                    title: Int,
+                ) {
+                    val (icon, does) =
+                        when (title) {
+                            R.string.home_service_doctor_title -> SkIcons.Icon.GAUGE to SkIcons.Does.CONNECT
+                            R.string.home_terminal_title, R.string.scripting_title -> SkIcons.Icon.CODE to SkIcons.Does.MESSAGE
+                            R.string.home_permission_manager_title -> SkIcons.Icon.PRIVACY to SkIcons.Does.BLOCK
+                            R.string.app_profiles_title -> SkIcons.Icon.LAYERS to SkIcons.Does.CONTACT
+                            R.string.home_backup_title -> SkIcons.Icon.EXPORT to SkIcons.Does.SHARE
+                            R.string.home_device_control_title -> SkIcons.Icon.DEVICE to SkIcons.Does.CONNECT
+                            R.string.settings_main_nav_root_compat_title -> SkIcons.Icon.BRANCH to SkIcons.Does.VIEW
+                            else -> SkIcons.Icon.SLIDERS to SkIcons.Does.VIEW
+                        }
+                    MenuPills.mark(popup.menu.add(0, id, order, activity.getString(title)), icon, does, opens = true)
                 }
-                popup.menu.add(1, MENU_CUSTOMIZE, shortcuts.size, R.string.nav_customizer_title).setIcon(R.drawable.ic_edit_24)
+                when (tab.id) {
+                    R.id.nav_home -> {
+                        row(1, 0, R.string.home_service_doctor_title)
+                        row(2, 1, R.string.home_terminal_title)
+                    }
+                    R.id.nav_apps -> {
+                        row(1, 0, R.string.home_permission_manager_title)
+                        row(2, 1, R.string.app_profiles_title)
+                        row(3, 2, R.string.home_backup_title)
+                    }
+                    R.id.nav_hub -> {
+                        row(1, 0, R.string.home_device_control_title)
+                        row(2, 1, R.string.scripting_title)
+                    }
+                    R.id.nav_doctor -> {
+                        row(1, 0, R.string.settings_main_nav_root_compat_title)
+                        row(2, 1, R.string.home_service_doctor_title)
+                    }
+                    R.id.nav_terminal -> {
+                        row(1, 0, R.string.scripting_title)
+                    }
+                    R.id.nav_settings -> {
+                        row(1, 0, R.string.settings_main_nav_root_compat_title)
+                        row(2, 1, R.string.home_service_doctor_title)
+                    }
+                }
+                // Customization shortcut accessible from any tab
+                row(999, 99, R.string.nav_customizer_title)
                 popup.setOnMenuItemClickListener { mi ->
-                    if (mi.itemId == MENU_CUSTOMIZE) {
+                    if (mi.itemId == 999) {
                         if (activity is FragmentActivity) {
                             NavCustomizerSheet.show(activity.supportFragmentManager)
                         }
-                    } else {
-                        shortcuts.getOrNull(mi.itemId)?.let { activity.startWithSceneTransition(Intent(activity, it.target)) }
+                        return@setOnMenuItemClickListener true
+                    }
+                    when (tab.id) {
+                        R.id.nav_home -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, ServiceDoctorActivity::class.java))
+                                2 -> activity.startWithSceneTransition(Intent(activity, ShellTutorialActivity::class.java))
+                            }
+                        }
+                        R.id.nav_apps -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.permissionmanager.PermissionManagerActivity::class.java))
+                                2 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.automation.AppProfilesActivity::class.java))
+                                3 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.backup.AppBackupActivity::class.java))
+                            }
+                        }
+                        R.id.nav_hub -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.devicecontrol.DeviceControlActivity::class.java))
+                                2 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.scripting.ScriptingActivity::class.java))
+                            }
+                        }
+                        R.id.nav_doctor -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, RootCompatibilityActivity::class.java))
+                                2 -> activity.startWithSceneTransition(Intent(activity, ServiceDoctorActivity::class.java))
+                            }
+                        }
+                        R.id.nav_terminal -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, af.shizuku.manager.scripting.ScriptingActivity::class.java))
+                            }
+                        }
+                        R.id.nav_settings -> {
+                            when (mi.itemId) {
+                                1 -> activity.startWithSceneTransition(Intent(activity, RootCompatibilityActivity::class.java))
+                                2 -> activity.startWithSceneTransition(Intent(activity, ServiceDoctorActivity::class.java))
+                            }
+                        }
                     }
                     true
                 }
@@ -392,19 +427,23 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         }
     }
 
-    private const val MENU_CUSTOMIZE = 999
+    /** FORK: the frame of the bar, a major container: 1.25 dp, never less than a pixel. */
+    private fun barFrameWidth(context: Context): Int = maxOf(1, Pills.dp(context, Pills.REGULAR_DP))
+
+    /** FORK: the colour of a tab's icon, by what the tab is for. */
+    private fun tabColor(id: Int): Int =
+        SkIcons.color(
+            when (id) {
+                R.id.nav_apps -> SkIcons.Does.CONTACT
+                R.id.nav_hub -> SkIcons.Does.CONNECT
+                R.id.nav_terminal -> SkIcons.Does.MESSAGE
+                R.id.nav_doctor -> SkIcons.Does.SHARE
+                else -> SkIcons.Does.VIEW
+            },
+        )
 
     /** The long-press menu that's open, so sliding sideways can swap it for a tab drag. */
     private var pendingPopup: androidx.appcompat.widget.PopupMenu? = null
-
-    private fun clearPendingPopup() {
-        val popup = pendingPopup ?: return
-        pendingPopup = null
-        runCatching { popup.dismiss() }
-    }
-
-    /** Tab to give TalkBack focus to once the bar has been rebuilt after a move. */
-    private var pendingA11yFocusKey: String? = null
 
     private fun attachSelectListener(
         activity: Activity,
@@ -440,33 +479,22 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     ) {
         val itemView = nav.findViewById<View>(itemId) ?: return
         val iconView = itemView.findViewById<View>(com.google.android.material.R.id.navigation_bar_item_icon_container) ?: itemView
-        // springTo follows the animation scale, so this is a no-op visually with animations off.
-        val attr = com.google.android.material.R.attr.motionSpringFastSpatial
-        iconView.springTo(SpringAnimation.SCALE_X, 1.10f, attr)
-        iconView.springTo(SpringAnimation.SCALE_Y, 1.10f, attr) {
-            iconView.springTo(SpringAnimation.SCALE_X, 1f, attr)
-            iconView.springTo(SpringAnimation.SCALE_Y, 1f, attr)
-        }
+        iconView
+            .animate()
+            .scaleX(1.10f)
+            .scaleY(1.10f)
+            .setDuration(120)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .withEndAction {
+                iconView
+                    .animate()
+                    .scaleX(1.0f)
+                    .scaleY(1.0f)
+                    .setDuration(220)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(2.0f))
+                    .start()
+            }.start()
     }
-
-    /**
-     * Brings an autohidden bar back. A page swap inside one activity (settings sub-pages) can land
-     * on a list too short to scroll, so nothing would ever slide the bar in again.
-     */
-    fun reveal(activity: Activity) {
-        val bar = activity.findViewById<View>(R.id.floating_nav_root) ?: return
-        // Keep watchScrolling's idea of "hidden" in step, or the next scroll-up thinks it's shown.
-        val wasHidden = barStates[bar]?.hidden == true
-        barStates[bar]?.hidden = false
-        if (!wasHidden && bar.translationY == 0f && bar.alpha == 1f) return
-        slideBar(bar, hide = false)
-    }
-
-    private class BarState {
-        var hidden = false
-    }
-
-    private val barStates = java.util.WeakHashMap<View, BarState>()
 
     /** First appearance: rise from below with a short fade. Respects the system animation scale. */
     private fun playEntrance(root: View) {
@@ -488,7 +516,7 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         bar: View,
     ) {
         content.post {
-            val st = BarState().also { barStates[bar] = it }
+            var hidden = false
             var atBottom = false
             // No autohide with TalkBack: a bar that slides away under touch exploration is lost.
             val autohide =
@@ -510,8 +538,8 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                             // Subtle haptic tick and settle into place at base
                             af.shizuku.manager.utils.HapticUtils
                                 .segmentTick(bar)
-                            if (st.hidden) {
-                                st.hidden = false
+                            if (hidden) {
+                                hidden = false
                                 slideBar(bar, hide = false)
                             }
                         } else if (canScrollDown && atBottom && dy < -12) {
@@ -521,11 +549,11 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                         }
 
                         if (autohide) {
-                            if (dy > 12 && !st.hidden && canScrollDown) {
-                                st.hidden = true
+                            if (dy > 12 && !hidden && canScrollDown) {
+                                hidden = true
                                 slideBar(bar, hide = true)
-                            } else if (dy < -12 && st.hidden) {
-                                st.hidden = false
+                            } else if (dy < -12 && hidden) {
+                                hidden = false
                                 slideBar(bar, hide = false)
                             }
                         }
@@ -540,8 +568,8 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                         atBottom = true
                         af.shizuku.manager.utils.HapticUtils
                             .segmentTick(bar)
-                        if (st.hidden) {
-                            st.hidden = false
+                        if (hidden) {
+                            hidden = false
                             slideBar(bar, hide = false)
                         }
                     } else if (canScrollDown && atBottom && dy < -12) {
@@ -549,11 +577,11 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                     }
 
                     if (autohide) {
-                        if (dy > 12 && !st.hidden && canScrollDown) {
-                            st.hidden = true
+                        if (dy > 12 && !hidden && canScrollDown) {
+                            hidden = true
                             slideBar(bar, hide = true)
-                        } else if (dy < -12 && st.hidden) {
-                            st.hidden = false
+                        } else if (dy < -12 && hidden) {
+                            hidden = false
                             slideBar(bar, hide = false)
                         }
                     }
@@ -613,16 +641,19 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     /** The bar's corner radius from the rounding settings, before the docked/capsule shapes. */
     private fun baseRadius(context: Context): Float {
         val density = context.resources.displayMetrics.density
-        val global =
-            when {
-                !ShizukuSettings.isRoundedEdgesEnabled() -> 0f
-                ShizukuSettings.isOneUiThemeEnabled() -> 36f
-                else ->
-                    af.shizuku.manager.utils.CornerScale
-                        .dp(ShizukuSettings.getCornerRoundingOverride())
-            }
-        return af.shizuku.manager.utils.SurfaceStyles
-            .cornerDp(af.shizuku.manager.utils.Surface.NAV_BAR, global) * density
+        if (!ShizukuSettings.isRoundedEdgesEnabled()) return 0f
+        if (ShizukuSettings.isOneUiThemeEnabled()) return 36f * density
+        val cornerOverride =
+            ShizukuSettings
+                .getPreferences()
+                .getString(ShizukuSettings.Keys.KEY_CORNER_ROUNDING_OVERRIDE, "default")
+        return when (cornerOverride) {
+            "gentle" -> 20f * density
+            "standard" -> 28f * density
+            "large" -> 36f * density
+            "maximum" -> 44f * density
+            else -> 32f * density
+        }
     }
 
     /** The corner radius a message sitting on the bar uses, so the two read as one stack. */
@@ -644,25 +675,16 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         flexible: Boolean,
     ): Int {
         val unlabeled = labelMode == "unlabeled"
-        // Labels are one text line: when the system font is larger (or taller per line, like
-        // some OEM fonts), a fixed height clips their descenders, so every labeled style grows
-        // with the font scale. Unlabeled bars have no text to protect.
-        val labelGrowth =
-            if (unlabeled) {
-                0
-            } else {
-                (16 * (context.resources.configuration.fontScale - 1f)).coerceAtLeast(0f).toInt()
-            }
         return when (style) {
-            STYLE_COMPACT -> if (unlabeled) 58 else 72 + labelGrowth
-            STYLE_CAPSULE -> if (unlabeled) 60 else 74 + labelGrowth
+            STYLE_COMPACT -> if (unlabeled) 58 else 72
+            STYLE_CAPSULE -> if (unlabeled) 60 else 70
             // M3 Expressive flexible navigation bar: 64dp, growing with the label's 16sp line at
             // larger text sizes so labels stay whole (the spec asks for that up to 200%).
             else ->
                 when {
                     unlabeled -> 64
-                    flexible -> 64 + labelGrowth
-                    else -> 80 + labelGrowth
+                    flexible -> 64 + (16 * (context.resources.configuration.fontScale - 1f)).coerceAtLeast(0f).toInt()
+                    else -> 80
                 }
         }
     }
@@ -707,26 +729,12 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             card.radius = baseRadius(activity)
 
             val isNight = ResourceUtils.isNightMode(activity.resources.configuration)
-            val isBlur =
-                af.shizuku.manager.utils.SurfaceStyles
-                    .navBarBlur()
-            val primary = MaterialColors.getColor(activity, androidx.appcompat.R.attr.colorPrimary, 0xFF4285F4.toInt())
-            val isAmoled =
-                af.shizuku.manager.utils.SurfaceStyles
-                    .navBarAmoled(isNight)
+            val isBlur = ShizukuSettings.isBlurUiEnabled()
+            val isAmoled = ShizukuSettings.isAmoledPlusEnabled() && isNight
 
-            // NEVER use opaque pitch black for the floating nav bar. A floating dock must look
-            // like an elevated, frosted glass surface that floats cleanly above the content below.
-            val baseSurface =
-                if (isAmoled) {
-                    ColorUtils.blendARGB(0xFF0F1115.toInt(), primary, 0.08f)
-                } else if (isNight) {
-                    // Refined dark glass: deep slate-charcoal subtly harmonized with the accent
-                    ColorUtils.blendARGB(0xFF202227.toInt(), primary, 0.12f)
-                } else {
-                    // Refined light glass: luminous off-white subtly harmonized with the accent
-                    ColorUtils.blendARGB(0xFFF6F7F9.toInt(), primary, 0.08f)
-                }
+            // FORK: the bar's ground is a role. Upstream mixed a slate "glass" with the accent
+            // here; in this theme a surface is the ground, told from the page by its frame.
+            val baseSurface = SkRoles[SkRole.NAVIGATION_BAR]
 
             // A docked bar sits on the screen edge like a system navigation bar: opaque, so rows
             // scrolling under it and the gesture area don't show through as a smear.
@@ -748,18 +756,10 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
             card.setCardBackgroundColor(cardBg)
             card.clipToOutline = true
 
-            // Specular luminous glass rim
-            val glassRim =
-                if (isAmoled) {
-                    Color.argb(85, 255, 255, 255)
-                } else if (isNight) {
-                    Color.argb(70, 255, 255, 255)
-                } else {
-                    Color.argb(120, 255, 255, 255)
-                }
-            card.strokeColor = glassRim
-            // The rim would also run down the sides and along the screen edge on a docked bar.
-            card.strokeWidth = if (docked) 0 else (1.0f * density).toInt()
+            // FORK: the frame of a major container, from its role — docked too: a bar of the
+            // page's own ground with no frame would be invisible.
+            card.strokeColor = SkRoles[SkRole.OUTLINE]
+            card.strokeWidth = barFrameWidth(activity)
             when (barStyle) {
                 STYLE_DOCKED -> {
                     // Only the top corners round off; the bottom sits flush on the screen edge.
@@ -791,20 +791,11 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                             .build()
                 }
                 else -> {
-                    // Pill is a huge fixed radius; a relative size stays a true pill at any height.
-                    val pill = card.radius >= 900f * density
                     card.shapeAppearanceModel =
                         card.shapeAppearanceModel
                             .toBuilder()
-                            .setAllCornerSizes(
-                                if (pill) {
-                                    com.google.android.material.shape
-                                        .RelativeCornerSize(0.5f)
-                                } else {
-                                    com.google.android.material.shape
-                                        .AbsoluteCornerSize(card.radius)
-                                },
-                            ).build()
+                            .setAllCornerSizes(card.radius)
+                            .build()
                 }
             }
             // No elevation: the shadow of a translucent card renders *through* its fill as a
@@ -918,23 +909,24 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                 }
             nav.itemActiveIndicatorShapeAppearance = indicatorShape
 
-            // M3 navigation bar roles: secondaryContainer indicator, onSecondaryContainer active
-            // icon, secondary active label, onSurfaceVariant inactive (was primary at 22-35% alpha).
-            fun role(attr: Int) = MaterialColors.getColor(activity, attr, Color.GRAY)
-            val inactive = role(com.google.android.material.R.attr.colorOnSurfaceVariant)
+            // FORK: from roles. The chosen tab is marked by a see-through tint of its colour
+            // (the one fill a selection may have) and by its label; each tab's icon takes the
+            // colour of what the tab is for, so the bar is read by colour before by word.
+            val active = SkRoles[SkRole.BOTTOM_NAV_ACTIVE]
+            val inactive = SkRoles[SkRole.TEXT_SECONDARY]
             val checked = intArrayOf(android.R.attr.state_checked)
-            nav.itemActiveIndicatorColor =
-                ColorStateList.valueOf(role(com.google.android.material.R.attr.colorSecondaryContainer))
-            nav.itemIconTintList =
-                ColorStateList(
-                    arrayOf(checked, intArrayOf()),
-                    intArrayOf(role(com.google.android.material.R.attr.colorOnSecondaryContainer), inactive),
-                )
+            nav.itemActiveIndicatorColor = ColorStateList.valueOf(SkRoles.alpha(active, 0.22f))
+            nav.itemRippleColor = ColorStateList.valueOf(SkRoles.ripple(active))
             nav.itemTextColor =
                 ColorStateList(
                     arrayOf(checked, intArrayOf()),
-                    intArrayOf(role(com.google.android.material.R.attr.colorSecondary), inactive),
+                    intArrayOf(active, inactive),
                 )
+            nav.itemIconTintList = null
+            for (i in 0 until nav.menu.size()) {
+                val item = nav.menu.getItem(i)
+                item.icon = item.icon?.mutate()?.also { it.setTint(tabColor(item.itemId)) }
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
@@ -963,28 +955,13 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     ) {
         val card = root as? MaterialCardView ?: return
         val nav = root.findViewById<BottomNavigationView>(R.id.floating_nav) ?: return
-        val density = activity.resources.displayMetrics.density
-        val isNight = ResourceUtils.isNightMode(activity.resources.configuration)
-        val isAmoled =
-            af.shizuku.manager.utils.SurfaceStyles
-                .navBarAmoled(isNight)
-        val primary = MaterialColors.getColor(activity, androidx.appcompat.R.attr.colorPrimary, 0xFF4285F4.toInt())
-
-        val glassRim =
-            if (isAmoled) {
-                Color.argb(85, 255, 255, 255)
-            } else if (isNight) {
-                Color.argb(70, 255, 255, 255)
-            } else {
-                Color.argb(120, 255, 255, 255)
-            }
-
         val isHome = activity is MainActivity || activity is HomeActivity
         val inEditMode = isHome && af.shizuku.manager.home.HomeEditMode.isActive
 
         if (inEditMode) {
-            card.strokeColor = primary
-            card.strokeWidth = (2.0f * density).toInt()
+            // FORK: the bar being edited wears the thick frame, in the active role
+            card.strokeColor = SkRoles[SkRole.BOTTOM_NAV_ACTIVE]
+            card.strokeWidth = Pills.dp(activity, Pills.MAIN_DP)
             card.setOnClickListener {
                 HapticUtils.tap(card)
                 if (activity is FragmentActivity) {
@@ -992,8 +969,8 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                 }
             }
         } else {
-            card.strokeColor = glassRim
-            card.strokeWidth = (1.0f * density).toInt()
+            card.strokeColor = SkRoles[SkRole.OUTLINE]
+            card.strokeWidth = barFrameWidth(activity)
             card.setOnClickListener(null)
         }
 
@@ -1034,8 +1011,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                 }
                 drag = TabDrag(activity, v).also { it.start(downX) }
             }
-
-            installTabA11y(activity, nav, tab, itemView, inEditMode)
 
             itemView.setOnTouchListener { v, event ->
                 val editing = inEditMode && af.shizuku.manager.home.HomeEditMode.isActive
@@ -1079,123 +1054,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     }
 
     /**
-     * TalkBack/switch access can't drag: offer Move left / Move right on each tab, label the
-     * long-press as "Shortcuts", and (in Home edit mode) make a plain click open the customizer.
-     */
-    private fun installTabA11y(
-        activity: Activity,
-        nav: BottomNavigationView,
-        tab: TabSpec,
-        itemView: View,
-        inEditMode: Boolean,
-    ) {
-        fun editing() = inEditMode && af.shizuku.manager.home.HomeEditMode.isActive
-
-        fun indexOfTab() = getActiveTabs().indexOfFirst { it.key == tab.key }
-
-        fun step(left: Boolean): Int = if (left == (nav.layoutDirection != View.LAYOUT_DIRECTION_RTL)) -1 else 1
-        ViewCompat.setAccessibilityDelegate(
-            itemView,
-            object : AccessibilityDelegateCompat() {
-                override fun onInitializeAccessibilityNodeInfo(
-                    host: View,
-                    info: AccessibilityNodeInfoCompat,
-                ) {
-                    super.onInitializeAccessibilityNodeInfo(host, info)
-                    val ctx = host.context
-                    if (editing()) {
-                        info.removeAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK)
-                        info.addAction(
-                            AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                AccessibilityNodeInfoCompat.ACTION_CLICK,
-                                ctx.getString(R.string.nav_customizer_title),
-                            ),
-                        )
-                    } else {
-                        info.removeAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK)
-                        info.addAction(
-                            AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                AccessibilityNodeInfoCompat.ACTION_LONG_CLICK,
-                                ctx.getString(R.string.nav_tab_shortcuts_action),
-                            ),
-                        )
-                    }
-                    val index = indexOfTab()
-                    val last = getActiveTabs().size - 1
-                    if (index >= 0) {
-                        if (index + step(true) in 0..last) {
-                            info.addAction(
-                                AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                    R.id.action_move_card_up,
-                                    ctx.getString(R.string.nav_tab_move_left),
-                                ),
-                            )
-                        }
-                        if (index + step(false) in 0..last) {
-                            info.addAction(
-                                AccessibilityNodeInfoCompat.AccessibilityActionCompat(
-                                    R.id.action_move_card_down,
-                                    ctx.getString(R.string.nav_tab_move_right),
-                                ),
-                            )
-                        }
-                    }
-                }
-
-                override fun performAccessibilityAction(
-                    host: View,
-                    action: Int,
-                    args: Bundle?,
-                ): Boolean {
-                    when (action) {
-                        R.id.action_move_card_up -> return moveTab(tab, step(true))
-                        R.id.action_move_card_down -> return moveTab(tab, step(false))
-                        AccessibilityNodeInfoCompat.ACTION_CLICK ->
-                            if (editing()) {
-                                if (activity is FragmentActivity) NavCustomizerSheet.show(activity.supportFragmentManager)
-                                return true
-                            }
-                    }
-                    return super.performAccessibilityAction(host, action, args)
-                }
-            },
-        )
-    }
-
-    /** Moves [tab] one slot (accessibility path); the prefs listener rebuilds the bar. */
-    private fun moveTab(
-        tab: TabSpec,
-        delta: Int,
-    ): Boolean {
-        val keys = getActiveTabs().map { it.key }.toMutableList()
-        val from = keys.indexOf(tab.key)
-        val to = from + delta
-        if (from < 0 || to !in keys.indices) return false
-        keys.add(to, keys.removeAt(from))
-        pendingA11yFocusKey = tab.key
-        setActiveTabOrder(keys)
-        return true
-    }
-
-    /** After a rebuild, puts TalkBack focus back on the moved tab and says where it landed. */
-    private fun restoreA11yFocus(nav: BottomNavigationView) {
-        val key = pendingA11yFocusKey ?: return
-        pendingA11yFocusKey = null
-        val tab = tabForKey(key) ?: return
-        val position = getActiveTabs().indexOfFirst { it.key == key } + 1
-        if (position <= 0) return
-        val total = getActiveTabs().size
-        nav.post {
-            val view = nav.findViewById<View>(tab.id) ?: return@post
-            view.performAccessibilityAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS, null)
-            @Suppress("DEPRECATION")
-            view.announceForAccessibility(
-                nav.context.getString(R.string.nav_tab_moved_announcement, nav.context.getString(tab.titleRes), position, total),
-            )
-        }
-    }
-
-    /**
      * One tab being dragged: it lifts and follows the finger, its neighbours slide over to make
      * room, and the order is saved on release. Saving mid-gesture would rebuild the menu views
      * under the finger and cancel the drag after the first swap.
@@ -1209,27 +1067,29 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
         private var target = from
         private var startX = 0f
 
-        private val spatial = com.google.android.material.R.attr.motionSpringFastSpatial
-
         fun start(rawX: Float) {
             startX = rawX
             HapticUtils.gestureStart(dragged)
             dragged.translationZ = 8 * activity.resources.displayMetrics.density
-            dragged.springTo(SpringAnimation.SCALE_X, 1.12f, spatial)
-            dragged.springTo(SpringAnimation.SCALE_Y, 1.12f, spatial)
+            dragged
+                .animate()
+                .scaleX(1.12f)
+                .scaleY(1.12f)
+                .setDuration(ShizukuSettings.scaledAnimationDuration(150L))
+                .start()
         }
 
         fun move(rawX: Float) {
             if (from < 0) return
             val minDx = (items.first().left - dragged.left).toFloat()
             val maxDx = (items.last().left - dragged.left).toFloat()
-            // The dragged tab follows the finger directly; only the neighbours are sprung.
             dragged.translationX = (rawX - startX).coerceIn(minDx, maxDx)
             val center = dragged.left + dragged.width / 2f + dragged.translationX
             val slot = items.indexOfFirst { center >= it.left && center < it.right }.takeIf { it >= 0 } ?: return
             if (slot == target) return
             target = slot
             HapticUtils.segmentTick(dragged)
+            val duration = ShizukuSettings.scaledAnimationDuration(180L)
             items.forEachIndexed { i, item ->
                 if (item === dragged) return@forEachIndexed
                 val shift =
@@ -1238,32 +1098,24 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
                         i in target until from -> dragged.width
                         else -> 0
                     }
-                item.springTo(SpringAnimation.TRANSLATION_X, shift.toFloat(), spatial)
+                item
+                    .animate()
+                    .translationX(shift.toFloat())
+                    .setDuration(duration)
+                    .start()
             }
         }
 
         fun end(commit: Boolean) {
             HapticUtils.gestureEnd(dragged)
-            val moved = commit && from >= 0 && target != from
-            val settleX = if (moved) (items[target].left - dragged.left).toFloat() else 0f
-            if (!moved) {
-                items.forEach { if (it !== dragged) it.springTo(SpringAnimation.TRANSLATION_X, 0f, spatial) }
-            }
-            dragged.springTo(SpringAnimation.SCALE_X, 1f, spatial)
-            dragged.springTo(SpringAnimation.SCALE_Y, 1f, spatial)
-            // Settle into the slot, then save: rebuilding the menu earlier would cancel the animation.
-            dragged.springTo(SpringAnimation.TRANSLATION_X, settleX, spatial) { finish(moved) }
-        }
-
-        private fun finish(moved: Boolean) {
             items.forEach {
-                it.cancelAllSprings()
+                it.animate().cancel()
                 it.translationX = 0f
             }
             dragged.translationZ = 0f
             dragged.scaleX = 1f
             dragged.scaleY = 1f
-            if (!moved) return
+            if (!commit || from < 0 || target == from) return
             val keys = getActiveTabs().map { it.key }.toMutableList()
             if (from !in keys.indices || target !in keys.indices) return
             keys.add(target, keys.removeAt(from))
@@ -1354,13 +1206,7 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
      */
     private fun wrapInBlurTarget(activity: Activity) {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return
-        if (!isEnabled() ||
-            !af.shizuku.manager.utils.SurfaceStyles
-                .navBarBlur() ||
-            itemFor(activity) == null
-        ) {
-            return
-        }
+        if (!isEnabled() || !ShizukuSettings.isBlurUiEnabled() || itemFor(activity) == null) return
         val content = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
         if (content.isAttachedToWindow || content.getChildAt(0) is eightbitlab.com.blurview.BlurTarget) return
         val children = (0 until content.childCount).map { content.getChildAt(it) }
@@ -1407,8 +1253,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     }
 
     override fun onActivityPaused(activity: Activity) {
-        // The open shortcut menu holds this activity; don't keep it (or an armed drag) past a pause.
-        clearPendingPopup()
         if (current?.get() === activity) current = null
     }
 
@@ -1440,7 +1284,6 @@ object FloatingNavBar : Application.ActivityLifecycleCallbacks {
     ) = Unit
 
     override fun onActivityDestroyed(activity: Activity) {
-        clearPendingPopup()
         if (current?.get() === activity) current = null
     }
 }
