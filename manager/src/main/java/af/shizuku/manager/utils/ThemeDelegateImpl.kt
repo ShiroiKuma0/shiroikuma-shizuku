@@ -21,7 +21,9 @@ class ThemeDelegateImpl : ThemeDelegate {
             ShizukuSettings.isBoldTypographyEnabled() + ShizukuSettings.isExpandedHeadersEnabled() +
             ShizukuSettings.getCornerRoundingOverride() + ShizukuSettings.isAmoledPlusEnabled() +
             ShizukuSettings.isHighContrastEnabled() + ShizukuSettings.isExpressiveAnimationsEnabled() +
-            ShizukuSettings.isExperimentalColorSchemesEnabled() + contrastLevel(context)
+            ShizukuSettings.isExperimentalColorSchemesEnabled() + contrastLevel(context) +
+            ShizukuSettings.isExpressiveDialogsEnabled() +
+            (ShizukuSettings.getPreferences()?.let { listOf("style_status_buttons", "style_nav_bar", "corners_nav_bar").joinToString { k -> it.getString(k, "") ?: "" } } ?: "")
     }
 
     override fun isUsingSystemColor(): Boolean = ThemeHelper.isUsingSystemColor()
@@ -112,12 +114,18 @@ class ThemeDelegateImpl : ThemeDelegate {
             theme.applyStyle(if (dark) R.style.ThemeOverlay_HighContrast_Dark else R.style.ThemeOverlay_HighContrast, true)
         }
 
-        if (ShizukuSettings.isExpressiveControlsPreviewEnabled()) {
+        // View progress indicators: the overlay swaps in MDC's Wavy styles (waveAmplitude,
+        // wavelength, waveSpeed, indicatorTrackGapSize), so no per-layout code is needed.
+        if (ShizukuSettings.isWavyProgressEnabled()) {
             theme.applyStyle(R.style.ThemeOverlay_Expressive_Progress, true)
         }
 
-        if (!ShizukuSettings.isExpressiveAnimationsEnabled()) {
+        if (!ShizukuSettings.isExpressiveMotionScheme()) {
             theme.applyStyle(R.style.ThemeOverlay_Motion_Standard, true)
+        }
+
+        if (!ShizukuSettings.isExpressiveDialogsEnabled()) {
+            theme.applyStyle(R.style.ThemeOverlay_Dialogs_Classic, true)
         }
 
         val blackStyle = ThemeHelper.getThemeStyleRes(context)
@@ -136,7 +144,10 @@ class ThemeDelegateImpl : ThemeDelegate {
         // outline variants. Compose reads the resolved attributes from this theme (see core/ui
         // AppTheme), so this one line is what makes both halves of the app come up
         // black-and-yellow on a fresh install, with no user action.
-        theme.applyStyle(R.style.ThemeOverlay_Shiroikuma, true)
+        // SkTheme.install also lays the stored role colours over the role colour resources the
+        // overlay names, and notes which colours this activity was built from.
+        af.shizuku.manager.shiroikuma.chrome.SkTheme
+            .install(context, theme)
     }
 
     /** Generated schemes (themes_accents.xml): light Standard/Medium/High, then dark. */

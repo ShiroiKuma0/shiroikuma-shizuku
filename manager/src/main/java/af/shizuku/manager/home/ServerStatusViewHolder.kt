@@ -466,7 +466,7 @@ class ServerStatusViewHolder(
         }
         view.visibility = View.VISIBLE
         view.setText(if (skewed) R.string.home_status_server_stale else R.string.home_status_server_unverified)
-        view.setTextColor(af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs.RED)
+        view.setTextColor(af.shizuku.manager.shiroikuma.chrome.SkInk.delete)
         af.shizuku.manager.shiroikuma.ShiroikumaViewTheme
             .markSkipped(view)
     }
