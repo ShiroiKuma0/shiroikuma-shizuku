@@ -3,6 +3,7 @@ package af.shizuku.manager.policy
 import android.content.Context
 import android.content.DialogInterface
 import android.widget.Toast
+import af.shizuku.manager.R
 import af.shizuku.manager.admin.DeviceOwnerHelper
 import af.shizuku.manager.shiroikuma.ShiroikumaDialogs
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
@@ -56,47 +57,35 @@ object DevicePolicyGrantUi {
         val name = label(context, pkg)
 
         if (!authorized) {
-            val body = buildString {
-                append("Allow device-policy powers for $name ($pkg)?\n\n")
-                append("This lets $name lock permissions so apps cannot restore them themselves, ")
-                append("suspend apps outright, and block their uninstallation — and it lets it ask ")
-                append("白い熊 雫 to block accessibility services, set device-wide restrictions, ")
-                append("pin an always-on VPN and disable the camera.\n\n")
-                append("⛔ None of it can be undone from Settings, by the affected app, or with adb. ")
-                append("Only 白い熊 雫 or $name can release what they set — revoking here offers ")
-                append("to clear them, and Settings has the same action for every app.\n\n")
-                append("The delegated half keeps working with 白い熊 雫 stopped, because the system ")
-                append("stores it. Turning this off later stops future calls but does not release ")
-                append("locks already in place.")
-            }
+            val body = context.getString(R.string.sk_policy_allow_message, name, pkg)
             val dialog = MaterialAlertDialogBuilder(context)
-                .setTitle("危険 · Allow device-policy powers")
+                .setTitle(R.string.sk_policy_allow_title)
                 .setMessage(body)
                 .setPositiveButton(android.R.string.cancel, null)
-                .setNegativeButton("Allow") { _, _ -> grant(context, pkg, onChanged) }
+                .setNegativeButton(R.string.sk_policy_allow) { _, _ -> grant(context, pkg, onChanged) }
                 .showHouse()
             ShiroikumaDialogs.markDestructive(dialog, DialogInterface.BUTTON_NEGATIVE)
             return
         }
 
         val body = buildString {
-            append("$name ($pkg) holds device-policy powers.\n\n")
-            append("Delegated scopes, as the platform reports them:\n")
+            append(context.getString(R.string.sk_policy_sheet_holds, name, pkg)).append("\n\n")
+            append(context.getString(R.string.sk_policy_sheet_scopes_heading)).append("\n")
             if (scopes.isEmpty()) {
-                append("  (none — the platform dropped or never stored them)\n")
+                append("  ").append(context.getString(R.string.sk_policy_sheet_scopes_none)).append("\n")
             } else {
                 scopes.forEach { append("  • $it\n") }
             }
-            append("\nPolicy API: authorized (content://${context.packageName}.policy)\n\n")
-            append("Revoking stops future calls. It does NOT release permissions already fixed, ")
-            append("apps already suspended, or uninstall blocks already set — those were stored ")
-            append("under 白い熊 雫's admin and stay until they are cleared.")
+            append("\n")
+            append(context.getString(R.string.sk_policy_sheet_api, "content://${context.packageName}.policy"))
+            append("\n\n")
+            append(context.getString(R.string.sk_policy_sheet_revoke_note))
         }
         val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(name)
             .setMessage(body)
-            .setPositiveButton("Close", null)
-            .setNegativeButton("Revoke") { _, _ -> revoke(context, pkg, scope, onChanged) }
+            .setPositiveButton(R.string.sk_policy_close, null)
+            .setNegativeButton(R.string.sk_policy_revoke) { _, _ -> revoke(context, pkg, scope, onChanged) }
             .showHouse()
         ShiroikumaDialogs.markDestructive(dialog, DialogInterface.BUTTON_NEGATIVE)
     }
@@ -106,17 +95,13 @@ object DevicePolicyGrantUi {
         val delegated = DeviceOwnerHelper.delegate(context, pkg)
         onChanged()
         if (delegated) {
-            ShiroikumaToast.show(context, "$pkg authorized", Toast.LENGTH_SHORT)
+            ShiroikumaToast.show(context, context.getString(R.string.sk_policy_authorized_toast, pkg), Toast.LENGTH_SHORT)
         } else {
             // The policy API half still works — say so, rather than reporting a flat failure.
             ShiroikumaDialogs.ok(
                 context,
-                "Delegation refused",
-                "The policy API is authorized for $pkg, but the platform did not store the " +
-                    "delegated scopes — it reports none back.\n\n" +
-                    "$pkg will still be able to ask 白い熊 雫 to act on its behalf, but its own " +
-                    "process cannot fix permissions or suspend apps directly. This usually means " +
-                    "the package is not installed yet; authorize it again once it is."
+                context.getString(R.string.sk_policy_delegation_refused_title),
+                context.getString(R.string.sk_policy_delegation_refused_message, pkg),
             )
         }
     }
@@ -134,16 +119,10 @@ object DevicePolicyGrantUi {
         DeviceOwnerHelper.undelegate(context, pkg)
         onChanged()
         MaterialAlertDialogBuilder(context)
-            .setTitle("Revoked")
-            .setMessage(
-                "$pkg can no longer set device policy.\n\n" +
-                    "Anything it already locked is still locked — permissions it fixed, apps it " +
-                    "suspended or hid, uninstall blocks it set. Those were stored under " +
-                    "白い熊 雫's admin, so only 白い熊 雫 can release them now.\n\n" +
-                    "Clear them for $pkg?"
-            )
-            .setPositiveButton("Leave them", null)
-            .setNegativeButton("Clear locks for this app") { _, _ ->
+            .setTitle(R.string.sk_policy_revoked_title)
+            .setMessage(context.getString(R.string.sk_policy_revoked_message, pkg))
+            .setPositiveButton(R.string.sk_policy_leave_locks, null)
+            .setNegativeButton(R.string.sk_policy_clear_locks_app) { _, _ ->
                 confirmClearLocks(context, pkg, scope, onChanged)
             }
             .showHouse()
@@ -162,24 +141,19 @@ object DevicePolicyGrantUi {
         scope: CoroutineScope,
         onChanged: () -> Unit
     ) {
-        val scopeLabel = pkg ?: "every installed app"
+        val scopeLabel = pkg ?: context.getString(R.string.sk_policy_every_app)
         val body = buildString {
-            append("Release every device-policy lock on $scopeLabel.\n\n")
-            append("This clears permissions fixed by policy, suspended apps, hidden apps and ")
-            append("uninstall blocks — including ones a delegate set, because they were stored ")
-            append("under 白い熊 雫's admin.\n\n")
+            append(context.getString(R.string.sk_policy_clear_message_intro, scopeLabel)).append("\n\n")
             if (pkg == null) {
-                append("It also clears the device-wide items: every user restriction this app set, ")
-                append("the always-on VPN, and the camera block.\n\n")
+                append(context.getString(R.string.sk_policy_clear_message_device_wide)).append("\n\n")
             }
-            append("Nothing here can strand the device — this action only releases. It can take a ")
-            append("while: it checks every permission of every package.")
+            append(context.getString(R.string.sk_policy_clear_message_outro))
         }
         MaterialAlertDialogBuilder(context)
-            .setTitle("Clear device-policy locks")
+            .setTitle(R.string.sk_policy_clear_title)
             .setMessage(body)
             .setPositiveButton(android.R.string.cancel, null)
-            .setNegativeButton("Clear") { _, _ -> runClearLocks(context, pkg, scope, onChanged) }
+            .setNegativeButton(R.string.sk_policy_clear) { _, _ -> runClearLocks(context, pkg, scope, onChanged) }
             .showHouse()
     }
 
@@ -189,7 +163,7 @@ object DevicePolicyGrantUi {
         scope: CoroutineScope,
         onChanged: () -> Unit
     ) {
-        ShiroikumaToast.show(context, "Clearing locks…", Toast.LENGTH_SHORT)
+        ShiroikumaToast.show(context, context.getString(R.string.sk_policy_clearing), Toast.LENGTH_SHORT)
         scope.launch {
             val steps = withContext(Dispatchers.IO) { DevicePolicyApi.clearAllLocks(context, pkg) }
             onChanged()
@@ -200,7 +174,9 @@ object DevicePolicyGrantUi {
             }
             ShiroikumaDialogs.ok(
                 context,
-                if (steps.all { it.ok }) "Locks cleared" else "Cleared with failures",
+                context.getString(
+                    if (steps.all { it.ok }) R.string.sk_policy_cleared_title else R.string.sk_policy_cleared_failures_title,
+                ),
                 body
             )
         }
@@ -217,14 +193,17 @@ object DevicePolicyGrantUi {
         if (packages.isEmpty()) {
             ShiroikumaDialogs.ok(
                 context,
-                "No authorized apps",
-                "No app holds device-policy powers. Use “Authorize an app” to grant them."
+                context.getString(R.string.sk_policy_none_authorized_title),
+                context.getString(
+                    R.string.sk_policy_none_authorized_message,
+                    context.getString(R.string.policy_authorize_title),
+                ),
             )
             return
         }
         val labels = packages.map { "${label(context, it)}\n$it" }.toTypedArray()
         MaterialAlertDialogBuilder(context)
-            .setTitle("Authorized apps")
+            .setTitle(R.string.policy_authorized_title)
             .setItems(labels) { _, which ->
                 showAppSheet(context, packages[which], scope, onChanged)
             }

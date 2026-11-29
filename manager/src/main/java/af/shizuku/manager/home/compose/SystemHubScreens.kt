@@ -35,6 +35,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import af.shizuku.manager.shiroikuma.AlertDialog // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
+import af.shizuku.manager.shiroikuma.TextButton // FORK
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -388,14 +392,28 @@ fun ServerMetricsScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(16.dp))
-                    LinearProgressIndicator(
-                        progress = { memoryProgress },
-                        modifier = Modifier.fillMaxWidth().height(12.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        // FORK: surfaceVariant is black here, so the unfilled part of the bar was
-                        // invisible against the page — use the minor border grey instead.
-                        trackColor = MaterialTheme.colorScheme.outlineVariant,
-                    )
+                    if (ShizukuSettings.isWavyProgressEnabled()) {
+                        @OptIn(ExperimentalMaterial3ExpressiveApi::class)
+                        LinearWavyProgressIndicator(
+                            progress = { memoryProgress },
+                            modifier = Modifier.fillMaxWidth(),
+                            color = MaterialTheme.colorScheme.primary,
+                            // FORK: surfaceVariant is black here, so the unfilled part of the bar would be
+                            // invisible against the page — use the minor border grey instead.
+                            trackColor = MaterialTheme.colorScheme.outlineVariant,
+                            // Animations off or scale 0: draw the wave but keep it still.
+                            waveSpeed = if (ShizukuSettings.scaledAnimationDuration(200) > 0) 10.dp else 0.dp,
+                        )
+                    } else {
+                        LinearProgressIndicator(
+                            progress = { memoryProgress },
+                            modifier = Modifier.fillMaxWidth().height(12.dp),
+                            color = MaterialTheme.colorScheme.primary,
+                            // FORK: surfaceVariant is black here, so the unfilled part of the bar would be
+                            // invisible against the page — use the minor border grey instead.
+                            trackColor = MaterialTheme.colorScheme.outlineVariant,
+                        )
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(memoryDetails, style = MaterialTheme.typography.labelLarge)
                     if (memoryHistory.size >= 2) {

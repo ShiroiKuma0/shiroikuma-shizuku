@@ -25,7 +25,7 @@ object FontPicker {
         onDelete: (String) -> Unit
     ) {
         val fonts = ShiroikumaFonts.availableFonts(context)
-        val accent = ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_ACCENT)
+        val accent = af.shizuku.manager.shiroikuma.chrome.SkRoles[af.shizuku.manager.shiroikuma.chrome.SkRole.DIALOG_TEXT]
         val density = context.resources.displayMetrics.density
 
         val adapter = object : BaseAdapter() {
@@ -50,9 +50,9 @@ object FontPicker {
         }
 
         val dialog = AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle("Font family")
+            .setTitle(R.string.sk_page_font_family)
             .setAdapter(adapter) { _, position -> onPick(fonts[position].fileName) }
-            .setNeutralButton("Import…") { _, _ -> onImport() }
+            .setNeutralButton(R.string.sk_font_import) { _, _ -> onImport() }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
         ShiroikumaDialogs.style(dialog)
@@ -66,9 +66,9 @@ object FontPicker {
                 dialog.dismiss()
                 ShiroikumaDialogs.choice(
                     context,
-                    "Delete font",
-                    "Remove “${option.displayName}” from imported fonts?",
-                    positive = "Delete",
+                    context.getString(R.string.sk_font_delete_title),
+                    context.getString(R.string.sk_font_delete_message, option.displayName),
+                    positive = context.getString(R.string.sk_font_delete),
                     negative = context.getString(android.R.string.cancel),
                     onPositive = { onDelete(option.fileName) },
                     onNegative = {}

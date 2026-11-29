@@ -34,6 +34,17 @@ fun Button(
         ButtonSize.Large -> 72.dp
     }
     
+    // FORK: the app module draws every button as an outlined pill (see AppThemeOverride).
+    val pill = AppThemeOverride.buttonOverride
+    if (pill != null) {
+        pill(onClick, modifier.defaultMinSize(minHeight = minHeight), enabled, interactionSource, contentPadding) {
+            if (leadingIcon != null) leadingIcon()
+            content()
+            if (trailingIcon != null) trailingIcon()
+        }
+        return
+    }
+
     androidx.compose.material3.Button(
         onClick = onClick,
         modifier = modifier.defaultMinSize(minHeight = minHeight),

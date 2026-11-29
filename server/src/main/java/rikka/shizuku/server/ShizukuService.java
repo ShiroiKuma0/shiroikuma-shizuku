@@ -1117,7 +1117,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // root_magisk_mocking default to OFF there, so they must not be ON here either: a server
         // started by the watchdog or at boot would otherwise run them even for a user who turned
         // them off. Only features that default on in the manager default on here.
-        if (key.equals("shell_interceptor") || key.equals("task_manager_plus")) {
+        // FORK: task_manager_plus defaults OFF in the manager here, so it is not on this list.
+        if (key.equals("shell_interceptor")) {
             return true;
         }
         return featureEnabledMap.getOrDefault(key, false);

@@ -1700,7 +1700,9 @@ public class ShizukuSettings {
 
     public static boolean isTaskManagerPlusEnabled() {
         SharedPreferences p = getPreferences();
-        return p == null || p.getBoolean(Keys.KEY_TASK_MANAGER_PLUS_ENABLED, true);
+        // FORK: default OFF (upstream: on). It hands recent tasks and their thumbnails — screenshots
+        // of other apps — to any authorised client, so it is 白い熊's to switch on.
+        return p != null && p.getBoolean(Keys.KEY_TASK_MANAGER_PLUS_ENABLED, false);
     }
 
     public static boolean isAdbProxyEnabled() {

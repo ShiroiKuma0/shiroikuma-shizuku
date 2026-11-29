@@ -8,18 +8,18 @@ pluginManagement {
         }
     }
     plugins {
-        id "com.android.application" version "9.4.1"
-        id "com.android.library" version "9.4.1"
-        id "com.google.devtools.ksp" version "2.3.13"
+        id "com.android.application" version "9.5.3"
+        id "com.android.library" version "9.5.3"
+        id "com.google.devtools.ksp" version "2.3.14"
         id "org.jetbrains.kotlin.plugin.compose" version "2.4.21"
         id "org.jetbrains.kotlin.plugin.serialization" version "2.4.21"
         id "dev.rikka.tools.autoresconfig" version "1.2.2"
-        id "dev.rikka.tools.materialthemebuilder" version "1.5.1"
+        id "dev.rikka.tools.materialthemebuilder" version "1.6.0"
         id "dev.rikka.tools.refine" version "4.4.0"
         // Fork: the Sentry Gradle plugin is NOT applied, and the SDK is not a dependency.
         // Besides bytecode instrumentation the plugin uploads ProGuard mappings and native debug
         // symbols to sentry.io at build time. See CLAUDE.md, "No phone-home".
-        id "com.diffplug.spotless" version "6.25.0"
+        id "com.diffplug.spotless" version "8.12.0"
     }
 
 }

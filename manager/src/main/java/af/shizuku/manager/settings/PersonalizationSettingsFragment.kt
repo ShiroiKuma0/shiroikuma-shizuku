@@ -7,7 +7,6 @@ import af.shizuku.manager.ShizukuSettings.Keys.*
 import af.shizuku.manager.app.ThemeHelper
 import af.shizuku.manager.ktx.toHtml
 import af.shizuku.manager.utils.CustomTabsHelper
-import af.shizuku.manager.utils.TranslationCoverage
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
@@ -621,26 +620,10 @@ class PersonalizationSettingsFragment : BaseSettingsFragment() {
 
         setupLocalePreference(languagePreference)
 
-        translationPreference.apply {
-            val cov = TranslationCoverage.of(ShizukuSettings.getLocale())?.takeIf { it[0] < 100 }
-            setCustomSummary(
-                if (cov != null) {
-                    context.getString(
-                        R.string.settings_translation_summary_partial,
-                        ShizukuSettings.getLocale().getDisplayName(ShizukuSettings.getLocale()),
-                        cov[0],
-                        cov[1],
-                    )
-                } else {
-                    context.getString(R.string.settings_translation_summary, context.getString(R.string.app_name))
-                },
-            )
-            widgetLayoutResource = R.layout.preference_widget_open_in_new
-            setOnPreferenceClickListener {
-                CustomTabsHelper.launchUrlOrCopy(context, context.getString(R.string.translation_url))
-                true
-            }
-        }
+        // FORK: the Translation row is gone. Upstream's row sends the reader to its own Crowdin
+        // project and reports how much of *its* translation is machine-drafted; neither describes
+        // this fork, whose Japanese is written here.
+        translationPreference.isVisible = false
     }
 
     /** Intensity needs animations on and isn't used while following the system speed. */
@@ -709,8 +692,13 @@ class PersonalizationSettingsFragment : BaseSettingsFragment() {
     }
 
     private fun setupLocalePreference(languagePreference: ListPreference) {
-        val localeTags = ShizukuLocales.LOCALES
-        val displayLocaleTags = ShizukuLocales.DISPLAY_LOCALES
+        // FORK: only the short list of the App language picker — Japanese and English, plus a
+        // language chosen earlier that is no longer listed. See shiroikuma/SkLanguage.
+        val offered =
+            af.shizuku.manager.shiroikuma.SkLanguage
+                .offered(ShizukuLocales.LOCALES, languagePreference.value)
+        val localeTags = offered.map { ShizukuLocales.LOCALES[it] }.toTypedArray()
+        val displayLocaleTags = offered.map { ShizukuLocales.DISPLAY_LOCALES[it] }.toTypedArray()
 
         languagePreference.entryValues = localeTags
 
@@ -747,11 +735,8 @@ class PersonalizationSettingsFragment : BaseSettingsFragment() {
                 }
             val localizedLocaleName = rawLocalizedLocaleName.replaceFirstChar { if (it.isLowerCase()) it.uppercase(currentLocale) else it.toString() }
 
-            val coverage =
-                TranslationCoverage
-                    .of(locale)
-                    ?.takeIf { it[0] < 100 }
-                    ?.let { getString(R.string.translation_coverage_line, it[0], it[1]) }
+            // FORK: no coverage line — the figures describe upstream's translations, not ours.
+            val coverage: String? = null
             val coverageHtml = coverage?.let { "<br><small>$it</small>" }.orEmpty()
             localizedLocales.add(
                 if (index != currentLocaleIndex) {

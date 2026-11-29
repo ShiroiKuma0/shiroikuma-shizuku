@@ -16,16 +16,34 @@
     <string name="settings_icon_style">Icon style</string>
     <string name="settings_shape_style">Container shape style</string>
     <string name="settings_animation_intensity">Animation intensity</string>
+    <string name="settings_expressive_motion_scheme">Springy motion</string>
+    <string name="settings_expressive_motion_scheme_summary">Bouncy Material 3 Expressive springs. Turn off for the calmer Standard motion. Animations above still decide whether anything moves</string>
+    <string name="settings_motion_preview_expressive">Expressive</string>
+    <string name="settings_motion_preview_standard">Standard</string>
+    <string name="settings_wavy_progress">Wavy progress</string>
+    <string name="settings_wavy_progress_summary">Progress bars and spinners draw the Material 3 Expressive wave instead of a flat line. Reopen screens to see the change</string>
+    <string name="settings_motion_preview_still">Animations are off, so this stays still</string>
 
     <!-- UI Settings - Display -->
     <string name="settings_edge_to_edge">Edge-to-edge layout</string>
     <string name="settings_blur_ui">Frosted glass effect</string>
+    <string name="settings_expressive_dialogs">Expressive dialogs</string>
+    <string name="settings_expressive_dialogs_summary">Material 3 Expressive layout and buttons for dialogs. Turn off for classic Material 3 dialogs.</string>
+    <string name="settings_expressive_dialogs_preview">Preview dialog</string>
+    <string name="settings_expressive_dialogs_preview_summary">Opens a sample dialog in the current style</string>
+    <string name="settings_expressive_dialogs_preview_title">Sample dialog</string>
+    <string name="settings_expressive_dialogs_preview_message">This is how alert dialogs look with your current settings.</string>
 
     <!-- UI Settings - One UI Theme -->
     <string name="settings_oneui_theme">One UI style</string>
     <string name="settings_oneui_theme_summary">Samsung-style large titles, rounder corners and bolder type. Your colors stay as set above.</string>
     <string name="settings_one_handed_mode">One-handed mode</string>
     <string name="settings_one_handed_mode_summary">Shift interactive content toward the bottom of the screen for comfortable thumb reach</string>
+    <string name="settings_apps_dock_style">Dock style</string>
+    <string name="settings_apps_dock_style_summary">Surface of the bottom dock on the Apps screen: the current card, a Material floating toolbar, or a toolbar docked to the bottom edge</string>
+    <string name="settings_apps_dock_style_card">Card</string>
+    <string name="settings_apps_dock_style_floating">Floating</string>
+    <string name="settings_apps_dock_style_docked">Docked</string>
     <string name="settings_apps_controls_bottom">Search and filters at the bottom</string>
     <string name="settings_apps_controls_bottom_summary">On the Apps screen, keep search, filters and sort in a bar above the navigation bar, and show selection actions there too</string>
 
@@ -559,6 +577,8 @@
     <string name="settings_auto_disable_usb_debugging_summary">Disable USB debugging when stopping 白い熊 雫</string>
     <string name="settings_language">Language</string>
     <string name="settings_translation">Participate in translation</string>
+    <string name="translation_coverage_line">Human %1$d%% · machine %2$d%%</string>
+    <string name="settings_translation_summary_partial">%1$s is %2$d%% human-translated and %3$d%% machine-drafted.</string>
     <string name="settings_translation_summary">Help us translate %s into your language</string>
     <string name="settings_version">Version</string>
     <string name="settings_developer_options_revealed">Developer Options revealed!</string>
@@ -642,6 +662,8 @@
     <string name="settings_network_governor_plus_title">DNS Governor</string>
     <string name="settings_continuity_bridge_title">Continuity bridge</string>
     <string name="settings_activity_manager_plus_title">Process control</string>
+    <string name="settings_task_manager_plus_title">Recent tasks</string>
+    <string name="settings_task_manager_plus_summary">Lets launchers and recents screens list, preview, open and remove recent tasks.</string>
     <string name="settings_status_bar_governor_plus_title">Status bar control</string>
     <string name="settings_package_governor_plus_title">Package governor</string>
     <string name="settings_avf_manager_title">VM Manager</string>
@@ -725,6 +747,8 @@
     <string name="help_network_governor_plus_title">About Network &amp; DNS Governor</string>
     <string name="help_network_governor_plus_detail">The Network Governor provides privileged access to the INetworkPolicyManager and Private DNS settings. It can enforce POLICY_REJECT_ALL for individual apps, providing a robust, system-level firewall that works even on Wi-Fi and 5G connections without an active VPN tunnel.</string>
 
+    <string name="help_task_manager_plus_title">About Recent Tasks access</string>
+    <string name="help_task_manager_plus_detail">Recent Tasks access lets apps you have allowed show your recent apps with thumbnails, bring one back to the front, or swipe one away. It only reads what the system recents screen already shows and never touches accounts or profiles.</string>
     <string name="help_activity_manager_plus_title">About Deep Process Control</string>
     <string name="help_activity_manager_plus_detail">Deep Process Control allows the server to bypass standard app-hibernation and standby restrictions. It can force apps into the RESTRICTED standby bucket or perform a true deepForceStop (killing all services and background jobs), which is essential for aggressive battery-saving tools.</string>
 
@@ -778,6 +802,16 @@
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_adb_proxy">Local ADB Proxy Server</string>
     <string name="settings_adb_proxy_summary">Emulate an ADB server on port 15555 to support apps requiring Wireless ADB without keeping the system feature active.</string>
+    <string name="settings_adb_auth_timeout">ADB authorization time limit</string>
+    <string name="settings_adb_auth_timeout_summary">How long Android trusts a computer or app you allowed over ADB before asking again. Applies when 白い熊 雫 was started with ADB. "System default" leaves Android\'s own setting alone.</string>
+    <string name="adb_auth_timeout_system">System default</string>
+    <string name="adb_auth_timeout_1d">1 day</string>
+    <string name="adb_auth_timeout_7d">7 days</string>
+    <string name="adb_auth_timeout_30d">30 days</string>
+    <string name="adb_auth_timeout_never">Never expire</string>
+    <string name="adb_auth_timeout_never_warning_title">Keep ADB authorization forever?</string>
+    <string name="adb_auth_timeout_never_warning">Anyone who ever got your approval for ADB debugging stays trusted until you revoke it under Developer options. That keeps 白い熊 雫 starting without asking again, but a lost or shared computer keeps its access. A time limit is safer.</string>
+    <string name="adb_auth_timeout_never_confirm">Keep forever</string>
     <string name="settings_on_device_adb_tcp">On-device ADB over TCP</string>
     <string name="settings_on_device_adb_tcp_summary">Enable ADB TCP mode (port 5555) directly on the device. Requires 白い熊 雫 with root. Useful for ADB tools without WiFi.</string>
     <string name="settings_force_start_wadb">Bypass Wi-Fi check for WADB</string>
@@ -2550,4 +2584,18 @@
     <string name="dialog_server_skew_use_card">Use “Restart 白い熊 雫 server” on the status card.</string>
     <string name="home_status_server_stale">⚠ The running server is from an older build. Restart it so connected apps keep working.</string>
     <string name="home_status_server_unverified">⚠ A server is running, but which build started it is unknown. Restart it to be sure it matches this app.</string>
+    <string name="nav_customizer_cd_drag">Drag to reorder</string>
+    <string name="nav_customizer_cd_move_up">Move up</string>
+    <string name="nav_customizer_cd_move_down">Move down</string>
+    <string name="nav_customizer_cd_remove">Remove tab</string>
+    <string name="nav_customizer_cd_add">Add tab</string>
+    <string name="nav_tab_move_left">Move left</string>
+    <string name="nav_tab_move_right">Move right</string>
+    <string name="nav_tab_shortcuts_action">Shortcuts</string>
+    <string name="nav_tab_moved_announcement">%1$s moved to position %2$d of %3$d</string>
+    <string name="settings_verify_group_title">App safety checks</string>
+    <string name="settings_verify_group_summary">Local scan, VirusTotal and Pithus lookups shown under each access request. The online ones need an API key.</string>
+    <string name="settings_verify_group_local">Local</string>
+    <string name="settings_verify_group_virustotal">VirusTotal</string>
+    <string name="settings_verify_group_pithus">Pithus</string>
 </resources>

@@ -9,6 +9,11 @@ import af.shizuku.manager.widget.nonNegative
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
+import af.shizuku.manager.shiroikuma.AlertDialog // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
+import af.shizuku.manager.shiroikuma.OutlinedButton // FORK
+import af.shizuku.manager.shiroikuma.TextButton // FORK
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier

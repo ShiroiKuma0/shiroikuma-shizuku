@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.Environment
 import android.provider.Settings
@@ -24,13 +23,18 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import af.shizuku.manager.R
+import af.shizuku.manager.shiroikuma.chrome.Pills
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.chrome.SkInk
+import af.shizuku.manager.shiroikuma.chrome.SkRole
+import af.shizuku.manager.shiroikuma.chrome.SkRoles
 import java.io.File
 
 /**
  * The Export / import panel — the first, separated section at the top of the 白い熊 雫 UI page.
  *
  * Visual format = the Kōjiki export/import sheet: the whole panel in **one bordered rounded box** —
- * centred bold title, dim intro, a bordered tappable folder box (small label over the bold value,
+ * centred bold title, dim intro, a bordered tappable directory box (small label over the bold value,
  * **warn-red when unset**), the last-backup line, a thin divider, Select all + the category
  * checkboxes, a divider, then the **ArcaneChat button bar**: Cancel alone on the left, Import and
  * Export grouped on the right, all as fully round pills.
@@ -43,7 +47,9 @@ import java.io.File
 class ExportImportPanel(
     private val activity: Activity,
     /** Called when the whole chain should close — the panel and the UI settings page behind it. */
-    private val onCloseAll: () -> Unit
+    private val onCloseAll: () -> Unit,
+    /** Called when the backup directory was set: the page's own row shows it */
+    private val onDirectoryChanged: () -> Unit = {},
 ) {
     private val context: Context = activity
     private val selected: MutableSet<ShiroikumaUiPrefs.Category> =
@@ -52,10 +58,16 @@ class ExportImportPanel(
     private var dialog: AlertDialog? = null
     private lateinit var root: LinearLayout
 
-    private val accent get() = ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_ACCENT)
-    private val dim get() = ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_TEXT_DIM)
-    private val warn get() = ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_WARN)
-    private val bg get() = ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_BACKGROUND)
+    // every colour of the panel is a role of the section "Dialogs", or the page's own ink
+    private val accent get() = SkRoles[SkRole.DIALOG_TEXT]
+    private val title get() = SkRoles[SkRole.DIALOG_TITLE]
+    private val frame get() = SkRoles[SkRole.DIALOG_FRAME]
+    private val dim get() = SkInk.note
+    private val warn get() = SkInk.warn
+    private val bg get() = SkRoles[SkRole.DIALOG_GROUND]
+    private val mark get() = SkRoles[SkRole.DIALOG_MARK]
+
+    private fun str(id: Int, vararg args: Any): String = context.getString(id, *args)
 
     fun show() {
         val scroll = ScrollView(context).apply {
@@ -96,7 +108,7 @@ class ExportImportPanel(
             clipChildren = false
             background = GradientDrawable().apply {
                 setColor(bg)
-                setStroke(dp(ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_CARD_BORDER)), accent)
+                setStroke(dp(ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_CARD_BORDER)), frame)
                 cornerRadius = dp(ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_CORNER_RADIUS)).toFloat()
             }
         }
@@ -105,18 +117,12 @@ class ExportImportPanel(
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         )
 
-        box.addView(heading("保存復元 — Export / import"))
-        box.addView(caption(
-            "Back up everything settable in 白い熊 雫 to one ZIP, or restore it. " +
-                "Pick a folder once; the newest backup found there is shown below."
-        ).apply {
-            alpha = 0.85f
-            setPadding(0, 0, 0, dp(10))
-        })
+        box.addView(heading(str(R.string.sk_exim_title)))
+        box.addView(caption(str(R.string.sk_exim_intro)).apply { setPadding(0, 0, 0, dp(10)) })
 
         if (!hasAllFilesAccess()) {
-            box.addView(caption("Storage access is required to read and write the backup folder.", color = warn))
-            box.addView(pillButton("Grant access") { requestAllFilesAccess() })
+            box.addView(caption(str(R.string.sk_exim_access_needed), color = warn))
+            box.addView(pillButton(str(R.string.sk_exim_grant), icon = SkIcons.Icon.PRIVACY, does = SkIcons.Does.CONNECT) { requestAllFilesAccess() })
             box.addView(spacer(6))
         }
 
@@ -131,7 +137,7 @@ class ExportImportPanel(
         box.addView(actionRow())
     }
 
-    /** The folder box: bordered, clearly tappable — small label over the bold value, red when unset. */
+    /** The directory box: bordered, clearly tappable — small label over the bold value, red when unset. */
     private fun dirRow(): View = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         isClickable = true
@@ -139,19 +145,19 @@ class ExportImportPanel(
         setPadding(dp(12), dp(10), dp(12), dp(10))
         background = GradientDrawable().apply {
             setColor(bg)
-            setStroke(dp(2), accent)
+            setStroke(Pills.dp(context, Pills.REGULAR_DP), SkRoles[SkRole.FIELD_FRAME])
             cornerRadius = dp(10).toFloat()
         }
         setOnClickListener { editDir() }
         addView(TextView(context).apply {
-            text = "Backup folder"
-            setTextColor(accent)
+            text = str(R.string.sk_exim_dir_label)
+            setTextColor(dim)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
         })
         val set = ShiroikumaUiPrefs.getString(context, ShiroikumaUiPrefs.KEY_EXPORT_DIR).takeIf { it.isNotBlank() }
         addView(TextView(context).apply {
-            text = set ?: "Not set — tap to choose"
-            setTextColor(if (set == null) warn else dim)
+            text = set ?: str(R.string.sk_exim_dir_unset)
+            setTextColor(if (set == null) warn else accent)
             setTypeface(typeface, Typeface.BOLD)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
         })
@@ -165,24 +171,23 @@ class ExportImportPanel(
         return TextView(context).apply {
             this.text = text
             setTextColor(if (isWarn) warn else dim)
-            alpha = if (isWarn) 1f else 0.8f
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setPadding(dp(2), 0, 0, dp(8))
         }
     }
 
-    /** Queried on opening the page: the newest export in the configured folder. */
+    /** Queried on opening the page: the newest export in the configured directory. */
     private fun lastBackupStatus(): Pair<String, Boolean> {
         val dir = ShiroikumaBackup.exportDir(context)
-            ?: return "No backup folder set." to true
+            ?: return str(R.string.sk_exim_no_dir) to true
         val newest = ShiroikumaBackup.listBackups(dir).firstOrNull()
-            ?: return "No backup found in this folder yet." to true
+            ?: return str(R.string.sk_exim_no_backup) to true
         val ts = DateFormat.getDateFormat(context).format(newest.lastModified()) + " " +
             DateFormat.getTimeFormat(context).format(newest.lastModified())
-        return "Last backup: $ts" to false
+        return str(R.string.sk_exim_last_backup, ts) to false
     }
 
-    private fun selectAllRow(): View = checkbox("Select all", bold = true).apply {
+    private fun selectAllRow(): View = checkbox(str(R.string.sk_exim_select_all), bold = true).apply {
         isChecked = selected.size == ShiroikumaBackup.categories().size
         setOnClickListener {
             if (isChecked) selected.addAll(ShiroikumaBackup.categories()) else selected.clear()
@@ -191,7 +196,7 @@ class ExportImportPanel(
     }
 
     private fun categoryRow(category: ShiroikumaUiPrefs.Category): View =
-        checkbox(category.label).apply {
+        checkbox(str(category.labelRes)).apply {
             isChecked = category in selected
             setOnCheckedChangeListener { _, checked ->
                 if (checked) selected.add(category) else selected.remove(category)
@@ -204,12 +209,13 @@ class ExportImportPanel(
         clipChildren = false
         clipToPadding = false
         setPadding(0, dp(14), 0, 0)
-        addView(pillButton("Cancel") { dismissPanel() })
+        addView(pillButton(str(R.string.sk_exim_cancel)) { dismissPanel() })
         addView(View(context).also { it.layoutParams = LinearLayout.LayoutParams(0, 0, 1f) })
-        addView(pillButton("Import") { onImport() }.also {
+        addView(pillButton(str(R.string.sk_exim_import), icon = SkIcons.Icon.IMPORT, does = SkIcons.Does.SHARE) { onImport() }.also {
             (it.layoutParams as LinearLayout.LayoutParams).marginEnd = dp(8)
         })
-        addView(pillButton("Export") { onExport() })
+        // the one thing the panel is for: its main pill
+        addView(pillButton(str(R.string.sk_exim_export), main = true, icon = SkIcons.Icon.EXPORT, does = SkIcons.Does.SHARE) { onExport() })
     }
 
     // ---- export -----------------------------------------------------------------------------
@@ -218,7 +224,7 @@ class ExportImportPanel(
         if (!ensureReady()) return
         if (selected.isEmpty()) {
             // Failure: the panel stays open.
-            ShiroikumaDialogs.ok(context, "Export", "No categories selected.")
+            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_export), str(R.string.sk_exim_none_selected))
             return
         }
         val dir = ShiroikumaBackup.exportDir(context)!!
@@ -239,15 +245,15 @@ class ExportImportPanel(
             // Success → OK closes the info dialog, this panel AND the UI settings page.
             ShiroikumaDialogs.ok(
                 context,
-                "Export complete",
-                "${file.name}\n$size — ${parts.size} categories\n\n${file.parent}"
+                str(R.string.sk_exim_export_done),
+                str(R.string.sk_exim_export_done_message, file.name, size, parts.size, file.parent ?: "")
             ) {
                 dismissPanel()
                 onCloseAll()
             }
         }.onFailure {
             // Failure: the panel stays open.
-            ShiroikumaDialogs.ok(context, "Export", "Export failed — ${it.message ?: "unknown error"}")
+            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_export), str(R.string.sk_exim_export_failed, it.message ?: str(R.string.sk_exim_unknown_error)))
         }
     }
 
@@ -256,19 +262,19 @@ class ExportImportPanel(
     private fun onImport() {
         if (!ensureReady()) return
         if (selected.isEmpty()) {
-            ShiroikumaDialogs.ok(context, "Import", "No categories selected.")
+            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), str(R.string.sk_exim_none_selected))
             return
         }
         val backups = ShiroikumaBackup.listBackups(ShiroikumaBackup.exportDir(context))
         if (backups.isEmpty()) {
-            ShiroikumaDialogs.ok(context, "Import", "No backups found in this folder.")
+            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), str(R.string.sk_exim_no_backups))
             return
         }
         val names = backups.map { it.name }.toTypedArray()
         AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle("Pick a backup")
+            .setTitle(R.string.sk_exim_pick_backup)
             .setItems(names) { _, which -> runImport(backups[which]) }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(android.R.string.cancel, null)
             .show()
             .also { ShiroikumaDialogs.style(it) }
     }
@@ -286,17 +292,17 @@ class ExportImportPanel(
                     appendLine("⚠ " + res.errors.joinToString(", "))
                 }
                 appendLine()
-                append("Restart the app for every change to take effect.")
+                append(str(R.string.sk_exim_restart_note))
             }.trim()
 
             if (res.ok) {
                 // Success → both buttons close the whole chain; "Restart now" also restarts.
                 ShiroikumaDialogs.choice(
                     context,
-                    "Import complete",
+                    str(R.string.sk_exim_import_done),
                     body,
-                    positive = "Restart now",
-                    negative = "Later",
+                    positive = str(R.string.sk_exim_restart_now),
+                    negative = str(R.string.sk_exim_later),
                     onPositive = {
                         dismissPanel()
                         onCloseAll()
@@ -309,10 +315,10 @@ class ExportImportPanel(
                 )
             } else {
                 // Partial failure: leave the panel open.
-                ShiroikumaDialogs.ok(context, "Import", body)
+                ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), body)
             }
         }.onFailure {
-            ShiroikumaDialogs.ok(context, "Import", "Import failed — ${it.message ?: "unknown error"}")
+            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), str(R.string.sk_exim_import_failed, it.message ?: str(R.string.sk_exim_unknown_error)))
         }
     }
 
@@ -325,7 +331,7 @@ class ExportImportPanel(
         }
     }
 
-    // ---- folder -----------------------------------------------------------------------------
+    // ---- directory -----------------------------------------------------------------------------
 
     private fun ensureReady(): Boolean {
         if (!hasAllFilesAccess()) {
@@ -343,21 +349,21 @@ class ExportImportPanel(
             setText(current)
             hint = "/storage/emulated/0/…"
             setSingleLine()
-            setTextColor(accent)
-            setHintTextColor(dim)
+            setTextColor(SkRoles[SkRole.FIELD_TEXT])
+            setHintTextColor(SkRoles[SkRole.FIELD_HINT])
         }
         val box = FrameLayout(context).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(input) }
         AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle("Backup folder")
-            .setMessage("A real filesystem path — every sister app writes its backups here.")
+            .setTitle(R.string.sk_exim_dir_label)
+            .setMessage(R.string.sk_exim_dir_message)
             .setView(box)
-            .setPositiveButton("Save") { _, _ -> saveDir(input.text.toString()) }
-            .setNeutralButton("Browse…") { _, _ ->
+            .setPositiveButton(R.string.sk_exim_save) { _, _ -> saveDir(input.text.toString()) }
+            .setNeutralButton(R.string.sk_exim_browse) { _, _ ->
                 val start = current.takeIf { it.isNotBlank() }?.let { File(it) }?.takeIf { it.isDirectory }
                     ?: Environment.getExternalStorageDirectory()
-                browseForFolder(start) { picked -> saveDir(picked.absolutePath) }
+                browseForDirectory(start) { picked -> saveDir(picked.absolutePath) }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(android.R.string.cancel, null)
             .show()
             .also { ShiroikumaDialogs.style(it) }
     }
@@ -365,25 +371,26 @@ class ExportImportPanel(
     private fun saveDir(path: String) {
         ShiroikumaUiPrefs.setString(context, ShiroikumaUiPrefs.KEY_EXPORT_DIR, path.trim())
         rebuild()
+        onDirectoryChanged()
     }
 
-    private fun browseForFolder(dir: File, onPick: (File) -> Unit) {
+    private fun browseForDirectory(dir: File, onPick: (File) -> Unit) {
         if (!hasAllFilesAccess()) {
             requestAllFilesAccess(); return
         }
         val subDirs = dir.listFiles { f -> f.isDirectory }?.sortedBy { it.name.lowercase() } ?: emptyList()
         val labels = mutableListOf<String>()
         val targets = mutableListOf<File?>()
-        labels.add("✓ Use this folder"); targets.add(null)
+        labels.add("✓ " + str(R.string.sk_exim_use_this_dir)); targets.add(null)
         dir.parentFile?.let { labels.add(".. (${it.name.ifBlank { "/" }})"); targets.add(it) }
         subDirs.forEach { labels.add("📁 ${it.name}"); targets.add(it) }
         AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
             .setTitle(dir.absolutePath)
             .setItems(labels.toTypedArray()) { _, which ->
                 val t = targets[which]
-                if (t == null) onPick(dir) else browseForFolder(t, onPick)
+                if (t == null) onPick(dir) else browseForDirectory(t, onPick)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(android.R.string.cancel, null)
             .show()
             .also { ShiroikumaDialogs.style(it) }
     }
@@ -407,7 +414,7 @@ class ExportImportPanel(
 
     private fun heading(text: String) = TextView(context).apply {
         this.text = text
-        setTextColor(accent)
+        setTextColor(title)
         setTypeface(ShiroikumaFonts.current(context), Typeface.BOLD)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
         gravity = Gravity.CENTER
@@ -429,50 +436,41 @@ class ExportImportPanel(
         setTextColor(accent)
         setTypeface(ShiroikumaFonts.current(context), if (bold) Typeface.BOLD else Typeface.NORMAL)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-        buttonTintList = ColorStateList.valueOf(accent)
+        // a selection mark: which categories are chosen
+        buttonTintList = ColorStateList.valueOf(mark)
         setPadding(dp(8), dp(7), 0, dp(7))
     }
 
     private fun divider(topGap: Int = 0): View = View(context).apply {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1))
             .apply { topMargin = dp(topGap) }
-        setBackgroundColor(ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_COLOR_DIVIDER))
-        alpha = 0.4f
+        setBackgroundColor(SkInk.divider)
     }
 
     private fun spacer(height: Int) = View(context).apply {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(height))
     }
 
-    /** An ArcaneChat-style round pill: black fill, thin accent stroke, accent text, accent ripple. */
-    private fun pillButton(text: String, onClick: () -> Unit): Button = Button(context).apply {
-        this.text = text
-        isAllCaps = false
-        setTextColor(accent)
-        typeface = ShiroikumaFonts.current(context)
-        background = RippleDrawable(
-            ColorStateList.valueOf((accent and 0x00FFFFFF) or 0x33000000),
-            GradientDrawable().apply {
-                setColor(bg)
-                setStroke(
-                    (ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_PILL_BORDER) *
-                        context.resources.displayMetrics.density).toInt().coerceAtLeast(1),
-                    accent
-                )
-                cornerRadius = dp(ShiroikumaUiPrefs.getInt(context, ShiroikumaUiPrefs.KEY_PILL_RADIUS)).toFloat()
-            },
-            null
-        )
-        // Explicit padding + zeroed minimums so the rounded stroke is never clipped at the edge.
-        minHeight = 0
-        minimumHeight = 0
-        setPadding(dp(20), dp(6), dp(20), dp(6))
-        stateListAnimator = null
-        setOnClickListener { onClick() }
-        layoutParams = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { topMargin = dp(8); gravity = Gravity.CENTER }
-    }
+    /** A pill of the panel: unfilled, 1.25 dp, or 3 dp and bold for the panel's main action */
+    private fun pillButton(
+        text: String,
+        main: Boolean = false,
+        icon: SkIcons.Icon? = null,
+        does: SkIcons.Does = SkIcons.Does.VIEW,
+        onClick: () -> Unit,
+    ): Button =
+        Pills.button(context, text, main = main, color = SkRoles[SkRole.DIALOG_BUTTON_FRAME], icon = icon, does = does, onClick = onClick).apply {
+            setTypeface(ShiroikumaFonts.current(context), if (main) Typeface.BOLD else Typeface.NORMAL)
+            // the panel dresses its own buttons; the dialog pass must not make every one a dialog button
+            ShiroikumaDialogs.keep(this)
+            layoutParams =
+                LinearLayout
+                    .LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    .apply {
+                        topMargin = dp(8)
+                        gravity = Gravity.CENTER
+                    }
+        }
 
     private fun humanSize(bytes: Long): String = when {
         bytes >= 1024 * 1024 -> String.format("%.1f MB", bytes / 1024.0 / 1024.0)
