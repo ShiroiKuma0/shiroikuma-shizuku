@@ -122,7 +122,7 @@ class AppViewHolder(
             }
             val clipboard = v.context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(ClipData.newPlainText("package_name", packageName))
-            ShiroikumaToast.show(v.context, R.string.app_management_package_copied, Toast.LENGTH_SHORT)
+            notifyUser(v.context.getString(R.string.app_management_package_copied))
         }
     }
 
@@ -170,7 +170,6 @@ class AppViewHolder(
                         appsAdapter.isSelectionMode = true
                         appsAdapter.toggleSelection(capturedPackage)
                     }
-                    enabled.size == 1 -> enabled[0].run()
                     else ->
                         MaterialAlertDialogBuilder(context)
                             .setTitle(appLabel)
@@ -201,7 +200,7 @@ class AppViewHolder(
                         if (intent != null) {
                             launchActivity(context, intent)
                         } else {
-                            ShiroikumaToast.show(context, R.string.app_management_no_launcher, Toast.LENGTH_SHORT)
+                            notifyUser(context.getString(R.string.app_management_no_launcher))
                         }
                     },
                 )
@@ -381,26 +380,35 @@ class AppViewHolder(
                             } catch (_: Exception) {
                                 false
                             }
-                        val freezeLabel = context.getString(if (isFrozen) R.string.lp_action_unfreeze_app else R.string.lp_action_freeze_app)
-                        add(
-                            LpAction(freezeLabel) {
-                                CoroutineScope(Dispatchers.IO).launch {
-                                    try {
-                                        val success = if (isFrozen) amPlus.unfreezeApp(capturedPackage) else amPlus.freezeApp(capturedPackage)
-                                        withContext(Dispatchers.Main) {
-                                            if (success) {
-                                                ShiroikumaToast.show(context, if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen, Toast.LENGTH_SHORT)
-                                                ActivityLogManager.log(appLabel, capturedPackage, "Long-press: ${if (isFrozen) "unfreeze" else "freeze"}")
-                                                val pos = adapterPosition
-                                                if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos)
-                                            } else {
-                                                ShiroikumaToast.show(context, R.string.toast_operation_failed, Toast.LENGTH_SHORT)
+                    val freezeLabel = context.getString(if (isFrozen) R.string.lp_action_unfreeze_app else R.string.lp_action_freeze_app)
+                    add(
+                        LpAction(freezeLabel) {
+                            CoroutineScope(Dispatchers.IO).launch {
+                                try {
+                                    val success =
+                                        if (isFrozen) {
+                                            var restored = dpmFrozen && DpmAppHider.setFrozen(context, capturedPackage, false)
+                                            if (amPlus != null && amPlus.isAppFrozen(capturedPackage)) {
+                                                restored = amPlus.unfreezeApp(capturedPackage) || restored
                                             }
+                                            restored
+                                        } else {
+                                            (useDpm && DpmAppHider.setFrozen(context, capturedPackage, true)) ||
+                                                amPlus?.freezeApp(capturedPackage) == true
                                         }
-                                    } catch (e: Exception) {
-                                        withContext(Dispatchers.Main) {
-                                            ShiroikumaToast.show(context, context.getString(R.string.toast_error_with_message, e.message), Toast.LENGTH_SHORT)
+                                    withContext(Dispatchers.Main) {
+                                        if (success) {
+                                            notifyUser(context.getString(if (isFrozen) R.string.toast_app_unfrozen else R.string.toast_app_frozen))
+                                            ActivityLogManager.log(appLabel, capturedPackage, "Long-press: ${if (isFrozen) "unfreeze" else "freeze"}")
+                                            val pos = adapterPosition
+                                            if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) adapter.notifyItemChanged(pos)
+                                        } else {
+                                            notifyUser(context.getString(R.string.toast_operation_failed))
                                         }
+                                    }
+                                } catch (e: Exception) {
+                                    withContext(Dispatchers.Main) {
+                                        notifyUser(context.getString(R.string.toast_error_with_message, e.message))
                                     }
                                 }
                             }
@@ -579,7 +587,123 @@ class AppViewHolder(
                 if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
                     adapter.notifyItemChanged(pos)
                 }
-            }.showHouse()
+            }.setNegativeButton(android.R.string.cancel, null)
+            .showHouse()
+    }
+
+    private data class GlobalPlusFeatureInfo(
+        val key: String,
+        val title: String,
+        val isEnabled: Boolean,
+        val highlightKey: String,
+    )
+
+    private fun resolveGlobalPlusFeature(
+        context: Context,
+        featureKey: String,
+    ): GlobalPlusFeatureInfo? =
+        when (featureKey) {
+            "shell_interceptor" ->
+                GlobalPlusFeatureInfo(
+                    key = featureKey,
+                    title = context.getString(R.string.settings_shell_interceptor),
+                    isEnabled = ShizukuSettings.isShellInterceptorEnabled(),
+                    highlightKey = "shell_interceptor_enabled",
+                )
+            "storage_proxy" ->
+                GlobalPlusFeatureInfo(
+                    key = featureKey,
+                    title = context.getString(R.string.settings_storage_proxy),
+                    isEnabled = ShizukuSettings.isStorageProxyEnabled(),
+                    highlightKey = "storage_proxy_enabled",
+                )
+            "overlay_manager_plus" ->
+                GlobalPlusFeatureInfo(
+                    key = featureKey,
+                    title = context.getString(R.string.settings_overlay_manager_plus),
+                    isEnabled = ShizukuSettings.isOverlayManagerPlusEnabled(),
+                    highlightKey = "overlay_manager_plus_enabled",
+                )
+            "network_governor_plus" ->
+                GlobalPlusFeatureInfo(
+                    key = featureKey,
+                    title = context.getString(R.string.settings_network_governor_plus_title),
+                    isEnabled = ShizukuSettings.isNetworkGovernorPlusEnabled(),
+                    highlightKey = "network_governor_plus_enabled",
+                )
+            else -> null
+        }
+
+    /**
+     * Read-only dialog (#631 Option 3) listing the global Plus features that [appLabel] benefits
+     * from, showing their live global On/Off state and navigating directly to the setting on tap.
+     */
+    private fun showPlusBenefitsDialog(
+        context: Context,
+        appLabel: String,
+        featureKeys: List<String>,
+    ) {
+        val resolved = featureKeys.mapNotNull { resolveGlobalPlusFeature(context, it) }
+        if (resolved.isEmpty()) return
+        val items =
+            resolved
+                .map { info ->
+                    context.getString(
+                        if (info.isEnabled) R.string.plus_benefits_item_status_on else R.string.plus_benefits_item_status_off,
+                        info.title,
+                    )
+                }.toTypedArray()
+
+        MaterialAlertDialogBuilder(context)
+            .setIcon(R.drawable.ic_bolt_24)
+            .setTitle(context.getString(R.string.plus_benefits_dialog_title, appLabel))
+            .setItems(items) { _, which ->
+                val target = resolved[which]
+                val intent =
+                    Intent(context, af.shizuku.manager.settings.SettingsActivity::class.java).apply {
+                        putExtra("highlight_key", target.highlightKey)
+                    }
+                launchActivity(context, intent)
+            }.setNegativeButton(android.R.string.cancel, null)
+            .showHouse()
+    }
+
+    /** Snackbar on the Apps screen; toast if this row was recycled before an async result came back. */
+    private fun notifyUser(message: String) {
+        if (itemView.isAttachedToWindow) {
+            af.shizuku.manager.app.SnackbarHelper
+                .show(itemView.context, itemView, message)
+        } else {
+            ShiroikumaToast.show(itemView.context.applicationContext, message, Toast.LENGTH_SHORT)
+        }
+    }
+
+    private val swipeActionIds = mutableListOf<Int>()
+
+    // Swipe gestures are invisible to TalkBack, so offer the same actions in its actions menu
+    // (#41). Rebinding clears the previous row's actions first.
+    private fun bindSwipeAccessibilityActions(context: android.content.Context) {
+        swipeActionIds.forEach {
+            androidx.core.view.ViewCompat
+                .removeAccessibilityAction(itemView, it)
+        }
+        swipeActionIds.clear()
+        if (!ShizukuSettings.isSwipeGesturesEnabled()) return
+        val host = context as? ApplicationManagementActivity ?: return
+        val item = data ?: return
+        listOf(ShizukuSettings.getSwipeRightAction(), ShizukuSettings.getSwipeLeftAction())
+            .filter { it != "none" }
+            .distinct()
+            .forEach { action ->
+                val label =
+                    af.shizuku.manager.activitylog.ActivityLogText
+                        .actionLabelRes(action) ?: return@forEach
+                swipeActionIds +=
+                    androidx.core.view.ViewCompat.addAccessibilityAction(itemView, context.getString(label)) { view, _ ->
+                        host.handleSwipeAction(item, action, view)
+                        true
+                    }
+            }
     }
 
     override fun onBind() {

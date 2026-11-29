@@ -393,11 +393,11 @@ class AppPickerPreference(
 
     private fun updateSummary(value: String) {
         val packages = value.split(",").filter { it.isNotBlank() }
-        summary =
+        setCustomSummary(
             if (packages.isEmpty()) {
                 emptySummary
             } else {
-                val scope = CoroutineScope(Dispatchers.Main)
+                // The preference's own scope, cancelled when it's detached.
                 scope.launch {
                     val apps = getApps(context)
                     val selectedNames =
@@ -421,7 +421,8 @@ class AppPickerPreference(
                 // but its wording ("%d apps selected") is feature-neutral and reads correctly on every
                 // picker — renaming it would touch two modules' strings for no visible change.
                 context.resources.getQuantityString(R.plurals.settings_shadow_binder_hidden_packages_count, packages.size, packages.size)
-            }
+            },
+        )
     }
 
     override fun onSetInitialValue(defaultValue: Any?) {

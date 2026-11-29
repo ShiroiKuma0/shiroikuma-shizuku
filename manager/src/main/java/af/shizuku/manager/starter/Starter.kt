@@ -75,14 +75,10 @@ object Starter {
             }
         if (connected == null) {
             // Still a real failure (SHIZUKUPLUS-B5/AM); record what this process could see so the
-            // report says whether the binder never arrived or arrived dead.
+            // log says whether the binder never arrived or arrived dead.
             val held = runCatching { rikka.shizuku.Shizuku.getBinder() != null }.getOrDefault(false)
             val alive = runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
-            io.sentry.Sentry.addBreadcrumb(
-                io.sentry.Breadcrumb("waitForBinder timeout: binderHeld=$held alive=$alive state=${ShizukuStateMachine.get()}").apply {
-                    category = "shizuku.start"
-                },
-            )
+            android.util.Log.e("ShizukuStarter", "waitForBinder timeout: binderHeld=$held alive=$alive state=${ShizukuStateMachine.get()}")
             throw java.util.concurrent.TimeoutException("The service did not connect within 20 s")
         }
 

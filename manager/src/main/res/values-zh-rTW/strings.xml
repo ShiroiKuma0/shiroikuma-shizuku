@@ -18,7 +18,7 @@
     <string name="home_adb_description"><![CDATA[沒有 Root 的裝置需藉助 ADB 來啟動 白い熊 雫 (須與電腦連線)。在裝置每次重新啟動後，這項作業皆須重新進行。請<b><a href=\"%1$s\">閱讀說明</a></b>。]]></string>
     <string name="home_adb_button_view_help">閱讀說明</string>
     <string name="home_adb_button_view_command">檢視命令</string>
-    <string name="home_adb_description_active"><![CDATA[Shizuku+ 已透過電腦 ADB 啟動。裝置重新啟動後，請重新執行指令以重新連線。請<b><a href=\"%1$s\">閱讀說明</a></b>。]]></string>
+    <string name="home_adb_description_active"><![CDATA[白い熊 雫 已透過電腦 ADB 啟動。裝置重新啟動後，請重新執行指令以重新連線。請<b><a href=\"%1$s\">閱讀說明</a></b>。]]></string>
     <string name="home_adb_dialog_view_command_message"><![CDATA[<font face="monospace">%1$s</font><br><br>* 還有一些其他注意事項，請確認你已閱讀說明。]]></string>
     <string name="home_adb_dialog_view_command_copy_button">複製</string>
     <string name="home_adb_dialog_view_command_button_send">傳送</string>
@@ -27,7 +27,7 @@
     <string name="home_wireless_adb_description"><![CDATA[在 Android 11 或更高版本上，您可以直接從您的裝置啟用無線偵錯並啟動 白い熊 雫，無須與電腦連線。<p>請先檢視分步驟指南。]]></string>
     <string name="home_wireless_adb_description_pre_11"><![CDATA[在 Android 11 之前，必須與電腦連線才能啟用無線偵錯。]]></string>
     <string name="home_wireless_adb_view_guide_button">分步驟指南</string>
-    <string name="home_wireless_adb_description_active"><![CDATA[Shizuku+ 已透過無線偵錯啟動。若連線中斷，請點按「重新連線」。]]></string>
+    <string name="home_wireless_adb_description_active"><![CDATA[白い熊 雫 已透過無線偵錯啟動。若連線中斷，請點按「重新連線」。]]></string>
     <!-- Adb -->
     <string name="dialog_adb_discovery">正在尋找無線偵錯服務</string>
     <string name="dialog_adb_discovery_message">請在「開發人員選項」中啟用「無線偵錯」功能。在切換網路時，「無線偵錯」會自動停用。\n\n注意：請不要停用「開發人員選項」或「USB
@@ -47,9 +47,11 @@
     <string name="dialog_usb_debugging_not_enabled">USB 除錯功能未啟用。\n請在「開發者選項」中啟用它。</string>
     <string name="dialog_adb_pairing_message">請開始配對，請執行以下步驟：\n- 導覽至「開發者選項」\n- 啟用「USB 除錯」與「無線除錯」\n-
         點選「無線除錯」的左側\n- 點擊「配對裝置與配對碼的裝置」\n- 在通知中輸入配對代碼</string>
-    <string name="dialog_adb_pairing_accessibility_permission">在 Android 14，使用套件安裝器安裝或更新 白い熊 雫
-        會取消用於開啟無障礙服務配對的 ^1 權限。\n\n透過運行下面的 ADB 指令重新授權：\n\n^2\n\n運行指令之後，你可以繼續配對程序。\n\n備註：你可以透過 ADB 安裝
-        白い熊 雫 繞過此限制。</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">
         請啟用無障礙服務以開始配對流程。這讓雫能偵測到配對代碼。\n\n無障礙服務會在找到代碼後或1分鐘後關閉以節省能源。</string>
     <string name="dialog_adb_pairing_accessibility_navigate">請依照以下步驟開始配對：\n- 進入「開發者選項」\n-
@@ -63,7 +65,6 @@
     <string name="enable">啟用</string>
     <string name="development_settings">開發人員選項</string>
     <string name="notification_settings">通知設定</string>
-    <string name="adb_pairing_tutorial_title">將 白い熊 雫 與您的裝置配對</string>
     <string name="adb_pairing_tutorial_content_notification">一則來自 白い熊 雫 的通知將協助您完成配對。</string>
     <string name="adb_pairing_tutorial_content_steps">進入“開發者選項”，然後啟用“USB調試”和“無線調試”。</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">
@@ -79,7 +80,9 @@
         MIUI）會禁止應用在不可見時存取網絡，即使該應用程式使用了前台服務。請在這些系統上為 白い熊 雫 關閉電池優化功能。</string>
     <!-- Home - Root -->
     <string name="home_root_title"><![CDATA[啟動 (針對已 Root 裝置)]]></string>
+    <string name="home_samsung_system_uid_title"><![CDATA[啟動（Samsung 系統 UID）]]></string>
     <string name="home_root_description"><![CDATA[如果您正在使用 Magisk，可以嘗試使用 %1$s。對於 root 用戶，它最終會取代 白い熊 雫。請注意，現有應用程式需要稍作修改才能使用 %2$s。]]></string>
+    <string name="home_root_description_samsung"><![CDATA[透過 Samsung 系統 UID 提權方式執行，無需 Magisk 或 root——白い熊 雫 使用 Samsung 裝置上內建的系統特權帳戶。]]></string>
     <string name="home_root_button_start">啟動</string>
     <string name="home_root_button_restart">重新啟動</string>
     <!-- Home - Application management -->
@@ -101,6 +104,8 @@
     <string name="home_adb_is_limited_title">您需要進行額外的步驟</string>
     <string name="home_adb_is_limited_description">您的裝置製造商限制了 ADB 的權限，使用 白い熊 雫
         的應用程式無法正常運作。\n\n通常，在「開發人員選項」中調整一些選項即可解除此限制。請閱讀說明來瞭解具體的作業方式。\n\n您可能需要重新啟動 白い熊 雫 以使作業生效。</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">ADB 權限受限</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[這極有可能是你的裝置製造商限制了 ADB 的權限。<p><b><a href=\"%1$s\">此文件</a></b>中可能有針對你的系統的解決方案。]]></string>
@@ -156,24 +161,21 @@
     <string name="settings_use_system_color">使用系統主題色彩</string>
     <string name="settings_watchdog">看門狗</string>
     <string name="settings_watchdog_summary">如果 白い熊 雫 崩潰，則自動重新啟動。</string>
-    <string name="settings_tcp_mode">TCP 模式</string>
+    <string name="settings_watchdog_not_running">已開啟，目前未執行</string>
+    <string name="settings_device_hardening_summary">讓 Shizuku 與終端機用戶端不受 Doze 限制、自動授予 WRITE_SECURE_SETTINGS、同步啟動器二進位檔，並在看門狗開啟時解除此應用程式的背景與電池限制</string>
     <string name="settings_tcp_mode_summary">"讓雫能在沒有 Wi-Fi 的情況下重新開始。（雫自重啟後應該開始過一次）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP連接埠將立即關閉。您需要連接Wi-Fi才能重新啟用TCP模式。是否繼續？"</string>
     <string name="settings_tcp_mode_closing_port">正在關閉 TCP 連接埠...</string>
     <string name="settings_restart_dialog_title">需要重啟</string>
     <string name="settings_restart_dialog_message">白い熊 雫 需要重啟才能套用此設定。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。白い熊 雫 會在後台繼續運作並等待 Wi-Fi 連接，連線成功後才會重新啟動。</b>]]></string>
-    <string name="settings_tcp_port">TCP 埠</string>
-    <string name="settings_tcp_port_default">預設值 (5555)</string>
-    <string name="settings_tcp_port_hint">留空使用預設值（5555）</string>
-    <string name="settings_tcp_learn_more">了解更多關於使用自動化應用程式控制 白い熊 雫 的方法</string>
     <string name="settings_language">語言</string>
     <string name="settings_translation">參與翻譯</string>
     <string name="settings_translation_summary">協助我們將 %s 翻譯至您的語言</string>
     <string name="settings_report_bug">回報錯誤</string>
     <string name="settings_legacy_pairing">傳統配對</string>
     <string name="settings_legacy_pairing_summary">請在對話框中輸入配對代碼，而非通知</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -185,7 +187,7 @@
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_usb_phone_switch_notify">USB 連線與切換通知</string>
     <string name="settings_fake_su">Root 應用程式轉譯器（SU Bridge）</string>
-    <string name="settings_fake_su_summary">讓標準僅限 root 的應用程式（例如 NeoBackup、AdAway 與 Swift Backup）透過 Shizuku+ 運作，而無需永久 root 手機。</string>
+    <string name="settings_fake_su_summary">讓標準僅限 root 的應用程式（例如 NeoBackup、AdAway 與 Swift Backup）透過 白い熊 雫 運作，而無需永久 root 手機。</string>
     <string name="settings_root_integration_hub">Root 相容性中心</string>
     <string name="root_hub_shizuku_aware_note">SU Bridge 讓未 root 的裝置透過 Shizuku shell 或暫時的 root 權限獲得類似 root 的指令存取能力。點按「一鍵設定」可自動設定支援的應用程式，或點按「複製路徑並開啟」將具有自訂 SU 設定的應用程式直接指向此橋接。</string>
     <string name="su_bridge_step_1">1. 從主畫面匯出 Shizuku 檔案，或將 SU bridge 部署到 /data/local/tmp。</string>
@@ -240,20 +242,11 @@
     <string name="dark_theme_on">始終使用深色主題</string>
     <string name="follow_system">跟隨系統</string>
     <!-- About -->
-    <string name="action_about">關於</string>
-    <string name="about_dialog_button_close">關閉</string>
-    <string name="about_view_source_code"><![CDATA[在 %s 檢視原始碼]]></string>
-    <!-- Start -->
-    <string name="action_start">開始 白い熊 雫</string>
-    <!-- Stop -->
+    <string name="settings_about_category_updates">更新</string>
+    <!-- Start/Stop -->
     <string name="action_stop">停止 白い熊 雫</string>
     <string name="dialog_stop_message">白い熊 雫 服務將被停止。</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">服務啟動狀態</string>
-    <string name="notification_service_starting">白い熊 雫 服務正在啟動…</string>
-    <string name="notification_service_start_failed">啟動 白い熊 雫 服務時失敗。</string>
-    <string name="notification_service_start_no_root">無法要求 Root 權限。</string>
-    <string name="notification_working">正在處理…</string>
     <string name="notification_channel_adb_pairing">無線偵錯配對</string>
     <string name="notification_adb_pairing_input_paring_code">輸入配對碼</string>
     <string name="notification_adb_pairing_searching_for_service_title">正在尋找配對服務</string>
@@ -287,10 +280,10 @@
     <string name="watchdog_shizuku_crashed_title">白い熊 雫 最近崩潰了</string>
     <string name="watchdog_shizuku_crashed_text">看門狗重新啟動了這項服務。點擊以了解防止未來當機的潛在修復方法。</string>
     <string name="battery_exemption_channel_name">電池最佳化</string>
-    <string name="battery_exemption_notification_title">允許 Shizuku+ 在背景執行</string>
-    <string name="battery_exemption_notification_text">看門狗已自動開啟。請將 Shizuku+ 從電池最佳化中排除，以便服務停止時能自動重新啟動。</string>
-    <string name="vendor_battery_notification_title">Shizuku+ 可能會在背景被停止</string>
-    <string name="vendor_battery_notification_text">看門狗可能會被 %1$s 停止。點按以開啟可讓 Shizuku+ 持續運作的設定。</string>
+    <string name="battery_exemption_notification_title">允許 白い熊 雫 在背景執行</string>
+    <string name="battery_exemption_notification_text">看門狗已自動開啟。請將 白い熊 雫 從電池最佳化中排除，以便服務停止時能自動重新啟動。</string>
+    <string name="vendor_battery_notification_title">白い熊 雫 可能會在背景被停止</string>
+    <string name="vendor_battery_notification_text">看門狗可能會被 %1$s 停止。點按以開啟可讓 白い熊 雫 持續運作的設定。</string>
     <string name="vendor_battery_restriction_background_activity">背景活動限制</string>
     <string name="vendor_battery_restriction_standby_bucket">Android 對鮮少使用應用程式的限制</string>
     <string name="vendor_battery_restriction_samsung_deep_sleep">Samsung 的深層休眠應用程式</string>
@@ -356,7 +349,7 @@
     <string name="settings_binder_firewall">應用程式連線防火牆（Binder 防護）</string>
     <string name="settings_binder_firewall_summary">檢查並封鎖應用程式在未經您同意的情況下，試圖存取受限 Android 系統服務的隱匿背景請求</string>
     <string name="settings_shadow_binder">應用程式偽裝與隱形防護</string>
-    <string name="settings_shadow_binder_summary">讓 Shizuku+ 與所選的敏感應用程式不被 root 偵測工具、銀行應用程式與遊戲掃描器察覺</string>
+    <string name="settings_shadow_binder_summary">讓 白い熊 雫 與所選的敏感應用程式不被 root 偵測工具、銀行應用程式與遊戲掃描器察覺</string>
     <!-- Automation Engine (Issue #435) -->
     <!-- Companion Mode -->
     <string name="settings_live_activity_summary">在看門狗通知中顯示即時的服務活動</string>
@@ -383,7 +376,7 @@
     <!-- Tile service error -->
     <!-- App Profiles automation activity -->
     <string name="su_bridge_kernelsu_upgrade_title">偵測到 KernelSU——升級為 Root 橋接</string>
-    <string name="su_bridge_kernelsu_upgrade_body">KernelSU 已安裝並於本次開機中生效。請在 KernelSU 下重新啟動 Shizuku 服務，讓橋接取得真正的 uid=0 root，而非 uid=2000（ADB shell）。如此一來，同時在 Shizuku+ 與 KernelSU 中授權的應用程式將以完整的 root 權限執行。</string>
+    <string name="su_bridge_kernelsu_upgrade_body">KernelSU 已安裝並於本次開機中生效。請在 KernelSU 下重新啟動 Shizuku 服務，讓橋接取得真正的 uid=0 root，而非 uid=2000（ADB shell）。如此一來，同時在 白い熊 雫 與 KernelSU 中授權的應用程式將以完整的 root 權限執行。</string>
     <string name="su_bridge_kernelsu_restart_shizuku">以 Root 身分重新啟動 Shizuku</string>
     <!-- App Backup feature -->
     <!-- Mode-contextual settings (#433) -->
@@ -476,10 +469,10 @@
     <string name="home_layout_sim_developer_guide">開發者指南</string>
     <string name="home_layout_sim_hint">點擊模型中的模擬區塊，即可在主畫面首頁上即時切換它們的顯示狀態。</string>
     <string name="settings_legacy_rish_keepalive">舊版 rish 相容</string>
-    <string name="settings_legacy_rish_keepalive_summary">服務執行期間保持 Shizuku+ 管理端在背景存活，讓 MT 管理器等舊版 rish 用戶端能夠請求 Shell 權限。會顯示一則低優先度通知。</string>
+    <string name="settings_legacy_rish_keepalive_summary">服務執行期間保持 白い熊 雫 管理端在背景存活，讓 MT 管理器等舊版 rish 用戶端能夠請求 Shell 權限。會顯示一則低優先度通知。</string>
     <string name="legacy_rish_keepalive_channel_name">舊版 rish 相容</string>
     <string name="legacy_rish_keepalive_title">舊版 rish 相容已生效</string>
-    <string name="legacy_rish_keepalive_text">正在背景保持 Shizuku+，以便舊版 rish 用戶端請求 Shell 權限。</string>
+    <string name="legacy_rish_keepalive_text">正在背景保持 白い熊 雫，以便舊版 rish 用戶端請求 Shell 權限。</string>
     <string name="settings_about_category_app_info">應用程式資訊</string>
     <string name="settings_about_category_project">專案資訊</string>
     <!-- Adaptive Recommendations & Startup Scripts -->

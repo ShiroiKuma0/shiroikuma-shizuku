@@ -59,6 +59,7 @@ class CollapsiblePreferenceCategory
             // way back to them.
             expanded = if (collapsible) defaultExpanded else true
             isSelectable = collapsible
+            if (!collapsible) layoutResource = R.layout.preference_section_label
         }
 
         override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -225,34 +226,28 @@ class CollapsiblePreferenceCategory
                 arrowContainer?.visibility = android.view.View.VISIBLE
             }
 
-            // Cancel any in-flight animator before snapping to current state on rebind — otherwise a
-            // running ViewPropertyAnimator overrides the direct rotation setter and can leave the arrow
-            // pointing the wrong way. cancel() does NOT fire withEndAction, so reset isAnimating here too,
-            // or a mid-animation rebind leaves it stuck at true forever.
-            arrow?.animate()?.cancel()
-            isAnimating = false
+            // Stop a running arrow spring before snapping to the current state on rebind, or it
+            // keeps writing its own rotation over the direct setter.
+            arrow?.cancelSpring(SpringAnimation.ROTATION)
             arrow?.rotation = rotationFor(expanded)
             updateExpandedStateDescription(holder.itemView)
 
             holder.itemView.setOnClickListener {
-                // Guard against fast double-taps: a second tap before the arrow finishes rotating
-                // would flip `expanded` twice and leave the arrow snapped to the wrong angle.
-                if (isAnimating) return@setOnClickListener
-                af.shizuku.manager.utils.HapticUtils
-                    .tap(holder.itemView)
                 expanded = !expanded
+                if (expanded) {
+                    af.shizuku.manager.utils.HapticUtils
+                        .toggleOn(holder.itemView)
+                } else {
+                    af.shizuku.manager.utils.HapticUtils
+                        .toggleOff(holder.itemView)
+                }
                 if (shouldPersist()) persistBoolean(expanded)
-                // Animate arrow with M3E spring-style motion
-                arrow
-                    ?.animate()
-                    ?.rotation(rotationFor(expanded))
-                    ?.setDuration(
-                        af.shizuku.manager.ShizukuSettings
-                            .scaledAnimationDuration(260),
-                    )?.setInterpolator(android.view.animation.OvershootInterpolator(1.1f))
-                    ?.withStartAction { isAnimating = true }
-                    ?.withEndAction { isAnimating = false }
-                    ?.start()
+                // Arrow rotates on the spatial spring; a quick second tap just retargets it.
+                arrow?.springTo(
+                    SpringAnimation.ROTATION,
+                    rotationFor(expanded),
+                    com.google.android.material.R.attr.motionSpringDefaultSpatial,
+                )
                 // updateChildren() already notifies the adapter per child via Preference.setVisible();
                 // an additional notifyChanged() here used to schedule a rebind of this same header
                 // ViewHolder mid-animation, which snapped the arrow's rotation back and forth against
@@ -264,6 +259,19 @@ class CollapsiblePreferenceCategory
             }
         }
 
+        /** Returns (activeCount, totalSwitchCount) for TwoState (switch/checkbox) direct children. */
+        private fun countActiveSwitches(): Pair<Int, Int> {
+            var active = 0
+            var total = 0
+            for (i in 0 until preferenceCount) {
+                val child = getPreference(i)
+                if (child is TwoStatePreference && !unavailableChildKeys.contains(child.key)) {
+                    total++
+                    if (child.isChecked) active++
+                }
+            }
+            return active to total
+        }
         /**
          * The disclosure indicator: **right when folded, down when unfolded** — the platform's own tree
          * convention, and the one 白い熊 asked for.

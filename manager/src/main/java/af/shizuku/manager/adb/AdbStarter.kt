@@ -3,7 +3,7 @@ package af.shizuku.manager.adb
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.database.ActivityLogManager
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.receiver.ShizukuReceiverStarter
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.starter.Starter
 import af.shizuku.manager.utils.AppToast
@@ -28,7 +28,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.EOFException
+import java.net.ConnectException
 import java.net.SocketException
+import java.net.SocketTimeoutException
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.net.ssl.SSLException
 
 object AdbStarter {
@@ -45,10 +48,18 @@ object AdbStarter {
         return null
     }
 
+    /**
+     * @param attempt the background start this call belongs to (see [AdbAuthWait.scheduleAttempt]);
+     * its authorisation prompt is posted as that attempt's. Ignored when [log] is given: an
+     * interactive start reports through its log and posts nothing.
+     */
     suspend fun startAdb(
         context: Context,
         port: Int,
+        host: String = "127.0.0.1",
         log: ((String) -> Unit)? = null,
+        activityLogMessage: String? = null,
+        attempt: Long = AdbAuthWait.NO_ATTEMPT,
     ) {
         if (port !in 1..65535) {
             Timber.tag(TAG).w("startAdb called with invalid port $port — skipping")
@@ -144,6 +155,13 @@ object AdbStarter {
                             client.runCommand("shell:pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS")
                         }.onFailure { Timber.tag(TAG).w(it, "Failed to auto-elevate privileges on ADB start") }
                     }
+                    if (tcpMode || ShizukuSettings.isOnDeviceAdbTcpEnabled()) {
+                        val desiredTcpPort = if (tcpMode) ShizukuSettings.getTcpPort().takeIf { it in 1..65535 } ?: 5555 else 5555
+                        runCatching {
+                            client.runCommand("shell:setprop service.adb.tcp.port $desiredTcpPort")
+                            client.runCommand("shell:setprop persist.adb.tcp.port $desiredTcpPort")
+                        }.onFailure { Timber.tag(TAG).w(it, "Failed to persist TCP properties on ADB start") }
+                    }
                     ShizukuSettings.setLastPort(activePort)
                     af.shizuku.manager.utils.UserStopFlag
                         .clear()
@@ -176,7 +194,7 @@ object AdbStarter {
                     } else {
                         // Fallback for non-activity context
                         val themedContext = ContextThemeWrapper(context, R.style.AppTheme)
-                        ShiroikumaToast.show(themedContext, R.string.adb_error_ssl_message, Toast.LENGTH_LONG)
+                        AppToast.show(themedContext, themedContext.getString(R.string.adb_error_ssl_message), long = true)
                     }
                 }
             }
@@ -219,7 +237,8 @@ object AdbStarter {
                     }
                 }
             }
-        }.onFailure {
+        result.onFailure {
+            if (it is CancellationException) throw it
             if (EnvironmentUtils.getAdbTcpPort() > 0) {
                 // The stop failed, so STOPPING is over — resolve it rather than leaving it standing.
                 ShizukuStateMachine.settle()
@@ -229,7 +248,7 @@ object AdbStarter {
                             is AdbKeyException -> context.getString(R.string.adb_error_key_store)
                             else -> it.message
                         }
-                    ShiroikumaToast.show(context, context.getString(R.string.adb_error_stop_tcp) + ". ${errorMsg?.take(80)}", Toast.LENGTH_LONG)
+                    AppToast.show(context, context.getString(R.string.adb_error_stop_tcp) + ". ${errorMsg?.take(80)}", long = true)
                 }
             }
         }

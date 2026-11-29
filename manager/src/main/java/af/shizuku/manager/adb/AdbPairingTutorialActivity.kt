@@ -4,6 +4,9 @@ import af.shizuku.manager.AppConstants
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.AdbPairingTutorialActivityBinding
+import af.shizuku.manager.home.StartWirelessAdbViewHolder
+import af.shizuku.manager.home.showAccessibilityDialog
+import af.shizuku.manager.home.tryEnableAccessibilityAutomatically
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.utils.MotionUtils.applySpringTouch
 import af.shizuku.manager.utils.SettingsHelper
@@ -67,14 +70,22 @@ class AdbPairingTutorialActivity : AppBarActivity() {
         registerForActivityResult(
             ActivityResultContracts.RequestPermission(),
         ) { granted ->
-            if (!granted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            notificationEnabled = PairingPreflight.notificationsEnabled(this)
+            syncNotificationEnabled()
+            renderState()
+            val fromUser = notifRequestFromUser
+            notifRequestFromUser = false
+            if (notificationEnabled || granted) {
+                startPairingService()
+            } else if (
+                fromUser &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)
             ) {
                 // Permanently denied — guide user to settings
                 ShiroikumaToast.show(this, R.string.dialog_notif_permission_denied, Toast.LENGTH_LONG)
                 SettingsPage.Notifications.NotificationSettings.launch(this)
             }
-            // onResume() re-checks enabled state and starts service if now granted
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -432,7 +443,7 @@ class AdbPairingTutorialActivity : AppBarActivity() {
             runCatching { startService(AdbPairingService.refreshIntent(this)) }
                 .onFailure { Timber.tag(AppConstants.TAG).w(it, "refresh pairing notification") }
         }
-        if (enabled) Toast.makeText(this, R.string.pairing_v2_legacy_enabled, Toast.LENGTH_SHORT).show()
+        if (enabled) ShiroikumaToast.show(this, R.string.pairing_v2_legacy_enabled, Toast.LENGTH_SHORT)
         renderState()
     }
 
@@ -477,7 +488,7 @@ class AdbPairingTutorialActivity : AppBarActivity() {
             val enabled = withContext(Dispatchers.IO) { tryEnableAccessibilityAutomatically() }
             if (isFinishing) return@launch
             if (enabled) {
-                Toast.makeText(this@AdbPairingTutorialActivity, R.string.adb_pairing_tutorial_autofill_ready, Toast.LENGTH_LONG).show()
+                ShiroikumaToast.show(this@AdbPairingTutorialActivity, R.string.adb_pairing_tutorial_autofill_ready, Toast.LENGTH_LONG)
                 SettingsHelper.launchOrHighlightWirelessDebugging(this@AdbPairingTutorialActivity)
             } else {
                 showAccessibilityDialog()

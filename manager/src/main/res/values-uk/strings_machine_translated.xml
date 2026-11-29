@@ -60,13 +60,13 @@
     <string name="icon_style_twotone">Двотонний</string>
     <string name="home_edit_mode_banner">Утримуйте та перетягніть карти, щоб налаштувати розташування домашнього екрана</string>
     <string name="home_wireless_adb_title_active">Бездротове налагодження</string>
-    <string name="home_wireless_adb_description_active"><![CDATA[Shizuku+ працює через бездротове налагодження. Натисніть Повторно підключитися, якщо з\'єднання розірветься.]]></string>
+    <string name="home_wireless_adb_description_active"><![CDATA[白い熊 雫 працює через бездротове налагодження. Натисніть Повторно підключитися, якщо з\'єднання розірветься.]]></string>
     <string name="adb_pairing_status_searching_text">Відкрийте \"Спарити пристрій із кодом парування\" у бездротовому налагодженні.</string>
     <string name="adb_pairing_status_found_text">Введіть код, показаний у параметрах, у сповіщення Shizuku.</string>
     <string name="adb_pairing_tutorial_autofill">Заповнити код для мене</string>
     <string name="adb_pairing_tutorial_autofill_ready">Тепер відкрийте \"Спарити пристрій із кодом парування\". Код буде прочитано з екрана та введено для вас.</string>
     <string name="home_samsung_system_uid_title"><![CDATA[Запуск (Samsung System UID)]]></string>
-    <string name="home_root_description_samsung"><![CDATA[Запуск через підвищення прав Samsung System UID. Magisk чи root не потрібні — Shizuku+ використовує привілейований системний акаунт, доступний на пристроях Samsung.]]></string>
+    <string name="home_root_description_samsung"><![CDATA[Запуск через підвищення прав Samsung System UID. Magisk чи root не потрібні — 白い熊 雫 використовує привілейований системний акаунт, доступний на пристроях Samsung.]]></string>
     <string name="onboarding_m3e_title">Виразний вид та відчуття</string>
     <string name="onboarding_m3e_desc">Персоналізуйте свій досвід адаптивними стилями іконок, контрастом AMOLED+ та плавним рухом.</string>
     <string name="onboarding_icon_style_title">Стиль іконок</string>
@@ -102,7 +102,7 @@
     <string name="custom_icon_studio_shape">Форма</string>
     <string name="custom_icon_studio_bg">Фон</string>
     <string name="custom_icon_studio_pin_shortcut">Додати на домашній екран</string>
-    <string name="home_adb_description_active"><![CDATA[Shizuku+ активна через ADB. Повторіть команду, щоб повторно підключитися після перезавантаження пристрою. Будь ласка, <b><a href=\"%1$s\">прочитайте довідку</a></b>.]]></string>
+    <string name="home_adb_description_active"><![CDATA[白い熊 雫 активна через ADB. Повторіть команду, щоб повторно підключитися після перезавантаження пристрою. Будь ласка, <b><a href=\"%1$s\">прочитайте довідку</a></b>.]]></string>
     <string name="custom_icon_studio_pinned_success">Користувацька іконка закріплена на вашому домашньому екрані!</string>
     <string name="custom_icon_studio_pinned_error">Не вдалося закріпити іконку ярлика</string>
     <string name="custom_icon_studio_shape_circle">Коло</string>
@@ -176,18 +176,18 @@
     <string name="settings_update_app_database_up_to_date">Інформація про додаток вже актуальна</string>
     <string name="settings_plus_category_core">Ядро</string>
     <string name="settings_crash_reporting_title">Надсилати звіти про збої</string>
-    <string name="settings_crash_reporting_summary">Коли Shizuku+ збивається, надішліть помилку, модель пристрою, версію Android та недавні рядки журналу додатка (з видаленими IP-адресами та назвами мереж) розробнику. Без скріншотів, без особистих даних.</string>
+    <string name="settings_crash_reporting_summary">Коли 白い熊 雫 збивається, надішліть помилку, модель пристрою, версію Android та недавні рядки журналу додатка (з видаленими IP-адресами та назвами мереж) розробнику. Без скріншотів, без особистих даних.</string>
     <string name="crash_reporting_prompt_title">Допомогти виправити збої?</string>
-    <string name="crash_reporting_prompt_message">Якщо Shizuku+ збивається, вона може надіслати помилку, модель вашого пристрою, версію Android та недавні рядки журналу додатка розробнику. IP-адреси та назви мереж видаляються, і нічого не надсилається, поки ви не дасте згоду. Ви можете змінити це будь-коли в Розширених параметрах та діагностиці.</string>
+    <string name="crash_reporting_prompt_message">Якщо 白い熊 雫 збивається, вона може надіслати помилку, модель вашого пристрою, версію Android та недавні рядки журналу додатка розробнику. IP-адреси та назви мереж видаляються, і нічого не надсилається, поки ви не дасте згоду. Ви можете змінити це будь-коли в Розширених параметрах та діагностиці.</string>
     <string name="crash_reporting_prompt_yes">Надсилати звіти</string>
     <string name="crash_reporting_prompt_no">Не надсилати</string>
     <string name="privileged_setting_tcp_mode">Режим TCP (порт ADB залишається відкритим)</string>
     <string name="restore_privileged_title">Також увімкнути їх?</string>
-    <string name="restore_privileged_message">У резервній копії ці критичні параметри увімкнені. Вони залишалися вимкнені, щоб резервна копія не могла мовчки розширити те, що може зробити Shizuku+:\n\n%1$s</string>
+    <string name="restore_privileged_message">У резервній копії ці критичні параметри увімкнені. Вони залишалися вимкнені, щоб резервна копія не могла мовчки розширити те, що може зробити 白い熊 雫:\n\n%1$s</string>
     <string name="restore_privileged_turn_on">Увімкнути</string>
     <string name="restore_privileged_keep_off">Залишити вимкненим</string>
     <string name="settings_allow_automation_plugin_title">Дозволити додатки автоматизації</string>
-    <string name="settings_allow_automation_plugin_summary">Дозволяє Tasker та іншим додаткам, сумісним з Locale, запускати та зупиняти Shizuku+. Будь-який встановлений додаток може використовувати це, тому увімкніть його тільки якщо ви використовуєте такі автоматизації.</string>
+    <string name="settings_allow_automation_plugin_summary">Дозволяє Tasker та іншим додаткам, сумісним з Locale, запускати та зупиняти 白い熊 雫. Будь-який встановлений додаток може використовувати це, тому увімкніть його тільки якщо ви використовуєте такі автоматизації.</string>
     <string name="settings_usb_phone_switch_notify">Сповіщення про підключення USB та перемикання</string>
     <string name="su_bridge_report_not_connected">Shizuku не підключена. Запустіть службу Shizuku з домашнього екрана, а потім повторіть спробу.</string>
     <string name="su_bridge_report_deploy_failed">❌ Не вдалося розгорнути міст на /data/local/tmp.</string>
@@ -207,7 +207,7 @@
     <string name="su_bridge_report_app_exec_blocked">⚠️ заблоковано на цьому пристрої (ймовірно SELinux): %1$s</string>
     <string name="su_bridge_report_root_level">Міст на рівні root: додатки, які потребують справжнього root, можуть працювати через нього.</string>
     <string name="su_bridge_report_shell_level">Міст на рівні shell (як ADB): функції додатка, які потребують тільки shell/ADB, будуть працювати. Функції, які вимагають справжнього root, такі як читання приватних даних іншого додатка, не можуть, навіть якщо додаток може виявити \"root\".</string>
-    <string name="su_bridge_report_authorize_reminder">Пам\'ятайте: додаток, що викликає, повинен бути авторизований у Shizuku+ до того, як його власні команди через міст будуть успішними.</string>
+    <string name="su_bridge_report_authorize_reminder">Пам\'ятайте: додаток, що викликає, повинен бути авторизований у 白い熊 雫 до того, як його власні команди через міст будуть успішними.</string>
     <string name="su_bridge_terminal_profile_title">Налаштування терміналу та середовища</string>
     <string name="su_bridge_terminal_profile_desc">Для Termux та shell скриптів додайте SU Bridge на початок PATH або додайте альяс, щоб \'su\' працював безперебійно без root.</string>
     <string name="su_bridge_copy_termux_setup">Копіювати команду профілю Termux</string>
@@ -226,10 +226,10 @@
     <string name="settings_about_category_updates">Оновлення</string>
     <string name="notification_adb_pairing_succeed_starting">Запуск служби Shizuku…</string>
     <string name="battery_exemption_channel_name">Оптимізація батареї</string>
-    <string name="battery_exemption_notification_title">Дозволити Shizuku+ працювати у фоні</string>
-    <string name="battery_exemption_notification_text">Сторож був автоматично ввімкнений. Виключіть Shizuku+ з оптимізації батареї, щоб вона могла перезапустити службу, коли вона зупиниться.</string>
-    <string name="vendor_battery_notification_title">Shizuku+ може бути зупинена у фоні</string>
-    <string name="vendor_battery_notification_text">Сторож може бути зупинений за допомогою %1$s. Натисніть, щоб відкрити параметр, який дозволяє Shizuku+ продовжувати роботу.</string>
+    <string name="battery_exemption_notification_title">Дозволити 白い熊 雫 працювати у фоні</string>
+    <string name="battery_exemption_notification_text">Сторож був автоматично ввімкнений. Виключіть 白い熊 雫 з оптимізації батареї, щоб вона могла перезапустити службу, коли вона зупиниться.</string>
+    <string name="vendor_battery_notification_title">白い熊 雫 може бути зупинена у фоні</string>
+    <string name="vendor_battery_notification_text">Сторож може бути зупинений за допомогою %1$s. Натисніть, щоб відкрити параметр, який дозволяє 白い熊 雫 продовжувати роботу.</string>
     <string name="vendor_battery_restriction_background_activity">обмеження фонової активності</string>
     <string name="vendor_battery_restriction_standby_bucket">Обмеження Android для рідко використовуваних додатків</string>
     <string name="vendor_battery_restriction_samsung_deep_sleep">Samsung Deep sleeping apps</string>
@@ -287,11 +287,11 @@
     <string name="settings_personalization_category_motion_haptics">Рух та тактиль</string>
     <string name="settings_personalization_category_layout_nav">Текст та розташування</string>
     <string name="settings_live_activity_summary">Показувати діяльність служби в реальному часі у сповіщенні сторожа</string>
-    <string name="settings_sync_peer_title_generic">Синхронізація з іншим додатком Shizuku+</string>
-    <string name="settings_sync_peer_summary_generic">Імпортуйте або експортуйте параметри між Shizuku+ та її замінною версією</string>
-    <string name="settings_auto_sync_peer_title_generic">Автоматична синхронізація з іншим додатком Shizuku+</string>
+    <string name="settings_sync_peer_title_generic">Синхронізація з іншим додатком 白い熊 雫</string>
+    <string name="settings_sync_peer_summary_generic">Імпортуйте або експортуйте параметри між 白い熊 雫 та її замінною версією</string>
+    <string name="settings_auto_sync_peer_title_generic">Автоматична синхронізація з іншим додатком 白い熊 雫</string>
     <string name="su_bridge_kernelsu_upgrade_title">Виявлено KernelSU — оновити до мосту root</string>
-    <string name="su_bridge_kernelsu_upgrade_body">KernelSU встановлена та активна при цьому завантаженні. Перезавантажте службу Shizuku в KernelSU, щоб надати мосту справжній uid=0 root замість uid=2000 (ADB shell). Додатки, авторизовані як у Shizuku+, так і в KernelSU, будуть запущені з повними привілеями root.</string>
+    <string name="su_bridge_kernelsu_upgrade_body">KernelSU встановлена та активна при цьому завантаженні. Перезавантажте службу Shizuku в KernelSU, щоб надати мосту справжній uid=0 root замість uid=2000 (ADB shell). Додатки, авторизовані як у 白い熊 雫, так і в KernelSU, будуть запущені з повними привілеями root.</string>
     <string name="su_bridge_kernelsu_restart_shizuku">Перезавантажити Shizuku як root</string>
     <string name="settings_hide_launcher_icon">Приховати іконку запуску</string>
     <string name="settings_hide_launcher_icon_summary">Видаліть додаток із запуску. Відкрийте через ADB або інший додаток.</string>
@@ -410,8 +410,8 @@
     <string name="server_metrics_server_not_running">Shizuku не працює</string>
     <string name="server_metrics_server_not_running_summary">Запустіть Shizuku, щоб переглядати час роботи сервера в реальному часі, використання пам\'яті та активні з\'єднання.</string>
     <string name="server_metrics_stock_server">Підключено до стандартного сервера Shizuku</string>
-    <string name="server_metrics_stock_server_summary">Метрики сервера та розширені діагностичні можливості вимагають сервера Shizuku+.</string>
-    <string name="server_metrics_server_running">Сервер Shizuku+ активний</string>
+    <string name="server_metrics_stock_server_summary">Метрики сервера та розширені діагностичні можливості вимагають сервера 白い熊 雫.</string>
+    <string name="server_metrics_server_running">Сервер 白い熊 雫 активний</string>
     <string name="server_metrics_patch_label">Патч v%d</string>
     <string name="settings_status_banner_title">Статус служби</string>
     <string name="settings_status_banner_running_title">%1$s працює</string>
@@ -436,10 +436,10 @@
     <string name="home_layout_sim_developer_guide">Посібник розробника</string>
     <string name="home_layout_sim_hint">Натисніть на блоки в макеті пристрою, щоб миттєво перемикати їхню видимість на головному домашньому екрані.</string>
     <string name="settings_legacy_rish_keepalive">Сумісність зі старим rish</string>
-    <string name="settings_legacy_rish_keepalive_summary">Утримувайте менеджер Shizuku+ у фоні під час роботи сервера, щоб старші клієнти rish, такі як MT Manager, могли запитувати binder shell. Показує сповіщення з низьким пріоритетом.</string>
+    <string name="settings_legacy_rish_keepalive_summary">Утримувайте менеджер 白い熊 雫 у фоні під час роботи сервера, щоб старші клієнти rish, такі як MT Manager, могли запитувати binder shell. Показує сповіщення з низьким пріоритетом.</string>
     <string name="legacy_rish_keepalive_channel_name">Сумісність зі старим rish</string>
     <string name="legacy_rish_keepalive_title">Сумісність зі старим rish активна</string>
-    <string name="legacy_rish_keepalive_text">Утримування Shizuku+ у фоні, щоб клієнти старого rish могли запитувати binder shell.</string>
+    <string name="legacy_rish_keepalive_text">Утримування 白い熊 雫 у фоні, щоб клієнти старого rish могли запитувати binder shell.</string>
     <string name="settings_about_category_app_info">Інформація про додаток</string>
     <string name="settings_about_category_project">Інформація про проект</string>
     <string name="companion_uninstall_confirm_title">Видалити зараз?</string>

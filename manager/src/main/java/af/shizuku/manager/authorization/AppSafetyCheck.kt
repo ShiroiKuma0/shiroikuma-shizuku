@@ -10,8 +10,6 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 
 /**
@@ -55,8 +53,7 @@ object AppSafetyCheck {
     }
 
     private val json = Json { ignoreUnknownKeys = true }
-    private const val TIMEOUT_MS = 8_000
-
+    
     fun localInfo(
         context: Context,
         packageName: String,
@@ -139,37 +136,21 @@ object AppSafetyCheck {
             digest.digest().toHex()
         }.getOrNull()
 
-    /** VirusTotal v3 file report. Blocking: call off the main thread. */
+    // FORK (no phone-home): upstream sent the SHA-256 of the requesting app's APK to VirusTotal
+    // and to beta.pithus.org from here. Both lookups are disabled, exactly like VirusTotalClient
+    // and PithusClient: no connection is made, and the caller is told the service is unavailable.
+    // The on-device part of the check (installer, signer, install age) is untouched.
+    @Suppress("UNUSED_PARAMETER")
     fun virusTotal(
         apiKey: String,
         sha256: String,
-    ): Verdict {
-        val (code, body) = get("https://www.virustotal.com/api/v3/files/$sha256", "x-apikey" to apiKey) ?: return Verdict.Unavailable
-        return when (code) {
-            200 -> body?.let { parseVirusTotal(it) } ?: Verdict.Unavailable
-            404 -> Verdict.Unknown
-            401, 403 -> Verdict.BadKey
-            else -> Verdict.Unavailable
-        }
-    }
+    ): Verdict = Verdict.Unavailable
 
-    /** Pithus report; it carries its own VirusTotal stats and any MalwareBazaar match. Blocking. */
+    @Suppress("UNUSED_PARAMETER")
     fun pithus(
         apiKey: String,
         sha256: String,
-    ): Verdict {
-        val base = "https://beta.pithus.org/api/report/$sha256"
-        // The existence check needs no key, so a key is only sent for APKs Pithus actually has.
-        val (existsCode, _) = get("$base/exists") ?: return Verdict.Unavailable
-        if (existsCode == 404) return Verdict.Unknown
-        if (existsCode != 200) return Verdict.Unavailable
-        val (code, body) = get(base, "Authorization" to "Token $apiKey") ?: return Verdict.Unavailable
-        return when (code) {
-            200 -> body?.let { parsePithus(it) } ?: Verdict.Unavailable
-            401, 403 -> Verdict.BadKey
-            else -> Verdict.Unavailable
-        }
-    }
+    ): Verdict = Verdict.Unavailable
 
     internal fun parseVirusTotal(body: String): Verdict? =
         runCatching {
@@ -212,25 +193,6 @@ object AppSafetyCheck {
             else -> Verdict.Clean(engines)
         }
     }
-
-    private fun get(
-        url: String,
-        vararg headers: Pair<String, String>,
-    ): Pair<Int, String?>? =
-        runCatching {
-            val conn = URL(url).openConnection() as HttpURLConnection
-            try {
-                conn.connectTimeout = TIMEOUT_MS
-                conn.readTimeout = TIMEOUT_MS
-                conn.setRequestProperty("Accept", "application/json")
-                headers.forEach { (k, v) -> conn.setRequestProperty(k, v) }
-                val code = conn.responseCode
-                val body = if (code == 200) conn.inputStream.bufferedReader().use { it.readText() } else null
-                code to body
-            } finally {
-                conn.disconnect()
-            }
-        }.getOrNull()
 
     private fun sha256Hex(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).toHex()
 

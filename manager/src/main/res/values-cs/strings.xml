@@ -43,7 +43,11 @@
 \nPřed povolením systému Android 11 je pro povolení bezdrátového ladění nutné připojení k počítači.</string>
     <string name="dialog_usb_debugging_not_enabled">Ladění přes USB není povolené.\nProsím, povolte to v \"Možnostech vývojářů\".</string>
     <string name="dialog_adb_pairing_message">Párování zahajte provedením následujících kroků:\n- Přejděte do sekce „Možnosti pro vývojáře“\n- Povolte „Ladění USB“ a „Bezdrátové ladění“\n- Klepněte na levou stranu sekce „Bezdrátové ladění“\n- Klepněte na „Spárovat zařízení s párovacím kódem“\n- Zadejte párovací kód z oznámení</string>
-    <string name="dialog_adb_pairing_accessibility_permission">V systému Android 14 instalace/aktualizace 白い熊 雫 pomocí instalačního programu balíčků ruší oprávnění ^1, které je vyžadováno k povolení služby přístupnosti pro párování.\n\nChcete-li jej udělit, spusťte následující příkaz ADB:\n\n^2\n\nPo spuštění příkazu můžete pokračovat v procesu párování.\n\nPoznámka: Tomuto se můžete vyhnout instalací/aktualizací 白い熊 雫 pomocí ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Prosím, povolte službu přístupnosti pro zahájení procesu párování. To umožňuje 白い熊 雫 detekovat párovací kód.\n\nSlužba přístupnosti bude vypnuta po nalezení kódu nebo po 1 minutě, aby se šetřila energie.</string>
     <string name="dialog_adb_pairing_accessibility_navigate">Párování spusťte provedením následujících kroků:\n- Přejděte do sekce „Možnosti pro vývojáře“\n- Povolte „Ladění USB“ a „Bezdrátové ladění“\n- Klepněte na levou stranu sekce „Bezdrátové ladění“\n- Klepněte na „Spárovat zařízení s párovacím kódem“. 白い熊 雫 automaticky detekuje párovací kód.</string>
     <string name="adb_pairing_requires_multi_window">Nejprve prosím přejděte do režimu rozdělené obrazovky (více oken).</string>
@@ -54,7 +58,6 @@
     <string name="enable">Zapnout</string>
     <string name="development_settings">Možnosti vývojářů</string>
     <string name="notification_settings">Nastavení oznámení</string>
-    <string name="adb_pairing_tutorial_title">Spárovat 白い熊 雫 s vaším zařízením</string>
     <string name="adb_pairing_tutorial_content_notification">Notifikace od 白い熊 雫 vám pomůže dokončit párování.</string>
     <string name="adb_pairing_tutorial_content_steps">Přejděte do části „Možnosti pro vývojáře“ a poté povolte „Ladění USB“ a „Bezdrátové ladění“.</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Klepněte na levou stranu „Bezdrátové ladění“ a poté klepněte na „Spárovat zařízení s párovacím kódem“. Zadejte kód z oznámení pro dokončení párování.</string>
@@ -93,6 +96,8 @@
 \nToto omezení může většinou být zakázáno pouze změněním některých možností ve \"Vývojářských Nastaveních\". Prosím přečtěte si stránku podpory pro informace jak toto udělat.
 \n
 \nMožná budete muset restartovat 白い熊 雫 pro tuto operaci aby měla efekt.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Oprávnění adb je omezené</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Je vysoce možné, že výrobce vašeho zařízení omezuje oprávnění adb. <p> V <b> <a href="%1$s"> tomto dokumentu </a> </b> může být pro váš systém řešení.]]></string>
@@ -123,24 +128,19 @@
     <string name="settings_use_system_color">Použít systémovou barvu motivu</string>
     <string name="settings_watchdog">Hlídací pes</string>
     <string name="settings_watchdog_summary">Automaticky restartovat 白い熊 雫 v případě pádu</string>
-    <string name="settings_tcp_mode">TCP režim</string>
     <string name="settings_tcp_mode_summary">"Umožňuje 白い熊 雫 restartovat bez Wi-Fi. (白い熊 雫 musela od restartu začít jednou)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP bude okamžitě uzavřen. Pro opětovné zapnutí režimu TCP budete potřebovat Wi-Fi. Pokračovat?"</string>
     <string name="settings_tcp_mode_closing_port">Zavírání TCP portu...</string>
     <string name="settings_restart_dialog_title">Vyžadován restart</string>
     <string name="settings_restart_dialog_message">Aby se toto nastavení projevilo, je nutné restartovat 白い熊 雫.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Je vyžadováno připojení k Wi-Fi. 白い熊 雫 bude pokračovat v běhu a počká na připojení k Wi-Fi, než se restartuje na pozadí.</b>]]></string>
-    <string name="settings_tcp_port">TCP port</string>
-    <string name="settings_tcp_port_default">Výchozí (5555)</string>
-    <string name="settings_tcp_port_hint">Nechat prázdné pole pro výchozí použití (5555)</string>
-    <string name="settings_tcp_learn_more">Zjistěte více o využití automatizačních aplikací k ovládání 白い熊 雫</string>
     <string name="settings_language">Jazyk</string>
     <string name="settings_translation">Podílet se na překladu</string>
     <string name="settings_translation_summary">Pomozte nám přeložit %s do vašeho jazyka</string>
     <string name="settings_report_bug">Nahlásit chybu</string>
     <string name="settings_legacy_pairing">Legacy párování</string>
     <string name="settings_legacy_pairing_summary">Zadejte párovací kód do dialogu místo oznámení</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -176,26 +176,15 @@
     <string name="toast_no_email_app">Žádná e-mailová aplikace nenalezena</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 už začíná v pozadí</string>
     <string name="toast_accessibility_tv_only">Tato služba je podporována pouze na televizních zařízeních.</string>
-    <string name="toast_pairing_timeout">Časový limit párovací služby 白い熊 雫 vypršel.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Téma</string>
     <string name="dark_theme_off">Vždy světlé</string>
     <string name="dark_theme_on">Vždycky tma</string>
     <!-- About -->
-    <string name="action_about">O 白い熊 雫</string>
-    <string name="about_dialog_button_close">Zavřít</string>
-    <string name="about_view_source_code"><![CDATA[Zobrazit zdrojový kód na %su]]></string>
-    <!-- Start -->
-    <string name="action_start">Začněte 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Zastavit 白い熊 雫</string>
     <string name="dialog_stop_message">Služba 白い熊 雫 bude zastavena.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Stav spuštění služby</string>
-    <string name="notification_service_starting">Služba 白い熊 雫 se spouští…</string>
-    <string name="notification_service_start_failed">Spuštění služby 白い熊 雫 se nezdařilo.</string>
-    <string name="notification_service_start_no_root">Nepodařilo se požádat o oprávnění root.</string>
-    <string name="notification_working">Pracuji…</string>
     <string name="notification_channel_adb_pairing">Párování bezdrátového ladění</string>
     <string name="notification_adb_pairing_input_paring_code">Vložte párovací kód</string>
     <string name="notification_adb_pairing_searching_for_service_title">Hledání párovací služby</string>
@@ -222,7 +211,6 @@
     <string name="wadb_error_title">Chyba při startu při startu</string>
     <string name="wadb_permission_error_notification_title">Chyba oprávnění</string>
     <string name="wadb_permission_error_notification_content">白い熊 雫 potřebuje WRITE_SECURE_SETTINGS začít na startu. Klepněte a zjistěte, jak ji udělit.</string>
-    <string name="wadb_notification_channel">ADB služba automatického startu</string>
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog běží</string>
     <string name="watchdog_turn_off">Vypnout</string>

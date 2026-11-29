@@ -64,6 +64,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.core.util.ClipboardUtils
+import timber.log.Timber
+import java.io.File
 
 class OnboardingActivity : AppActivity() {
     companion object {

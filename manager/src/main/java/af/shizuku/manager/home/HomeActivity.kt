@@ -155,7 +155,7 @@ open class HomeActivity :
 
     private var wasServerRunningOnStart: Boolean? = null
 
-    private val rejectsManagerCallback: () -> Unit = { if (!isFinishing && !isDestroyed) maybeShowVersionSkewSnackbar() }
+    private val rejectsManagerCallback: () -> Unit = { if (!isFinishing && !isDestroyed) maybeShowVersionSkewDialog() }
 
     private val stateListener: (ShizukuStateMachine.State) -> Unit = { state ->
         val wasRunning = isServerRunning
@@ -167,6 +167,30 @@ open class HomeActivity :
                 appsModel.load()
                 ShizukuSettings.syncAllPlusFeaturesToServer()
                 maybeShowVersionSkewDialog()
+                val isColdStartRegistration = (wasServerRunningOnStart == null)
+                if (isColdStartRegistration) {
+                    wasServerRunningOnStart = true
+                }
+                // Only recommend TCP mode on an actual transition from non-running -> running,
+                // never when the user simply launches the app with Shizuku already running.
+                if (!isColdStartRegistration && !wasRunning) {
+                    window.decorView.post {
+                        if (!isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                            val uid = runCatching { rikka.shizuku.Shizuku.getUid() }.getOrDefault(-1)
+                            if (uid == 2000 && !ShizukuSettings.getTcpMode()) {
+                                if (af.shizuku.manager.utils.EnvironmentUtils
+                                        .isUsbConnected(this)
+                                ) {
+                                    af.shizuku.manager.utils.AdaptiveRecommendationManager
+                                        .maybeRecommendUsbTcpMode(this)
+                                } else {
+                                    af.shizuku.manager.utils.AdaptiveRecommendationManager
+                                        .maybeRecommendTcpMode(this)
+                                }
+                            }
+                        }
+                    }
+                }
             }
             ShizukuStateMachine.State.STOPPED,
             ShizukuStateMachine.State.CRASHED,
@@ -199,6 +223,19 @@ open class HomeActivity :
         }
     }
 
+    private fun showAutoBlockerSnackbar() {
+        SnackbarHelper.show(
+            this,
+            findViewById(android.R.id.content) ?: window.decorView,
+            msg = getString(R.string.snackbar_samsung_auto_blocker),
+            duration = Snackbar.LENGTH_LONG,
+            actionText = getString(R.string.snackbar_action_check),
+            action = {
+                SettingsPage.Samsung.AutoBlocker.launch(this)
+            },
+        )
+    }
+
     /**
      * When the running privileged server predates the currently-installed app build — or cannot be
      * proved not to — interrupt with a dialog rather than a snackbar.
@@ -210,8 +247,46 @@ open class HomeActivity :
      */
     private fun maybeShowVersionSkewDialog() {
         if (versionSkewPromptShown) return
+
+        // Upstream r3424: a server that does not accept this app as its manager (it pins the
+        // signers of the APK it was started from) refuses exit() and every manager call, so there
+        // is nothing to restart from here. Say where it came from instead — in a dialog, for the
+        // same reason as the skew prompt below.
+        if (ShizukuStateMachine.serverRejectsManager) {
+            versionSkewPromptShown = true
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                MaterialAlertDialogBuilder(this)
+                    .setMessage(R.string.snackbar_server_foreign)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .showHouse()
+            }
+            return
+        }
+
         if (!ShizukuStateMachine.shouldPromptServerRestart()) return
         versionSkewPromptShown = true
+
+        // Upstream's "restart automatically after an app update" option (r3424). It drives the
+        // status card's own routine, never upstream's stop-then-start: without root the only shell
+        // available is the one the running server lends us, so stopping first strands the phone.
+        if (ShizukuSettings.isAutoRestartAfterUpdateEnabled() && ShizukuStateMachine.isServerVersionSkewed()) {
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (ServerRestartRequest.invokeOrNull()) {
+                    ShizukuSettings.setSkewPromptedVersion(BuildConfig.VERSION_CODE)
+                    ShiroikumaToast.show(
+                        this,
+                        getString(R.string.snackbar_server_restarting),
+                        android.widget.Toast.LENGTH_LONG,
+                    )
+                } else {
+                    // The status card is not bound yet; fall back to asking.
+                    versionSkewPromptShown = false
+                }
+            }
+            return
+        }
 
         // The state machine notifies from whichever thread made the transition — a binder thread on
         // the attach path — and a dialog is main-thread only. The snackbar this replaced had the
@@ -350,7 +425,16 @@ open class HomeActivity :
                             .showHouse()
                     },
                     onDoneClick = { HomeEditMode.exit() },
-                    onRestoreHomeCards = { adapter.restoreAllCards() },
+                    onRestoreHomeCards = {
+                        MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.home_restore_default_dialog_title)
+                            .setMessage(R.string.home_restore_default_dialog_message)
+                            .setPositiveButton(R.string.empty_state_action_restore_home_cards) { _, _ ->
+                                adapter.restoreAllCards()
+                                SnackbarHelper.show(this, findViewById(android.R.id.content), getString(R.string.home_restore_default_success))
+                            }.setNegativeButton(android.R.string.cancel, null)
+                            .showHouse()
+                    },
                     recyclerViewProvider = { ctx, paddingValues ->
                         val density = ctx.resources.displayMetrics.density
                         recyclerView.apply {
@@ -950,7 +1034,6 @@ open class HomeActivity :
             }
         }
 
-        maybeAskCrashReporting(savedInstanceState)
         maybeReviewInDevelopmentFeatures(savedInstanceState)
 
         // Handle cold-start launch from the ADB pairing success notification.
@@ -994,32 +1077,9 @@ open class HomeActivity :
         }
     }
 
-    // Asked once, after onboarding, never during it: crash reports are only sent after a yes.
-    private fun maybeAskCrashReporting(savedInstanceState: Bundle?) {
-        if (savedInstanceState != null) return
-        if (af.shizuku.manager.BuildConfig.SENTRY_DSN
-                .isEmpty()
-        ) {
-            return
-        }
-        if (ShizukuSettings.isCrashReportingAsked() || !ShizukuSettings.isOnboardingSeen()) return
-        com.google.android.material.dialog
-            .MaterialAlertDialogBuilder(this)
-            .setIcon(R.drawable.ic_bug_report_24)
-            .setTitle(R.string.crash_reporting_prompt_title)
-            .setMessage(R.string.crash_reporting_prompt_message)
-            .setNegativeButton(R.string.crash_reporting_prompt_no) { _, _ ->
-                ShizukuSettings.setCrashReportingEnabled(false)
-            }.setPositiveButton(R.string.crash_reporting_prompt_yes) { _, _ ->
-                ShizukuSettings.setCrashReportingEnabled(true)
-                (application as? af.shizuku.manager.ShizukuApplication)?.initializeSentryEarly()
-            }.setCancelable(false)
-            .show()
-    }
-
     /**
      * Once after the update that turned the in-development Plus APIs off by default: lets anyone
-     * who had them on keep them, and points them at GitHub to tell us what they use them for.
+     * who had them on keep them.
      */
     private fun maybeReviewInDevelopmentFeatures(savedInstanceState: Bundle?) {
         if (savedInstanceState != null) return
@@ -1061,19 +1121,10 @@ open class HomeActivity :
             .setTitle(R.string.in_dev_review_title)
             .setView(android.widget.ScrollView(this).apply { addView(content) })
             .setPositiveButton(R.string.in_dev_review_save) { _, _ -> ShizukuSettings.finishInDevelopmentFeaturesReview(kept()) }
-            .setNeutralButton(R.string.in_dev_review_share) { _, _ ->
-                ShizukuSettings.finishInDevelopmentFeaturesReview(kept())
-                val title = android.net.Uri.encode(getString(R.string.in_dev_review_issue_title))
-                runCatching {
-                    startActivity(
-                        Intent(
-                            Intent.ACTION_VIEW,
-                            android.net.Uri.parse("https://github.com/thejaustin/ShizukuPlus/issues/new?template=feature_request.yml&title=$title"),
-                        ),
-                    )
-                }
-            }.setCancelable(false)
-            .show()
+            // Fork: upstream's "tell us on GitHub" button is gone — it opened an issue on the
+            // upstream tracker, which is not where a 白い熊 雫 build reports anything.
+            .setCancelable(false)
+            .showHouse()
     }
 
     override fun onNewIntent(intent: Intent) {

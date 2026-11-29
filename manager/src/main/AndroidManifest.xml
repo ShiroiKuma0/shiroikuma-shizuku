@@ -386,7 +386,7 @@
             android:exported="false" />
         
         <!-- Dhizuku-API 2.5+ clients start <owner>.action.REQUEST_DHIZUKU_PERMISSION (package-scoped)
-             when Shizuku+ is device owner. No permission attribute: any client app must be able to
+             when this app is device owner (the fork had added the same entry in fa622fa9; one declaration). No permission attribute: any client app must be able to
              start it. Denies silently unless Dhizuku Mode is on. -->
         <activity
             android:name=".authorization.DhizukuRequestPermissionActivity"
@@ -410,19 +410,6 @@
             <intent-filter>
                 <action android:name="${applicationId}.intent.action.REQUEST_PERMISSION" />
                 <action android:name="moe.shizuku.manager.intent.action.REQUEST_PERMISSION" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <!-- Fork: Dhizuku-API's Dhizuku.requestPermission() target. No android:permission — any
-             Dhizuku client must be able to start it; the uid it names is what gets prompted for. -->
-        <activity
-            android:name=".authorization.DhizukuRequestPermissionActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:theme="@style/GrantPermissions">
-            <intent-filter>
-                <action android:name="${applicationId}.action.REQUEST_DHIZUKU_PERMISSION" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -845,6 +832,18 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
+            <!-- Keeps the manager process reachable while the server runs, so legacy rish clients
+             (MT Manager and other prebuilt rikka/rish loaders) can obtain the binder through the
+             REQUEST_BINDER broadcast. See docs/MT_COMPAT.md. -->
+        <service
+            android:name=".service.LegacyRishKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the 白い熊 雫 manager process reachable for legacy rish clients (MT Manager) while the privileged server is running." />
+        </service>
+
         <!-- ===== 保存復元 automation (the 白い熊 自由作業盤 batch-backup contract) ===============
              Exported with NO android:permission — the caller cannot hold one, so the token IS the
              gate (AutomationAuth: master switch default OFF + a 24-byte SecureRandom token,

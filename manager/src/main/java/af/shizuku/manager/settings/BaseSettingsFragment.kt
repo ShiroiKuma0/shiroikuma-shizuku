@@ -77,6 +77,12 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
         preferenceScreen?.let {
             captureOriginalIcons(it)
             IconStyleHelper.applyToTree(requireContext(), it)
+            // FORK: every row has an icon, coloured by what the row does. A row that brings none
+            // gets one here; the 白い熊 雫 UI page builds its own rows.
+            if (this !is af.shizuku.manager.shiroikuma.ShiroikumaUiFragment) {
+                af.shizuku.manager.shiroikuma.chrome.SkPreferences
+                    .decorate(it)
+            }
             fixDeprecatedListPreferenceSummaries(it)
             if (ShizukuSettings.isSettingDisablingOptional()) {
                 bypassSettingDisabling(it)
@@ -239,6 +245,8 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                 // target preference is actually visible in the adapter before we try to scroll.
                 val targetPref = findPreference<androidx.preference.Preference>(highlightKey)
                 (targetPref?.parent as? CollapsiblePreferenceCategory)?.expand()
+                // A link to a whole group (category_app_interactions etc.) opens that group too.
+                (targetPref as? CollapsiblePreferenceCategory)?.expand()
 
                 val adapter = listView?.adapter
                 if (adapter != null) {
@@ -370,9 +378,11 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
             )
         } else {
             val ctx = context ?: return
-            android.widget.Toast
-                .makeText(ctx, message, if (long) android.widget.Toast.LENGTH_LONG else android.widget.Toast.LENGTH_SHORT)
-                .show()
+            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(
+                ctx,
+                message,
+                if (long) android.widget.Toast.LENGTH_LONG else android.widget.Toast.LENGTH_SHORT,
+            )
         }
     }
 
@@ -593,6 +603,16 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                     tv.ellipsize = null
                 }
                 val pref = (adapter as? androidx.preference.PreferenceGroupAdapter)?.getItem(position)
+                // FORK: the row says which preference it shows (this adapter wraps the library's,
+                // so SkPreferences.styleRow(list, row) cannot ask the list), and upstream's rows
+                // get the house row look: the icon before the label and sized by it, an action
+                // row as a pill hugging its label, no minimum height, the left rule. The 白い熊 雫
+                // UI page styles its own rows and calls SkPreferences itself where it wants it.
+                holder.itemView.setTag(R.id.tag_sk_row_preference, pref)
+                if (pref != null && this@BaseSettingsFragment !is af.shizuku.manager.shiroikuma.ShiroikumaUiFragment) {
+                    af.shizuku.manager.shiroikuma.chrome.SkPreferences
+                        .styleRow(holder.itemView, pref)
+                }
                 if (pref != null && pref !is PlusFeaturePreference) {
                     // No tooltip: the row's title and summary are already visible (M3 keeps
                     // tooltips for unlabelled controls) and TalkBack read them twice.
@@ -778,13 +798,68 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
         onResult(false)
     }
 
+    /**
+     * M3E segmented list: every row is its own segment separated by a small gap instead of one
+     * big card with hairline dividers. Outer corners of a category use the ExtraLarge token,
+     * inner corners are tight, and a pressed row morphs toward a rounder shape. Each row's outline
+     * is clipped to its current shape so the ripple follows the morph.
+     */
     protected class SettingsItemDecoration(
         context: Context,
     ) : af.shizuku.manager.widget.M3ECardItemDecoration(context) {
-        // Every settings group gets the rounded yellow box. This decoration groups by header, so
-        // each box spans exactly one category — and a folded one shrinks to its own title row,
-        // which is what makes the folded state obvious.
-        override val drawsBorder: Boolean get() = true
+        private val effectiveCornerRadius: Float =
+            if (!ShizukuSettings.isRoundedEdgesEnabled()) {
+                0f
+            } else {
+                val cornerStyle = ShizukuSettings.getPreferences()?.getString("settings_card_corner_style", "global") ?: "global"
+                when (cornerStyle) {
+                    "sharp" -> 0f
+                    "rounded" -> 12f * density
+                    "large" -> 24f * density
+                    "squircle" -> 28f * density
+                    "xlarge" -> 36f * density
+                    else -> cornerRadius
+                }
+            }
+        private val gap = context.resources.getDimension(R.dimen.settings_row_gap)
+        private val innerRadius = if (!ShizukuSettings.isRoundedEdgesEnabled()) 0f else minOf(context.resources.getDimension(R.dimen.settings_inner_radius), effectiveCornerRadius)
+        private val pressedRadius = if (!ShizukuSettings.isRoundedEdgesEnabled()) 0f else maxOf(context.resources.getDimension(R.dimen.settings_pressed_radius), effectiveCornerRadius)
+
+        // Status banner (pos 0) gets a tinted card so it reads as "status" not "navigation".
+        private val statusPaint =
+            Paint(Paint.ANTI_ALIAS_FLAG).also {
+                val tv = android.util.TypedValue()
+                context.theme.resolveAttribute(R.attr.colorSecondaryContainer, tv, true)
+                it.color = tv.data
+            }
+        private val housePaintFill = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val housePaintStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+        private val progress = java.util.WeakHashMap<View, Float>()
+        private val shapes = java.util.WeakHashMap<View, FloatArray>()
+        private val path = android.graphics.Path()
+        private val rect = android.graphics.RectF()
+
+        private val outlineProvider =
+            object : android.view.ViewOutlineProvider() {
+                override fun getOutline(
+                    view: View,
+                    outline: android.graphics.Outline,
+                ) {
+                    val r = shapes[view]
+                    if (r == null) {
+                        outline.setRect(0, 0, view.width, view.height)
+                        return
+                    }
+                    val p = android.graphics.Path()
+                    p.addRoundRect(
+                        android.graphics.RectF(0f, 0f, view.width.toFloat(), view.height.toFloat()),
+                        floatArrayOf(r[0], r[0], r[1], r[1], r[2], r[2], r[3], r[3]),
+                        android.graphics.Path.Direction.CW,
+                    )
+                    @Suppress("DEPRECATION")
+                    outline.setConvexPath(p)
+                }
+            }
 
         override fun getItemOffsets(
             outRect: android.graphics.Rect,
@@ -870,12 +945,21 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                     floatArrayOf(radii[0], radii[0], radii[1], radii[1], radii[2], radii[2], radii[3], radii[3]),
                     android.graphics.Path.Direction.CW,
                 )
-                // Position 0 is the status banner — draw it with the secondary container
-                // color so it reads as "live status" rather than a plain navigation card.
-                c.drawPath(path, if (pos == 0 && !isHeader(child)) statusPaint else cardPaint)
-                borderPaint?.let { border ->
-                    // Inset by half the stroke so it sits inside the card, on the same shape.
-                    val h = border.strokeWidth / 2f
+                // FORK: every surface role is the same pure black here, so a segment with no border
+                // is invisible. Fill and stroke come from the 白い熊 雫 knobs, read per frame so the
+                // UI page's sliders apply live: a category's header segment takes the major (accent)
+                // border, an ordinary row the minor one. Upstream's "Card borders" switch and its
+                // tinted status banner are not consulted — the border is never optional here.
+                val hp = af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
+                housePaintFill.color = hp.getInt(context, hp.KEY_CARD_FILL)
+                c.drawPath(path, housePaintFill)
+                val strokeWidth = hp.getInt(context, hp.KEY_CARD_BORDER) * density
+                if (strokeWidth > 0f) {
+                    housePaintStroke.strokeWidth = strokeWidth
+                    housePaintStroke.color =
+                        hp.getInt(context, if (isHeader(child)) hp.KEY_COLOR_BORDER else hp.KEY_COLOR_BORDER_MINOR)
+                    // Inset by half the stroke so it sits inside the segment, on the same shape.
+                    val h = strokeWidth / 2f
                     rect.inset(h, h)
                     path.rewind()
                     path.addRoundRect(
@@ -892,7 +976,7 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                         ).map { it.coerceAtLeast(0f) }.toFloatArray(),
                         android.graphics.Path.Direction.CW,
                     )
-                    c.drawPath(path, border)
+                    c.drawPath(path, housePaintStroke)
                 }
             }
             if (animating) parent.postInvalidateOnAnimation()

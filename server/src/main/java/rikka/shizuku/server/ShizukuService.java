@@ -115,6 +115,17 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
     public static void main(String[] args) {
         DdmHandleAppName.setAppName(ServerConstants.SERVER_NAME, 0);
+        // Upstream's own single-instance guard (3eff1ab81), taken alongside the fork's file lock
+        // below: an abstract socket name held for the life of the process. It runs FIRST because it
+        // waits up to 3 s for a server the starter has just killed to finish dying, so by the time
+        // SingleInstanceLock.acquire() does its non-waiting tryLock the old holder is gone. The exit
+        // code is the fork's ALREADY_RUNNING, not upstream's 0, so the starter can tell a duplicate
+        // that stood down from a clean exit.
+        if (!acquireInstanceLock()) {
+            LOGGER.e("Another %s is already running; exiting this duplicate (pid %d)", ServerConstants.SERVER_NAME, android.os.Process.myPid());
+            System.exit(ServerConstants.ALREADY_RUNNING);
+            return;
+        }
         RishConfig.setLibraryPath(System.getProperty("shizuku.library.path"));
 
         // Before anything else, and specifically before the constructor below can publish a binder
@@ -316,12 +327,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         configManager.markPermGrantMigrationDone();
     }
 
-    // Fork: upstream's grantManagerEssentialPermissions() (r2715, 4733ffb6/e1c251d0) is removed.
-    // On every server start and every manager attach it granted the manager WRITE_SECURE_SETTINGS
-    // and DUMP and ran performAppOpsElevation on it — a silent self-elevation 白い熊 keeps behind
+    // Fork: upstream's grantManagerEssentialPermissions() is removed (first at r2715,
+    // 4733ffb6/e1c251d0; again at the r3424 sync, where upstream narrowed it to WRITE_SECURE_SETTINGS,
+    // DUMP and two app-ops by name, behind a signer check). On every server start and every manager
+    // attach it granted the manager those privileges — a silent self-elevation 白い熊 keeps behind
     // the Device Hardening switch, which defaults off. The server cannot read that manager-side
     // preference, so the gated grant lives in the manager instead: ShizukuStateMachine calls
     // SettingsHelper.autoGrantPrivileges on RUNNING only when Device Hardening is on.
+    // MANAGER_APP_OPS and setAppOpsAllowedByName stay (rebase-quiet); the former is unused here.
 
     private void disablePhantomProcessKiller() {
         if (Build.VERSION.SDK_INT < 31) return; // Only needed on Android 12+
@@ -3479,35 +3492,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     LOGGER.w(tr, "removeContentProviderExternal");
                 }
             }
-        }
-    }
-
-    // FORK: never called. Upstream (e70237f1 / c643e740) wraps the moe container's binder in
-    // LegacyShizukuBinderProxy, shifting every transaction code down by one, for any app that
-    // requests moe.shizuku.manager.permission.API_V23 and no Plus permission. That is every client
-    // built against the published dev.rikka.shizuku artifacts (SD Maid SE, Swift Backup, ...), whose
-    // AIDL uses the same explicit codes we do — getVersion() = 2, getUid() = 3,
-    // attachApplication = 17 — so the shift would land each of their calls on the wrong method.
-    // The positional-code clients it was written for are handled, as far as we support them, by
-    // the raw-code cases in the api submodule's Service.onTransact. Kept, unused, to stay
-    // rebase-quiet; the proxy class is likewise left in place and never instantiated.
-    private static boolean isLegacyOriginalShizukuApp(String packageName, int userId) {
-        // Only apply the legacy proxy when the app declares the original Shizuku permission
-        // (moe.shizuku.manager.permission.API_V23) AND does NOT declare any ShizukuPlus
-        // permission. Apps like Installer X Revived declare the original permission for
-        // backward-compat but are compiled against ShizukuPlus explicit AIDL codes; wrapping
-        // them in the -1 offset proxy corrupts their calls (#567).
-        try {
-            PackageInfo pi = Android17Compat.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS, userId);
-            if (pi == null || pi.requestedPermissions == null) return false;
-            String[] perms = pi.requestedPermissions;
-            boolean hasOriginal = ArraysKt.contains(perms, ServerConstants.PERMISSION_ORIGINAL);
-            if (!hasOriginal) return false;
-            boolean hasPlus = ArraysKt.contains(perms, ServerConstants.PERMISSION)
-                    || ArraysKt.contains(perms, ServerConstants.PERMISSION_LEGACY);
-            return !hasPlus;
-        } catch (Throwable e) {
-            return false;
         }
     }
 

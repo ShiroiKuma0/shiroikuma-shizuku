@@ -66,14 +66,14 @@ object ScriptSnippetManager {
                 val result = run(snippet.script)
                 ActivityLogManager.log(
                     "Shizuku",
-                    "af.shizuku.plus.api",
+                    "shiroikuma.shizuku",
                     "Scripting: auto-ran '${snippet.title}' on $trigger (exit ${result.exitCode})"
                 )
             } catch (e: Exception) {
                 Timber.e(e, "Auto-run snippet '${snippet.title}' failed")
                 ActivityLogManager.log(
                     "Shizuku",
-                    "af.shizuku.plus.api",
+                    "shiroikuma.shizuku",
                     "Scripting: auto-run '${snippet.title}' failed on $trigger (${e.message ?: e.javaClass.simpleName})"
                 )
             }

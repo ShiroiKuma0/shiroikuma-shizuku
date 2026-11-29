@@ -3,7 +3,6 @@ package af.shizuku.manager
 import af.shizuku.manager.home.ChangelogDialogFragment
 import af.shizuku.manager.home.HomeActivity
 import af.shizuku.manager.shiroikuma.ShiroikumaChangelog
-import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.ShizukuStateMachine
 import android.content.Intent
@@ -32,7 +31,8 @@ class MainActivity : HomeActivity() {
                 }
             }
 
-            Timber.d("Checking onboarding status")
+            // Auto-restore settings if a force-update or migration backup exists before checking onboarding
+            markRestoreCheckedForExistingInstall()
 
             val currentCode =
                 try {
@@ -43,7 +43,6 @@ class MainActivity : HomeActivity() {
             val lastSeenOnboardingVersion = ShizukuSettings.getLastSeenOnboardingVersion()
 
             Timber.d("Checking onboarding status: lastSeen=$lastSeenOnboardingVersion, current=$currentCode")
-            Sentry.addBreadcrumb(Breadcrumb("Checking onboarding status: lastSeen=$lastSeenOnboardingVersion, current=$currentCode"))
             // Onboarding is for new installs only. People updating get What's New below instead:
             // sending them through onboarding's "new features" pages on every update finished this
             // activity before the changelog could show, and marked that version's changelog seen.
@@ -87,28 +86,17 @@ class MainActivity : HomeActivity() {
         }
     }
 
-    private fun checkAndRestoreBackup() {
-        lifecycleScope.launch(Dispatchers.IO) {
-            val backupFile =
-                af.shizuku.manager.update.UpdateInstaller
-                    .getBackupFile(this@MainActivity)
-            if (backupFile != null && backupFile.exists()) {
-                try {
-                    val json = backupFile.readText()
-                    if (af.shizuku.manager.utils.SettingsBackupManager
-                            .import(this@MainActivity, json)
-                    ) {
-                        Timber.i("Successfully auto-restored settings from force-update backup")
-                        backupFile.delete()
-                        // Notify user or refresh UI if needed
-                        withContext(Dispatchers.Main) {
-                            ShiroikumaToast.show(this@MainActivity, R.string.migration_success_message, Toast.LENGTH_LONG)
-                        }
-                    }
-                } catch (e: Exception) {
-                    Timber.e(e, "Failed to auto-restore settings")
-                }
-            }
+    // Restoring a backup is the user's choice, made on the onboarding welcome page. An install
+    // past onboarding already has its own settings: mark it so its reinstall copy is kept current.
+    private fun markRestoreCheckedForExistingInstall() {
+        if (ShizukuSettings.isOnboardingSeen() &&
+            !af.shizuku.manager.utils.SettingsBackupManager
+                .isRestoreChecked()
+        ) {
+            af.shizuku.manager.utils.SettingsBackupManager
+                .markRestoreChecked()
+            af.shizuku.manager.update.UpdateInstaller
+                .deleteAllBackupCopies(this)
         }
     }
 
@@ -123,23 +111,7 @@ class MainActivity : HomeActivity() {
      * is now generated into `assets/changelog.md` at build time (see [ShiroikumaChangelog]), which
      * also means the dialog costs no network request at all.
      */
-
-    /**
-     * Returning users see the style chooser inside What's New once (forcing the dialog open even
-     * without a version bump); fresh installs just get the default.
-     */
-    private fun maybePromptChangelogStyle() {
-        if (ShizukuSettings.isChangelogStylePrompted()) {
-            checkAndShowChangelog()
-            return
-        }
-        if (!ShizukuSettings.isReturningUser()) {
-            ShizukuSettings.setChangelogStylePrompted()
-        }
-        checkAndShowChangelog(forceStylePicker = ShizukuSettings.isReturningUser())
-    }
-
-    private fun checkAndShowChangelog(forceStylePicker: Boolean = false) {
+    private fun checkAndShowChangelog() {
         val currentCode =
             try {
                 packageManager.getPackageInfo(packageName, 0).versionCode
@@ -147,7 +119,7 @@ class MainActivity : HomeActivity() {
                 0
             }
         val lastSeenCode = ShizukuSettings.getLastSeenChangelogVersion()
-        if (currentCode <= lastSeenCode && !forceStylePicker) return
+        if (currentCode <= lastSeenCode) return
 
         lifecycleScope.launch {
             val notes =
@@ -164,7 +136,7 @@ class MainActivity : HomeActivity() {
             // re-prompt on every cold start; the dialog's fallback message covers that case once.
             ShizukuSettings.setLastSeenChangelogVersion(currentCode)
 
-            if (isFinishing || isDestroyed) return@launch
+            if (isFinishing || isDestroyed || supportFragmentManager.isStateSaved) return@launch
             try {
                 ChangelogDialogFragment
                     .newInstance(notes, BuildConfig.VERSION_NAME)
@@ -184,10 +156,12 @@ class MainActivity : HomeActivity() {
                 .setTitle(R.string.manual_report_title)
                 .setMessage(R.string.crash_detected_dialog_message)
                 .setPositiveButton(R.string.manual_report_button_github) { _, _ ->
-                    af.shizuku.manager.utils.CrashReporter
-                        .shareAsFile(this)
-                    af.shizuku.manager.utils.CrashHandler
-                        .clearLastCrash(this)
+                    lifecycleScope.launch {
+                        af.shizuku.manager.utils.CrashReporter
+                            .shareAsFile(this@MainActivity)
+                        af.shizuku.manager.utils.CrashHandler
+                            .clearLastCrash(this@MainActivity)
+                    }
                 }.setNegativeButton(R.string.crash_detected_dialog_ignore) { _, _ ->
                     af.shizuku.manager.utils.CrashHandler
                         .clearLastCrash(this)

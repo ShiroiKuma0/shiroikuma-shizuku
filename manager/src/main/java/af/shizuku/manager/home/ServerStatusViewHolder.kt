@@ -13,6 +13,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import kotlinx.coroutines.launch
 import rikka.core.content.asActivity
 import rikka.html.text.HtmlCompat
@@ -28,6 +29,9 @@ class ServerStatusViewHolder(
     root: View,
     private val scope: kotlinx.coroutines.CoroutineScope,
 ) : BaseViewHolder<ServiceStatus>(root) {
+    /** Last running state the icon morph was drawn for (null = first bind, no animation). */
+    private var lastMorphOk: Boolean? = null
+
     private val cardView: com.google.android.material.card.MaterialCardView = itemView as com.google.android.material.card.MaterialCardView
 
     companion object {
@@ -64,7 +68,6 @@ class ServerStatusViewHolder(
     private inline val iconView get() = binding.icon
     private inline val logChip get() = binding.btnActivityLog
     private inline val diagnosticsChip get() = binding.btnDiagnostics
-    private inline val statusIndicator get() = binding.statusIndicator
 
     override fun onBind() {
         val context = itemView.context
@@ -75,43 +78,6 @@ class ServerStatusViewHolder(
         val state =
             af.shizuku.manager.utils.ShizukuStateMachine
                 .get()
-
-        // Live Status Indicator — ok/error use M3 theme tokens so the dot respects dynamic color
-        // and custom accents; starting stays amber (no standard M3 "warning" token, and amber is
-        // universally understood as "in progress" regardless of active theme).
-        statusIndicator.backgroundTintList =
-            android.content.res.ColorStateList.valueOf(
-                when {
-                    ok ->
-                        com.google.android.material.color.MaterialColors.getColor(
-                            context,
-                            androidx.appcompat.R.attr.colorPrimary,
-                            ContextCompat.getColor(context, R.color.status_ok),
-                        )
-                    state == af.shizuku.manager.utils.ShizukuStateMachine.State.STARTING ->
-                        ContextCompat.getColor(context, R.color.status_starting)
-                    else ->
-                        com.google.android.material.color.MaterialColors.getColor(
-                            context,
-                            androidx.appcompat.R.attr.colorError,
-                            ContextCompat.getColor(context, R.color.status_error),
-                        )
-                },
-            )
-
-        // Pulse animation for Starting/Running state
-        if (state == af.shizuku.manager.utils.ShizukuStateMachine.State.STARTING || ok) {
-            val pulse =
-                android.view.animation.AlphaAnimation(0.4f, 1.0f).apply {
-                    duration = if (ok) 1500 else 600
-                    repeatMode = android.view.animation.Animation.REVERSE
-                    repeatCount = android.view.animation.Animation.INFINITE
-                    interpolator = android.view.animation.AccelerateDecelerateInterpolator()
-                }
-            statusIndicator.startAnimation(pulse)
-        } else {
-            statusIndicator.clearAnimation()
-        }
 
         // S-Pen / DeX Mouse Hover Effect (Expressive Polish)
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -239,7 +205,7 @@ class ServerStatusViewHolder(
         }
 
         // Outline: hidden when user disables it. Style toggles between Material (theme roles) and
-        // Status (semantic green/amber/red). Starting state always uses amber regardless of style.
+        // Status (semantic green/red).
         if (af.shizuku.manager.ShizukuSettings
                 .isShowStatusCardOutlineEnabled()
         ) {
@@ -443,6 +409,28 @@ class ServerStatusViewHolder(
         textView.text = title.toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         summaryView.text = (summary + problem).toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         summaryView.visibility = if (TextUtils.isEmpty(summaryView.text)) View.GONE else View.VISIBLE
+        // The problem text often ends "Tap to …" (watchdog crash, vendor battery limit): the
+        // notification opens its contentIntent, so the card has to as well.
+        val tapIntent = issue?.contentIntent
+        val helpId = issue?.helpCheckId
+        if (helpId != null) {
+            // In-app help first: sending our own PendingIntent can be blocked as a background launch.
+            summaryView.setOnClickListener {
+                af.shizuku.manager.knowledgebase.KnowledgebaseHelper
+                    .showForCheck(summaryView.context, helpId)
+            }
+        } else if (tapIntent != null) {
+            summaryView.setOnClickListener {
+                try {
+                    tapIntent.send()
+                } catch (e: android.app.PendingIntent.CanceledException) {
+                    Timber.w(e, "Problem card tap: intent was cancelled")
+                }
+            }
+        } else {
+            summaryView.setOnClickListener(null)
+            summaryView.isClickable = false
+        }
 
         bindServerControls(context, ok, state)
     }

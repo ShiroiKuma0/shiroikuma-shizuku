@@ -27,6 +27,19 @@ import timber.log.Timber
  */
 class ChangelogDialogFragment : DialogFragment() {
 
+    /**
+     * FORK: kept only so upstream's `home/changelog/TimelineChangelogController` — which upstream's
+     * own bottom-sheet version of this fragment drove, and which nothing here calls — still
+     * compiles without carrying a fork diff of its own. This dialog never builds one.
+     */
+    data class ReleaseItem(
+        val tag: String,
+        val date: String,
+        val body: String,
+        val isNew: Boolean = false,
+        val isPrerelease: Boolean = false,
+    )
+
     // LinkMovementMethod consumes every touch event (including scroll gestures), which prevents the
     // parent AlertDialog ScrollView from scrolling. This subclass only intercepts DOWN/UP events
     // that land on a ClickableSpan — all other events fall through so the dialog can still scroll.

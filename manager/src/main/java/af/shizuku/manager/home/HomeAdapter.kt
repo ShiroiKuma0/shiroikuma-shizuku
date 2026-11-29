@@ -46,11 +46,12 @@ class HomeAdapter(
         // Fork id allocation. 11L/12L/13L are reserved by the fork and persist in saved card
         // orders: ID_BOOT_SETUP (11) and ID_RISH (12). Upstream's App Backup card first collided
         // on 11L (r2431) and was moved to 13L; its Device Control and Permission Manager cards
-        // (r2702) take the next free ids. Nothing references these numerically, so the values
+        // (r2702) and its All-cards-hidden notice (r3424) take the next free ids. Nothing references these numerically, so the values
         // only have to stay unique.
         const val ID_BACKUP = 13L
         const val ID_DEVICE_CONTROL = 14L
         const val ID_PERMISSION_MANAGER = 15L
+        const val ID_ALL_HIDDEN = 16L
 
         private val DEFAULT_ORDER =
             listOf(
@@ -322,11 +323,11 @@ class HomeAdapter(
                     }
                 ID_START_WADB ->
                     if (isEditMode || (isPrimaryUser && (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || EnvironmentUtils.getAdbTcpPort() > 0))) {
-                        addItem(startWadbCreator, null, id)
+                        addItem(startWadbCreator, status, id)
                     }
                 ID_START_ADB ->
                     if (isEditMode || isPrimaryUser) {
-                        addItem(StartAdbViewHolder.CREATOR, null, id)
+                        addItem(StartAdbViewHolder.CREATOR, status, id)
                     }
                 ID_AUTOMATION -> addItem(AutomationViewHolder.CREATOR, null, id)
                 ID_BACKUP ->

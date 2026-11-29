@@ -206,9 +206,6 @@ public class ShizukuShellLoader {
     }
 
     private static void onBinderReceived(IBinder binder, String sourceDir) {
-        if (waitingNotice != null) {
-            handler.removeCallbacks(waitingNotice);
-        }
         if (timeoutCallback != null) {
             handler.removeCallbacks(timeoutCallback);
         }

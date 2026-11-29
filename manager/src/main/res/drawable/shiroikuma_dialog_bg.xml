@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 白い熊 雫 dialog background: black fill, yellow border, rounded. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/shizuku_black" />
-    <stroke android:width="2dp" android:color="@color/shizuku_yellow" />
-    <corners android:radius="16dp" />
-</shape>
+<!-- 白い熊 雫 dialog background: a rounded ground with a frame. It carries no colour — the class
+     draws it from the dialog roles (ground, frame) and the UI page's border and corner sliders. -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    class="af.shizuku.manager.shiroikuma.chrome.SkPanelDrawable" />
