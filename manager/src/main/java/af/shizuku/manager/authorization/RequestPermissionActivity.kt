@@ -275,7 +275,8 @@ class RequestPermissionActivity : AppActivity() {
                 render()
             }
 
-            val services = listOfNotNull(vtKey?.let { "VirusTotal" to it }, pithusKey?.let { "Pithus" to it })
+            // FORK (no phone-home): the online lookups are disabled, so no service line is ever shown.
+            val services = emptyList<Pair<String, String>>()
             if (services.isEmpty()) return@launch
             val firstServiceLine = lines.size
             services.forEach { (name, _) -> lines += getString(R.string.safety_check_checking, name) }

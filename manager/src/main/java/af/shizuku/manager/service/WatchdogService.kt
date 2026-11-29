@@ -389,29 +389,6 @@ class WatchdogService : Service() {
                 }
                 reportCrash(stopped = true)
             }
-        val stopPendingIntent =
-            PendingIntent.getService(
-                this,
-                1,
-                stopIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-
-        return NotificationCompat
-            .Builder(this, WATCHDOG_CHANNEL_ID)
-            .setContentTitle(getString(R.string.watchdog_running))
-            .setSmallIcon(R.drawable.ic_notification_icon)
-            .setContentIntent(launchPendingIntent)
-            // Untinted twin — a theme-attribute tint can fail to resolve in the system's own
-            // theme context (upstream 64f552d8 / #422). Upstream added ic_notification_close_24
-            // for exactly this but missed this call site. Keep the drawable ref on the line
-            // directly after `.addAction(` or the regression check stops seeing it.
-            .addAction(
-                R.drawable.ic_notification_close_24,
-                getString(R.string.watchdog_turn_off),
-                stopPendingIntent,
-            ).setOngoing(true)
-            .build()
     }
 
     /**
@@ -431,30 +408,9 @@ class WatchdogService : Service() {
         }
     }
 
-        val learnMoreIntent =
-            Intent(Intent.ACTION_VIEW).apply {
-                setData(Uri.parse("https://github.com/ShiroiKuma0/shiroikuma-shizuku/wiki#shizuku-keeps-stopping-randomly"))
-            }
-        val learnMorePendingIntent = PendingIntent.getActivity(this, 10, learnMoreIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-
-        val disableIntent = SettingsPage.Notifications.NotificationChannel.buildIntent(applicationContext)
-        val disablePendingIntent = PendingIntent.getActivity(this, 11, disableIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-
-        // Manual crash report via BugReportDialogActivity or similar
-        val reportIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ShiroiKuma0/shiroikuma-shizuku/issues/new"))
-        val reportPendingIntent = PendingIntent.getActivity(this, 12, reportIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-
-        val builder =
-            NotificationCompat
-                .Builder(this, channelId)
-                .setContentTitle(getString(R.string.watchdog_shizuku_crashed_title))
-                .setContentText(getString(R.string.watchdog_shizuku_crashed_text))
-                .setSmallIcon(R.drawable.ic_notification_icon)
-                .setContentIntent(learnMorePendingIntent)
-                .setAutoCancel(true)
-                .addAction(0, getString(R.string.watchdog_shizuku_crashed_action_report_manually), reportPendingIntent)
-                .addAction(0, getString(R.string.watchdog_shizuku_crashed_action_turn_off_alerts), disablePendingIntent)
-
+    private fun reportCrash(stopped: Boolean) {
+        val ctx = applicationContext
+        val actions = mutableListOf(ShizukuIssues.retryAction(ctx))
         if (consecutiveCrashes >= 3 &&
             ShizukuSettings.isCompanionFallbackEnabled() &&
             StockShizukuCompat.isInstalled(ctx)
@@ -473,7 +429,7 @@ class WatchdogService : Service() {
             PendingIntent.getActivity(
                 this,
                 10,
-                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/thejaustin/ShizukuPlus/wiki/ShizukuPlus-Knowledgebase#shizuku-keeps-stopping-randomly"))
+                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ShiroiKuma0/shiroikuma-shizuku/wiki#shizuku-keeps-stopping-randomly"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )

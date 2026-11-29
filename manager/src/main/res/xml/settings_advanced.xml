@@ -112,13 +112,6 @@
             android:summary="@string/home_service_doctor_summary"
             android:icon="@drawable/ic_medical_services_24" />
 
-        <af.shizuku.manager.settings.GrayableIconSwitchPreference
-            android:key="crash_reporting_enabled"
-            android:title="@string/settings_crash_reporting_title"
-            android:summary="@string/settings_crash_reporting_summary"
-            android:icon="@drawable/ic_bug_report_24"
-            android:defaultValue="false"
-            android:persistent="false" />
 
         <af.shizuku.manager.settings.GrayableIconSwitchPreference
             android:key="diagnostics_enabled"
@@ -163,12 +156,6 @@
             android:summary="@string/settings_package_identity_roadmap"
             android:icon="@drawable/ic_shield_24" />
 
-        <af.shizuku.manager.settings.GrayableIconSwitchPreference
-            android:key="legacy_pairing"
-            android:summary="@string/settings_legacy_pairing_summary"
-            android:title="@string/settings_legacy_pairing"
-            android:icon="@drawable/ic_numeric_1_circle_outline_24" />
-
         <Preference
             android:key="reset_adb_keys"
             android:title="@string/settings_reset_adb_keys"
@@ -196,18 +183,6 @@
             android:summary="@string/settings_restore_settings_summary"
             android:icon="@drawable/ic_install_24" />
 
-        <Preference
-            android:key="sync_peer_settings"
-            android:title="@string/settings_sync_peer_title_generic"
-            android:summary="@string/settings_sync_peer_summary_generic"
-            android:icon="@drawable/ic_autorenew" />
-
-        <af.shizuku.manager.settings.GrayableIconSwitchPreference
-            android:key="auto_sync_peer_settings"
-            android:title="@string/settings_auto_sync_peer_title_generic"
-            android:summary="@string/settings_auto_sync_peer_summary"
-            android:icon="@drawable/ic_autorenew"
-            android:defaultValue="true" />
 
     </af.shizuku.manager.settings.CollapsiblePreferenceCategory>
 

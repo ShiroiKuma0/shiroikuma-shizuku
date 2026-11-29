@@ -52,12 +52,11 @@
         pași:\n- Navigați la „Opțiuni pentru dezvoltatori”\n- Activați „Depanare USB” și „Depanare
         wireless”\n- Atingeți partea stângă a opțiunii „Depanare wireless”\n- Atingeți „Asocieți
         dispozitivul cu cod de asociere”\n- Introduceți codul de asociere în notificare</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Pe Android 14,
-        instalarea/actualizarea 白い熊 雫 cu ajutorul programului de instalare a pachetelor revocă
-        permisiunea ^1, necesară pentru activarea serviciului de accesibilitate pentru
-        asociere.\n\nPentru a o acorda, execută următoarea comandă ADB:\n\n^2\n\nDupă executarea
-        comenzii, poți continua procesul de asociere.\n\nNotă: poți ocoli acest lucru
-        instalând/actualizând 白い熊 雫 cu ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Vă rugăm să activați serviciul de
         accesibilitate pentru a începe procesul de asociere. Acest lucru permite dispozitivului
         白い熊 雫 să detecteze codul de asociere.\n\nServiciul de accesibilitate va fi dezactivat când
@@ -78,7 +77,6 @@
     <string name="enable">Permite</string>
     <string name="development_settings">Opțiuni dezvoltator</string>
     <string name="notification_settings">Opțiuni de notificare</string>
-    <string name="adb_pairing_tutorial_title">Asociază 白い熊 雫 cu acest dispozitiv</string>
     <string name="adb_pairing_tutorial_content_notification">O notificare de la 白い熊 雫 te va ajuta
         să finalizezi asocierea.</string>
     <string name="adb_pairing_tutorial_content_steps">Navigați la „Opțiuni pentru dezvoltatori”,
@@ -132,6 +130,8 @@
         pentru dezvoltatori”. Citește ajutorul pentru detalii despre cum să faci acest lucru.
         \n
         \nPoate fi necesar să repornești 白い熊 雫 pentru ca operațiunea să intre în vigoare.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Permisiunea adb este limitată</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Este foarte posibil ca producătorul dispozitivului să limiteze permisiunea adb.<p>Este posibil să existe o soluție pentru acest sistem în <b><a href="%1$s">acest document</a></b>.]]></string>
@@ -172,7 +172,6 @@
     <string name="settings_use_system_color">Utilizează culoarea temei de sistem</string>
     <string name="settings_watchdog">Câine de pază</string>
     <string name="settings_watchdog_summary">Repornește automat 白い熊 雫 dacă se blochează</string>
-    <string name="settings_tcp_mode">Mod TCP</string>
     <string name="settings_tcp_mode_summary">"Permite repornirea sistemului 白い熊 雫 fără Wi-Fi.
         (白い熊 雫 trebuie să fi pornit o dată de la repornire)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Portul TCP va fi închis imediat. Veți avea
@@ -182,12 +181,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 trebuie să repornească pentru a aplica
         această setare.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi este necesar. 白い熊 雫 va continua să ruleze și va aștepta o conexiune Wi-Fi înainte de a reporni în fundal.</b>]]></string>
-    <string name="settings_tcp_port">Port TCP</string>
-    <string name="settings_tcp_port_default">Implicit (5555)</string>
-    <string name="settings_tcp_port_hint">Lăsați necompletat pentru a utiliza valoarea implicită
-        (5555)</string>
-    <string name="settings_tcp_learn_more">Află mai multe despre utilizarea aplicațiilor de
-        automatizare pentru a controla 白い熊 雫</string>
     <string name="settings_language">Limba</string>
     <string name="settings_translation">Participă la traducere</string>
     <string name="settings_translation_summary">Ajută-ne să traducem %s în limba ta</string>
@@ -195,7 +188,7 @@
     <string name="settings_legacy_pairing">Împerechere moștenită</string>
     <string name="settings_legacy_pairing_summary">Introduceți codul de asociere într-o casetă de
         dialog în loc de o notificare</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -235,26 +228,15 @@
     <string name="toast_no_email_app">Nu a fost găsită nicio aplicație de e-mail</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 începe deja în fundal</string>
     <string name="toast_accessibility_tv_only">Acest serviciu este suportat doar pe dispozitive TV.</string>
-    <string name="toast_pairing_timeout">Serviciul de pereche 白い熊 雫 expirat.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Temă</string>
     <string name="dark_theme_off">Întotdeauna lumină</string>
     <string name="dark_theme_on">Întotdeauna întuneric</string>
     <!-- About -->
-    <string name="action_about">Despre</string>
-    <string name="about_dialog_button_close">Aproape</string>
-    <string name="about_view_source_code"><![CDATA[Vizualizează codul sursă la %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Începe 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Oprire 白い熊 雫</string>
     <string name="dialog_stop_message">Serviciul 白い熊 雫 va fi oprit.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Starea de pornire a serviciului</string>
-    <string name="notification_service_starting">Serviciul 白い熊 雫 pornește…</string>
-    <string name="notification_service_start_failed">Pornirea serviciului 白い熊 雫 a eșuat.</string>
-    <string name="notification_service_start_no_root">Nu s-a putut solicita permisiunea root.</string>
-    <string name="notification_working">Se lucrează…</string>
     <string name="notification_channel_adb_pairing">Asociere prin depanare fără fir</string>
     <string name="notification_adb_pairing_input_paring_code">Introdu codul de asociere</string>
     <string name="notification_adb_pairing_searching_for_service_title">Se caută serviciul de

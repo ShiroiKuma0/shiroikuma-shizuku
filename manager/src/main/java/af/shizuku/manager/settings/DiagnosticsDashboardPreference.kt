@@ -21,6 +21,7 @@ import android.widget.Toast
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class DiagnosticsDashboardPreference
     @JvmOverloads
@@ -188,26 +189,12 @@ class DiagnosticsDashboardPreference
                             }
                         }
                         "shadow_binder_no_apps" -> {
-                            val activity = context as? androidx.fragment.app.FragmentActivity
-                            val frag =
-                                activity
-                                    ?.supportFragmentManager
-                                    ?.findFragmentById(R.id.fragment_container)
-                            val opened =
-                                if (frag is ShizukuPlusSettingsFragment) {
-                                    frag.findPreference<Preference>("shadow_binder_hidden_packages")?.let {
-                                        frag.onPreferenceTreeClick(it)
-                                    } != null
-                                } else {
-                                    false
-                                }
-                            if (!opened) {
-                                ShiroikumaToast.show(
-                                    context,
-                                    R.string.diagnostics_shadow_binder_navigate_hint,
-                                    Toast.LENGTH_LONG,
-                                )
-                            }
+                            // The app list lives on the Root integration screen; open it there.
+                            context.startActivity(
+                                Intent(context, SettingsActivity::class.java)
+                                    .putExtra("highlight_key", "shadow_binder_hidden_packages")
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
                         }
                         // The command was built with the `pkg/.Receiver` shorthand, which expands against
                         // the applicationId — `shiroikuma.shizuku/shiroikuma.shizuku.admin.DhizukuAdminReceiver`,
@@ -226,23 +213,23 @@ class DiagnosticsDashboardPreference
                         }
                         "watchdog_disabled" -> {
                             ShizukuSettings.setWatchdog(context, true)
-                            Toast.makeText(context, R.string.diagnostics_watchdog_enabled_toast, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.diagnostics_watchdog_enabled_toast, Toast.LENGTH_SHORT)
                             notifyChanged()
                         }
                         "auto_reconnect_disabled" -> {
                             ShizukuSettings.setAutoReconnectMdnsEnabled(true)
-                            Toast.makeText(context, R.string.diagnostics_auto_reconnect_enabled_toast, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.diagnostics_auto_reconnect_enabled_toast, Toast.LENGTH_SHORT)
                             notifyChanged()
                         }
                         "start_on_boot_disabled" -> {
                             ShizukuSettings.setStartOnBoot(context, true)
-                            Toast.makeText(context, R.string.diagnostics_start_on_boot_enabled_toast, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.diagnostics_start_on_boot_enabled_toast, Toast.LENGTH_SHORT)
                             notifyChanged()
                         }
                         "tcp_mode_disabled" -> {
                             ShizukuSettings.setTcpMode(true)
                             ShizukuSettings.setForceStartWadbEnabled(true)
-                            Toast.makeText(context, R.string.diagnostics_tcp_mode_enabled_toast, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.diagnostics_tcp_mode_enabled_toast, Toast.LENGTH_SHORT)
                             notifyChanged()
                         }
                         "device_hardening_disabled" -> {
@@ -254,7 +241,7 @@ class DiagnosticsDashboardPreference
                                 val applied =
                                     af.shizuku.manager.utils.DeviceOptimizer
                                         .applyFixes(appContext)
-                                if (applied) Toast.makeText(appContext, R.string.device_hardening_applied, Toast.LENGTH_SHORT).show()
+                                if (applied) af.shizuku.manager.shiroikuma.ShiroikumaToast.show(appContext, R.string.device_hardening_applied, Toast.LENGTH_SHORT)
                             }
                         }
                     }

@@ -54,12 +54,11 @@
         »Brezžično odpravljanje napak«\n- Dotaknite se leve strani »Brezžično odpravljanje napak«\n-
         Dotaknite se »Seznani napravo s kodo za združevanje«\n- V obvestilo vnesite kodo za
         združevanje</string>
-    <string name="dialog_adb_pairing_accessibility_permission">V sistemu Android 14
-        namestitev/posodabljanje programa 白い熊 雫 z namestitvenim programom paketov prekliče
-        dovoljenje ^1, ki je potrebno za omogočanje storitve dostopnosti za seznanjanje.\n\nČe ga
-        želite odobriti, zaženite naslednji ukaz ADB:\n\n^2\n\nPo zagonu ukaza lahko nadaljujete s
-        postopkom seznanjanja.\n\nOpomba: temu se lahko izognete tako, da namestite/posodobite
-        program 白い熊 雫 z ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Za začetek postopka seznanjanja omogočite
         storitev dostopnosti. To bo 白い熊 雫 omogočilo zaznavanje kode za seznanjanje.\n\nStoritev
         dostopnosti se bo izklopila, ko bo koda najdena, ali po 1 minuti, da se prihrani energija.</string>
@@ -80,7 +79,6 @@
     <string name="enable">Omogoči</string>
     <string name="development_settings">Možnosti za razvijalce</string>
     <string name="notification_settings">Možnosti obveščanja</string>
-    <string name="adb_pairing_tutorial_title">Združite 白い熊 雫 s svojo napravo</string>
     <string name="adb_pairing_tutorial_content_notification">Obvestilo 白い熊 雫ja vam bo pomagalo
         dokončati seznanjanje.</string>
     <string name="adb_pairing_tutorial_content_steps">Pojdite na »Možnosti za razvijalce« in nato
@@ -174,7 +172,6 @@
     <string name="settings_use_system_color">Uporabi sistemsko barvo teme</string>
     <string name="settings_watchdog">Nadzorni pes</string>
     <string name="settings_watchdog_summary">Samodejni ponovni zagon 白い熊 雫ja, če se sesuje</string>
-    <string name="settings_tcp_mode">Način TCP</string>
     <string name="settings_tcp_mode_summary">"Omogoča 白い熊 雫, da se ponovno zažene brez Wi-Fi-ja.
         (白い熊 雫 je morala enkrat začeti od ponovnega zagona)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Vrata TCP bodo takoj zaprta. Za ponovni
@@ -184,11 +181,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 mora začeti znova, da lahko uporabi to
         nastavitev.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi je obvezen. 白い熊 雫 bo še naprej delovala in počakala na Wi-Fi povezavo, preden se bo v ozadju ponovno zagnala.</b>]]></string>
-    <string name="settings_tcp_port">TCP priključek</string>
-    <string name="settings_tcp_port_default">Privzeto (5555)</string>
-    <string name="settings_tcp_port_hint">Pustite prazno za privzeto (5555)</string>
-    <string name="settings_tcp_learn_more">Izvedite več o uporabi avtomatizacijskih aplikacij za
-        upravljanje 白い熊 雫</string>
     <string name="settings_language">Jezik</string>
     <string name="settings_translation">Sodelujte pri prevajanju</string>
     <string name="settings_translation_summary">Pomagajte nam prevajati %s v vaš jezik</string>
@@ -196,7 +188,7 @@
     <string name="settings_legacy_pairing">Zapuščina parov</string>
     <string name="settings_legacy_pairing_summary">Namesto obvestila vnesite kodo za povezovanje v
         pogovorno okno</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -237,26 +229,15 @@
     <string name="toast_shizuku_already_starting">白い熊 雫 že začne v ozadju</string>
     <string name="toast_accessibility_tv_only">Ta storitev je podprta samo na televizijskih
         napravah.</string>
-    <string name="toast_pairing_timeout">Storitev za parjenje 白い熊 雫 je potekla.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Vedno svetloba</string>
     <string name="dark_theme_on">Vedno temno</string>
     <!-- About -->
-    <string name="action_about">O</string>
-    <string name="about_dialog_button_close">Blizu</string>
-    <string name="about_view_source_code"><![CDATA[Poglej izvorno kodo na %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Zaženi 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Ustavi 白い熊 雫</string>
     <string name="dialog_stop_message">Storitev 白い熊 雫 bo bila ustavljena.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status zagona storitve</string>
-    <string name="notification_service_starting">Storitev 白い熊 雫 se zaganja…</string>
-    <string name="notification_service_start_failed">Zagon storitve 白い熊 雫 ni uspel.</string>
-    <string name="notification_service_start_no_root">Neuspešna zahteva za root dovoljenje.</string>
-    <string name="notification_working">V teku…</string>
     <string name="notification_channel_adb_pairing">Seznanjanje brezžičnega razhroščevanja</string>
     <string name="notification_adb_pairing_input_paring_code">Vnesite seznantitveno kodo</string>
     <string name="notification_adb_pairing_searching_for_service_title">Iskanje storitve za

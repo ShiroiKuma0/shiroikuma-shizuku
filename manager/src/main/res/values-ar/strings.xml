@@ -52,10 +52,11 @@
         التالية:\n- انتقل إلى \"خيارات المطور\"\n- قم بتمكين \"تصحيح أخطاء USB\" و\"تصحيح الأخطاء
         اللاسلكية\"\n- انقر على الجانب الأيسر من \"تصحيح الأخطاء اللاسلكية\"\n- انقر على \"إقران
         الجهاز برمز الاقتران\"\n- أدخل رمز الاقتران في الإشعار</string>
-    <string name="dialog_adb_pairing_accessibility_permission">في نظام Android 14، يؤدي تثبيت/تحديث
-        تطبيق 白い熊 雫 باستخدام مُثبِّت الحزم إلى إلغاء إذن ^1، وهو الإذن المطلوب لتفعيل خدمة إمكانية
-        الوصول للاقتران.\n\nلمنحه، شغِّل أمر ADB التالي:\n\n^2\n\nبعد تشغيل الأمر، يمكنك متابعة
-        عملية الاقتران.\n\nملاحظة: يمكنك تجاوز هذا الإجراء بتثبيت/تحديث 白い熊 雫 باستخدام ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">يرجى تفعيل خدمة إمكانية الوصول لبدء عملية
         الاقتران. هذا يسمح لـ 白い熊 雫 باكتشاف رمز الاقتران.\n\nسيتم إيقاف خدمة إمكانية الوصول عند
         العثور على الرمز أو بعد دقيقة واحدة لتوفير الطاقة.</string>
@@ -75,7 +76,6 @@
     <string name="enable">يُمكَِن</string>
     <string name="development_settings">خيارات للمطور</string>
     <string name="notification_settings">إعداد الإشعارات</string>
-    <string name="adb_pairing_tutorial_title">قم بإقران 白い熊 雫 بجهازك</string>
     <string name="adb_pairing_tutorial_content_notification">سيساعدك إشعار من 白い熊 雫 على إكمال
         الاقتران.</string>
     <string name="adb_pairing_tutorial_content_steps">انتقل إلى \"خيارات المطور\"، ثم قم بتمكين
@@ -129,6 +129,8 @@
         التعليمات للحصول على تفاصيل حول كيفية القيام بذلك.
         \n
         \nقد تحتاج إلى إعادة تشغيل 白い熊 雫 حتى تدخل العملية حيز التنفيذ.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">إذن الADB محدود</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[من المحتمل جدًا أن تحدد الشركة المصنعة للجهاز إذن adb. <p> قد يكون هناك حل لنظامك في <b><a href="%1$s">هذا المستند</a></b>.]]></string>
@@ -168,7 +170,6 @@
     <string name="settings_use_system_color">استخدم لون سمة النظام</string>
     <string name="settings_watchdog">مراقب</string>
     <string name="settings_watchdog_summary">إعادة تشغيل 白い熊 雫 تلقائيًا في حالة تعطله</string>
-    <string name="settings_tcp_mode">وضع TCP</string>
     <string name="settings_tcp_mode_summary">"يسمح لـ 白い熊 雫 بإعادة التشغيل دون اتصال Wi-Fi. (يجب
         أن يكون 白い熊 雫 قد بدأ مرة واحدة بعد إعادة التشغيل)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"سيتم إغلاق منفذ TCP فورًا. ستحتاج إلى اتصال
@@ -177,18 +178,13 @@
     <string name="settings_restart_dialog_title">مطلوب إعادة التشغيل</string>
     <string name="settings_restart_dialog_message">يجب على 白い熊 雫 إعادة التشغيل لتطبيق هذا الإعداد.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>يتطلب اتصالاً لاسلكياً. سيستمر شيزوكو بالعمل وينتظر اتصالاً لاسلكياً قبل إعادة التشغيل في الخلفية.</b>]]></string>
-    <string name="settings_tcp_port">منفذ TCP</string>
-    <string name="settings_tcp_port_default">افتراضي (5555)</string>
-    <string name="settings_tcp_port_hint">اتركه فارغًا لاستخدام الإعداد الافتراضي (5555)</string>
-    <string name="settings_tcp_learn_more">تعرف على المزيد حول استخدام تطبيقات الأتمتة للتحكم في
-        白い熊 雫</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_translation">شارك في الترجمة</string>
     <string name="settings_translation_summary">ساعدنا في ترجمة %s إلى لغتك</string>
     <string name="settings_report_bug">الإبلاغ عن خطأ</string>
     <string name="settings_legacy_pairing">الاقتران القديم</string>
     <string name="settings_legacy_pairing_summary">أدخل رمز الاقتران في مربع حوار بدلاً من الإشعار</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -233,20 +229,10 @@
     <string name="dark_theme_off">دائما خفيف</string>
     <string name="dark_theme_on">دائما مظلمة</string>
     <!-- About -->
-    <string name="action_about">حول</string>
-    <string name="about_dialog_button_close">يغلق</string>
-    <string name="about_view_source_code"><![CDATA[عرض التعليمات البرمجية المصدر في %s]]></string>
-    <!-- Start -->
-    <string name="action_start">ابدأ شيزوكو</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">إيقاف 白い熊 雫</string>
     <string name="dialog_stop_message">سيتم إيقاف خدمة 白い熊 雫.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">بدء حالة الخدمة</string>
-    <string name="notification_service_starting">بدأت خدمة 白い熊 雫…</string>
-    <string name="notification_service_start_failed">فشل بدء تشغيل خدمة 白い熊 雫.</string>
-    <string name="notification_service_start_no_root">فشل في طلب إذن الجذر (الروت).</string>
-    <string name="notification_working">يعمل…</string>
     <string name="notification_channel_adb_pairing">اقتران التصحيح/العلاج اللاسلكي</string>
     <string name="notification_adb_pairing_input_paring_code">أدخل رمز الاقتران</string>
     <string name="notification_adb_pairing_searching_for_service_title">البحث عن خدمة الاقتران</string>

@@ -2,17 +2,17 @@
   "revision": 2,
   "apps": {
     "com.topjohnwu.magisk": {
-      "description": "Magisk: The systemless root solution. Shizuku+ spoofs its presence to other apps.",
+      "description": "Magisk: The systemless root solution. 白い熊 雫 spoofs its presence to other apps.",
       "verified": true,
       "root_support": "partial"
     },
     "eu.chainfire.supersu": {
-      "description": "SuperSU: Legacy root solution. Shizuku+ spoofs its presence to other apps for maximum legacy compatibility.",
+      "description": "SuperSU: Legacy root solution. 白い熊 雫 spoofs its presence to other apps for maximum legacy compatibility.",
       "verified": true,
       "root_support": "partial"
     },
     "org.lsposed.manager": {
-      "description": "LSPosed: Xposed framework modern implementation. Shizuku+ successfully masks its presence.",
+      "description": "LSPosed: Xposed framework modern implementation. 白い熊 雫 successfully masks its presence.",
       "verified": true,
       "root_support": "partial"
     },
@@ -22,14 +22,14 @@
       "root_support": "required"
     },
     "org.adaway": {
-      "description": "AdAway: Open-source ad blocker. SU path auto-configured; use 'Network Governor' in Shizuku+ for rootless DNS blocking.",
+      "description": "AdAway: Open-source ad blocker. SU path auto-configured; use 'Network Governor' in 白い熊 雫 for rootless DNS blocking.",
       "verified": true,
       "enhancements": [
         "network_governor_plus"
       ]
     },
     "dev.ukanth.ufirewall": {
-      "description": "AFWall+: Firewall app. Fully functional rootless under Shizuku+ via automatic local iptables fallback mocking.",
+      "description": "AFWall+: Firewall app. Fully functional rootless under 白い熊 雫 via automatic local iptables fallback mocking.",
       "verified": true,
       "su_path_nav": "Menu > Preferences > SU path",
       "enhancements": [
@@ -46,14 +46,14 @@
       "verified": true
     },
     "com.samsung.android.hexinstall": {
-      "description": "Hex Installer: Theming engine for Samsung. Shizuku+ provides the necessary Overlay Bridge for OneUI 8+.",
+      "description": "Hex Installer: Theming engine for Samsung. 白い熊 雫 provides the necessary Overlay Bridge for OneUI 8+.",
       "verified": true,
       "enhancements": [
         "overlay_manager_plus"
       ]
     },
     "com.samsung.android.themepark": {
-      "description": "Theme Park: Official Samsung customization. Enhanced by Shizuku+ Overlay API.",
+      "description": "Theme Park: Official Samsung customization. Enhanced by 白い熊 雫 Overlay API.",
       "verified": true,
       "enhancements": [
         "overlay_manager_plus"
@@ -111,7 +111,7 @@
       "root_support": "required"
     },
     "com.jrummy.apps.build.prop.editor": {
-      "description": "BuildProp Editor: Edit system properties. Fully functional rootless under Shizuku+ via build.prop shadow-copy redirection.",
+      "description": "BuildProp Editor: Edit system properties. Fully functional rootless under 白い熊 雫 via build.prop shadow-copy redirection.",
       "verified": true
     },
     "com.machiav3lli.backup": {
@@ -144,42 +144,6 @@
       "verified": true,
       "su_path_nav": "Shizuku-native: no SU path setting. Use Swift Backup's \"Grant with Root or Shizuku\" flow.",
       "shizuku_aware": true
-    },
-    "thejaustin.hexodus": {
-      "description": "Hexodus: Spiritual successor to Hex Installer for OneUI 8.",
-      "verified": true
-    },
-    "thejaustin.afdroid": {
-      "description": "afdroid: Expressive F-Droid client.",
-      "verified": true
-    },
-    "thejaustin.pearity": {
-      "description": "Pearity: iOS parity settings for OneUI.",
-      "verified": true
-    },
-    "thejaustin.termux_ai": {
-      "description": "Termux AI: AI-powered terminal with NPU integration.",
-      "verified": true
-    },
-    "thejaustin.appmanager": {
-      "description": "AppManager: Advanced package manager with archiving.",
-      "verified": true
-    },
-    "thejaustin.simweather": {
-      "description": "SimWeather: Material You weather tool.",
-      "verified": true
-    },
-    "thejaustin.contactsplus": {
-      "description": "ContactsPlus: Fossify Contacts fork with M3 design.",
-      "verified": true
-    },
-    "thejaustin.obtainiumplus": {
-      "description": "ObtainiumPlus: AI-assisted Obtainium fork.",
-      "verified": true
-    },
-    "thejaustin.snapback": {
-      "description": "SnapBack: Secure Snapchat Backup Viewer.",
-      "verified": true
     },
     "com.aistra.hail": {
       "description": "Hail: Modern app freezer.",

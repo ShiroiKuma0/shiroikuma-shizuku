@@ -242,16 +242,12 @@
     <string name="settings_use_system_color">使用系统主题颜色</string>
     <string name="settings_watchdog">看门狗</string>
     <string name="settings_watchdog_summary">在崩溃或意外停止后自动重启 白い熊 雫。当底层网络断开时（例如使用 RNDIS/USB ADB 时拔出 USB 数据线）无法重新连接。</string>
-    <string name="settings_tcp_mode">TCP 模式</string>
     <string name="settings_tcp_mode_summary">\"允许 白い熊 雫 在没有 Wi-Fi 的情况下重启。（白い熊 雫 必须在重启后启动过一次）\"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口将立即关闭。您需要连接 Wi-Fi 才能重新启用 TCP 模式。是否继续？"</string>
     <string name="settings_tcp_mode_closing_port">正在关闭 TCP 端口...</string>
     <string name="settings_restart_dialog_title">需要重启</string>
     <string name="settings_restart_dialog_message">白い熊 雫 需要重启才能应用此设置。</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>需要 Wi-Fi。白い熊 雫 会在后台继续运行并等待 Wi-Fi 连接，连接成功后才会重启。</b>]]></string>
-    <string name="settings_tcp_port">TCP 端口</string>
-    <string name="settings_tcp_port_default">默认值 (5555)</string>
-    <string name="settings_tcp_port_hint">留空则使用默认值(5555)</string>
     <string name="settings_auto_disable_usb_debugging">自动关闭 USB 调试</string>
     <string name="settings_auto_disable_usb_debugging_summary">停止 Shizuku 时关闭 USB 调试</string>
     <string name="settings_language">语言</string>
@@ -349,8 +345,6 @@
     <string name="settings_spoof_device_experimental">伪造设备标识（实验性）</string>
     <string name="settings_open_source_licenses">开源许可</string>
     <string name="settings_open_source_licenses_summary">白い熊 雫 使用的开源库</string>
-    <string name="settings_experimental_warning_title">实验性功能</string>
-    <string name="settings_experimental_warning_message">此功能仍属实验性，可能导致系统不稳定或崩溃。确定要启用吗？</string>
     <string name="settings_spoof_target">目标设备</string>
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_adb_proxy">本地 ADB 代理服务器</string>
@@ -363,8 +357,6 @@
     <string name="settings_fake_su_summary">为支持自定义路径的传统 root 应用提供一个由 Shizuku 支持的「su」二进制文件。</string>
     <string name="settings_root_integration_hub">Root 集成中心</string>
     <string name="settings_root_integration_hub_summary">配置和管理使用 白い熊 雫 权限的 root 应用。</string>
-    <string name="settings_root_compatibility_hub">Root 兼容中心</string>
-    <string name="settings_root_compatibility_hub_summary">配置和管理使用 白い熊 雫 权限的 root 应用。</string>
     <string name="su_bridge_title">SU 桥接</string>
     <string name="su_bridge_description">通过创建自定义的「su」二进制文件，为不支持 Shizuku 的应用提供 root 访问。</string>
     <string name="su_bridge_suggested_apps">建议的应用</string>
@@ -375,7 +367,6 @@
     <string name="su_bridge_magic_setup">魔法设置</string>
     <string name="su_bridge_magic_setup_success">魔法设置完成！白い熊 雫 已为你配置好 %s。</string>
     <string name="su_bridge_magic_setup_fail">魔法设置失败。请改用手动复制路径。</string>
-    <string name="su_bridge_magic_setup_all">全部魔法设置</string>
     <string name="su_bridge_magic_setup_all_summary">白い熊 雫 已为你配置了 %d 个应用！</string>
     <string name="su_bridge_magic_setup_all_no_apps">未找到可用于自动化的受支持 root 应用。</string>
     <string name="su_bridge_copy_open">复制路径并打开</string>
@@ -386,8 +377,6 @@
     <string name="su_bridge_step_2">2. 在你的 root 应用设置中找到「SU 路径」或「二进制文件路径」。</string>
     <string name="su_bridge_step_3">3. 将其改为导出的「su」文件路径。</string>
     <string name="su_bridge_step_4">4. 对于没有自定义路径设置的应用，请在 白い熊 雫 设置中启用「SU 桥接」。这会自动重定向许多传统的 su 调用。</string>
-    <string name="su_bridge_app_instruction">在「设置 > %s」中设置路径</string>
-    <string name="su_bridge_path_label">导出的 su 路径</string>
     <string name="su_bridge_su_path_label">导出的 su 路径</string>
     <string name="su_bridge_copy_path">复制路径</string>
     <string name="su_bridge_default_nav_hint">在应用设置中设置自定义 SU 路径</string>
@@ -398,8 +387,6 @@
     <string name="su_bridge_device_identity_spoofed">伪造：%s</string>
     <string name="su_bridge_device_identity_none">无（显示真实设备）</string>
     <!-- Sentry Offline Notice -->
-    <string name="sentry_offline_notice_title">崩溃报告已离线</string>
-    <string name="sentry_offline_notice_summary">由于配额限制，通过 Sentry 的自动崩溃报告目前已停用（5 月 1 日重置）。如有崩溃请手动反馈。</string>
     <string name="manual_report_title">手动崩溃报告</string>
     <string name="manual_report_summary">生成带日志的详细报告，帮助我们手动排查问题。</string>
     <string name="manual_report_button_github">复制报告并前往 GitHub</string>
@@ -409,7 +396,6 @@
     <string name="manual_report_clipboard_label">崩溃报告</string>
     <string name="manual_report_copied_dialog_share">分享文件</string>
     <string name="crash_detected_dialog_message">白い熊 雫 检测到你上次使用时发生了崩溃。是否生成报告以帮助我们修复？</string>
-    <string name="crash_detected_dialog_short_message">报告已复制。要打开 GitHub 粘贴，还是改为以文件形式分享报告？</string>
     <string name="crash_detected_dialog_ignore">忽略</string>
     <string name="shortcut_open_terminal">打开终端</string>
     <string name="watchdog_shizuku_crashed_action_report_manually">手动反馈</string>
@@ -554,8 +540,6 @@
     <string name="empty_state_title_no_home_cards">所有卡片均已隐藏</string>
     <string name="empty_state_description_no_home_cards">你已隐藏所有主界面卡片。请前往设置恢复它们。</string>
     <string name="empty_state_action_restore_home_cards">恢复卡片</string>
-    <string name="empty_state_title_no_plus_features">所有功能已停用</string>
-    <string name="empty_state_description_no_plus_features">你已停用所有 白い熊 雫 功能。启用功能后即可在此查看。</string>
     <string name="empty_state_title_activity_log_empty">暂无活动记录</string>
     <string name="empty_state_description_activity_log_empty">启用活动日志后，Shizuku API 调用与事件会显示在这里。</string>
     <!-- Update Settings -->
@@ -585,13 +569,6 @@
     <string name="update_download_failed_title">下载失败</string>
     <string name="update_download_failed_message">下载更新失败。请重试。</string>
     <!-- Migration Dialog -->
-<string name="migration_dialog_title">重要：需要重新安装</string>
-    <string name="migration_dialog_message">白い熊 雫 的包名已从 moe.shizuku.privileged.api 更改为 af.shizuku.plus.api。旧版本与当前版本被视为两个独立应用，因此无法直接升级。\n\n你可以从旧版本迁移设置，然后将其卸载。</string>
-    <string name="migration_dialog_message_root">白い熊 雫 的包名已从 moe.shizuku.privileged.api 更改为 af.shizuku.plus.api。旧版本与当前版本被视为两个独立应用，因此无法直接升级。\n\nRoot 访问可用——点按「迁移设置」从旧版本复制设置，然后将其卸载。</string>
-    <string name="migration_migrate_settings">迁移设置</string>
-    <string name="migration_uninstall_old">卸载旧版本</string>
-    <string name="migration_dismiss">忽略</string>
-    <string name="migration_success_title">设置已迁移</string>
     <string name="migration_success_message">你的设置已从旧版本复制完成。现在可以安全卸载 moe.shizuku.privileged.api 了。</string>
     <!-- Update Dialogs -->
     <string name="update_available_title">有可用更新</string>
@@ -615,15 +592,6 @@
     <string name="shell_export_failed">导出失败——无法写入任何文件</string>
     <string name="shell_export_partial">已导出 %2$d 个文件中的 %1$d 个（部分失败）</string>
     <!-- Settings backup/restore -->
-    <string name="settings_backup_category">备份与恢复</string>
-    <string name="settings_export_title">导出设置</string>
-    <string name="settings_export_summary">将所有 白い熊 雫 设置保存为 JSON 文件</string>
-    <string name="settings_import_title">导入设置</string>
-    <string name="settings_import_summary">从之前导出的 JSON 文件恢复设置</string>
-    <string name="settings_export_success">设置导出成功</string>
-    <string name="settings_export_failed">导出失败</string>
-    <string name="settings_import_success">设置已导入——重启应用以应用所有更改</string>
-    <string name="settings_import_failed">导入失败：文件无效或不兼容</string>
     <string name="adb_native_unavailable">此设备不支持 ADB 配对</string>
     <string name="changelog_title">更新内容</string>
     <string name="changelog_close">关闭</string>
@@ -668,7 +636,6 @@
     <string name="settings_companion_fallback_summary">连续崩溃 3 次后，在崩溃通知中提供打开原版 Shizuku 的选项</string>
     <string name="home_companion_title">原版 Shizuku</string>
     <string name="home_companion_description">已安装原版 Shizuku。如果 白い熊 雫 出现问题，可用它作为后备。</string>
-    <string name="home_companion_not_installed">未安装原版 Shizuku。可从 GitHub 安装以作为备用。</string>
     <string name="home_companion_open">打开</string>
     <string name="watchdog_open_stock_shizuku">打开原版 Shizuku</string>
     <string name="settings_live_activity">实时活动通知</string>
@@ -677,21 +644,6 @@
     <string name="app_management_empty">未找到应用</string>
     <string name="app_management_search_hint">搜索应用</string>
     <!-- Root Compatibility Hub -->
-    <string name="root_hub_title">Root 兼容性中心</string>
-    <string name="root_hub_global_config_title">全局 SU 设置</string>
-    <string name="root_hub_global_config_desc">所有应用均使用此路径。自动设置将尝试为您配置支持的应用。</string>
-    <string name="root_hub_setup_all">全部设置</string>
-    <string name="root_hub_setup_all_success">已尝试对所有兼容应用进行自动设置。</string>
-    <string name="root_hub_magic_setup_all_summary">白い熊 雫 已为您配置了 %d 个应用！</string>
-    <string name="root_hub_magic_setup_all_no_apps">未找到支持自动化设置的 root 应用。</string>
-    <string name="root_hub_magic_setup_success">Magic Setup 完成！白い熊 雫 已为您配置了 %s。</string>
-    <string name="root_hub_magic_setup_fail">Magic Setup 失败。请尝试手动复制路径。</string>
-    <string name="root_hub_path_copied">SU 路径已复制到剪贴板</string>
-    <string name="root_hub_no_export">未设置 SU 路径。请先在主页导出 Shizuku 文件。</string>
-    <string name="root_hub_device_identity_title">设备身份</string>
-    <string name="root_hub_device_identity_none">无 (显示真实设备)</string>
-    <string name="root_hub_device_identity_real">真实: %s</string>
-    <string name="root_hub_device_identity_spoofed">模拟: %s</string>
     <!-- Home Automation dialog labels -->
     <!-- Misc -->
     <string name="settings_help">帮助</string>

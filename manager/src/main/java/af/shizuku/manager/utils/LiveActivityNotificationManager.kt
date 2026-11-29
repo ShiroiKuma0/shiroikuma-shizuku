@@ -19,7 +19,7 @@ object LiveActivityNotificationManager {
 
     private fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
@@ -50,7 +50,7 @@ object LiveActivityNotificationManager {
             .Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_server_ok_24)
             .setContentTitle("白い熊 雫 Active")
-            .setContentText(status)
+            .setContentText(status.removePrefix(":").trim())
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

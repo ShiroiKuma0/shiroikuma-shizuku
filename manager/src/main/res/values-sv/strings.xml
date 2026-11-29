@@ -51,12 +51,11 @@
         Navigera till \"Utvecklaralternativ\"\n- Aktivera \"USB-felsökning\" och \"Trådlös
         felsökning\"\n- Tryck på vänster sida av \"Trådlös felsökning\"\n- Tryck på \"Para enhet med
         parkopplingskod\"\n- Ange parkopplingskoden i aviseringen</string>
-    <string name="dialog_adb_pairing_accessibility_permission">På Android 14 återkallas
-        ^1-behörigheten om du installerar/uppdaterar 白い熊 雫 med paketinstallationsprogrammet,
-        vilken krävs för att aktivera tillgänglighetstjänsten för parkoppling.\n\nKör följande
-        ADB-kommando för att bevilja den:\n\n^2\n\nEfter att du kört kommandot kan du fortsätta med
-        parkopplingsprocessen.\n\nObs: du kan kringgå detta genom att installera/uppdatera 白い熊 雫
-        med ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Aktivera tillgänglighetstjänsten för att
         starta parkopplingsprocessen. Detta gör att 白い熊 雫 kan upptäcka
         parkopplingskoden.\n\nTillgänglighetstjänsten stängs av när koden hittas eller efter 1 minut
@@ -77,7 +76,6 @@
     <string name="enable">Aktivera</string>
     <string name="development_settings">Utvecklaralternativ</string>
     <string name="notification_settings">Aviseringsalternativ</string>
-    <string name="adb_pairing_tutorial_title">Para ihop 白い熊 雫 med din enhet</string>
     <string name="adb_pairing_tutorial_content_notification">En avisering från 白い熊 雫 hjälper dig
         att slutföra parkopplingen.</string>
     <string name="adb_pairing_tutorial_content_steps">Navigera till \"Utvecklaralternativ\" och
@@ -129,6 +127,8 @@
         korrekt.\n\nVanligtvis kan denna begränsning hävas genom att justera vissa alternativ i
         \"Utvecklaralternativ\". Läs hjälpen för mer information om hur du gör detta.\n\nDu kan
         behöva starta om 白い熊 雫 för att åtgärden ska träda i kraft.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">ADB:s behörighet är begränsad</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Det är mycket möjligt att din enhetstillverkare begränsar behörigheten för adb.<p>Det kan finnas en lösning för ditt system i <b><a href=\"%1$s\">det här dokumentet</a></b>.]]></string>
@@ -168,7 +168,6 @@
     <string name="settings_use_system_color">Använd systemtemafärg</string>
     <string name="settings_watchdog">Vakthund</string>
     <string name="settings_watchdog_summary">Starta om 白い熊 雫 automatiskt om den kraschar</string>
-    <string name="settings_tcp_mode">TCP-läge</string>
     <string name="settings_tcp_mode_summary">"Tillåter att 白い熊 雫 startas om utan Wi-Fi. (白い熊 雫
         måste ha startats en gång sedan omstarten)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-porten kommer att stängas omedelbart. Du
@@ -178,11 +177,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 måste starta om för att kunna tillämpa
         denna inställning.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi krävs. 白い熊 雫 fortsätter att springa och väntar på en Wi-Fi-anslutning innan han startar om i bakgrunden.</b>]]></string>
-    <string name="settings_tcp_port">TCP-port</string>
-    <string name="settings_tcp_port_default">Standard (5555)</string>
-    <string name="settings_tcp_port_hint">Lämna tomt för att använda standardfältet (5555)</string>
-    <string name="settings_tcp_learn_more">Läs mer om att använda automatiseringsappar för att styra
-        白い熊 雫</string>
     <string name="settings_language">Språk</string>
     <string name="settings_translation">Delta i översättningen</string>
     <string name="settings_translation_summary">Hjälp oss att översätta %s till ditt språk</string>
@@ -190,7 +184,7 @@
     <string name="settings_legacy_pairing">Äldre parning</string>
     <string name="settings_legacy_pairing_summary">Ange parkopplingskoden i en dialogruta istället
         för en avisering</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -229,26 +223,15 @@
     <string name="toast_no_email_app">Ingen e-postapp hittades</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 börjar redan i bakgrunden</string>
     <string name="toast_accessibility_tv_only">Denna tjänst stöds endast på TV-enheter.</string>
-    <string name="toast_pairing_timeout">白い熊 雫s parningstjänst gick ut på tid.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Alltid ljus</string>
     <string name="dark_theme_on">Alltid mörkt</string>
     <!-- About -->
-    <string name="action_about">Om</string>
-    <string name="about_dialog_button_close">Nära</string>
-    <string name="about_view_source_code"><![CDATA[Visa källkoden på %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Starta 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Stoppa 白い熊 雫</string>
     <string name="dialog_stop_message">白い熊 雫-tjänsten kommer att upphöra.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status för tjänststart</string>
-    <string name="notification_service_starting">白い熊 雫-tjänsten startar…</string>
-    <string name="notification_service_start_failed">Det gick inte att starta 白い熊 雫-tjänsten.</string>
-    <string name="notification_service_start_no_root">Misslyckades med att begära root-behörighet.</string>
-    <string name="notification_working">Arbetar…</string>
     <string name="notification_channel_adb_pairing">Trådlös felsökningsparning</string>
     <string name="notification_adb_pairing_input_paring_code">Ange parkopplingskoden</string>
     <string name="notification_adb_pairing_searching_for_service_title">Söker efter

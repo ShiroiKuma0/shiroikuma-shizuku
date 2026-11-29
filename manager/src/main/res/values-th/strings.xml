@@ -54,12 +54,11 @@
         ไปที่ \"ตัวเลือกสำหรับนักพัฒนา\"\n- เปิดใช้งาน \"การแก้จุดบกพร่อง USB\" และ
         \"การแก้จุดบกพร่องแบบไร้สาย\"\n- แตะด้านซ้ายของ \"การแก้จุดบกพร่องแบบไร้สาย\"\n- แตะ
         \"จับคู่อุปกรณ์ด้วยรหัสจับคู่\"\n- ป้อนรหัสจับคู่ในข้อความแจ้งเตือน</string>
-    <string name="dialog_adb_pairing_accessibility_permission">ใน Android 14 การติดตั้ง/อัปเดต
-        白い熊 雫 ด้วย Package Installer จะเพิกถอนสิทธิ์ ^1
-        ซึ่งจำเป็นสำหรับการเปิดใช้งานบริการการเข้าถึงสำหรับการจับคู่\n\nหากต้องการให้สิทธิ์นั้น
-        ให้เรียกใช้คำสั่ง ADB ต่อไปนี้:\n\n^2\n\nหลังจากเรียกใช้คำสั่งแล้ว
-        คุณสามารถดำเนินการจับคู่ต่อได้\n\nหมายเหตุ: คุณสามารถข้ามขั้นตอนนี้ได้โดยการติดตั้ง/อัปเดต
-        白い熊 雫 ด้วย ADB</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">กรุณาเปิดใช้งานบริการการเข้าถึงเพื่อเริ่มขั้นตอนการจับคู่
         ซึ่งจะทำให้ 白い熊 雫 สามารถตรวจจับรหัสการจับคู่ได้\n\nบริการการเข้าถึงจะถูกปิดเมื่อพบรหัส
         หรือหลังจาก 1 นาที เพื่อประหยัดพลังงาน</string>
@@ -77,7 +76,6 @@
     <string name="enable">เปิดใช้งาน</string>
     <string name="development_settings">ตัวเลือกสำหรับนักพัฒนาแอป</string>
     <string name="notification_settings">ตัวเลือกการแจ้งเตือน</string>
-    <string name="adb_pairing_tutorial_title">จับคู่ 白い熊 雫 กับอุปกรณ์</string>
     <string name="adb_pairing_tutorial_content_notification">การแจ้งเตือนจาก 白い熊 雫
         จะช่วยให้เสร็จสิ้นกระบวนการจับคู่</string>
     <string name="adb_pairing_tutorial_content_steps">ไปที่ \"ตัวเลือกสำหรับนักพัฒนา\"
@@ -127,6 +125,8 @@
         โปรดอ่าน การช่วยเหลือสำหรับรายละเอียดวิธีการแก้ไข
         \n
         \nคุณอาจต้องรีสตาร์ท 白い熊 雫 เพื่อให้การดำเนินการมีผล</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">การอนุญาตของ adb นั้นจำกัด</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[เป็นไปได้สูงที่ผู้ผลิตอุปกรณ์ของคุณจะจำกัดการอนุญาตของ adb <p>อาจมีวิธีแก้ไขสำหรับอุปกรณ์ของคุณใน<b><a href="%1$s">เอกสารนี้</a></b>]]></string>
@@ -174,18 +174,13 @@
     <string name="settings_restart_dialog_title">จำเป็นต้องรีสตาร์ท</string>
     <string name="settings_restart_dialog_message">白い熊 雫 ต้องรีสตาร์ทเพื่อใช้การตั้งค่านี้</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>จําเป็นต้องใช้ Wi-Fi 白い熊 雫 จะทํางานต่อไปและรอการเชื่อมต่อ Wi-Fi ก่อนที่จะรีสตาร์ทในพื้นหลัง</b>]]></string>
-    <string name="settings_tcp_port">พอร์ต TCP</string>
-    <string name="settings_tcp_port_default">ค่าเริ่มต้น (5555)</string>
-    <string name="settings_tcp_port_hint">เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น (5555)</string>
-    <string name="settings_tcp_learn_more">
-        เรียนรู้เพิ่มเติมเกี่ยวกับการใช้แอปอัตโนมัติเพื่อควบคุมชิซูกุ</string>
     <string name="settings_language">ภาษา</string>
     <string name="settings_translation">มีส่วนร่วมในการแปล</string>
     <string name="settings_translation_summary">ช่วยเราแปล %s เป็นภาษาของคุณ</string>
     <string name="settings_report_bug">รายงานจุดบกพร่อง</string>
     <string name="settings_legacy_pairing">การจับคู่แบบมรดก</string>
     <string name="settings_legacy_pairing_summary">ป้อนรหัสการจับคู่ในกล่องโต้ตอบแทนการแจ้งเตือน</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -224,26 +219,15 @@
     <string name="toast_no_email_app">ไม่พบแอปอีเมล</string>
     <string name="toast_shizuku_already_starting">ชิซึกุเริ่มอยู่ด้านหลังแล้ว</string>
     <string name="toast_accessibility_tv_only">บริการนี้รองรับเฉพาะบนอุปกรณ์ทีวีเท่านั้น</string>
-    <string name="toast_pairing_timeout">บริการจับคู่ 白い熊 雫 หมดเวลา</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">ธีม</string>
     <string name="dark_theme_off">สว่างเสมอ</string>
     <string name="dark_theme_on">มืดเสมอ</string>
     <!-- About -->
-    <string name="action_about">เกี่ยวกับ</string>
-    <string name="about_dialog_button_close">ปิด</string>
-    <string name="about_view_source_code"><![CDATA[ดูซอร์สโค้ดใน %s]]></string>
-    <!-- Start -->
-    <string name="action_start">เริ่มชิซึกุ</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">หยุดทำงาน 白い熊 雫</string>
     <string name="dialog_stop_message">บริการ 白い熊 雫 จะถูกหยุดทำงาน</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">สถานะการเริ่มบริการ</string>
-    <string name="notification_service_starting">บริการ 白い熊 雫 กำลังเริ่มต้น…</string>
-    <string name="notification_service_start_failed">ล้มเหลวในการเริ่มบริการ 白い熊 雫</string>
-    <string name="notification_service_start_no_root">ล้มเหลวในการขอการอนุญาตรูท</string>
-    <string name="notification_working">กำลังทำงาน…</string>
     <string name="notification_channel_adb_pairing">การจับคู่การแก้ไขข้อบกพร่องผ่าน Wi-Fi</string>
     <string name="notification_adb_pairing_input_paring_code">ป้อนรหัสการจับคู่</string>
     <string name="notification_adb_pairing_searching_for_service_title">กำลังค้นหาบริการการจับคู่</string>

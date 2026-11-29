@@ -52,11 +52,11 @@
         Siirry kohtaan \"Kehittäjäasetukset\"\n- Ota käyttöön \"USB-virheenkorjaus\" ja \"Langaton
         virheenkorjaus\"\n- Napauta \"Langaton virheenkorjaus\" -kohdan vasenta puolta\n- Napauta
         \"Yhdistä laite pariliitoskoodilla\"\n- Syötä pariliitoskoodi ilmoitukseen</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14:ssä 白い熊 雫n
-        asentaminen/päivittäminen pakettiasentajalla peruuttaa ^1-käyttöoikeuden, jota tarvitaan
-        pariliitoksen esteettömyyspalvelun käyttöönottoon.\n\nMyöntääksesi käyttöoikeuden, suorita
-        seuraava ADB-komento:\n\n^2\n\nKomennon suorittamisen jälkeen voit jatkaa pariliitoksen
-        muodostamista.\n\nHuomautus: voit ohittaa tämän asentamalla/päivittämällä 白い熊 雫n ADB:llä.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Ole hyvä ja ota saavutettavuuspalvelu
         käyttöön aloittaaksesi paritusprosessin. Tämä mahdollistaa 白い熊 雫n tunnistaa
         parituskoodin.\n\nEsteettömyyspalvelu kytketään pois päältä, kun koodi löytyy, tai minuutin
@@ -77,7 +77,6 @@
     <string name="enable">Ottaa käyttöön</string>
     <string name="development_settings">Kehittäjävaihtoehdot</string>
     <string name="notification_settings">Ilmoitusvaihtoehdot</string>
-    <string name="adb_pairing_tutorial_title">Yhdistä 白い熊 雫 laitteeseesi</string>
     <string name="adb_pairing_tutorial_content_notification">白い熊 雫n ilmoitus auttaa sinua
         täydentämään parituksen.</string>
     <string name="adb_pairing_tutorial_content_steps">Siirry kohtaan \"Kehittäjäasetukset\" ja ota
@@ -173,7 +172,6 @@
     <string name="settings_watchdog">Vahtikoira</string>
     <string name="settings_watchdog_summary">Käynnistä 白い熊 雫 automaattisesti uudelleen, jos se
         kaatuu</string>
-    <string name="settings_tcp_mode">TCP-tila</string>
     <string name="settings_tcp_mode_summary">"Sallii 白い熊 雫n aloittaa uudelleen ilman Wi-Fiä.
         (白い熊 雫 on varmaan aloittanut kerran uudelleenkäynnistyksen jälkeen)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan välittömästi. Tarvitset
@@ -183,18 +181,13 @@
     <string name="settings_restart_dialog_message">白い熊 雫 on käynnistettävä uudelleen, jotta tämä
         asetus otetaan käyttöön.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi-yhteys vaaditaan. 白い熊 雫 jatkaa toimintaansa ja odottaa Wi-Fi-yhteyttä ennen uudelleenkäynnistystä taustalla.</b>]]></string>
-    <string name="settings_tcp_port">TCP-portti</string>
-    <string name="settings_tcp_port_default">Oletusarvo (5555)</string>
-    <string name="settings_tcp_port_hint">Jätä tyhjä oletus (5555)</string>
-    <string name="settings_tcp_learn_more">Lue lisää automaatiosovellusten käytöstä 白い熊 雫n
-        ohjaamiseen</string>
     <string name="settings_language">Kieli</string>
     <string name="settings_translation">Osallistu käännöksiin</string>
     <string name="settings_translation_summary">Auta meitä kääntämään %s kielellesi</string>
     <string name="settings_report_bug">Ilmoita bugi</string>
     <string name="settings_legacy_pairing">Perintöpari</string>
     <string name="settings_legacy_pairing_summary">Syötä parituskoodi dialogiin ilmoituksen sijaan</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -234,26 +227,15 @@
     <string name="toast_no_email_app">Sähköpostisovellusta ei löytynyt</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 aloittaa jo taustalla</string>
     <string name="toast_accessibility_tv_only">Tätä palvelua tuetaan vain TV-laitteissa.</string>
-    <string name="toast_pairing_timeout">白い熊 雫n pariliitospalvelu aikakatkaistiin.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Teema</string>
     <string name="dark_theme_off">Aina kevyt</string>
     <string name="dark_theme_on">Aina synkkä</string>
     <!-- About -->
-    <string name="action_about">Noin</string>
-    <string name="about_dialog_button_close">Sulkea</string>
-    <string name="about_view_source_code"><![CDATA[Katso lähdekoodi osoitteesta %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Aloita 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Pysäyttäkää 白い熊 雫</string>
     <string name="dialog_stop_message">白い熊 雫n palvelu lopetetaan.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Palvelun aloitustila</string>
-    <string name="notification_service_starting">白い熊 雫n palvelu alkaa…</string>
-    <string name="notification_service_start_failed">Käynnistä 白い熊 雫-palvelu epäonnistui.</string>
-    <string name="notification_service_start_no_root">Root-luvan pyytäminen epäonnistui.</string>
-    <string name="notification_working">Toimiva…</string>
     <string name="notification_channel_adb_pairing">Langaton debuggausparitus</string>
     <string name="notification_adb_pairing_input_paring_code">Syötä parituskoodi</string>
     <string name="notification_adb_pairing_searching_for_service_title">Etsitään parituspalvelua</string>

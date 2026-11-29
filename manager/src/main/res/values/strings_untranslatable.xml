@@ -2,6 +2,4 @@
     <string name="support_email" translatable="false"></string>
 
     <string name="help_url" translatable="false">https://github.com/ShiroiKuma0/shiroikuma-shizuku/wiki</string>
-    <string name="automation_apps_url" translatable="false">https://github.com/ShiroiKuma0/shiroikuma-shizuku/wiki#using-automation-apps-to-startstop-shizuku</string>
-    <string name="update_check_url" translatable="false">https://api.github.com/repos/ShiroiKuma0/shiroikuma-shizuku/releases/latest</string>
 </resources>

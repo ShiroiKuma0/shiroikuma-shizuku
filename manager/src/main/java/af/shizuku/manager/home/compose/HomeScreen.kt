@@ -2,14 +2,11 @@ package af.shizuku.manager.home.compose
 
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.HapticUtils
-import af.shizuku.manager.widget.FloatingNavBar
 import android.content.Context
 import androidx.compose.animation.core.*
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -23,11 +20,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.recyclerview.widget.RecyclerView
@@ -47,7 +47,26 @@ fun HomeScreen(
     onRestoreHomeCards: () -> Unit,
     recyclerViewProvider: (Context, PaddingValues) -> RecyclerView,
 ) {
-    // ⛔ Fork: a FIXED header — not LargeTopAppBar, and no scroll behaviour (白い熊, 2026-09-05).
+    val context = LocalContext.current
+    val localView = LocalView.current
+
+    // Upstream's rule for the page ground (r3424): AMOLED / AMOLED+ in a dark theme is true black,
+    // with none of the animated tint underneath.
+    val isDarkTheme = androidx.compose.foundation.isSystemInDarkTheme()
+    val isNight =
+        isDarkTheme ||
+            (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+    val isOled =
+        isNight &&
+            (
+                af.shizuku.manager.app.ThemeHelper
+                    .isBlackNightTheme(context) ||
+                    ShizukuSettings.isAmoledPlusEnabled()
+            )
+
+    // ⛔ Fork: a FIXED header — not upstream's collapsing bar, and no scroll behaviour
+    // (白い熊, 2026-09-05).
     //
     // Upstream's large collapsing title had never actually collapsed here, because an AndroidView
     // does not participate in Compose's nestedScroll. r2431's `604a394a` "fixed" that by driving
@@ -59,7 +78,9 @@ fun HomeScreen(
     //
     // A two-height title that animates while you read is what was objected to, so it is gone
     // rather than re-gated: the name sits top-left, one row, always. Restoring the large variant
-    // means restoring the gating with it.
+    // means restoring the gating with it. By r3424 upstream had replaced LargeTopAppBar with a
+    // hand-built Surface driven by the same scroll listener (and a centred title that slides to
+    // the start); none of that is taken, for the same reason.
     Scaffold(
         topBar = {
             TopAppBar(
@@ -74,7 +95,21 @@ fun HomeScreen(
                 },
                 actions = {
                     if (isEditMode) {
-                        TextButton(onClick = onDoneClick) {
+                        // Upstream r3424: restoring the default cards moved from the empty state
+                        // into the edit-mode header.
+                        IconButton(onClick = {
+                            HapticUtils.tap(localView)
+                            onRestoreHomeCards()
+                        }) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_restore_24),
+                                contentDescription = stringResource(id = R.string.home_restore_default),
+                            )
+                        }
+                        TextButton(onClick = {
+                            HapticUtils.success(localView)
+                            onDoneClick()
+                        }) {
                             Text(
                                 text = stringResource(R.string.home_edit_mode_done),
                                 style = MaterialTheme.typography.labelLarge,
@@ -82,14 +117,22 @@ fun HomeScreen(
                             )
                         }
                     } else {
-                        IconButton(onClick = onStopClick) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_close_24),
-                                contentDescription = stringResource(id = R.string.action_stop),
-                            )
+                        // Upstream r3424: Stop only while a server is running.
+                        if (isServerRunning) {
+                            IconButton(onClick = {
+                                HapticUtils.tap(localView)
+                                onStopClick()
+                            }) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_close_24),
+                                    contentDescription = stringResource(id = R.string.action_stop),
+                                )
+                            }
                         }
                         // Fork: the cog takes a LONG-PRESS straight to the 白い熊 雫 UI page.
                         // An IconButton has no long-press, so the cog is a combinedClickable box.
+                        // It is ALWAYS shown: upstream hides it when Settings is a tab of the
+                        // floating navigation bar, which would take the long-press away with it.
                         Box(
                             modifier =
                                 Modifier
@@ -98,7 +141,10 @@ fun HomeScreen(
                                     .combinedClickable(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = LocalIndication.current,
-                                        onClick = onSettingsClick,
+                                        onClick = {
+                                            HapticUtils.tap(localView)
+                                            onSettingsClick()
+                                        },
                                         onLongClick = onSettingsLongClick,
                                     ).padding(8.dp),
                             contentAlignment = Alignment.Center,
@@ -108,7 +154,10 @@ fun HomeScreen(
                                 contentDescription = stringResource(id = R.string.settings_title),
                             )
                         }
-                        IconButton(onClick = onHelpClick) {
+                        IconButton(onClick = {
+                            HapticUtils.tap(localView)
+                            onHelpClick()
+                        }) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_help_outline_24),
                                 contentDescription = stringResource(id = R.string.settings_plus_learn_more),
@@ -123,12 +172,7 @@ fun HomeScreen(
                 colors =
                     TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.surface,
-                        scrolledContainerColor =
-                            if (ShizukuSettings.isBlurUiEnabled()) {
-                                MaterialTheme.colorScheme.surface.copy(alpha = 0.82f)
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainer
-                            },
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface,
                     ),
             )
         },
@@ -152,12 +196,20 @@ fun HomeScreen(
                 },
             label = "oneHandedOffset",
         )
+        // Upstream r3424: the floating navigation bar sits over the list, so the last card needs
+        // more room to scroll clear of it.
+        val navClearance =
+            if (ShizukuSettings.isFloatingNavBarEnabled()) {
+                160.dp
+            } else {
+                72.dp
+            }
         val adjustedPadding =
             PaddingValues(
                 top = innerPadding.calculateTopPadding() + oneHandedOffset,
-                bottom = innerPadding.calculateBottomPadding() + 72.dp,
+                bottom = innerPadding.calculateBottomPadding() + navClearance,
             )
-        AnimatedGradientBackground {
+        AnimatedGradientBackground(pureBlack = isOled) {
             if (isOneHanded && oneHandedOffset > 16.dp) {
                 // Fork: the header is fixed, so there is no collapsedFraction to fade the pill by.
                 Box(
@@ -182,57 +234,17 @@ fun HomeScreen(
                     )
                 }
             }
-            Box(
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                if (showEmptyState) {
-                    Box(modifier = Modifier.padding(adjustedPadding)) {
-                        HomeEmptyState(onRestoreHomeCards)
-                    }
-                } else {
-                    AndroidView(
-                        factory = { context ->
-                            recyclerViewProvider(context, adjustedPadding).also { rv ->
-                                (rv.parent as? android.view.ViewGroup)?.removeView(rv)
-                            }
-                            val newListener =
-                                object : RecyclerView.OnScrollListener() {
-                                    override fun onScrolled(
-                                        recyclerView: RecyclerView,
-                                        dx: Int,
-                                        dy: Int,
-                                    ) {
-                                        val state = scrollBehavior.state
-                                        val limit = state.heightOffsetLimit
-                                        when {
-                                            dy > 0 ->
-                                                state.heightOffset =
-                                                    (state.heightOffset - dy).coerceAtLeast(limit)
-                                            dy < 0 && !recyclerView.canScrollVertically(-1) ->
-                                                state.heightOffset =
-                                                    (state.heightOffset - dy).coerceAtMost(0f)
-                                        }
-                                        state.contentOffset -= dy
-                                    }
-
-                                    override fun onScrollStateChanged(
-                                        recyclerView: RecyclerView,
-                                        newState: Int,
-                                    ) {
-                                        isScrollIdle.value = (newState == RecyclerView.SCROLL_STATE_IDLE)
-                                    }
-                                }
-                            rv.addOnScrollListener(newListener)
-                            rv.setTag(R.id.tag_home_scroll_listener, newListener)
+            Box(modifier = Modifier.fillMaxSize()) {
+                // No scroll listener here: upstream's drives its collapsing bar, which the fixed
+                // header does not have. The "no cards" state is upstream's own card in the list now
+                // (HomeAdapter.ID_ALL_HIDDEN), so there is no separate empty composable either.
+                AndroidView(
+                    factory = { context ->
+                        recyclerViewProvider(context, adjustedPadding).also { rv ->
+                            (rv.parent as? android.view.ViewGroup)?.removeView(rv)
                         }
                     },
                     update = { view -> recyclerViewProvider(view.context, adjustedPadding) },
-                    onRelease = { rv ->
-                        (rv.getTag(R.id.tag_home_scroll_listener) as? RecyclerView.OnScrollListener)?.let {
-                            rv.removeOnScrollListener(it)
-                            rv.setTag(R.id.tag_home_scroll_listener, null)
-                        }
-                    },
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -254,18 +266,18 @@ fun AnimatedGradientBackground(
         return
     }
     val animationsEnabled = ShizukuSettings.isExpressiveAnimationsEnabled()
-    val infiniteTransition = rememberInfiniteTransition()
-    val alpha by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        // Clamp to a static value when expressive animations are disabled, matching every
-        // other animated element in the app and avoiding a perpetual recomposition/battery cost.
-        targetValue = if (animationsEnabled) 1f else 0f,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(15000, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-    )
+    val infiniteTransition = rememberInfiniteTransition(label = "gradientTransition")
+    val alphaAnim =
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = if (animationsEnabled) 1f else 0f,
+            animationSpec =
+                infiniteRepeatable(
+                    animation = tween(15000, easing = LinearEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+            label = "gradientAlpha",
+        )
 
     val primaryColor = MaterialTheme.colorScheme.primary
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
@@ -275,71 +287,21 @@ fun AnimatedGradientBackground(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.sweepGradient(
-                        colors = listOf(color1, color2, color3, color1),
-                        center =
-                            androidx.compose.ui.geometry
-                                .Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
-                        // Sweep from bottom corner
-                    ),
-                ),
+                .drawBehind {
+                    val a = alphaAnim.value
+                    val c1 = primaryColor.copy(alpha = 0.03f + 0.05f * a)
+                    val c2 = tertiaryColor.copy(alpha = 0.03f + 0.05f * (1f - a))
+                    val c3 = secondaryColor.copy(alpha = 0.03f)
+
+                    drawRect(
+                        brush =
+                            Brush.sweepGradient(
+                                colors = listOf(c1, c2, c3, c1),
+                                center = Offset(size.width, size.height),
+                            ),
+                    )
+                },
     ) {
         content()
-    }
-}
-
-@Composable
-fun HomeEmptyState(onRestoreHomeCards: () -> Unit) {
-    val animationsEnabled = ShizukuSettings.isExpressiveAnimationsEnabled()
-    val infiniteTransition = rememberInfiniteTransition()
-    val floatAnim by infiniteTransition.animateFloat(
-        initialValue = -8f,
-        // Clamp to a static value when expressive animations are disabled, matching every
-        // other animated element in the app and avoiding a perpetual recomposition/battery cost.
-        targetValue = if (animationsEnabled) 8f else -8f,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(2500, easing = EaseInOutSine),
-                repeatMode = RepeatMode.Reverse,
-            ),
-    )
-
-    Column(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Image(
-            painter = painterResource(R.drawable.ic_empty_home_24),
-            contentDescription = null,
-            modifier =
-                Modifier
-                    .size(72.dp)
-                    .offset(y = floatAnim.dp),
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.empty_state_title_no_home_cards),
-            style = MaterialTheme.typography.titleLarge,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.empty_state_description_no_home_cards),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        Button(
-            size = ButtonSize.Medium,
-            onClick = onRestoreHomeCards,
-        ) {
-            Text(stringResource(R.string.empty_state_action_restore_home_cards))
-        }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">偵測到原版 Shizuku</string>
-    <string name="companion_conflict_description">同時安裝原版 Shizuku 與 白い熊 雫 可能導致權限衝突和應用程式當機。為確保 白い熊 雫 正常運作，請解除安裝或停用原版 Shizuku 應用程式。\n\n您可以透過以下方式操作：\n1. 設定 -> 應用程式 -> Shizuku -> 停用/解除安裝\n2. 下方按鈕（若 白い熊 雫 服務正在執行）\n3. ADB：adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">同時安裝原版 Shizuku 與 白い熊 雫 可能導致權限衝突和應用程式當機。為確保 白い熊 雫 正常運作，請解除安裝或停用原版 Shizuku 應用程式。\n\n您可以透過以下方式操作：\n1. 設定 -&gt; 應用程式 -&gt; Shizuku -&gt; 停用/解除安裝\n2. 下方按鈕（若 白い熊 雫 服務正在執行）\n3. ADB：adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">停用原版</string>
     <string name="companion_action_uninstall">解除安裝原版</string>
     <string name="companion_disable_success">已成功停用原版 Shizuku。</string>

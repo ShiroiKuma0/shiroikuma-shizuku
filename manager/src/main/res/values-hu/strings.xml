@@ -54,12 +54,11 @@
         „USB-hibakeresés” és a „Vezeték nélküli hibakeresés” lehetőséget\n- Koppintson a „Vezeték
         nélküli hibakeresés” bal oldalára\n- Koppintson az „Eszköz párosítása párosító kóddal”
         lehetőségre\n- Írja be az értesítésben megjelenő párosítási kódot</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14 rendszeren a 白い熊 雫
-        csomagtelepítővel történő telepítése/frissítése visszavonja a ^1 engedélyt, amely a
-        párosítás akadálymentesítési szolgáltatásának engedélyezéséhez szükséges.\n\nA megadásához
-        futtassa a következő ADB parancsot:\n\n^2\n\nA parancs futtatása után folytathatja a
-        párosítási folyamatot.\n\nMegjegyzés: ezt megkerülheti a 白い熊 雫 ADB-vel történő
-        telepítésével/frissítésével.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Kérjük, engedélyezze az
         akadálymentesítési szolgáltatást a párosítási folyamat megkezdéséhez. Ez lehetővé teszi a
         白い熊 雫 számára a párosítási kód észlelését.\n\nAz akadálymentesítési szolgáltatás
@@ -83,7 +82,6 @@
     <string name="enable">Engedélyezés</string>
     <string name="development_settings">Fejlesztői lehetőségek</string>
     <string name="notification_settings">Értesítési lehetőségek</string>
-    <string name="adb_pairing_tutorial_title">Párosítsa a 白い熊 雫t készülékével</string>
     <string name="adb_pairing_tutorial_content_notification">A 白い熊 雫 értesítése segít a párosítás
         befejezésében.</string>
     <string name="adb_pairing_tutorial_content_steps">Lépjen a „Fejlesztői beállítások” menüpontra,
@@ -135,7 +133,9 @@
         adb-engedélyeket, és a 白い熊 雫-t használó alkalmazások nem működnek
         megfelelően.\n\nÁltalában ez a korlátozás bizonyos beállítások módosításával feloldható a
         \"Fejlesztői lehetőségek\"-nél. Kérjük, olvassa el a súgót ennek részleteiért.\n\nLehet,
-        hogy újra kell indítania a 白い熊 雫t, hogy a művelet érvénybe lépjen.</string>
+        hogy újra kell indítania a Shizukut, hogy a művelet érvénybe lépjen.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Az adb engedélye korlátozott</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Nagyon valószínű, hogy az eszköz gyártója korlátozza az adb engedélyét.<p>Lehet, hogy van megoldás a rendszeréhez ebben a <b><a href=\"%1$s\">dokumentumban</a></b>.]]></string>
@@ -178,7 +178,6 @@
     <string name="settings_use_system_color">Használja a rendszertéma színét</string>
     <string name="settings_watchdog">Őrzőkutya</string>
     <string name="settings_watchdog_summary">A 白い熊 雫 automatikus újraindítása összeomlás esetén</string>
-    <string name="settings_tcp_mode">TCP mód</string>
     <string name="settings_tcp_mode_summary">"Lehetővé teszi a 白い熊 雫 újraindítását Wi-Fi nélkül.
         (A 白い熊 雫nak egyszer el kellett indulnia az újraindítás óta.)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP port azonnal lezárásra kerül. A TCP
@@ -188,12 +187,6 @@
     <string name="settings_restart_dialog_message">A beállítás alkalmazásához újra kell indítani a
         白い熊 雫-t.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi szükséges. A 白い熊 雫 továbbra is fut, és Wi-Fi kapcsolatra vár, mielőtt újraindulna a háttérben.</b>]]></string>
-    <string name="settings_tcp_port">TCP-port</string>
-    <string name="settings_tcp_port_default">Alapértelmezett (5555)</string>
-    <string name="settings_tcp_port_hint">Hagyja üresen az alapértelmezett érték (5555)
-        használatához</string>
-    <string name="settings_tcp_learn_more">Tudjon meg többet az automatizálási alkalmazások
-        használatáról a 白い熊 雫 vezérléséhez</string>
     <string name="settings_language">Nyelv</string>
     <string name="settings_translation">Vegyen részt a fordításban</string>
     <string name="settings_translation_summary">Segítsen nekünk lefordítani a %s-t az Ön nyelvére</string>
@@ -201,7 +194,7 @@
     <string name="settings_legacy_pairing">Régi párosítás</string>
     <string name="settings_legacy_pairing_summary">A párosítási kódot egy párbeszédpanelen, ne pedig
         egy értesítésben add meg</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -242,26 +235,15 @@
     <string name="toast_no_email_app">Nem található e-mail alkalmazás</string>
     <string name="toast_shizuku_already_starting">A 白い熊 雫 már elindul a háttérben</string>
     <string name="toast_accessibility_tv_only">Ez a szolgáltatás csak TV-eszközökön támogatott.</string>
-    <string name="toast_pairing_timeout">A 白い熊 雫 párosítási szolgáltatás időtúllépést okozott.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Téma</string>
     <string name="dark_theme_off">Mindig könnyű</string>
     <string name="dark_theme_on">Mindig sötét</string>
     <!-- About -->
-    <string name="action_about">Rólunk</string>
-    <string name="about_dialog_button_close">Közeli</string>
-    <string name="about_view_source_code"><![CDATA[Forráskód megtekintése itt: %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Indítsa el a 白い熊 雫t</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">A 白い熊 雫 leállítása</string>
     <string name="dialog_stop_message">A 白い熊 雫 szolgáltatás leáll.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Szolgáltatásindítási állapot</string>
-    <string name="notification_service_starting">A 白い熊 雫 szolgáltatás indul…</string>
-    <string name="notification_service_start_failed">A 白い熊 雫 szolgáltatás indítása nem sikerült.</string>
-    <string name="notification_service_start_no_root">Nem sikerült root engedélyt kérni.</string>
-    <string name="notification_working">Dolgozom…</string>
     <string name="notification_channel_adb_pairing">Vezeték nélküli hibakeresés pairing</string>
     <string name="notification_adb_pairing_input_paring_code">Írja be a párosítási kódot</string>
     <string name="notification_adb_pairing_searching_for_service_title">Párosítási szolgáltatás

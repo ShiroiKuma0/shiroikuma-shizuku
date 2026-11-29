@@ -53,12 +53,11 @@
         Vai su \"Opzioni sviluppatore\"\n- Abilita \"Debug USB\" e \"Debug wireless\"\n- Tocca il
         lato sinistro di \"Debug wireless\"\n- Tocca \"Associa dispositivo con codice di
         associazione\"\n- Inserisci il codice di associazione nella notifica</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Su Android 14,
-        l\'installazione/aggiornamento di 白い熊 雫 con Package Installer revoca l\'autorizzazione ^1,
-        necessaria per abilitare il servizio di accessibilità per l\'associazione.\n\nPer
-        concederla, esegui il seguente comando ADB:\n\n^2\n\nDopo aver eseguito il comando, puoi
-        continuare con il processo di associazione.\n\nNota: puoi aggirare questo problema
-        installando/aggiornando 白い熊 雫 con ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Abilita il servizio di accessibilità per
         avviare il processo di associazione. Questo permetterà a 白い熊 雫 di rilevare il codice di
         associazione.\n\nIl servizio di accessibilità verrà disattivato quando il codice verrà
@@ -79,7 +78,6 @@
     <string name="enable">Abilitare</string>
     <string name="development_settings">Modalitá sviluppatore</string>
     <string name="notification_settings">Opzioni di notifica</string>
-    <string name="adb_pairing_tutorial_title">Accoppia 白い熊 雫 col tuo dispositivo</string>
     <string name="adb_pairing_tutorial_content_notification">Una notifica da 白い熊 雫 ti aiuterà a
         completare l\'accoppiamento.</string>
     <string name="adb_pairing_tutorial_content_steps">Vai su \"Opzioni sviluppatore\", quindi
@@ -134,6 +132,8 @@
         operazione.
         \n
         \nPotrebbe essere necessario riavviare 白い熊 雫 per rendere effettiva l\'operazione.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Il permesso di adb è limitato</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[È molto probabile che il fabbricante del tuo dispositivo limiti i permessi di adb.<p>Ci potrebbe essere una soluzione per il vostro dispositivo in <b><a href="%1$s">questo documento</a></b>.]]></string>
@@ -174,7 +174,6 @@
     <string name="settings_use_system_color">Usa il colore del tema di sistema</string>
     <string name="settings_watchdog">Cane da guardia</string>
     <string name="settings_watchdog_summary">Riavvia automaticamente 白い熊 雫 se si blocca</string>
-    <string name="settings_tcp_mode">Modalità TCP</string>
     <string name="settings_tcp_mode_summary">"Permette a 白い熊 雫 di riavviarsi senza Wi-Fi. (白い熊 雫
         deve essere stato avviato una volta dopo il riavvio)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"La porta TCP verrà chiusa immediatamente.
@@ -184,11 +183,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 deve ricominciare per poter applicare
         questa impostazione.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Il Wi-Fi è necessario. 白い熊 雫 continuerà a funzionare e aspetterà una connessione Wi-Fi prima di riavviare in background.</b>]]></string>
-    <string name="settings_tcp_port">porta TCP</string>
-    <string name="settings_tcp_port_default">Predefinito (5555)</string>
-    <string name="settings_tcp_port_hint">Lasciare vuoto per utilizzare il valore predefinito (5555)</string>
-    <string name="settings_tcp_learn_more">Scopri di più sull\'utilizzo delle app di automazione per
-        controllare 白い熊 雫</string>
     <string name="settings_language">Lingua</string>
     <string name="settings_translation">Partecipa alla traduzione</string>
     <string name="settings_translation_summary">Aiutaci a tradurre %s nella tua lingua</string>
@@ -196,7 +190,7 @@
     <string name="settings_legacy_pairing">Abbinamento legacy</string>
     <string name="settings_legacy_pairing_summary">Inserisci il codice di associazione in una
         finestra di dialogo anziché in una notifica</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -236,26 +230,15 @@
     <string name="toast_no_email_app">Nessuna app di posta elettronica trovata</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 sta già iniziando sullo sfondo</string>
     <string name="toast_accessibility_tv_only">Questo servizio è supportato solo su dispositivi TV.</string>
-    <string name="toast_pairing_timeout">Il servizio di accoppiamento di 白い熊 雫 è terminato.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Sempre leggero</string>
     <string name="dark_theme_on">Sempre buio</string>
     <!-- About -->
-    <string name="action_about">Info</string>
-    <string name="about_dialog_button_close">Vicino</string>
-    <string name="about_view_source_code"><![CDATA[Visualizza il codice sorgente a %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Inizia 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Interrompi 白い熊 雫</string>
     <string name="dialog_stop_message">Il servizio 白い熊 雫 verrà interrotto.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Stato di avvio del servizio</string>
-    <string name="notification_service_starting">Il servizio 白い熊 雫 si sta avviando…</string>
-    <string name="notification_service_start_failed">Avvio del servizio 白い熊 雫 non riuscito.</string>
-    <string name="notification_service_start_no_root">Impossibile richiedere i permessi di root.</string>
-    <string name="notification_working">Esecuzione…</string>
     <string name="notification_channel_adb_pairing">Accoppiamento debug wireless</string>
     <string name="notification_adb_pairing_input_paring_code">Inserire codice di associazione</string>
     <string name="notification_adb_pairing_searching_for_service_title">Ricerca del servizio di

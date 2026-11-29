@@ -42,7 +42,7 @@ internal object IconStudioRenderer {
         /** Adaptive-icon foregrounds already carry their own safe-zone padding. */
         val isAdaptiveForeground: Boolean = false,
     ) {
-        PLUS("modern", R.drawable.ic_launcher_foreground, true),
+        PLUS("modern", R.mipmap.ic_launcher_foreground, true),
         CLASSIC("classic", R.drawable.ic_launcher_classic_foreground, true),
         TERMINAL("terminal", R.drawable.ic_terminal_24),
         ADB("adb", R.drawable.ic_adb_24),

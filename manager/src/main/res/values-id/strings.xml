@@ -54,12 +54,11 @@
         langkah-langkah berikut:\n- Arahkan ke \"Opsi Pengembang\"\n- Aktifkan \"Debugging USB\" dan
         \"Debugging Nirkabel\"\n- Ketuk sisi kiri \"Debugging Nirkabel\"\n- Ketuk \"Pasangkan
         perangkat dengan kode pemasangan\"\n- Masukkan kode pemasangan di notifikasi</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Pada Android 14,
-        menginstal/memperbarui 白い熊 雫 dengan Package Installer akan mencabut izin ^1, yang
-        diperlukan untuk mengaktifkan layanan aksesibilitas untuk pemasangan.\n\nUntuk
-        memberikannya, jalankan perintah ADB berikut:\n\n^2\n\nSetelah menjalankan perintah, Anda
-        dapat melanjutkan proses pemasangan.\n\nCatatan: Anda dapat melewati ini dengan
-        menginstal/memperbarui 白い熊 雫 dengan ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Harap aktifkan layanan aksesibilitas
         untuk memulai proses pemasangan. Ini memungkinkan 白い熊 雫 mendeteksi kode
         pemasangan.\n\nLayanan aksesibilitas akan dinonaktifkan ketika kode ditemukan atau setelah 1
@@ -80,7 +79,6 @@
     <string name="enable">Memungkinkan</string>
     <string name="development_settings">Pilihan pengembang</string>
     <string name="notification_settings">Pengaturan notifikasi</string>
-    <string name="adb_pairing_tutorial_title">Pasangkan 白い熊 雫 dengan perangkat Anda</string>
     <string name="adb_pairing_tutorial_content_notification">Notifikasi dari 白い熊 雫 akan membantu
         Anda untuk menyelesaikan pemasangan.</string>
     <string name="adb_pairing_tutorial_content_steps">Arahkan ke \"Opsi Pengembang\", lalu aktifkan
@@ -133,6 +131,8 @@
         pengembang\". Silakan baca bantuan untuk detail tentang cara melakukan ini.
         \n
         \nAnda mungkin perlu memulai ulang 白い熊 雫 agar operasi dapat diterapkan.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Izin adb terbatas</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Kemungkinan besar merk perangkat Anda membatasi perizinan adb.<p>Solusi untuk perangkat Anda mungkin ada pada <b><a href="%1$s">dokumentasi ini</a></b>.]]></string>
@@ -173,7 +173,6 @@
     <string name="settings_use_system_color">Gunakan tema warna sistem</string>
     <string name="settings_watchdog">Penjaga</string>
     <string name="settings_watchdog_summary">Mulai ulang 白い熊 雫 secara otomatis jika macet</string>
-    <string name="settings_tcp_mode">modus TCP</string>
     <string name="settings_tcp_mode_summary">"Memungkinkan 白い熊 雫 untuk memulai ulang tanpa Wi-Fi.
         (白い熊 雫 harus sudah memulai sekali sejak di-reboot)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP akan segera ditutup. Anda
@@ -183,11 +182,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 perlu memulai ulang untuk menerapkan
         pengaturan ini.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi diperlukan. 白い熊 雫 akan terus berjalan dan menunggu koneksi Wi-Fi sebelum memulai ulang di latar belakang.</b>]]></string>
-    <string name="settings_tcp_port">Pelabuhan TCP</string>
-    <string name="settings_tcp_port_default">Standar (5555)</string>
-    <string name="settings_tcp_port_hint">Biarkan kosong untuk menggunakan default (5555)</string>
-    <string name="settings_tcp_learn_more">Pelajari lebih lanjut tentang penggunaan aplikasi
-        otomatisasi untuk mengontrol 白い熊 雫</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_translation">Ikut menerjemahkan</string>
     <string name="settings_translation_summary">Bantu kami menerjemahkan %s dengan bahasa Anda</string>
@@ -195,7 +189,7 @@
     <string name="settings_legacy_pairing">Pasangan warisan</string>
     <string name="settings_legacy_pairing_summary">Masukkan kode pemasangan dalam dialog, bukan
         notifikasi</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -235,26 +229,15 @@
     <string name="toast_no_email_app">Tidak ada aplikasi email yang ditemukan</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 sudah mulai di latar belakang</string>
     <string name="toast_accessibility_tv_only">Layanan ini hanya didukung pada perangkat TV.</string>
-    <string name="toast_pairing_timeout">Layanan pemasangan 白い熊 雫 telah habis waktunya.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Selalu terang</string>
     <string name="dark_theme_on">Selalu gelap</string>
     <!-- About -->
-    <string name="action_about">Tentang</string>
-    <string name="about_dialog_button_close">Menutup</string>
-    <string name="about_view_source_code"><![CDATA[Lihat kode sumbernya di %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Mulai 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Hentikan 白い熊 雫</string>
     <string name="dialog_stop_message">Layanan 白い熊 雫 akan berhenti.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status layanan</string>
-    <string name="notification_service_starting">Memulai layanan 白い熊 雫…</string>
-    <string name="notification_service_start_failed">Layanan 白い熊 雫 gagal dimulai.</string>
-    <string name="notification_service_start_no_root">Gagal mendapat izin root.</string>
-    <string name="notification_working">Sedang bekerja…</string>
     <string name="notification_channel_adb_pairing">Pemasangan debug nirkabel</string>
     <string name="notification_adb_pairing_input_paring_code">Masukkan kode penyambungan</string>
     <string name="notification_adb_pairing_searching_for_service_title">Mencari layanan penyambungan</string>

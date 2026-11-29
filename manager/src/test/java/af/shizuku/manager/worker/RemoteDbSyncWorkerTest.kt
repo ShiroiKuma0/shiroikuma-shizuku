@@ -64,6 +64,10 @@ class RemoteDbSyncWorkerTest :
                 text shouldNotContain "PeriodicWorkRequestBuilder"
             }
         }
+
+        test("sync is inert and reports nothing new") {
+            RemoteDbSyncWorker.sync() shouldBe RemoteDbSyncWorker.Companion.SyncResult.UpToDate
+        }
     })
 
 private inline fun withClue(

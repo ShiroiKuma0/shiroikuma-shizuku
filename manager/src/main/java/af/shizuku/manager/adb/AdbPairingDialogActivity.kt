@@ -2,7 +2,8 @@ package af.shizuku.manager.adb
 
 import af.shizuku.core.ui.AppActivity
 import af.shizuku.manager.R
-import af.shizuku.manager.shiroikuma.showHouse
+import af.shizuku.manager.ShizukuSettings
+import af.shizuku.manager.shiroikuma.ShiroikumaDialogs
 import android.os.Bundle
 import android.text.InputFilter
 import android.text.InputType
@@ -105,8 +106,20 @@ class AdbPairingDialogActivity : AppActivity() {
                 startForegroundService(AdbPairingService.dialogReplyIntent(this, targetPort, code))
                 dialog.dismiss()
                 finish()
-            }.setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
-            .setOnCancelListener { finish() }
-            .showHouse()
+            }
+        }
+        dialog.show()
+        // FORK: raised directly from an Activity, so no global hook styles it. See showHouse().
+        ShiroikumaDialogs.style(dialog)
+    }
+
+    private fun showError(
+        field: EditText,
+        message: String,
+    ) {
+        field.error = message
+        field.requestFocus()
+        @Suppress("DEPRECATION")
+        field.announceForAccessibility(getString(R.string.pairing_v2_code_error_a11y, message))
     }
 }

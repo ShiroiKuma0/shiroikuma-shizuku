@@ -5,9 +5,14 @@ import android.content.Context
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.animation.PathInterpolator
+import androidx.annotation.AttrRes
+import androidx.dynamicanimation.animation.FloatPropertyCompat
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import kotlin.math.abs
+import com.google.android.material.R as MaterialR
+import com.google.android.material.motion.MotionUtils as MaterialMotion
 
 /**
  * The app's one source of M3 motion tokens: the theme's springs (Expressive, or Standard when
@@ -141,24 +146,13 @@ object MotionUtils {
      *   release, otherwise a fast tap would give no feedback at all.
      */
     fun View.applySpringTouch(scale: Float = 0.97f) {
-        // Single spring per axis; animateToFinalPosition() composes smoothly mid-animation
-        // (no ViewPropertyAnimator discontinuity when the finger lifts before the press-in completes).
-        val springX =
-            SpringAnimation(this, SpringAnimation.SCALE_X).apply {
-                spring =
-                    SpringForce(1.0f).also {
-                        it.stiffness = SpringForce.STIFFNESS_MEDIUM
-                        it.dampingRatio = SpringForce.DAMPING_RATIO_LOW_BOUNCY
-                    }
-            }
-        val springY =
-            SpringAnimation(this, SpringAnimation.SCALE_Y).apply {
-                spring =
-                    SpringForce(1.0f).also {
-                        it.stiffness = SpringForce.STIFFNESS_MEDIUM
-                        it.dampingRatio = SpringForce.DAMPING_RATIO_LOW_BOUNCY
-                    }
-            }
+        // Uses the view's shared springTo springs, not private ones: a Home card that's picked up
+        // is lifted with springTo on the same properties, and two springs writing SCALE_X every
+        // frame made the held card judder. A lifted view (tag_drag_lifted) is left to the drag.
+        val press: (Float) -> Unit = { target ->
+            springTo(SpringAnimation.SCALE_X, target, MaterialR.attr.motionSpringFastSpatial)
+            springTo(SpringAnimation.SCALE_Y, target, MaterialR.attr.motionSpringFastSpatial)
+        }
 
         val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
         val tapTimeout = ViewConfiguration.getTapTimeout().toLong()
@@ -168,17 +162,11 @@ object MotionUtils {
         var pressShown = false
         var abandoned = false
 
-        fun release() {
-            springX.animateToFinalPosition(1.0f)
-            springY.animateToFinalPosition(1.0f)
-        }
-
         val showPress =
             Runnable {
                 pressShown = true
                 HapticUtils.tap(this)
-                springX.animateToFinalPosition(scale)
-                springY.animateToFinalPosition(scale)
+                press(scale)
             }
 
         setOnTouchListener { v, event ->
@@ -191,7 +179,7 @@ object MotionUtils {
             ) {
                 return@setOnTouchListener false
             }
-            when (event.action) {
+            when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downX = event.x
                     downY = event.y
@@ -206,13 +194,13 @@ object MotionUtils {
                         // The finger is travelling: this is a scroll, not a press.
                         abandoned = true
                         v?.removeCallbacks(showPress)
-                        if (pressShown) release()
+                        if (pressShown) press(1.0f)
                     }
                 }
                 MotionEvent.ACTION_UP -> {
                     v?.removeCallbacks(showPress)
                     when {
-                        pressShown -> release()
+                        pressShown -> press(1.0f)
                         // Lifted inside the tap timeout: the press never rendered, so the haptic
                         // goes here instead of being lost.
                         !abandoned -> v?.let { HapticUtils.tap(it) }
@@ -220,9 +208,8 @@ object MotionUtils {
                 }
                 MotionEvent.ACTION_CANCEL -> {
                     v?.removeCallbacks(showPress)
-                    if (pressShown) release()
+                    if (pressShown) press(1.0f)
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> press(1.0f)
             }
             false
         }

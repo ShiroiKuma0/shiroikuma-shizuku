@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the outlined switch at the right of a switch row. The androidx id @id/switchWidget
+     lets SwitchPreferenceCompat bind it; the row takes the taps, so the switch itself is not
+     clickable. It draws itself from the switch roles (chrome/SkSwitch.kt). -->
+<af.shizuku.manager.shiroikuma.chrome.SkSwitch xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/switchWidget"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@null"
+    android:clickable="false"
+    android:focusable="false" />

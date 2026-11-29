@@ -6,9 +6,7 @@
     <string name="server_memory_uncapped">Необмежено</string>
     <string name="server_clients_connected">Підключено %1$d додатків</string>
     <!-- To translators: you can leave your here -->
-    <string name="translation_contributors">[Твоє ім\'я/нікнейм]</string>
     <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
-
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">Виразні форми іконок</string>
     <string name="settings_expressive_shapes_summary">Використовувати асиметричні форми листка та краплі для іконок</string>
@@ -124,10 +122,9 @@
     <string name="doctor_tip_phantom_process"><b>Вбивця фантомних процесів</b>: Android 12-15+ може вбити Shizuku, якщо виконується забагато команд. Кнопка \'Виправити\' намагається вимкнути цей ліміт.</string>
     <string name="doctor_tip_samsung_optimization"><b>Автооптимізація Samsung</b>: Вимкніть \'Автоматичне перезавантаження\' в Обслуговуванні пристрою, щоб запобігти закриттю Shizuku вночі.</string>
     <string name="doctor_tip_samsung_sleeping"><b>Сплячі додатки Samsung</b>: Натискання \'Виправити\' відкриває список <b>\'Додатки, що ніколи не сплять\'</b>. Натисніть кнопку <b>+</b> і додайте 白い熊 雫, щоб запобігти заморожуванню фонової служби системою Samsung.</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: Якщо служба працює повільно, спробуйте вимкнути <b>\'RAM Plus\'</b> в Обслуговування пристрою > Пам\'ять.</string>
+    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: Якщо служба працює повільно, спробуйте вимкнути <b>\'RAM Plus\'</b> в Обслуговування пристрою &gt; Пам\'ять.</string>
     <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: Переконайтеся, що в Швидких налаштуваннях увімкнено \'Покращена обробка\' для максимальної пропускної здатності команд.</string>
     <string name="doctor_system_well_configured">Ваша система виглядає добре налаштованою для 白い熊 雫.</string>
-
     <!-- Root Compatibility -->
     <string name="su_bridge_other_detected_apps">Інші виявлені root-додатки</string>
     <string name="su_bridge_installed_root_app">Встановлений root-додаток</string>
@@ -152,7 +149,6 @@
     <string name="enable">Увімкнути</string>
     <string name="development_settings">Параметри розробника</string>
     <string name="notification_settings">Налаштування сповіщень</string>
-    <string name="adb_pairing_tutorial_title">Створіть пару 白い熊 雫 з вашим пристроєм</string>
     <string name="adb_pairing_tutorial_content_notification">Сповіщення від 白い熊 雫 допоможе вам завершити створення пари.</string>
     <string name="adb_pairing_tutorial_content_steps">Перейдіть до \"Параметри розробника\", потім увімкніть \"Налагодження USB\" та \"Бездротове налагодження\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Натисніть ліву частину \"Бездротове налагодження\", потім \"Створити пару з пристроєм за допомогою коду\". Введіть код у сповіщенні, щоб завершити.</string>
@@ -193,7 +189,6 @@
     <!-- Home - Learn more -->
     <string name="home_learn_more_title">Посібник розробника</string>
     <string name="home_learn_more_description">Дізнайтеся, як розробляти з 白い熊 雫</string>
-
     <!-- Home - Adb permissions limited -->
     <string name="home_adb_is_limited_title">Потрібен додатковий крок</string>
     <string name="home_adb_is_limited_description">Виробник вашого пристрою обмежив дозволи ADB, і додатки, що використовують Shizuku, не працюватимуть належним чином.\n\nЗазвичай це обмеження можна зняти, змінивши деякі опції в \"Параметрах розробника\". Будь ласка, прочитайте довідку для деталей.\n\nВам може знадобитися перезапустити Shizuku, щоб зміни набули чинності.</string>
@@ -225,12 +220,6 @@
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Цілком можливо, що виробник вашого пристрою обмежує дозволи ADB.<p>Можливо, є рішення для вашої системи у <b><a href=\"%1$s\">цьому документі</a></b>.]]></string>
     <string name="app_management_item_summary_requires_root">* вимагає запуску 白い熊 雫 з root-правами</string>
     <string name="app_management_item_summary_partial_root">⚠ Частково підтримується — деякі функції все ще потребують Shizuku з root</string>
-    <string name="app_management_item_summary_requires_plus">* вимагає 白い熊 雫 Enhanced API</string>
-    <string name="app_management_item_context">Про цей додаток: %s</string>
-    <string name="app_management_enhancements">Покращення</string>
-    <string name="app_management_enhancements_desc">Увімкніть функції Plus для цього додатка, щоб покращити продуктивність та сумісність.</string>
-    <string name="app_management_badge_enhanced">Покращено</string>
-    <string name="app_management_badge_upgrade">Доступне Plus оновлення</string>
     <string name="app_management_toggle_all">Перемкнути все</string>
     <string name="app_management_bulk_grant">Надати вибраним</string>
     <string name="app_management_bulk_revoke">Відкликати у вибраних</string>
@@ -292,9 +281,12 @@
     <string name="settings_use_system_color">Використовувати системний колір теми</string>
     <string name="settings_watchdog">Сторожовий пес (Watchdog)</string>
     <string name="settings_watchdog_summary">Автоматично перезапускати 白い熊 雫 після збою або непередбаченої зупинки. Не може перепідключитися при відключенні базової мережі (наприклад, кабель USB від\'єднано під час використання RNDIS/USB ADB).</string>
-    <string name="settings_tcp_mode">Режим TCP</string>
-    <string name="settings_tcp_mode_summary">Дозволяє 白い熊 雫 перезапускатися без Wi-Fi. (白い熊 雫 має бути успішно запущено хоча б раз після перезавантаження)</string>
-    <string name="settings_tcp_mode_dialog_close_port">TCP порт буде закрито негайно. Вам знадобиться Wi-Fi, щоб знову увімкнути режим TCP. Продовжити?</string>
+    <string name="settings_device_hardening">Захист пристрою та підтримка активності</string>
+    <string name="settings_device_hardening_summary">Звільнити Shizuku та термінал-клієнти від Doze, автоматично надавати WRITE_SECURE_SETTINGS та синхронізувати бінарні файли стартера</string>
+    <string name="doctor_check_device_hardening">Захист пристрою та звільнення від Doze</string>
+    <string name="device_hardening_applied">Захист пристрою та оптимізації Doze застосовано</string>
+    <string name="settings_tcp_mode_summary">"Дозволяє 白い熊 雫 перезапускатися без Wi-Fi. (白い熊 雫 має бути успішно запущено хоча б раз після перезавантаження)"</string>
+    <string name="settings_tcp_mode_dialog_close_port">"TCP порт буде закрито негайно. Вам знадобиться Wi-Fi, щоб знову увімкнути режим TCP. Продовжити?"</string>
     <string name="settings_tcp_mode_closing_port">Закриття TCP порту...</string>
     <string name="settings_restart_dialog_title">Потрібен перезапуск</string>
     <string name="settings_restart_dialog_message">Shizuku потрібно перезапустити, щоб застосувати це налаштування.</string>
@@ -329,7 +321,6 @@
     <string name="settings_reset_adb_keys_summary">Видалити наявні ключі ADB та сертифікати. Корисно, якщо створення пари зависло або KeyStore пошкоджено.</string>
     <string name="settings_reset_adb_keys_success">Ключі ADB очищено</string>
     <string name="settings_reset_adb_keys_error">Не вдалося скинути ключі ADB</string>
-
     <!-- 白い熊 雫 Features -->
     <string name="settings_shizuku_plus_features">Функції 白い熊 雫</string>
     <string name="settings_dhizuku_mode">Режим Dhizuku</string>
@@ -338,8 +329,6 @@
     <string name="dhizuku_device_owner_desc">Необхідно для Режиму Dhizuku, щоб ділитися привілеями Власника пристрою з авторизованими додатками.</string>
     <string name="dhizuku_device_owner_enabled">Власник пристрою Dhizuku увімкнено</string>
     <string name="dhizuku_device_owner_disabled">Власник пристрою Dhizuku вимкнено</string>
-    <string name="settings_enhanced_api">白い熊 雫 Enhanced API</string>
-    <string name="settings_enhanced_api_summary">Увімкнути розширені системні інтерфейси для просунутих користувачів. Обов\'язково для всіх ексклюзивних функцій 白い熊 雫.</string>
     <string name="settings_themed_icon">Тематична іконка додатка</string>
     <string name="settings_themed_icon_summary">Використовувати тоновану версію Material You іконки 白い熊 雫, якщо ваш лаунчер підтримує тематичні іконки.</string>
     <string name="settings_themed_icon_open_settings">Відкрити налаштування іконки</string>
@@ -409,7 +398,6 @@
     <string name="diagnostics_action_required">Потрібна дія</string>
     <string name="diagnostics_disable_button">Вимкнути діагностику</string>
     <string name="help_general_plus_summary"><![CDATA[<b>Як 白い熊 雫 працює з іншими додатками</b><br><br>白い熊 雫 надає <i>ексклюзивні функції Plus</i> (Міст сховища, Міст інтелекту, Міст тем), доступні через цей додаток та будь-який сторонній додаток, який явно звертається до API 白い熊 雫 (shiroikuma.shizuku).<br><br><b>Важливо:</b> 白い熊 雫 повністю зворотно сумісний з оригінальним API Shizuku. Наявні додатки, які використовують стоковий Shizuku (наприклад, SD Maid SE та SwiftBackup), автоматично виявлятимуть і працюватимуть із 白い熊 雫 без потреби в оновленнях від розробників.<br><br><b>Використання разом зі стоковим Shizuku:</b> Одночасно може працювати лише одна служба. Картка \"Компаньйон\" на головному екрані дозволяє легко перемикатися, якщо у вас досі встановлено стоковий Shizuku, але рекомендується видалити його і користуватися виключно 白い熊 雫.]]></string>
-
     <!-- Detailed Help Strings -->
     <string name="help_dhizuku_title">Про режим Dhizuku</string>
     <string name="help_dhizuku_detail">Dhizuku дозволяє Shizuku ділитися своїми привілеями Власника пристрою (DevicePolicyManager) зі сторонніми додатками. Це необхідно для таких додатків, як Dhizuku Manager або утиліти режиму кіоска, яким потрібно керувати системними політиками, не будучи єдиним Власником пристрою.</string>
@@ -420,7 +408,6 @@
     <string name="help_storage_proxy_title">Про Міст сховища</string>
     <string name="help_continuity_bridge_title">Про Безперервність між пристроями</string>
     <string name="help_continuity_bridge_detail">Міст безперервності дозволяє пристроям із 白い熊 雫 в одній мережі передавати завдання і синхронізувати буфер обміну/стан додатків. Він використовує API Handoff з Android 17 (портовані за можливості), щоб забезпечити безшовний перехід завдань автоматизації між вашим телефоном та планшетом.</string>
-
     <string name="help_ai_core_plus_title">Про Міст інтелекту</string>
     <string name="help_ai_core_plus_detail">Міст інтелекту надає AI-асистентам привілейований доступ до вмісту екрана та планування NPU. Це відкриває можливості на кшталт \"Circle to Search\" або екранного контексту для локальних LLM, забезпечуючи високопродуктивне захоплення кадрів з урахуванням вікон, що обходить стандартні обмеження запису екрана Android.</string>
     <string name="help_window_manager_plus_title">Про Налаштування вікон</string>
@@ -454,8 +441,6 @@
     <string name="settings_spoof_device_experimental">Підміна ідентичності пристрою</string>
     <string name="settings_open_source_licenses">Ліцензії з відкритим кодом</string>
     <string name="settings_open_source_licenses_summary">Бібліотеки з відкритим кодом, що використовуються в 白い熊 雫</string>
-    <string name="settings_experimental_warning_title">Експериментальна функція</string>
-    <string name="settings_experimental_warning_message">Ця функція є експериментальною і може викликати нестабільність системи або збої. Ви впевнені, що хочете її увімкнути?</string>
     <string name="settings_spoof_target">Цільовий пристрій</string>
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_adb_proxy">Локальний ADB Проксі-сервер</string>
@@ -468,8 +453,6 @@
     <string name="settings_fake_su_summary">Надавати бінарний \'su\' файл на базі Shizuku для старих root-додатків, які підтримують кастомні шляхи.</string>
     <string name="settings_root_integration_hub">Хаб інтеграції Root</string>
     <string name="settings_root_integration_hub_summary">Налаштувати та керувати root-додатками для роботи з привілеями 白い熊 雫.</string>
-    <string name="settings_root_compatibility_hub">Хаб сумісності Root</string>
-    <string name="settings_root_compatibility_hub_summary">Налаштувати та керувати root-додатками для роботи з привілеями 白い熊 雫.</string>
     <string name="su_bridge_title">SU-міст</string>
     <string name="su_bridge_description">Надає root-доступ додаткам, які не підтримують Shizuku, створюючи спеціальний бінарний \'su\'.</string>
     <string name="su_bridge_suggested_apps">Рекомендовані додатки</string>
@@ -479,8 +462,6 @@
     <string name="su_bridge_setup_all">Налаштувати все</string>
     <string name="su_bridge_magic_setup">Магічне налаштування</string>
     <string name="su_bridge_magic_setup_success">Магічне налаштування завершено! 白い熊 雫 налаштував %s для вас.</string>
-    <string name="su_bridge_magic_setup_fail">Магічне налаштування не вдалося. Будь ласка, використайте ручне копіювання шляху.</string>
-    <string name="su_bridge_magic_setup_all">Магічне налаштування для всіх</string>
     <string name="su_bridge_magic_setup_all_summary">白い熊 雫 налаштував %d додатків для вас!</string>
     <string name="su_bridge_magic_setup_all_no_apps">Не знайдено підтримуваних root-додатків для автоматизації.</string>
     <string name="su_bridge_copy_open">Копіювати шлях і відкрити</string>
@@ -491,8 +472,6 @@
     <string name="su_bridge_step_2">2. У вашому root-додатку знайдіть \"Шлях до SU\" (SU Path) або \"Шлях до бінарного файлу\" (Binary Path) в його налаштуваннях.</string>
     <string name="su_bridge_step_3">3. Змініть його на шлях до експортованого файлу \'su\'.</string>
     <string name="su_bridge_step_4">4. Для додатків без налаштування кастомного шляху увімкніть \"SU-міст\" в налаштуваннях 白い熊 雫. Це автоматично перенаправлятиме багато старих викликів su.</string>
-    <string name="su_bridge_app_instruction">Вкажіть шлях у Налаштуваннях > %s</string>
-    <string name="su_bridge_path_label">Експортований шлях su</string>
     <string name="su_bridge_su_path_label">Експортований шлях su</string>
     <string name="su_bridge_copy_path">Копіювати шлях</string>
     <string name="su_bridge_default_nav_hint">Встановіть кастомний шлях SU в налаштуваннях додатка</string>
@@ -507,8 +486,7 @@
     <string name="su_bridge_device_identity_real">Справжня: %s</string>
     <string name="su_bridge_device_identity_spoofed">Підмінена: %s</string>
     <string name="su_bridge_device_identity_none">Немає (відображається справжній пристрій)</string>
-
-
+    <!-- Sentry Offline Notice -->
     <string name="manual_report_title">Ручний звіт про збій</string>
     <string name="manual_report_summary">Згенеруйте детальний звіт із журналами, щоб допомогти нам вручну розв\'язувати проблеми.</string>
     <string name="manual_report_button_github">Скопіювати звіт та перейти на GitHub</string>
@@ -518,7 +496,6 @@
     <string name="manual_report_clipboard_label">Звіт про збій</string>
     <string name="manual_report_copied_dialog_share">Поділитися файлом</string>
     <string name="crash_detected_dialog_message">白い熊 雫 виявив збій з вашої останньої сесії. Бажаєте згенерувати звіт, щоб допомогти нам це виправити?</string>
-    <string name="crash_detected_dialog_short_message">Звіт скопійовано. Відкрити GitHub, щоб вставити його, або поділитися звітом як файлом?</string>
     <string name="crash_detected_dialog_ignore">Ігнорувати</string>
     <string name="shortcut_open_terminal">Відкрити Термінал</string>
     <!-- Bug Report Dialog -->
@@ -551,14 +528,20 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: Увімкніть \"Налагодження USB (Налаштування безпеки)\" в Параметрах розробника.</string>
     <string name="doctor_check_xiaomi_autostart">Автозапуск Xiaomi/HyperOS</string>
     <string name="doctor_status_xiaomi_autostart_unknown">Надайте Автозапуск, щоб служба працювала</string>
-    <string name="doctor_tip_xiaomi_battery">Батарея HyperOS: відкрийте налаштування Батареї та встановіть для Shizuku+ «Без обмежень». HyperOS завершує фонові процеси з інтервалом Doze (~30 хв), якщо це не налаштовано.</string>
+    <string name="doctor_tip_xiaomi_battery">Батарея HyperOS: відкрийте налаштування Батареї та встановіть для 白い熊 雫 «Без обмежень». HyperOS завершує фонові процеси з інтервалом Doze (~30 хв), якщо це не налаштовано.</string>
     <string name="doctor_check_oppo_permission">Моніторинг дозволів ColorOS/OxygenOS</string>
     <string name="doctor_tip_oppo_permission">Oppo/Realme/OnePlus: Вимкніть \"Моніторинг дозволів\" в Параметрах розробника, щоб запобігти завершенню фонових служб.</string>
+    <string name="doctor_check_oppo_battery">Автозапуск ColorOS/OxygenOS</string>
+    <string name="doctor_status_oppo_battery_unknown">Увімкніть Автозапуск, щоб служба працювала</string>
+    <string name="doctor_tip_oppo_battery">Автозапуск ColorOS: натисніть «Виправити», щоб відкрити налаштування батареї. Увімкніть Автозапуск і встановіть для 白い熊 雫 «Без обмежень», щоб ColorOS не завершував фонову службу.</string>
+    <string name="doctor_check_tcl_autostart">Автозапуск TCL</string>
+    <string name="doctor_status_tcl_autostart_unknown">Додайте до білого списку автозапуску</string>
     <string name="doctor_tip_tcl_background">TCL: Переконайтеся, що 白い熊 雫 додано до \"Автозапуску\" та списку \"Високе енергоспоживання у фоновому режимі\" в Налаштуваннях.</string>
     <string name="doctor_tip_battery">Вимкніть оптимізацію батареї для 白い熊 雫, щоб запобігти її закриттю у фоновому режимі.</string>
+    <string name="doctor_tip_background_restricted">Фонові обмеження: Android помістив 白い熊 雫 у режим фонових обмежень. Перейдіть до Про додаток → Батарея → і встановіть «Без обмежень», щоб відновити надійність служби.</string>
     <string name="doctor_tip_adb">Бездротове налагодження має бути активним для запуску Shizuku у режимі без root після перезавантаження.</string>
     <string name="doctor_check_local_network">Доступ до локальної мережі</string>
-    <string name="doctor_tip_local_network">Доступ до локальної мережі (%1$s): Android 16/17 потребує цей дозвіл для виявлення та підключення до служби бездротового налагодження. Без нього Shizuku+ непомітно не запускається в режимі ADB. Натисніть «Виправити», щоб надати його.</string>
+    <string name="doctor_tip_local_network">Доступ до локальної мережі (%1$s): Android 16/17 потребує цей дозвіл для виявлення та підключення до служби бездротового налагодження. Без нього 白い熊 雫 непомітно не запускається в режимі ADB. Натисніть «Виправити», щоб надати його.</string>
     <string name="doctor_button_fix">Виправити</string>
     <string name="doctor_wallet_risk_tmp_su">Ризик безпеки (виявлено бінарний файл su)</string>
     <!--
@@ -635,15 +618,9 @@
     <string name="stop">Зупинити</string>
     <string name="action_stop">Зупинити 白い熊 雫</string>
     <string name="dialog_stop_message">Сервіс 白い熊 雫 буде зупинено.</string>
-
     <!-- Notification -->
     <string name="notification_channel_automation">Автоматизація</string>
     <string name="notification_automation_title">Автоматизація працює</string>
-    <string name="notification_channel_service_status">Статус запуску сервісу</string>
-    <string name="notification_service_starting">Сервіс 白い熊 雫 запускається…</string>
-    <string name="notification_service_start_failed">Помилка запуску служби 白い熊 雫.</string>
-    <string name="notification_service_start_no_root">Помилка запиту на root доступ.</string>
-    <string name="notification_working">Працює…</string>
     <string name="notification_channel_adb_pairing">Створення пари для бездротового налагодження</string>
     <string name="notification_adb_pairing_input_paring_code">Введіть код створення пари</string>
     <string name="notification_adb_pairing_searching_for_service_title">Пошук пристрою для створення пари</string>
@@ -659,10 +636,10 @@
     <string name="notification_auth_invalid_title">Недійсний токен автентифікації</string>
     <string name="notification_auth_invalid_message">Переконайтеся, що токен у вашому намірі збігається з тим, що показаний у розділі \"Переглянути наміри\" в додатку.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_group_label" translatable="false">Shizuku</string>
-    <string name="permission_group_description" translatable="false">@string/permission_label</string>
     <string name="permission_label">доступ до 白い熊 雫</string>
     <string name="permission_description">Дозволити додатку використовувати 白い熊 雫.</string>
+    <string name="permission_label_plus">доступ до 白い熊 雫</string>
+    <string name="permission_description_plus">Дозволити додатку використовувати 白い熊 雫.</string>
     <string name="permission_warning_template"><![CDATA[Дозволити додатку <b>%1$s</b> таке: %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Дозволяти завжди</string>
     <string name="grant_dialog_button_deny">"Заборонити"</string>
@@ -688,8 +665,6 @@
     <string name="wadb_error_generic_short">Не вдалося підключитися до ADB</string>
     <string name="wadb_permission_error_notification_title">Помилка дозволу</string>
     <string name="wadb_permission_error_notification_content">白い熊 雫 потребує WRITE_SECURE_SETTINGS для запуску під час завантаження. Натисніть, щоб дізнатися, як надати дозвіл.</string>
-    <string name="wadb_notification_channel">Служба автоматичного запуску ADB</string>
-
     <!-- Watchdog -->
     <string name="watchdog_running">Сторожовий пес працює</string>
     <string name="watchdog_turn_off">Вимкнути</string>
@@ -700,7 +675,6 @@
     <string name="toast_copied_to_clipboard">Скопійовано в буфер обміну</string>
     <string name="accessibility_service_label">Помічник створення пари 白い熊 雫</string>
     <string name="accessibility_service_description">Забезпечує підтримку створення пари для пристроїв (наприклад, телевізорів та телефонів Samsung One UI), де не можна легко використовувати сповіщення або розділений екран.\n\nДозволяє 白い熊 雫 витягувати код створення пари з екрана для бездротового налагодження. Він вимкнеться, як тільки код буде знайдено.</string>
-
     <!-- Messages for legacy -->
     <string name="dialog_legacy_not_support_title">%1$s не підтримує сучасну версію 白い熊 雫</string>
     <string name="dialog_legacy_not_support_message"><![CDATA[Підтримка старої версії 白い熊 雫 завершилася у березні 2019 року. Також стара версія 白い熊 雫 не працює на новіших системах Android.<p>Будь ласка, попросіть розробника <b>%1$s</b> оновити додаток.]]></string>
@@ -753,13 +727,11 @@
     <string name="accessibility_permission_granted">Дозвіл надано</string>
     <!-- Empty State Views -->
     <string name="empty_state_title_service_starting">Запускається…</string>
-    <string name="empty_state_description_service_starting">Очікування завершення запуску Shizuku+. Зазвичай це триває недовго.</string>
+    <string name="empty_state_description_service_starting">Очікування завершення запуску 白い熊 雫. Зазвичай це триває недовго.</string>
     <string name="empty_state_title_no_results">Результатів не знайдено</string>
     <string name="empty_state_description_no_results">Жоден додаток не відповідає вашим фільтрам або критеріям пошуку.</string>
     <string name="empty_state_title_no_home_cards">Всі картки приховано</string>
     <string name="empty_state_action_restore_home_cards">Відновити картки</string>
-    <string name="empty_state_title_no_plus_features">Всі функції вимкнено</string>
-    <string name="empty_state_description_no_plus_features">Ви вимкнули всі функції 白い熊 雫. Увімкніть функції, щоб побачити їх тут.</string>
     <string name="empty_state_title_activity_log_empty">Активність не записано</string>
     <string name="empty_state_description_activity_log_empty">Виклики API Shizuku та події з\'являться тут, коли увімкнено журналювання активності.</string>
     <!-- Settings diagnostics preference (settings_advanced.xml) -->
@@ -839,18 +811,6 @@
     <string name="update_download_failed_cannot_resume">Завантаження не вдалося відновити після переривання. Будь ласка, спробуйте знову.</string>
     <string name="update_download_failed_http">Помилка мережі перервала завантаження. Будь ласка, перевірте з\'єднання та спробуйте ще раз.</string>
     <!-- Migration Dialog -->
-    <string name="migration_dialog_title">Важливо: Потрібне перевстановлення</string>
-    <string name="migration_dialog_message">白い熊 雫 змінив свій ідентифікатор пакета з moe.shizuku.privileged.api на shiroikuma.shizuku. Ваша стара версія та ця розглядаються як окремі додатки, тому пряме оновлення було неможливим.\n\nВи можете перенести свої налаштування зі старої версії, а потім видалити її.</string>
-    <string name="migration_dialog_message_root">白い熊 雫 змінив свій ідентифікатор пакета з moe.shizuku.privileged.api на shiroikuma.shizuku. Ваша стара версія та ця розглядаються як окремі додатки, тому пряме оновлення було неможливим.\n\nRoot доступ доступний — натисніть Міграція налаштувань, щоб скопіювати їх зі старої версії, після чого видаліть її.</string>
-    <string name="migration_migrate_settings">Міграція налаштувань</string>
-    <string name="migration_uninstall_old">Видалити стару версію</string>
-    <string name="migration_dismiss">Відхилити</string>
-    <string name="migration_success_title">Налаштування перенесено</string>
-    <string name="migration_success_message">Ваші налаштування успішно скопійовано зі старої версії. Тепер ви можете безпечно видалити moe.shizuku.privileged.api.</string>
-    <string name="migration_failure_title">Помилка міграції</string>
-    <string name="migration_failure_message">Не вдалося прочитати налаштування зі старої версії. Можливо, доведеться переналаштувати параметри власноруч.\n\nВи все ще можете безпечно видалити стару версію.</string>
-    <string name="migration_no_root_message">Root доступ недоступний, тому налаштування неможливо перенести автоматично. Вам доведеться переналаштувати ваші параметри власноруч.\n\nВи можете видалити стару версію, коли будете готові.</string>
-
     <!-- Update Dialogs -->
     <string name="update_available_title">Доступне оновлення</string>
     <string name="update_available_message">Нова версія %1$s доступна для завантаження.</string>
@@ -873,15 +833,6 @@
     <string name="shell_export_failed">Експорт не вдався — жоден файл не було записано</string>
     <string name="shell_export_partial">Експортовано %1$d з %2$d файлів (деякі з помилками)</string>
     <!-- Settings backup/restore -->
-    <string name="settings_backup_category">Резервне копіювання та відновлення</string>
-    <string name="settings_export_title">Експортувати налаштування</string>
-    <string name="settings_export_summary">Зберегти всі налаштування 白い熊 雫 у файл JSON</string>
-    <string name="settings_import_title">Імпортувати налаштування</string>
-    <string name="settings_import_summary">Відновити налаштування з раніше експортованого файлу JSON</string>
-    <string name="settings_export_success">Налаштування успішно експортовано</string>
-    <string name="settings_export_failed">Помилка експорту</string>
-    <string name="settings_import_success">Налаштування імпортовано — перезапустіть додаток для їх застосування</string>
-    <string name="settings_import_failed">Помилка імпорту: недійсний або несумісний файл</string>
     <string name="adb_native_unavailable">Створення пари по ADB недоступне на цьому пристрої</string>
     <string name="changelog_title">Що нового</string>
     <string name="changelog_close">Закрити</string>
@@ -893,7 +844,6 @@
     <string name="changelog_tag_new">Нове</string>
     <string name="aicore_plus_label">Міст автоматизації AICore+</string>
     <string name="aicore_plus_description">Необхідно для функцій 白い熊 雫 AICore+. Надає привілейоване дампування ієрархії інтерфейсу та симуляцію фізичного вводу для автоматизації на базі ШІ. Не переглядає паролі чи особисті дані.</string>
-
     <!-- Common action labels -->
     <string name="action_clear_all">Очистити все</string>
     <string name="action_continue">Продовжити</string>
@@ -925,12 +875,6 @@
     <string name="dhizuku_clear_owner_success">Статус Власника пристрою видалено. Тепер ви можете видалити додаток або знизити версію 白い熊 雫.</string>
     <string name="dhizuku_clear_owner_failure">Не вдалося видалити статус Власника пристрою. Можливо, спершу потрібно запустити службу.</string>
     <!-- Pairing fallback (Issue #204) -->
-    <string name="toast_pair_notifications_required">Сповіщення заблоковані — використовується ручне створення пари. Перейдіть у Параметри розробника → Бездротове налагодження → Створити пару за допомогою коду, отримайте код і введіть його тут.</string>
-    <string name="dialog_notif_permission_title">Потрібні сповіщення</string>
-    <string name="dialog_notif_permission_message">Код для створення пари надходить у сповіщенні. Дозвольте 白い熊 雫 надсилати сповіщення для завершення створення пари ADB.</string>
-    <string name="dialog_notif_permission_allow">Дозволити сповіщення</string>
-    <string name="dialog_notif_permission_manual">Створити пару вручну</string>
-    <string name="dialog_notif_permission_open_settings">Відкрити Налаштування</string>
     <string name="dialog_notif_permission_denied">У дозволі на сповіщення відмовлено. Ви можете увімкнути його в Налаштуваннях або створити пару вручну.</string>
     <!-- Remote App DB Sync -->
     <!-- Binder Enhancements (Issue #199) -->
@@ -939,8 +883,9 @@
     <string name="settings_shadow_binder">Shadow Binder</string>
     <string name="settings_shadow_binder_summary">Перехоплення та підміна викликів системних служб для приховування інформації про пристрій або стану додатків</string>
     <string name="settings_shadow_binder_hidden_packages">Приховані пакети</string>
-    <string name="settings_shadow_binder_hidden_packages_summary">Розділений комами список назв пакетів, які слід приховати від інших додатків. Якщо у вас встановлено як оригінальний Shizuku, так і 白い熊 雫, додайте обидва (moe.shizuku.privileged.api, af.shizuku.manager), щоб уникнути конфліктів.</string>
-
+    <!-- Automation Engine (Issue #435) -->
+    <string name="settings_automation_trusted_networks">Довірені мережі</string>
+    <string name="settings_automation_auto_hide_packages">Автоприховування на передньому плані</string>
     <plurals name="settings_shadow_binder_hidden_packages_count">
         <item quantity="one">Вибрано %d додаток</item>
         <item quantity="few">Вибрано %d додатки</item>
@@ -961,22 +906,6 @@
     <string name="app_management_empty">Додатки не знайдено</string>
     <string name="app_management_search_hint">Пошук додатків</string>
     <!-- Root Compatibility Hub -->
-    <string name="root_hub_title">Хаб сумісності Root</string>
-    <string name="root_hub_global_config_title">Глобальний шлях до SU</string>
-    <string name="root_hub_global_config_desc">Всі додатки використовують цей шлях. Автоматичне налаштування спробує налаштувати підтримувані додатки для вас.</string>
-    <string name="root_hub_setup_all">Налаштувати все</string>
-    <string name="root_hub_setup_all_success">Спроба автоналаштування для всіх сумісних додатків.</string>
-    <string name="root_hub_magic_setup_all_summary">白い熊 雫 налаштував %d додатків для вас!</string>
-    <string name="root_hub_magic_setup_all_no_apps">Не знайдено root-додатків, що підтримують автоматичне налаштування.</string>
-    <string name="root_hub_magic_setup_success">Магічне налаштування завершено! 白い熊 雫 налаштував %s для вас.</string>
-    <string name="root_hub_magic_setup_fail">Не вдалося виконати Магічне налаштування. Спробуйте скопіювати шлях власноруч.</string>
-    <string name="root_hub_path_copied">Шлях SU скопійовано до буфера обміну</string>
-    <string name="root_hub_no_export">Шлях SU не задано. Спочатку експортуйте файли Shizuku з головного екрана.</string>
-    <string name="root_hub_device_identity_title">Ідентичність пристрою</string>
-    <string name="root_hub_device_identity_none">Немає (показувати справжній пристрій)</string>
-    <string name="root_hub_device_identity_real">Справжня: %s</string>
-    <string name="root_hub_device_identity_spoofed">Підмінена: %s</string>
-
     <!-- Home Automation dialog labels -->
     <!-- Misc -->
     <string name="settings_help">Допомога</string>
@@ -1018,7 +947,6 @@
     <string name="automation_plugin_condition_title">Служба 白い熊 雫 працює</string>
     <string name="automation_plugin_condition_description">Ця умова виконується завжди, коли запущено службу 白い熊 雫.</string>
     <string name="automation_plugin_condition_blurb">Служба 白い熊 雫 працює</string>
-
     <string name="cd_navigate_back">Назад</string>
     <string name="cd_settings_search">Пошук</string>
     <string name="cd_settings_search_clear">Очистити</string>
@@ -1094,101 +1022,7 @@
     <string name="settings_display_tuner_plus_summary">Перевизначення роздільної здатності дисплея та DPI — так само, як adb shell wm size/density — що дозволяє додаткам і засобам автоматизації налаштовувати макет екрана, не потребуючи доступу до ADB.</string>
     <string name="help_display_tuner_plus_title">Налаштування дисплея</string>
     <string name="help_display_tuner_plus_detail">Надає привілейовану конфігурацію дисплея за допомогою інструменту wm оболонки: перевизначення роздільної здатності (wm size) та щільності (wm density) на льоту, читання поточних і фізичних значень, а також скидання перевизначень до заводських налаштувань пристрою. Корисно для виправлення проблем із макетом додатків, примусового встановлення певного співвідношення сторін для запису екрана, налаштувань режиму робочого столу та масштабування доступності — історично функція лише для root, яка тепер доступна через процес оболонки ADB.</string>
-
-    <!-- ==== Full Ukraine additions: missing keys sync ==== -->
-    <string name="settings_rounded_edges">Округлені краї</string>
-    <string name="settings_rounded_edges_summary">Використовувати округлені кути на картках та контейнерах діалогів</string>
-    <string-array name="status_card_outline_styles">
-        <item>Material (колір теми)</item>
-        <item>Зелений / Червоний (колір статусу)</item>
-    </string-array>
-    <string-array name="status_card_outline_styles_value">
-        <item>material</item>
-        <item>status</item>
-    </string-array>
-    <string name="dialog_adb_wifi_disconnected_warning"><![CDATA[<b>Wi-Fi відключено.</b><br>Android не може виявити бездротове налагодження через мобільні дані (5G/LTE).]]></string>
-    <string name="dialog_adb_hotspot_tip"><![CDATA[💡 <b>Порада:</b> увімкніть <b>Мобільну точку доступу</b> телефону, щоб використовувати бездротове налагодження без мережі Wi-Fi, або підключіться через локальний порт 5555.]]></string>
-    <string name="dialog_adb_samsung_hotspot_warning"><![CDATA[💡 <b>Примітка для Samsung:</b> One UI вимикає бездротове налагодження, поки активна Мобільна точка доступу. Підключіться до Wi-Fi-точки доступу іншого пристрою (офлайн — це нормально) або один раз виконайте <code>adb tcpip 5555</code> через USB.]]></string>
-    <string name="dialog_adb_open_hotspot">Налаштування мобільної точки доступу</string>
-    <string name="dialog_adb_probing_loopback">Перевірка локального порту (127.0.0.1:5555)...</string>
-    <string name="dialog_adb_loopback_found">Знайдено активну службу ADB на порту %1$d! Підключення...</string>
-    <string name="snackbar_samsung_auto_blocker">Samsung Auto Blocker може блокувати ADB на One UI 7/8. Перевірте налаштування безпеки.</string>
-    <string name="snackbar_action_check">Перевірити</string>
-    <string name="doctor_check_accessibility">Служба спеціальних можливостей для пари ADB</string>
-    <string name="doctor_check_samsung_max_restrictions">Максимальні обмеження (One UI 8+)</string>
-    <string name="doctor_check_su_bridge_a16">SU-міст (ADB на Android 16+)</string>
-    <string name="doctor_status_fix_available">Доступне виправлення</string>
-    <string name="doctor_status_autoblocker_on">Увімкнено (Вимкніть)</string>
-    <string name="doctor_status_samsung_max_restrictions_on">Увімкнено (Має бути вимкнено)</string>
-    <string name="doctor_status_samsung_sleeping_apps">Потрібна перевірка (Перевірте сплячі додатки)</string>
-    <string name="doctor_status_su_bridge_path_set">експортований шлях встановлено</string>
-    <string name="doctor_status_su_bridge_no_path">Експортований шлях не налаштовано</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: «Максимальні обмеження» в Auto Blocker вимикають ADB. Вимкніть їх, щоб користуватися Shizuku.</string>
-    <string name="doctor_tip_su_bridge_a16">Android 16+ обмежує запис у /data/local/tmp з ADB-оболонки. Відкрийте Хаб сумісності Root і натисніть «Експорт», щоб встановити шлях SU-моста, який працює на вашому пристрої.</string>
-    <string name="settings_device_hardening">Захист пристрою та підтримка активності</string>
-    <string name="settings_device_hardening_summary">Звільнити Shizuku та термінал-клієнти від Doze, автоматично надавати WRITE_SECURE_SETTINGS та синхронізувати бінарні файли стартера</string>
-    <string name="doctor_check_device_hardening">Захист пристрою та звільнення від Doze</string>
-    <string name="device_hardening_applied">Захист пристрою та оптимізації Doze застосовано</string>
-    <string name="settings_show_status_card_outline">Контур картки статусу</string>
-    <string name="settings_show_status_card_outline_summary">Показувати кольоровий контур на картці статусу служби</string>
-    <string name="settings_status_card_outline_style">Колір контуру</string>
-    <string name="home_edit_mode_title">Розташування карток</string>
-    <string name="home_edit_mode_done">Готово</string>
-    <string name="doctor_check_xiaomi_adb">Налагодження USB Xiaomi/HyperOS (Параметри безпеки)</string>
-    <string name="doctor_status_xiaomi_adb_unknown">Увімкніть у Параметрах розробника</string>
-    <string name="doctor_check_xiaomi_autostart">Автозапуск Xiaomi/HyperOS</string>
-    <string name="doctor_status_xiaomi_autostart_unknown">Надайте Автозапуск, щоб служба працювала</string>
-    <string name="doctor_tip_xiaomi_battery">Батарея HyperOS: відкрийте налаштування Батареї та встановіть для 白い熊 雫 «Без обмежень». HyperOS завершує фонові процеси з інтервалом Doze (~30 хв), якщо це не налаштовано.</string>
-    <string name="doctor_check_oppo_permission">Моніторинг дозволів ColorOS/OxygenOS</string>
-    <string name="doctor_check_oppo_battery">Автозапуск ColorOS/OxygenOS</string>
-    <string name="doctor_status_oppo_battery_unknown">Увімкніть Автозапуск, щоб служба працювала</string>
-    <string name="doctor_tip_oppo_battery">Автозапуск ColorOS: натисніть «Виправити», щоб відкрити налаштування батареї. Увімкніть Автозапуск і встановіть для 白い熊 雫 «Без обмежень», щоб ColorOS не завершував фонову службу.</string>
-    <string name="doctor_check_tcl_autostart">Автозапуск TCL</string>
-    <string name="doctor_status_tcl_autostart_unknown">Додайте до білого списку автозапуску</string>
-    <string name="doctor_tip_background_restricted">Фонові обмеження: Android помістив 白い熊 雫 у режим фонових обмежень. Перейдіть до Про додаток → Батарея → і встановіть «Без обмежень», щоб відновити надійність служби.</string>
-    <string name="doctor_check_local_network">Доступ до локальної мережі</string>
-    <string name="doctor_tip_local_network">Доступ до локальної мережі (%1$s): Android 16/17 потребує цей дозвіл для виявлення та підключення до служби бездротового налагодження. Без нього 白い熊 雫 непомітно не запускається в режимі ADB. Натисніть «Виправити», щоб надати його.</string>
-    <string name="doctor_check_wallet_integrity">Google Гаманець та Play Integrity</string>
-    <string name="doctor_wallet_ok">Перевірку пройдено (Немає слідів root)</string>
-    <string name="doctor_wallet_risk_tmp_su">Ризик безпеки (виявлено бінарний файл su)</string>
-    <string name="doctor_wallet_risk_magisk">Ризик безпеки (активна імітація Magisk)</string>
-    <string name="doctor_wallet_risk_busybox">Ризик безпеки (активна імітація BusyBox)</string>
-    <string name="doctor_wallet_risk_spoof">Ризик атестації (активна підміна пристрою)</string>
-    <string name="doctor_tip_wallet_integrity">Google Гаманець і банківські додатки: виявлені артефакти root або активна імітація Magisk/BusyBox спричиняють помилки «Пристрій не відповідає стандартам безпеки». Виконайте виправлення в один дотик, щоб видалити бінарні файли su та відновити відповідність.</string>
-    <string name="doctor_fix_wallet_success">Готово. Працює з root — файли вердикту Play Integrity видалено безпосередньо з GMS. Відкрийте Google Гаманець; він має запрацювати одразу.</string>
-    <string name="doctor_fix_wallet_success_adb_mode">Готово. Shizuku працює в режимі ADB-оболонки, тому файл вердикту Play Integrity на диску видалити не можна (лише root може торкатися теки даних GMS).\n\nЩо було зроблено натомість:\n• завершено процес DroidGuard (очищає вердикт у пам\'яті)\n• зупинено GMS\n• виконано спробу перевизначення TTL Play Integrity (спонукає GMS негайно переатестуватися)\n• запитано нову розминку атестації (запускає повторну оцінку DroidGuard з чистим пристроєм)\n• очищено дані Гаманця (примушує новий запит цілісності з новим nonce)\n• повторно підтверджено маршрутизацію NFC-платежів\n\nСпробуйте відкрити Гаманець зараз — він має відновитися одразу. Якщо все ще заблоковано, натисніть «Очистити дані Play Services» нижче для гарантованого негайного відновлення (потрібно буде знову увійти в Google).</string>
-    <string name="doctor_fix_wallet_success_no_shizuku">Готово. Shizuku не працював, тому вдалося зупинити лише сам Гаманець — кешований вердикт Play Integrity в GMS усе ще збережено.\n\nГаманець має відновитися самостійно приблизно за 1 годину, коли вердикт природно втратить чинність. Для негайного відновлення натисніть «Очистити дані Play Services» нижче (потрібно буде знову увійти в Google).\n\nЩоб уникнути цього наступного разу, переконайтеся, що Shizuku запущено перед вимкненням root-функцій — це вмикає більш ретельне очищення.</string>
-    <string name="doctor_fix_wallet_failed">Не вдалося автоматично видалити root-бінарні файли. Ви можете скопіювати команду ADB нижче, щоб видалити їх вручну через термінал.</string>
-    <string name="doctor_action_clear_gms_cache">Очистити дані Play Services</string>
-    <string name="doctor_action_open_wallet">Відкрити Google Гаманець</string>
-    <string name="doctor_action_copy_adb_cmd">Копіювати команду ADB</string>
-    <string name="doctor_adb_cmd_copied">Команду очищення ADB скопійовано в буфер обміну</string>
-    <string name="su_bridge_cleanup_tmp">Видалити Міст з /data/local/tmp</string>
-    <string name="su_bridge_deploy_to_tmp">Розгорнути Міст у /data/local/tmp</string>
-    <string name="su_bridge_cleanup_success">SU-міст видалено з /data/local/tmp. Безпеку Google Гаманця відновлено.</string>
-    <string name="su_bridge_cleanup_failed">Не вдалося видалити SU-міст з /data/local/tmp. Переконайтеся, що Shizuku запущено.</string>
-    <string name="su_bridge_deploy_success">SU-міст розгорнуто в /data/local/tmp.</string>
-    <string name="su_bridge_warning_wallet_title">Повідомлення про Google Гаманець</string>
-    <string name="su_bridge_warning_wallet_message">Розгортання «su» в /data/local/tmp або ввімкнення Імітації Magisk запускає виявлення root в Android у Google Play Services, що вимикає безконтактні платежі Google Гаманця. Ви можете видалити це в будь-який час, щоб відновити роботу Гаманця.</string>
-    <string name="permission_group_label_plus">Shizuku (+)</string>
-    <string name="permission_group_description_plus">@string/permission_label_plus</string>
-    <string name="permission_label_plus">доступ до Shizuku (+)</string>
-    <string name="permission_description_plus">Дозволити додатку використовувати Shizuku (+).</string>
-    <string name="wadb_error_cannot_connect">Не вдалося підключитися до служби ADB — перевірте, чи ввімкнено бездротове налагодження</string>
-    <string name="wadb_error_discovery_timeout">Час пошуку ADB вичерпано — переконайтеся, що Wi-Fi підключено, і спробуйте ще раз</string>
-    <string name="wadb_error_ssl_mismatch">Помилка SSL/TLS — скасуйте ключі ADB у Параметрах розробника та створіть пару знову</string>
-    <string name="wadb_error_not_authorized">Потрібна авторизація бездротового налагодження</string>
-    <string name="wadb_error_generic_short">Не вдалося підключитися до ADB</string>
-    <string name="accessibility_icon_toggle_visibility">Перемкнути видимість картки</string>
-    <string name="empty_state_title_service_starting">Запускається…</string>
-    <string name="empty_state_description_service_starting">Очікування завершення запуску 白い熊 雫. Зазвичай це триває недовго.</string>
-    <string name="settings_automation_trusted_networks">Довірені мережі</string>
-    <string name="settings_automation_trusted_networks_summary">Назви мереж Wi-Fi (SSID) через кому. Фаєрвол Binder автоматично вимикається під час підключення до однієї з них і автоматично вмикається всюди інде (зокрема на мобільних даних). Залиште порожнім, щоб керувати Фаєрволом Binder вручну.</string>
-    <string name="settings_automation_auto_hide_packages">Автоприховування на передньому плані</string>
-    <string name="settings_automation_auto_hide_packages_summary">Додатки, які автоматично додаються до прихованого списку Тіньового Binder лише поки вони відкриті, на додаток до списку прихованих пакетів вище. Залиште порожнім, щоб керувати прихованими пакетами вручну.</string>
-    <string name="su_path_preset_default">За замовчуванням (Автовизначення)</string>
-    <string name="su_path_preset_custom">Власний шлях…</string>
-    <string name="tile_open_app_required">Відкрийте Shizuku, щоб запустити або створити пару бездротового налагодження</string>
+    <!-- App Backup feature -->
     <string name="home_backup_title">Резервне копіювання додатків</string>
     <string name="home_backup_summary">Резервне копіювання та відновлення даних додатків без root</string>
     <string name="home_backup_summary_with_dir">Зберігає до %1$s</string>
@@ -1216,39 +1050,7 @@
     <string name="package_identity_info_detail">MDM та корпоративні системи виявлення root часто сканують відомі назви пакетів (af.shizuku.manager). Справжня рандомізація назви пакета — як у Shevery — вимагає перевстановлення додатка з іншим applicationId, вбудованим в APK на етапі збирання. Менеджер не може перейменувати себе під час роботи.\n\nПлани на майбутнє: майбутній робочий процес CI «Зберіть власний» дозволить згенерувати APK з власною назвою. До того часу це налаштування лише зберігає відображувану назву. Для обходу MDM зараз використовуйте Прихований режим, щоб прибрати іконку запуску.</string>
     <string name="settings_package_identity_current">Поточний пакет: %1$s</string>
     <string name="settings_package_identity_roadmap">Повне перейменування під час роботи потребує власної збірки — див. issue #469</string>
-
-    <!-- Accessibility descriptions for home card simulator toggles -->
-    <string name="accessibility_sim_toggle_activity_log">Увімкнути/вимкнути карточку журналу активності</string>
-    <string name="accessibility_sim_toggle_adb">Увімкнути/вимкнути карточку запуску ADB</string>
-    <string name="accessibility_sim_toggle_automation">Увімкнути/вимкнути карточку автоматизації</string>
-    <string name="accessibility_sim_toggle_learn_more">Увімкнути/вимкнути карточку «Дізнатися більше»</string>
-    <string name="accessibility_sim_toggle_terminal">Увімкнути/вимкнути карточку термінала</string>
-
-    <!-- Backup -->
-    <string name="backup_action_restore">Відновити</string>
-    <string name="backup_badge_no_backup">no-backup</string>
-    <string name="backup_batch_complete">Збережено %1$d застос. до %3$s (%2$d не вдалося)</string>
-    <string name="backup_error_key_invalidated_backup">екран блокування або біометрія вашого пристрою змінились після створення ключа шифрування цієї резервної копії, що остаточно анулює її за задумом. Будь ласка, спробуйте ще раз, щоб згенерувати новий ключ.</string>
-    <string name="backup_error_key_invalidated_restore">екран блокування або біометрія вашого пристрою змінились після створення ключа шифрування цієї резервної копії, що остаточно анулює її за задумом. Цю резервну копію більше неможливо розшифрувати.</string>
-    <string name="backup_error_prefix_backup_failed">Помилка резервного копіювання</string>
-    <string name="backup_error_prefix_restore_failed">Помилка відновлення</string>
-    <string name="backup_error_wrong_install">не вдалося розшифрувати цю резервну копію. Скоріш за все, вона була створена іншою інсталяцією 白い熊 雫 — резервні копії шифруються окремо для кожної інсталяції та не можуть бути відновлені після перевстановлення або очищення даних застосунку.</string>
-    <string name="backup_menu_backup_all">Зберегти всі застосунки</string>
-    <string name="backup_menu_search">Пошук застосунків</string>
-    <string name="backup_menu_show_system">Показати системні застосунки</string>
-    <string name="backup_restore_complete">Відновлено зовнішні дані для %1$s</string>
-    <string name="backup_restored_restart_hint">Налаштування відновлено. Перезапустіть, щоб застосувати зміни теми/мови.</string>
-    <string name="backup_restored_restart_now">Перезапустити</string>
-
-    <!-- Corner style options -->
-    <string name="corner_style_extra_large">Дуже великий</string>
-    <string name="corner_style_global">Слідувати глобальному налаштуванню</string>
-    <string name="corner_style_large">Великий заокруглений</string>
-    <string name="corner_style_rounded">Заокруглений (M3)</string>
-    <string name="corner_style_sharp">Гострий / Плаский</string>
-    <string name="corner_style_squircle">Сквіркль</string>
-
-    <!-- Device Control -->
+    <!-- Device Control card &amp; screen -->
     <string name="home_device_control_title">Керування пристроєм</string>
     <string name="home_device_control_summary">Підключення, дисплей, звук і живлення</string>
     <string name="device_control_section_connectivity">Підключення</string>
@@ -1285,14 +1087,10 @@
     <string name="nav_back">Назад</string>
     <!-- Stealth Mode -->
     <string name="help_stealth_mode_title">Режим невидимості</string>
-    <string name="help_stealth_mode_detail">Перехоплює запити PackageManager на рівні Binder та повертає «не встановлено» для пакетів 白い熊 雫 та Shizuku. Застосунки, що використовують PM для виявлення root-інструментів (банківські застосунки, перевірки DRM), не знайдуть їх. Примітка: це лише приховує їх від запитів PackageManager — режим розробника та USB-налагодження все одно видимі для застосунків, що перевіряють параметри Android безпосередньо.</string>
-    <string name="help_root_build_prop_title">Про перенаправлення build.prop</string>
-    <string name="help_root_build_prop_detail">Цей модуль автоматично копіює оригінальний build.prop до шляху, доступного для запису, та перенаправляє всі записи до нього, дозволяючи налаштовувати системні значення без root.</string>
-    <string name="help_root_iptables_title">Про імітацію брандмауера</string>
-    <string name="help_root_iptables_detail">Імітує успішне виконання команд iptables, коли обмеження без root не дозволяють встановити реальні правила, дозволяючи брандмауерам продовжувати роботу.</string>
-
-    <!-- Home screen summaries -->
-    <string name="home_backup_summary_with_dir">Зберігає до %1$s</string>
+    <!-- Per-section corner style options (shared by home card and settings card shape prefs) -->
+    <string name="corner_style_sharp">Гострий / Плаский</string>
+    <!-- Feature Hub experimental category label -->
+    <!-- Permission Manager card &amp; screen -->
     <string name="home_permission_manager_title">Менеджер дозволів</string>
     <string name="home_permission_manager_summary">Надавайте дозволи рівня оболонки будь-якому застосунку без root</string>
     <string name="permission_manager_search_hint">Пошук застосунків…</string>

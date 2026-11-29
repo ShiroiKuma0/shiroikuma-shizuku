@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">Original-Shizuku erkannt</string>
-    <string name="companion_conflict_description">Wenn das originale Shizuku parallel zu 白い熊 雫 installiert ist, kann dies zu Berechtigungskonflikten und App-Abstürzen führen. Um sicherzustellen, dass 白い熊 雫 ordnungsgemäß funktioniert, deinstallieren oder deaktivieren Sie bitte das originale Shizuku.\n\nDies ist möglich über:\n1. Einstellungen -> Apps -> Shizuku -> Deaktivieren/Deinstallieren\n2. Die Schaltflächen unten (falls der 白い熊 雫-Dienst aktiv ist)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">Wenn das originale Shizuku parallel zu 白い熊 雫 installiert ist, kann dies zu Berechtigungskonflikten und App-Abstürzen führen. Um sicherzustellen, dass 白い熊 雫 ordnungsgemäß funktioniert, deinstallieren oder deaktivieren Sie bitte das originale Shizuku.\n\nDies ist möglich über:\n1. Einstellungen -&gt; Apps -&gt; Shizuku -&gt; Deaktivieren/Deinstallieren\n2. Die Schaltflächen unten (falls der 白い熊 雫-Dienst aktiv ist)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">Original deaktivieren</string>
     <string name="companion_action_uninstall">Original deinstallieren</string>
     <string name="companion_disable_success">Das originale Shizuku wurde erfolgreich deaktiviert.</string>

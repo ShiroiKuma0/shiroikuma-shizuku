@@ -79,7 +79,6 @@
     <string name="enable">Омогући</string>
     <string name="development_settings">Razvojne opcije programera</string>
     <string name="notification_settings">Opcije obaveštenja</string>
-    <string name="adb_pairing_tutorial_title">Uparite 白い熊 雫 sa Vašim uređajem</string>
     <string name="adb_pairing_tutorial_content_notification">Notifikacija iz 白い熊 雫 aplikacije će
         Vam pomoći da dovršite uparivanje.</string>
     <string name="adb_pairing_tutorial_content_steps">Идите на „Опције за програмере“, затим
@@ -182,11 +181,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 treba da se ponovo pokrene da bi se
         primenila ova postavka.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Vi-Fi je potreban. 白い熊 雫 će nastaviti da radi i čekati Vi-Fi vezu pre ponovnog pokretanja u pozadini.</b>]]></string>
-    <string name="settings_tcp_port">ТЦП порт</string>
-    <string name="settings_tcp_port_default">Подразумевано (5555)</string>
-    <string name="settings_tcp_port_hint">Оставите празно да бисте користили подразумевано (5555)</string>
-    <string name="settings_tcp_learn_more">Сазнајте више о коришћењу апликација за аутоматизацију за
-        контролу Шизукуа</string>
     <string name="settings_language">Језик</string>
     <string name="settings_translation">Учествујте у преводу</string>
     <string name="settings_translation_summary">Помозите нам да преведемо %s на ваш језик</string>
@@ -194,7 +188,7 @@
     <string name="settings_legacy_pairing">Упаривање са старим уређајима</string>
     <string name="settings_legacy_pairing_summary">Унесите код за упаривање у дијалогу уместо у
         обавештењу</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -234,7 +228,6 @@
     <string name="toast_no_email_app">Није пронађена апликација за е-пошту</string>
     <string name="toast_shizuku_already_starting">Шизуку већ почиње у позадини</string>
     <string name="toast_accessibility_tv_only">Ova usluga je podržana samo na TV uređajima.</string>
-    <string name="toast_pairing_timeout">白い熊 雫 uparivanje servis je isteklo.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Тема</string>
     <string name="dark_theme_off">Увек светло</string>

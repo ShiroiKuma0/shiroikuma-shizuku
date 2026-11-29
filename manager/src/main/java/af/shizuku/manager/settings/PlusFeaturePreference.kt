@@ -1,6 +1,7 @@
 package af.shizuku.manager.settings
 
 import af.shizuku.manager.R
+import af.shizuku.manager.utils.useTextAppearance
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import android.content.Context
 import android.graphics.Canvas

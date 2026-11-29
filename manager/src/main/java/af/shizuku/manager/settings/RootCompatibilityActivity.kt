@@ -11,6 +11,7 @@ import af.shizuku.manager.databinding.AppListItemBinding
 import af.shizuku.manager.databinding.ListSectionHeaderBinding
 import af.shizuku.manager.ktx.overrideAppCloseTransition
 import af.shizuku.manager.shell.ShellTutorialActivity
+import af.shizuku.manager.starter.StarterActivity
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.shiroikuma.showHouse
 import android.content.BroadcastReceiver
@@ -187,21 +188,27 @@ class RootCompatibilityActivity : AppBarActivity() {
         }
 
         // "Setup All" works for both root (all automatable apps) and ADB mode (GLOBAL_SETTINGS_APPS only).
-        binding.btnSetupAll.setContent {
-            af.shizuku.core.ui.compose.Button(
-                onClick = {
-                    val path =
-                        resolvedSuPath ?: run {
-                            ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_no_export, Toast.LENGTH_SHORT)
-                            return@Button
-                        }
-                    lifecycleScope.launch {
-                        val count = RootCompatHelper.autoSetupAll(this@RootCompatibilityActivity, path)
-                        if (!isFinishing && !isDestroyed) {
-                            if (count > 0) {
-                                ShiroikumaToast.show(this@RootCompatibilityActivity, getString(R.string.su_bridge_magic_setup_all_summary, count), Toast.LENGTH_LONG)
-                            } else {
-                                ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_magic_setup_all_no_apps, Toast.LENGTH_SHORT)
+        binding.btnSetupAll.apply {
+            setViewCompositionStrategy(
+                androidx.compose.ui.platform.ViewCompositionStrategy
+                    .DisposeOnLifecycleDestroyed(lifecycle),
+            )
+            setContent {
+                af.shizuku.core.ui.compose.Button(
+                    onClick = {
+                        val path =
+                            resolvedSuPath ?: run {
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_no_export, Toast.LENGTH_SHORT)
+                                return@Button
+                            }
+                        lifecycleScope.launch {
+                            val count = RootCompatHelper.autoSetupAll(this@RootCompatibilityActivity, path)
+                            if (!isFinishing && !isDestroyed) {
+                                if (count > 0) {
+                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, getString(R.string.su_bridge_magic_setup_all_summary, count), Toast.LENGTH_LONG)
+                                } else {
+                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_magic_setup_all_no_apps, Toast.LENGTH_SHORT)
+                                }
                             }
                         }
                     },
@@ -218,7 +225,7 @@ class RootCompatibilityActivity : AppBarActivity() {
             af.shizuku.core.ui.compose.Button(
                 onClick = {
                     copyToClipboard(termuxCmd)
-                    Toast.makeText(this@RootCompatibilityActivity, R.string.su_bridge_termux_setup_copied, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_termux_setup_copied, Toast.LENGTH_SHORT)
                 },
             ) {
                 androidx.compose.material3.Text(getString(R.string.su_bridge_copy_termux_setup))
@@ -457,7 +464,7 @@ class RootCompatibilityActivity : AppBarActivity() {
             }
             R.id.action_deploy_bridge -> {
                 lifecycleScope.launch {
-                    Toast.makeText(this@RootCompatibilityActivity, R.string.su_bridge_deploy_to_tmp, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_deploy_to_tmp, Toast.LENGTH_SHORT)
                     val path = RootCompatHelper.deployBridgeToTmp(this@RootCompatibilityActivity)
                     if (path != null && !isFinishing) {
                         ShizukuSettings.setSuBridgeEnabled(true)
@@ -465,7 +472,7 @@ class RootCompatibilityActivity : AppBarActivity() {
                         resolvedSuPath = path
                         binding.globalSuPath.text = path
                         binding.globalSetupCard.isVisible = true
-                        Toast.makeText(this@RootCompatibilityActivity, R.string.su_bridge_deploy_success, Toast.LENGTH_SHORT).show()
+                        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_deploy_success, Toast.LENGTH_SHORT)
                     }
                 }
                 return true
@@ -478,9 +485,9 @@ class RootCompatibilityActivity : AppBarActivity() {
                         ShizukuSettings.syncAllPlusFeaturesToServer()
                         resolvedSuPath = resolveSuPath()
                         binding.globalSuPath.text = resolvedSuPath ?: getString(R.string.su_bridge_device_identity_none)
-                        Toast.makeText(this@RootCompatibilityActivity, R.string.su_bridge_cleanup_success, Toast.LENGTH_LONG).show()
+                        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_cleanup_success, Toast.LENGTH_LONG)
                     } else if (!isFinishing) {
-                        Toast.makeText(this@RootCompatibilityActivity, R.string.su_bridge_cleanup_failed, Toast.LENGTH_SHORT).show()
+                        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_cleanup_failed, Toast.LENGTH_SHORT)
                     }
                 }
                 return true
@@ -513,7 +520,7 @@ class RootCompatibilityActivity : AppBarActivity() {
                 .setPositiveButton(android.R.string.ok, null)
                 .setNeutralButton(R.string.su_bridge_self_test_copy) { _, _ ->
                     val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText("SU Bridge self-test", result.report))
+                    cm.setPrimaryClip(ClipData.newPlainText("SU Bridge self-test", report))
                     ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_self_test_copied, Toast.LENGTH_SHORT)
                 }.showHouse()
         }
@@ -727,7 +734,7 @@ class RootCompatibilityActivity : AppBarActivity() {
                                     .setPositiveButton(R.string.su_bridge_open_app) { _, _ ->
                                         launchOrStore(pkg)
                                     }.setNegativeButton(android.R.string.cancel, null)
-                                    .show()
+                                    .showHouse()
                             } else {
                                 ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_no_export, Toast.LENGTH_SHORT)
                             }
@@ -775,7 +782,16 @@ class RootCompatibilityActivity : AppBarActivity() {
                                         ShiroikumaToast.show(this@RootCompatibilityActivity, this@RootCompatibilityActivity.getString(R.string.su_bridge_magic_setup_success, appName), Toast.LENGTH_LONG)
                                         launchOrStore(pkg)
                                     } else {
-                                        ShiroikumaToast.show(this@RootCompatibilityActivity, R.string.su_bridge_magic_setup_fail, Toast.LENGTH_SHORT)
+                                        // Fallback: copy SU path and open the guided manual configuration dialog
+                                        copyToClipboard(path)
+                                        com.google.android.material.dialog
+                                            .MaterialAlertDialogBuilder(this@RootCompatibilityActivity)
+                                            .setTitle(getString(R.string.su_bridge_configure_dialog_title, appName))
+                                            .setMessage(getString(R.string.su_bridge_configure_dialog_message, path, appName, navHint))
+                                            .setPositiveButton(R.string.su_bridge_open_app) { _, _ ->
+                                                launchOrStore(pkg)
+                                            }.setNegativeButton(android.R.string.cancel, null)
+                                            .showHouse()
                                     }
                                 }
                             },
@@ -825,7 +841,7 @@ class RootCompatibilityActivity : AppBarActivity() {
                         val url =
                             when (pkg) {
                                 "dev.ukanth.ufirewall" -> "https://f-droid.org/packages/dev.ukanth.ufirewall/"
-                                "com.machiav3lli.neo_backup" -> "https://f-droid.org/packages/com.machiav3lli.neo_backup/"
+                                "com.machiav3lli.backup" -> "https://f-droid.org/packages/com.machiav3lli.backup/"
                                 "samolego.canta" -> "https://f-droid.org/packages/samolego.canta/"
                                 "com.aistra.hail" -> "https://f-droid.org/packages/com.aistra.hail/"
                                 else -> "https://play.google.com/store/apps/details?id=$pkg"

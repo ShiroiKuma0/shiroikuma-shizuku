@@ -13,6 +13,7 @@ import af.shizuku.manager.home.tryEnableAccessibilityAutomatically
 import af.shizuku.manager.ktx.overrideAppCloseTransition
 import af.shizuku.manager.ktx.themeColor
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.DeviceOptimizer
 import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.HapticUtils
@@ -176,7 +177,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                 showHelperNotificationsLevel()
                 dialog.dismiss()
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     override fun finish() {
@@ -216,7 +217,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                 {
                     serviceScope.launch {
                         if (DeviceOptimizer.protectSelf(this@ServiceDoctorActivity)) {
-                            Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT)
                             runDiagnostics()
                         } else if (EnvironmentUtils.isSamsung()) {
                             DeviceOptimizer.snoozeNag(7)
@@ -231,46 +232,28 @@ class ServiceDoctorActivity : AppBarActivity() {
                 {
                     if (SettingsHelper.hasWriteSecureSettings(this)) {
                         serviceScope.launch {
-                            try {
-                                // Try to disable it via Shizuku if running
-                                if (ShizukuStateMachine.isRunning()) {
-                                    // serviceScope defaults to Dispatchers.Main - newProcess()/waitFor()
-                                    // is a blocking IPC round-trip, so it must run off Main or it ANRs
-                                    // (SHIZUKUPLUS-7H/7P).
-                                    withContext(Dispatchers.IO) {
-                                        // Shizuku.newProcess() is a Java platform type - it can return null
-                                        // at runtime (e.g. binder died mid-call) despite Kotlin not flagging
-                                        // it as nullable, which NPEs on p.waitFor() (Sentry SHIZUKUPLUS-8K/8M).
-                                        val p =
-                                            Shizuku.newProcess(arrayOf("device_config", "put", "activity_manager", "max_phantom_processes", "2147483647"), null, null)
-                                                ?: throw IllegalStateException("Shizuku returned a null remote process for newProcess()")
-                                        try {
-                                            p.waitFor()
-                                        } finally {
-                                            try {
-                                                p.destroy()
-                                            } catch (_: Exception) {
-                                            }
-                                        }
-                                    }
-                                    withContext(Dispatchers.Main) { ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_phantom_attempted, Toast.LENGTH_SHORT) }
-                                } else {
-                                    withContext(Dispatchers.Main) { ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_requires_service, Toast.LENGTH_SHORT) }
-                                }
-                            } catch (e: Exception) {
-                                val isNullProcess = e is IllegalStateException && e.message?.contains("null remote process") == true
-                                Timber.w(e, "Phantom process fix failed")
-                                withContext(Dispatchers.Main) {
-                                    val msg =
-                                        if (isNullProcess && EnvironmentUtils.isSamsung()) {
-                                            getString(R.string.service_doctor_fix_blocked_samsung)
-                                        } else if (isNullProcess) {
-                                            getString(R.string.service_doctor_fix_blocked_generic)
-                                        } else {
-                                            getString(R.string.service_doctor_fix_failed, e.message)
-                                        }
-                                    ShiroikumaToast.show(this@ServiceDoctorActivity, msg, Toast.LENGTH_LONG)
-                                }
+                            withContext(Dispatchers.IO) {
+                                SettingsHelper.putGlobalSafely(this@ServiceDoctorActivity, android.provider.Settings.Global.ADB_ENABLED, 1)
+                                SettingsHelper.putGlobalSafely(this@ServiceDoctorActivity, "adb_wifi_enabled", 1)
+                            }
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT)
+                            runDiagnostics()
+                        }
+                    } else {
+                        SettingsPage.Developer.WirelessDebugging.launch(this)
+                    }
+                }
+            }
+            "local_network" -> {
+                {
+                    val perm = LocalNetworkPermission.required()
+                    if (perm != null) {
+                        serviceScope.launch {
+                            if (DeviceOptimizer.grantSelf(this@ServiceDoctorActivity, perm)) {
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT)
+                                runDiagnostics()
+                            } else {
+                                localNetworkPermissionLauncher.launch(perm)
                             }
                         }
                     }
@@ -278,7 +261,7 @@ class ServiceDoctorActivity : AppBarActivity() {
             }
             "shizuku_server" -> {
                 {
-                    Toast.makeText(this, R.string.doctor_fix_starting, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this, R.string.doctor_fix_starting, Toast.LENGTH_SHORT)
                     af.shizuku.manager.receiver.ShizukuReceiverStarter
                         .start(this, forceStart = true)
                     serviceScope.launch {
@@ -298,7 +281,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                     serviceScope.launch {
                         val ok = withContext(Dispatchers.IO) { tryEnableAccessibilityAutomatically() }
                         if (ok) {
-                            Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT)
                             runDiagnostics()
                         } else {
                             SettingsPage.Accessibility.launch(this@ServiceDoctorActivity)
@@ -358,11 +341,11 @@ class ServiceDoctorActivity : AppBarActivity() {
                                     Timber.i("Phantom process limit increased")
                                 }
                                 withContext(Dispatchers.Main) {
-                                    Toast.makeText(this@ServiceDoctorActivity, R.string.service_doctor_fix_phantom_attempted, Toast.LENGTH_SHORT).show()
+                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_phantom_attempted, Toast.LENGTH_SHORT)
                                 }
                             } else {
                                 withContext(Dispatchers.Main) {
-                                    Toast.makeText(this@ServiceDoctorActivity, R.string.service_doctor_fix_requires_service, Toast.LENGTH_SHORT).show()
+                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_requires_service, Toast.LENGTH_SHORT)
                                 }
                             }
                         } catch (e: Exception) {
@@ -377,7 +360,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                                     } else {
                                         getString(R.string.service_doctor_fix_failed, e.message)
                                     }
-                                Toast.makeText(this@ServiceDoctorActivity, msg, Toast.LENGTH_LONG).show()
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, msg, Toast.LENGTH_LONG)
                             }
                         }
                     }
@@ -402,7 +385,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                     af.shizuku.manager.knowledgebase.KnowledgebaseHelper
                         .show(this@ServiceDoctorActivity, af.shizuku.manager.knowledgebase.KnowledgebaseRegistry.TOPIC_ROOT_COMPAT)
                 }.setNegativeButton(android.R.string.cancel, null)
-                .show()
+                .showHouse()
         }
     }
 
@@ -457,7 +440,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                         setNeutralButton(R.string.doctor_action_copy_adb_cmd) { _, _ ->
                             val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                             cm?.setPrimaryClip(android.content.ClipData.newPlainText("ADB Cleanup", RootCompatHelper.ADB_CLEANUP_COMMAND))
-                            Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_adb_cmd_copied, Toast.LENGTH_SHORT).show()
+                            af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_adb_cmd_copied, Toast.LENGTH_SHORT)
                         }
                     } else if (result.integrity != null && result.integrity != RootCompatHelper.WalletRefreshResult.CACHE_CLEARED_ROOT) {
                         setNeutralButton(R.string.doctor_action_clear_gms_cache) { _, _ ->
@@ -471,7 +454,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                     }
                 }.setNegativeButton(android.R.string.ok, null)
                 .setOnDismissListener { runDiagnostics() }
-                .show()
+                .showHouse()
         }
     }
 
@@ -605,7 +588,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                 ServiceDoctor.setExcludedFixes(excluded - fixable.map { it.id }.toSet() + (fixable.map { it.id }.toSet() - picked))
                 if (picked.isNotEmpty()) performAutoHeal(picked)
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private fun performAutoHeal(only: Set<String>?) {
@@ -624,7 +607,7 @@ class ServiceDoctorActivity : AppBarActivity() {
                     } else {
                         getString(R.string.doctor_auto_heal_no_issues)
                     }
-                Toast.makeText(this@ServiceDoctorActivity, msg, Toast.LENGTH_SHORT).show()
+                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, msg, Toast.LENGTH_SHORT)
                 runDiagnostics()
             }
         }

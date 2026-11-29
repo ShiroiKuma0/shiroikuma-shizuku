@@ -53,11 +53,11 @@
         шагов:\n- Перейти к разделу «Опции разработчика»\n- Включить «USB отладку» и «беспроводную
         отладку»\n- Нажать на левую сторону раздела «Беспроводная отладка»\n- Нажмите «Сопарить
         устройство с кодом сопряжения»\n- Введите код сопряжения в уведомление</string>
-    <string name="dialog_adb_pairing_accessibility_permission">На Android 14 установка/обновление
-        白い熊 雫 с помощью Package Installer отменяет разрешение ^1, необходимое для включения службы
-        специальных возможностей при сопряжении.\n\nЧтобы предоставить его, выполните следующую
-        команду ADB:\n\n^2\n\nПосле выполнения команды вы можете продолжить процесс
-        сопряжения.\n\nПримечание: вы можете обойти это, установив/обновив 白い熊 雫 с помощью ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Включите службу специальных возможностей,
         чтобы начать процесс сопряжения. Это позволит 白い熊 雫 обнаружить код сопряжения.\n\nСлужба
         специальных возможностей будет отключена после обнаружения кода или через 1 минуту для
@@ -79,7 +79,6 @@
     <string name="enable">Давать возможность</string>
     <string name="development_settings">Параметры разработчика</string>
     <string name="notification_settings">Настройки уведомлений</string>
-    <string name="adb_pairing_tutorial_title">Сопряжение 白い熊 雫 с вашим устройством</string>
     <string name="adb_pairing_tutorial_content_notification">Уведомление от 白い熊 雫 поможет
         завершить процедуру сопряжения.</string>
     <string name="adb_pairing_tutorial_content_steps">Перейдите в «Настройки разработчика», затем
@@ -134,6 +133,8 @@
         раздел помощи, чтобы узнать как это сделать.
         \n
         \nВозможно Вам понадобится перезапустить 白い熊 雫 для применения изменений.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">Доступ к adb ограничен</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Возможно, что производитель вашего устройства ограничивает доступ к adb.<p>Решение для вашей системы может быть описано <b><a href="%1$s">здесь</a></b>.]]></string>
@@ -175,7 +176,6 @@
     <string name="settings_use_system_color">Палитра цветов из системы</string>
     <string name="settings_watchdog">Сторожевой пес</string>
     <string name="settings_watchdog_summary">Автоматически перезапускать 白い熊 雫 в случае сбоя</string>
-    <string name="settings_tcp_mode">TCP-режим</string>
     <string name="settings_tcp_mode_summary">"Позволяет 白い熊 雫 перезапуститься без Wi-Fi. (白い熊 雫
         должен был запуститься один раз после перезагрузки)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-порт будет немедленно закрыт. Для
@@ -192,7 +192,7 @@
     <string name="settings_legacy_pairing">Устаревшее сопряжение</string>
     <string name="settings_legacy_pairing_summary">Введите код сопряжения в диалоговом окне вместо
         уведомления.</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -240,20 +240,10 @@
     <string name="dark_theme_off">Всегда светло</string>
     <string name="dark_theme_on">Всегда темно</string>
     <!-- About -->
-    <string name="action_about">О приложении</string>
-    <string name="about_dialog_button_close">Закрывать</string>
-    <string name="about_view_source_code"><![CDATA[Исходный код доступен на %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Запустить Шизуку</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Остановить 白い熊 雫</string>
     <string name="dialog_stop_message">Служба 白い熊 雫 будет остановлена.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Состояние работы службы</string>
-    <string name="notification_service_starting">Служба 白い熊 雫 запускается…</string>
-    <string name="notification_service_start_failed">Не удалось запустить службу 白い熊 雫.</string>
-    <string name="notification_service_start_no_root">Не удалось запросить root права.</string>
-    <string name="notification_working">Работает…</string>
     <string name="notification_channel_adb_pairing">Сопряжение с отладкой по Wi-Fi</string>
     <string name="notification_adb_pairing_input_paring_code">Введите код подключения</string>
     <string name="notification_adb_pairing_searching_for_service_title">Ожидание службы сопряжения</string>

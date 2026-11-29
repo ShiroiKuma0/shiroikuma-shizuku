@@ -188,27 +188,161 @@ fun ServerMetricsScreen(
                 .padding(bottom = bottomInset),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        MetricCard(title = stringResource(R.string.server_uptime), value = uptimeText)
-        MetricCard(title = stringResource(R.string.active_connections), value = clientCountText)
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            // FORK: the card fill is the same pure black as the page — without a border it is
-            // invisible. Minor tier (grey): a metric tile, not a section heading.
-            border =
-                af.shizuku.manager.shiroikuma
-                    .minorBorder(),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                Text(stringResource(R.string.server_memory_usage), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(modifier = Modifier.height(16.dp))
-                LinearProgressIndicator(
-                    progress = { memoryProgress },
-                    modifier = Modifier.fillMaxWidth().height(12.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    // FORK: surfaceVariant is black here, so the unfilled part of the bar was
-                    // invisible against the page — use the minor border grey instead.
-                    trackColor = MaterialTheme.colorScheme.outlineVariant,
+        if (oneHandedTop > 0.dp) {
+            Spacer(modifier = Modifier.height(oneHandedTop))
+        }
+        // Server State Banner
+        when {
+            isServerRunning == false -> {
+                Card(
+                    // FORK: house borders, not upstream's optional "Card borders" setting — every
+                    // container role in this theme is the page's own black, so a card without a
+                    // border is invisible. Major (accent) for the state banners, minor (grey) for
+                    // metric tiles, log rows and badges.
+                    border =
+                        af.shizuku.manager.shiroikuma
+                            .majorBorder(),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer,
+                        ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_server_error_24),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(36.dp),
+                        )
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.server_metrics_server_not_running),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(R.string.server_metrics_server_not_running_summary),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                            )
+                        }
+                    }
+                }
+            }
+            isServerRunning == true -> {
+                Card(
+                    border =
+                        af.shizuku.manager.shiroikuma
+                            .majorBorder(),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors =
+                        CardDefaults.cardColors(
+                            // Live status: same role as the Settings status banner.
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.padding(18.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_server_ok_24),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(28.dp),
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text(
+                                text = stringResource(R.string.server_metrics_server_running),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        ) {
+                            val modeLabel = if (serverUid == 0) "Root" else "ADB"
+                            StatusBadge(modeLabel, MaterialTheme.colorScheme.primary)
+
+                            if (serverPatchVersion >= 0) {
+                                StatusBadge(stringResource(R.string.server_metrics_patch_label, serverPatchVersion), MaterialTheme.colorScheme.secondary)
+                            }
+                            if (serverUid >= 0) {
+                                StatusBadge("uid=$serverUid", MaterialTheme.colorScheme.tertiary)
+                            }
+                            if (!seContext.isNullOrEmpty()) {
+                                StatusBadge(seContext!!, MaterialTheme.colorScheme.outline)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (isStockServer) {
+            Card(
+                border =
+                    af.shizuku.manager.shiroikuma
+                        .majorBorder(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    ),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_outline_info_24),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.size(36.dp),
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.server_metrics_stock_server),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.server_metrics_stock_server_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        )
+                    }
+                }
+            }
+        } else if (isServerRunning == true) {
+            // Metrics Diagnostic Cards
+            // Two glanceable tiles side by side with synchronized height (IntrinsicSize.Max)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+            ) {
+                StatTile(
+                    title = stringResource(R.string.server_uptime),
+                    value = uptimeText,
+                    iconRes = R.drawable.ic_history_24,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
                 StatTile(
                     title = stringResource(R.string.active_connections),
@@ -221,8 +355,8 @@ fun ServerMetricsScreen(
 
             Card(
                 border =
-                    af.shizuku.manager.utils
-                        .cardBorder(),
+                    af.shizuku.manager.shiroikuma
+                        .minorBorder(),
                 shape = MaterialTheme.shapes.extraLarge,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -239,6 +373,9 @@ fun ServerMetricsScreen(
                         )
                         Surface(
                             shape = CircleShape,
+                            border =
+                                af.shizuku.manager.shiroikuma
+                                    .minorBorder(),
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
                         ) {
                             Text(
@@ -251,24 +388,14 @@ fun ServerMetricsScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(16.dp))
-                    if (ShizukuSettings.isWavyProgressEnabled()) {
-                        @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-                        LinearWavyProgressIndicator(
-                            progress = { memoryProgress },
-                            modifier = Modifier.fillMaxWidth(),
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            // Animations off or scale 0: draw the wave but keep it still.
-                            waveSpeed = if (ShizukuSettings.scaledAnimationDuration(200) > 0) 10.dp else 0.dp,
-                        )
-                    } else {
-                        LinearProgressIndicator(
-                            progress = { memoryProgress },
-                            modifier = Modifier.fillMaxWidth().height(12.dp),
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                        )
-                    }
+                    LinearProgressIndicator(
+                        progress = { memoryProgress },
+                        modifier = Modifier.fillMaxWidth().height(12.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        // FORK: surfaceVariant is black here, so the unfilled part of the bar was
+                        // invisible against the page — use the minor border grey instead.
+                        trackColor = MaterialTheme.colorScheme.outlineVariant,
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(memoryDetails, style = MaterialTheme.typography.labelLarge)
                     if (memoryHistory.size >= 2) {
@@ -290,13 +417,13 @@ private fun StatusBadge(
     text: String,
     color: Color,
 ) {
-    Card(
-        shape = RoundedCornerShape(24.dp),
-        // FORK: see the memory card above — black on black without this.
+    val (container, onContainer) = containerPair(color)
+    Surface(
+        shape = CircleShape,
         border =
             af.shizuku.manager.shiroikuma
                 .minorBorder(),
-        modifier = Modifier.fillMaxWidth(),
+        color = container,
     ) {
         Text(
             text = text,
@@ -976,6 +1103,9 @@ private fun TimelineDateHeader(
     ) {
         Surface(
             shape = CircleShape,
+            border =
+                af.shizuku.manager.shiroikuma
+                    .minorBorder(),
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
         ) {
             Text(
@@ -1156,8 +1286,8 @@ private fun ActivityLogTimelineRow(
         // M3E expressive Card with interactive elevation & animated expansion
         Card(
             border =
-                af.shizuku.manager.utils
-                    .cardBorder(),
+                af.shizuku.manager.shiroikuma
+                    .minorBorder(),
             shape = MaterialTheme.shapes.large,
             colors =
                 CardDefaults.cardColors(
@@ -1215,6 +1345,9 @@ private fun ActivityLogTimelineRow(
                     if (isStacked) {
                         Surface(
                             shape = CircleShape,
+                            border =
+                                af.shizuku.manager.shiroikuma
+                                    .minorBorder(),
                             color = MaterialTheme.colorScheme.primaryContainer,
                         ) {
                             Text(
@@ -1231,6 +1364,9 @@ private fun ActivityLogTimelineRow(
                     // Event type status badge
                     Surface(
                         shape = CircleShape,
+                        border =
+                            af.shizuku.manager.shiroikuma
+                                .minorBorder(),
                         color = containerPair(typeColor).first,
                     ) {
                         Text(
@@ -1471,8 +1607,8 @@ private fun StatTile(
     Card(
         shape = MaterialTheme.shapes.extraLarge,
         border =
-            af.shizuku.manager.utils
-                .cardBorder(),
+            af.shizuku.manager.shiroikuma
+                .minorBorder(),
         modifier = cardModifier.fillMaxHeight(),
     ) {
         Column(

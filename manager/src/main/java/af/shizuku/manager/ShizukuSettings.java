@@ -52,6 +52,9 @@ public class ShizukuSettings {
         public static final String KEY_HELP = "help";
         public static final String KEY_REPORT_BUG = "report_bug";
         public static final String KEY_LEGACY_PAIRING = "legacy_pairing";
+        public static final String KEY_NUMERICAL_PAIRING_KEYBOARD = "numerical_pairing_keyboard";
+        public static final String KEY_SWIPE_GESTURES_ENABLED = "swipe_gestures_enabled";
+        public static final String KEY_APPLY_CORNER_ROUNDING_TO_HOME = "apply_corner_rounding_to_home";
         public static final String KEY_ADB_PAIRED_AT = "adb_paired_at";
 
         // Home screen visibility (Shizuku+ additions)
@@ -272,6 +275,9 @@ public class ShizukuSettings {
         public static final String KEY_LAST_UPDATE_CHECK = "last_update_check_time";
         public static final String KEY_LAST_CHECK_FAILED = "last_check_failed";
         public static final String KEY_UPDATE_CHANNEL = "update_channel"; // "stable" or "dev"
+        public static final String KEY_UPDATE_CHECK_INTERVAL = "update_check_interval";
+        public static final String KEY_LAST_NOTIFIED_UPDATE_CODE = "last_notified_update_code";
+        public static final String KEY_LAST_SEEN_VERSION = "last_seen_version";
         public static final String KEY_LAST_SEEN_CHANGELOG_VERSION = "last_seen_changelog_version";
         public static final String KEY_LAST_SEEN_ONBOARDING_VERSION = "last_seen_onboarding_version";
         public static final String KEY_SERVER_STARTED_BUILD = "server_started_build";
@@ -683,6 +689,12 @@ public class ShizukuSettings {
         return sPreferences;
     }
 
+    /** Tests only: replaces the settings store (the one-prompt scenario harness's fake prefs). */
+    @androidx.annotation.VisibleForTesting
+    public static void setPreferencesForTesting(SharedPreferences preferences) {
+        sPreferences = preferences;
+    }
+
     /**
      * Drop every remembered fold/unfold state once, so the new "unfolded by default" actually shows.
      *
@@ -954,7 +966,11 @@ public class ShizukuSettings {
         }
     }
 
-    /** Crash reports go to Sentry only after the user said yes (first-run prompt or the setting). */
+    /**
+     * FORK: a dead setting. Upstream gates its crash reporting on it; this app has no crash
+     * reporting at all (see CLAUDE.md, "No phone-home"), so nothing reads it to send anything.
+     * The accessors stay only until the last upstream call site that names them is gone.
+     */
     public static boolean isCrashReportingEnabled() {
         SharedPreferences p = getPreferences();
         return p != null && p.getBoolean(Keys.KEY_CRASH_REPORTING_ASKED, false)
@@ -2616,7 +2632,7 @@ public class ShizukuSettings {
         if (custom != null && !custom.trim().isEmpty()) {
             return custom.trim();
         }
-        return context != null ? context.getString(R.string.app_name) : "Shizuku+";
+        return context != null ? context.getString(R.string.app_name) : "白い熊 雫";
     }
 
     /**

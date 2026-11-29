@@ -513,7 +513,7 @@ class BootSetupViewHolder(
                         Intent(context, SettingsActivity::class.java)
                             .putExtra(
                                 SettingsActivity.EXTRA_OPEN_FRAGMENT,
-                                af.shizuku.manager.settings.ShizukuPlusSettingsFragment::class.java.name
+                                af.shizuku.manager.settings.RootIntegrationSettingsFragment::class.java.name
                             )
                             .putExtra(
                                 SettingsActivity.EXTRA_HIGHLIGHT_KEY,

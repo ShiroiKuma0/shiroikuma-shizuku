@@ -52,12 +52,11 @@
         Przejdź do „Opcji programisty”\n- Włącz „Debugowanie USB” i „Debugowanie bezprzewodowe”\n-
         Dotknij lewej strony „Debugowania bezprzewodowego”\n- Dotknij „Sparuj urządzenie za pomocą
         kodu parowania”\n- Wprowadź kod parowania w powiadomieniu</string>
-    <string name="dialog_adb_pairing_accessibility_permission">W systemie Android 14
-        instalacja/aktualizacja programu 白い熊 雫 za pomocą instalatora pakietów powoduje cofnięcie
-        uprawnienia ^1, które jest wymagane do włączenia usługi ułatwień dostępu w celu
-        parowania.\n\nAby je przyznać, uruchom następujące polecenie ADB:\n\n^2\n\nPo uruchomieniu
-        polecenia możesz kontynuować proces parowania.\n\nUwaga: możesz ominąć ten problem,
-        instalując/aktualizując program 白い熊 雫 za pomocą programu ADB.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Włącz usługę ułatwień dostępu, aby
         rozpocząć proces parowania. Pozwoli to 白い熊 雫 wykryć kod parowania.\n\nUsługa zostanie
         wyłączona po znalezieniu kodu lub po minucie, aby oszczędzać energię.</string>
@@ -76,7 +75,6 @@
     <string name="enable">Włącz</string>
     <string name="development_settings">Opcje programisty</string>
     <string name="notification_settings">Opcje powiadomień</string>
-    <string name="adb_pairing_tutorial_title">Sparuj 白い熊 雫 z urządzeniem</string>
     <string name="adb_pairing_tutorial_content_notification">Powiadomienie od 白い熊 雫 pomoże ci
         ukończyć parowanie.</string>
     <string name="adb_pairing_tutorial_content_steps">Przejdź do „Opcji programistycznych”, a
@@ -173,7 +171,6 @@
     <string name="settings_watchdog">Nadzorowanie</string>
     <string name="settings_watchdog_summary">Automatycznie uruchom ponownie 白い熊 雫, jeśli ulegnie
         awarii</string>
-    <string name="settings_tcp_mode">Tryb TCP</string>
     <string name="settings_tcp_mode_summary">"Pozwala zrestartować 白い熊 雫 bez Wi-Fi (白い熊 雫 musi
         zostać uruchomione przynajmniej raz po restarcie urządzenia)."</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP zostanie natychmiast zamknięty. Aby
@@ -183,11 +180,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫 musi zacząć od nowa, żeby zastosować to
         ustawienie.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi jest wymagane. 白い熊 雫 będzie dalej działać i czekać na połączenie Wi-Fi, zanim zrestartuje się w tle.</b>]]></string>
-    <string name="settings_tcp_port">Port TCP</string>
-    <string name="settings_tcp_port_default">Domyślne (5555)</string>
-    <string name="settings_tcp_port_hint">Zostaw puste, aby użyć domyślnego (5555)</string>
-    <string name="settings_tcp_learn_more">Dowiedz się więcej o sterowaniu 白い熊 雫 za pomocą
-        aplikacji do automatyzacji</string>
     <string name="settings_language">Język</string>
     <string name="settings_translation">Pomóż w tłumaczeniu</string>
     <string name="settings_translation_summary">Pomóż nam tłumaczyć %s na Twój język</string>
@@ -195,7 +187,7 @@
     <string name="settings_legacy_pairing">Starsza metoda parowania</string>
     <string name="settings_legacy_pairing_summary">Wpisz kod parowania w oknie dialogowym zamiast w
         powiadomieniu</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -235,26 +227,15 @@
     <string name="toast_no_email_app">Nie znaleziono aplikacji pocztowej</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 już uruchamia się w tle</string>
     <string name="toast_accessibility_tv_only">Ta usługa jest obsługiwana tylko na urządzeniach TV.</string>
-    <string name="toast_pairing_timeout">Upłynął limit czasu usługi parowania 白い熊 雫.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Motyw</string>
     <string name="dark_theme_off">Zawsze jasny</string>
     <string name="dark_theme_on">Zawsze ciemny</string>
     <!-- About -->
-    <string name="action_about">O aplikacji</string>
-    <string name="about_dialog_button_close">Zamknij</string>
-    <string name="about_view_source_code"><![CDATA[Zobacz kod źródłowy na %s]]></string>
-    <!-- Start -->
-    <string name="action_start">Uruchom 白い熊 雫</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Zatrzymaj 白い熊 雫</string>
     <string name="dialog_stop_message">Usługa 白い熊 雫 zostanie zatrzymana.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Status uruchamiania usługi</string>
-    <string name="notification_service_starting">Uruchamianie usługi 白い熊 雫…</string>
-    <string name="notification_service_start_failed">Uruchamianie usługi 白い熊 雫 nie powiodło się.</string>
-    <string name="notification_service_start_no_root">Nie udało się uzyskać uprawnień roota.</string>
-    <string name="notification_working">Działa…</string>
     <string name="notification_channel_adb_pairing">Parowanie debugowania bezprzewodowego</string>
     <string name="notification_adb_pairing_input_paring_code">Wpisz kod parowania</string>
     <string name="notification_adb_pairing_searching_for_service_title">Szukanie usługi parowania</string>

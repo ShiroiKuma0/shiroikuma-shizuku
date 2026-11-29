@@ -5,16 +5,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/hint_scrim"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_gravity="bottom"
-    android:layout_margin="16dp"
+    android:layout_height="match_parent"
+    android:background="#4D000000"
     android:clickable="true"
-    android:focusable="true"
-    app:cardBackgroundColor="?colorSurfaceContainerHigh"
-    app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerExtraLarge"
-    app:strokeColor="?attr/colorOutline"
-    app:strokeWidth="2dp"
-    app:cardElevation="0dp">
+    android:focusable="true">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/hint_card"
@@ -25,8 +19,8 @@
         android:layout_marginBottom="24dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
         app:cardElevation="10dp"
-        app:strokeWidth="1dp"
-        app:strokeColor="?attr/colorOutlineVariant"
+        app:strokeWidth="2dp"
+        app:strokeColor="?attr/colorOutline"
         app:shapeAppearanceOverlay="?attr/shapeAppearanceCornerExtraLarge">
 
         <LinearLayout
@@ -270,36 +264,4 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-            <ImageView
-                android:id="@+id/hint_icon_left"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_outline_info_24"
-                android:background="@drawable/hint_icon_bg_blue"
-                android:tint="?colorOnSecondaryContainer"
-                android:padding="4dp"
-                android:contentDescription="@null" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="12dp"
-                android:text="@string/swipe_hint_left"
-                android:textAppearance="?textAppearanceBodyMedium" />
-
-        </LinearLayout>
-
-        <!-- The card used to carry a "Tap anywhere to dismiss" line and remove itself after 4s,
-             which meant it was gone before it could be read. It now waits for this button. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/hint_button_ok"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:text="@string/ok" />
-
-    </LinearLayout>
-
-</com.google.android.material.card.MaterialCardView>
+</FrameLayout>

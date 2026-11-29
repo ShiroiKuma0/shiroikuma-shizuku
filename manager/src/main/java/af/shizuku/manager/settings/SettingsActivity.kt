@@ -282,19 +282,83 @@ class SettingsActivity :
                             searchResults = SettingsSearchEngine.search(this, query)
                         }
                     },
-                    onContainerCreated = {
-                        // FM restores the fragment into its internal state during super.onCreate(),
-                        // before the Compose AndroidView container exists. findFragmentById returns
-                        // non-null in that case, but the fragment's view was never created (the
-                        // container wasn't in the hierarchy when FM tried to attach it). Checking
-                        // view == null catches this: the fragment exists in FM's state but has no
-                        // live view, so we replace it to force a fresh attach.
+                    onContainerCreated = containerCreated@{
+                        if (isFinishing || isDestroyed || supportFragmentManager.isDestroyed) return@containerCreated
                         val existing = supportFragmentManager.findFragmentById(R.id.fragment_container)
-                        if (existing == null || existing.view == null) {
-                            supportFragmentManager
-                                .beginTransaction()
-                                .replace(R.id.fragment_container, SettingsFragment())
-                                .commitNow()
+                        if (existing == null) {
+                            val highlightKey = intent?.getStringExtra("highlight_key")
+                            val initialItem = highlightKey?.let { SettingsSearchEngine.findItemByKey(this@SettingsActivity, it) }
+                            if (initialItem != null) {
+                                intent?.removeExtra("highlight_key")
+                                val rootFrag = SettingsFragment()
+                                val targetFrag =
+                                    supportFragmentManager.fragmentFactory.instantiate(classLoader, initialItem.fragmentClass).apply {
+                                        arguments =
+                                            Bundle().apply {
+                                                putString("highlight_key", initialItem.key)
+                                            }
+                                    }
+                                applySharedAxis(targetFrag)
+                                runCatching {
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .replace(R.id.fragment_container, rootFrag)
+                                        .commitNowAllowingStateLoss()
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .setReorderingAllowed(true)
+                                        .replace(R.id.fragment_container, targetFrag)
+                                        .addToBackStack(null)
+                                        .commitAllowingStateLoss()
+                                }.onFailure {
+                                    runCatching {
+                                        supportFragmentManager
+                                            .beginTransaction()
+                                            .replace(R.id.fragment_container, SettingsFragment())
+                                            .commitAllowingStateLoss()
+                                    }
+                                }
+                            } else {
+                                runCatching {
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .replace(R.id.fragment_container, SettingsFragment())
+                                        .commitNowAllowingStateLoss()
+                                }.onFailure {
+                                    // commitNow throws while the FM is mid-transaction; a queued
+                                    // commit still fills the container instead of leaving it blank.
+                                    runCatching {
+                                        supportFragmentManager
+                                            .beginTransaction()
+                                            .replace(R.id.fragment_container, SettingsFragment())
+                                            .commitAllowingStateLoss()
+                                    }
+                                }
+                            }
+                        } else if (existing.view == null) {
+                            runCatching {
+                                supportFragmentManager
+                                    .beginTransaction()
+                                    .detach(existing)
+                                    .attach(existing)
+                                    .commitNowAllowingStateLoss()
+                                if (existing.view == null) {
+                                    val fresh =
+                                        supportFragmentManager.fragmentFactory.instantiate(classLoader, existing.javaClass.name)
+                                    fresh.arguments = existing.arguments
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .replace(R.id.fragment_container, fresh)
+                                        .commitNowAllowingStateLoss()
+                                }
+                            }.onFailure {
+                                runCatching {
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .replace(R.id.fragment_container, SettingsFragment())
+                                        .commitAllowingStateLoss()
+                                }
+                            }
                         }
                         if (savedInstanceState == null) {
                             // Fork: long-pressing the home settings cog asks for the 白い熊 雫 UI page
@@ -333,11 +397,16 @@ class SettingsActivity :
         }
     }
 
+    // A tap can land after the screen is closing (SHIZUKUPLUS-A2: "FragmentManager has been
+    // destroyed"); a commit then throws, so drop the navigation instead.
+    private fun canNavigate() = !isFinishing && !isDestroyed && !supportFragmentManager.isDestroyed && !supportFragmentManager.isStateSaved
+
     /** Pushes a settings sub-page, optionally asking it to scroll to and flash one row. */
     private fun openFragment(
         fragmentClass: String,
         highlightKey: String?,
     ) {
+        if (!canNavigate()) return
         val fragment =
             runCatching {
                 supportFragmentManager.fragmentFactory.instantiate(classLoader, fragmentClass)
@@ -441,6 +510,23 @@ class SettingsActivity :
         return super.onSupportNavigateUp()
     }
 
+    override fun finish() {
+        super.finish()
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            overrideActivityTransition(
+                android.app.Activity.OVERRIDE_TRANSITION_CLOSE,
+                R.anim.activity_app_close_enter,
+                R.anim.activity_app_close_exit,
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(
+                R.anim.activity_app_close_enter,
+                R.anim.activity_app_close_exit,
+            )
+        }
+    }
+
     companion object {
         /** Fully-qualified name of a settings fragment to push on top of the settings root. */
         const val EXTRA_OPEN_FRAGMENT = "af.shizuku.manager.extra.OPEN_FRAGMENT"
@@ -457,5 +543,23 @@ class SettingsActivity :
                 .Intent(context, SettingsActivity::class.java)
                 .putExtra(EXTRA_OPEN_FRAGMENT, BehaviorSettingsFragment::class.java.name)
                 .putExtra(EXTRA_HIGHLIGHT_KEY, highlightKey)
+    }
+}
+
+/**
+ * Expanded settings header height, shared by the Compose header and the preference list's top
+ * padding so the two can never drift apart. One UI / one-handed keep a tall reach-friendly header;
+ * plain "expanded headers" use the M3 large top app bar range instead of a third of the screen.
+ */
+internal fun expandedHeaderHeightDp(screenHeightDp: Int): Float {
+    val reachMode =
+        af.shizuku.manager.ShizukuSettings
+            .isOneUiThemeEnabled() ||
+            af.shizuku.manager.ShizukuSettings
+                .isOneHandedModeEnabled()
+    return if (reachMode) {
+        (screenHeightDp * 0.30f).coerceIn(200f, 290f)
+    } else {
+        (screenHeightDp * 0.22f).coerceIn(152f, 200f)
     }
 }

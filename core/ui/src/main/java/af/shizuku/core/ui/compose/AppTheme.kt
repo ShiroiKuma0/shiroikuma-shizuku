@@ -268,7 +268,8 @@ fun AppTheme(
     // upstream's near-black. With no override installed this is upstream's own belt-and-suspenders
     // alongside ThemeOverlay.Black: AMOLED forces background + base surfaces black with subtle
     // near-black elevated containers, and AMOLED+ collapses every container to pure black.
-    if (override == null && darkTheme && isBlackNightTheme) {
+    val isNight = darkTheme || ((context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
+    if (override == null && isNight && (isBlackNightTheme || isAmoledPlus)) {
         colorScheme = colorScheme.copy(
             background = Color.Black,
             surface = Color.Black,
@@ -284,16 +285,14 @@ fun AppTheme(
         )
     }
 
-    val shapes = when {
-        !isRoundedEdges -> SharpShapes
-        isOneUi -> OneUiShapes
-        else -> Shapes()
-    }
-    // FORK: the house typography override wins over upstream's One UI typography when the 白い熊 雫
-    // UI page has one installed; with no provider this is exactly upstream's choice. `shapes` reaches
-    // MaterialTheme on either branch, so a custom font never undoes the rounded/sharp corner setting.
+    val shapes =
+        if (!isRoundedEdges) SharpShapes else remember(context, themeVersion) { androidShapes(context) }
+    val baseTypography = if (isBoldTypography) BoldTypography else Typography()
+    // FORK: the house typography override wins over upstream's bold / One UI typography when the
+    // 白い熊 雫 UI page has one installed; with no provider this is exactly upstream's choice. `shapes`
+    // reaches MaterialTheme on either branch, so a custom font never undoes the corner settings.
     val houseTypography = remember(context, revision) { AppThemeOverride.typographyProvider?.invoke(context) }
-    val typography = houseTypography ?: if (isOneUi) OneUiTypography else Typography()
+    val typography = houseTypography ?: if (isOneUi) oneUiTypography(baseTypography) else baseTypography
 
     // M3 Expressive motion: springy, physics-based specs for every M3 component (switch thumbs,
     // sliders, tabs, segmented buttons, sheets). Standard scheme when the user turned it off.

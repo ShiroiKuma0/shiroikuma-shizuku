@@ -565,7 +565,7 @@ open class ApplicationManagementActivity :
             withContext(Dispatchers.Main) {
                 if (isFinishing || isDestroyed) return@withContext
                 if (failed > 0) {
-                    Toast.makeText(this@ApplicationManagementActivity, getString(R.string.toast_operation_failed), Toast.LENGTH_SHORT).show()
+                    ShiroikumaToast.show(this@ApplicationManagementActivity, getString(R.string.toast_operation_failed), Toast.LENGTH_SHORT)
                 }
                 viewModel.load()
                 if (changed.isEmpty()) return@withContext
@@ -929,6 +929,7 @@ open class ApplicationManagementActivity :
                         }
                     } catch (_: SecurityException) {
                         withContext(Dispatchers.Main) {
+                            HapticUtils.error(itemView)
                             ShiroikumaToast.show(
                                 this@ApplicationManagementActivity,
                                 R.string.app_management_dialog_adb_is_limited_title,
@@ -1053,6 +1054,8 @@ open class ApplicationManagementActivity :
 
     // ----- First-run swipe hint -----
 
+    private var swipeHintOverlay: View? = null
+
     /**
      * The card is shown until it is *acknowledged*, not until it has been shown.
      *
@@ -1072,10 +1075,11 @@ open class ApplicationManagementActivity :
 
         val hintBinding = SwipeHintOverlayBinding.inflate(layoutInflater, rootView as ViewGroup, false)
         val hint = hintBinding.root
+        swipeHintOverlay = hint
         // The card's fill is a surface role, which in this theme is the same black as the page — so
         // it needs the house border or it is not merely flat but invisible. The layout carries a
         // static outline baseline; this applies the live colour/width/radius the UI page sets.
-        // tintBackground = false: the root here IS the card, and painting it would defeat the fill.
+        // tintBackground = false: the root is upstream's translucent scrim, which must stay as it is.
         af.shizuku.manager.shiroikuma.ShiroikumaViewTheme
             .applyToTree(hint, tintBackground = false)
         (rootView as ViewGroup).addView(hint)
@@ -1200,30 +1204,28 @@ open class ApplicationManagementActivity :
             }, 850)
         }
 
+        // Only a button on the card marks it acknowledged. A tap on the scrim or Back merely puts
+        // it away, so a card that was brushed aside unread comes back rather than being spent —
+        // it is shown once ever, and it is the only place the swipe gestures are explained.
+        fun acknowledgeHint() {
+            getSharedPreferences("app_management_prefs", Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean("swipe_hint_acknowledged", true)
+                .apply()
+            dismissHint()
+        }
+
         hintBinding.hintScrim.setOnClickListener { dismissHint() }
         hintBinding.hintCard.setOnClickListener { /* Consume click inside card */ }
-        hintBinding.hintButtonClose.setOnClickListener { dismissHint() }
-        hintBinding.hintButtonGotIt.setOnClickListener { dismissHint() }
+        hintBinding.hintButtonClose.setOnClickListener { acknowledgeHint() }
+        hintBinding.hintButtonGotIt.setOnClickListener { acknowledgeHint() }
         hintBinding.hintButtonSettings.setOnClickListener {
-            dismissHint()
+            acknowledgeHint()
             val intent =
                 Intent(this, af.shizuku.manager.settings.SettingsActivity::class.java).apply {
                     putExtra("highlight_key", "category_app_interactions")
                 }
             startActivity(intent)
-        }
-
-        // Dismissed only by its own OK button. It used to remove itself after 4s while claiming
-        // "tap anywhere to dismiss" — neither of which was true for long enough to be useful: the
-        // card is shown once ever, so being unreadable meant the gestures were never explained.
-        // Tapping OK is also what marks it acknowledged, so a card the user never answered — the
-        // activity finished, the process died — comes back rather than being silently spent.
-        hintBinding.hintButtonOk.setOnClickListener {
-            getSharedPreferences("app_management_prefs", Context.MODE_PRIVATE)
-                .edit()
-                .putBoolean("swipe_hint_acknowledged", true)
-                .apply()
-            dismiss()
         }
     }
 
