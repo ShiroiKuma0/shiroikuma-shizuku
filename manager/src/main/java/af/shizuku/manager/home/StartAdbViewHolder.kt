@@ -6,6 +6,7 @@ import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.databinding.HomeStartAdbBinding
 import af.shizuku.manager.ktx.toHtml
+import af.shizuku.manager.model.ServiceStatus
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.starter.Starter
@@ -92,15 +93,10 @@ class StartAdbViewHolder(
 
             MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.home_adb_button_view_command)
-                .setMessage(
-                    HtmlCompat.fromHtml(
-                        context.getString(
-                            R.string.home_adb_dialog_view_command_message,
-                            Starter.adbCommand,
-                        ),
-                    ),
-                ).setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
-                    if (ClipboardUtils.put(context, Starter.adbCommand)) {
+                .setView(container)
+                .setPositiveButton(R.string.home_adb_dialog_view_command_copy_button) { _, _ ->
+                    val cmd = Starter.adbCommand
+                    if (ClipboardUtils.put(context, cmd)) {
                         ShiroikumaToast.show(
                             context,
                             context.getString(R.string.toast_copied_to_clipboard),

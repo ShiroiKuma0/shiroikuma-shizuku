@@ -8,10 +8,10 @@
     <string name="companion_disable_failure">Failed to disable Stock Shizuku. Ensure 白い熊 雫 is running or use ADB manually.</string>
     <string name="companion_action_disabling">Disabling…</string>
 
-    <string name="compat_hub_installed_title">Compat Hub Installed</string>
-    <string name="compat_hub_installed_desc">Third-party apps (like SwiftBackup) will now seamlessly detect 白い熊 雫.</string>
-    <string name="compat_hub_missing_title">Compat Hub Required</string>
-    <string name="compat_hub_missing_desc">Third-party apps that explicitly check for stock Shizuku will not detect 白い熊 雫. Install the lightweight Compat Hub to allow apps to detect 白い熊 雫.</string>
+    <string name="compat_hub_installed_title">Compat Hub Active</string>
+    <string name="compat_hub_installed_desc">Apps using the standard Shizuku API (SD Maid, SwiftBackup, and most others) can now detect and use 白い熊 雫.</string>
+    <string name="compat_hub_missing_title">Compat Hub Not Installed</string>
+    <string name="compat_hub_missing_desc">Most apps are built against the standard Shizuku API and won\'t detect 白い熊 雫 without this small compatibility bridge. Install it once and all compatible apps work automatically.</string>
     <string name="compat_hub_install_btn">Install Compat Hub</string>
     <string name="companion_uninstall_confirm_title">Uninstall it now?</string>
     <string name="companion_uninstall_confirm_message">This removes %1$s and all of its app data right away. It can\'t be undone.</string>

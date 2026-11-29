@@ -4,6 +4,7 @@ import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.ShizukuSettings.Keys.*
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.CrashHandler
 import af.shizuku.manager.utils.CrashReporter
 import af.shizuku.manager.utils.CustomTabsHelper
@@ -16,6 +17,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class DeveloperOptionsFragment : BaseSettingsFragment() {
     override fun getTitle(): CharSequence? = getString(R.string.settings_developer_options)
@@ -92,12 +96,11 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
             af.shizuku.manager.utils.AdaptiveRecommendationManager
                 .resetAll()
             context?.let { ctx ->
-                Toast
-                    .makeText(
-                        ctx,
-                        R.string.settings_reset_recommendations_toast,
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                ShiroikumaToast.show(
+                    ctx,
+                    R.string.settings_reset_recommendations_toast,
+                    Toast.LENGTH_SHORT,
+                )
             }
             true
         }
@@ -136,23 +139,7 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
                         .setTitle(if (hasLastCrash) R.string.manual_report_last_crash_title else R.string.manual_report_title)
                         .setMessage(R.string.manual_report_summary)
                         .setPositiveButton(R.string.manual_report_button_github) { _, _ ->
-                            val report = CrashReporter.generateReport(ctx)
-                            val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(
-                                android.content.ClipData.newPlainText(
-                                    ctx.getString(R.string.manual_report_clipboard_label),
-                                    report,
-                                ),
-                            )
-
-                            ShiroikumaToast.show(ctx, R.string.manual_report_toast_copied, Toast.LENGTH_LONG)
-
-                            val url = CrashReporter.getGitHubReportUrl(ctx)
-                            CustomTabsHelper.launchUrlOrCopy(ctx, url)
-
-                            if (hasLastCrash) {
-                                CrashHandler.clearLastCrash(ctx)
-                            }
+                            pickCrashes(ctx) { crashes -> sendToGitHub(ctx, crashes, hasLastCrash) }
                         }.setNeutralButton(R.string.manual_report_copied_dialog_share) { _, _ ->
                             pickCrashes(ctx) { crashes ->
                                 viewLifecycleOwner.lifecycleScope.launch {
@@ -184,7 +171,7 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
             ),
         )
 
-        Toast.makeText(ctx, R.string.manual_report_toast_copied, Toast.LENGTH_LONG).show()
+        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(ctx, R.string.manual_report_toast_copied, Toast.LENGTH_LONG)
 
         val url = CrashReporter.getGitHubReportUrl(report)
         CustomTabsHelper.launchUrlOrCopy(ctx, url)
@@ -237,7 +224,7 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
                     .setMessage(R.string.plus_log_all_warning_message)
                     .setPositiveButton(R.string.action_continue) { _, _ -> apply("all") }
                     .setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                    .showHouse()
                 return@setOnPreferenceChangeListener false
             }
             apply(newValue as String)
@@ -255,7 +242,7 @@ class DeveloperOptionsFragment : BaseSettingsFragment() {
                     (pref as TwoStatePreference).isChecked = true
                     ShizukuSettings.syncAllPlusFeaturesToServer()
                 }.setNegativeButton(android.R.string.cancel, null)
-                .show()
+                .showHouse()
             false
         }
     }

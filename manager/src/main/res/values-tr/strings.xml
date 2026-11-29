@@ -54,11 +54,11 @@
         başlatın:\n- \"Geliştirici Seçenekleri\"ne gidin\n- \"USB hata ayıklama\" ve \"Kablosuz hata
         ayıklama\"yı etkinleştirin\n- \"Kablosuz hata ayıklama\"nın sol tarafına dokunun\n- \"Cihazı
         eşleştirme koduyla eşleştir\"e dokunun\n- Bildirimde eşleştirme kodunu girin</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14\'te, 白い熊 雫\'yu Paket
-        Yükleyici ile yüklemek/güncellemek, eşleştirme için erişilebilirlik hizmetini etkinleştirmek
-        için gerekli olan ^1 iznini iptal eder.\n\nBu izni vermek için aşağıdaki ADB komutunu
-        çalıştırın:\n\n^2\n\nKomutu çalıştırdıktan sonra eşleştirme işlemine devam
-        edebilirsiniz.\n\nNot: Bunu ADB ile 白い熊 雫\'yu yükleyerek/güncelleyerek atlayabilirsiniz.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Eşleştirme işlemini başlatmak için lütfen
         erişilebilirlik hizmetini etkinleştirin. Bu, 白い熊 雫\'nun eşleştirme kodunu algılamasını
         sağlar.\n\nKod bulunduğunda veya enerji tasarrufu için 1 dakika sonra erişilebilirlik
@@ -80,7 +80,6 @@
     <string name="enable">Etkinleştir</string>
     <string name="development_settings">Geliştirici seçenekleri</string>
     <string name="notification_settings">Bildirim seçenekleri</string>
-    <string name="adb_pairing_tutorial_title">白い熊 雫’yu cihazınızla eşleştirin</string>
     <string name="adb_pairing_tutorial_content_notification">白い熊 雫’dan bir bildirim eşleştirmeyi
         tamamlamanıza yardım edecek.</string>
     <string name="adb_pairing_tutorial_content_steps">\"Geliştirici Seçenekleri\"ne gidin, ardından
@@ -134,6 +133,8 @@
         kaldırılabilir. Bunun nasıl yapılacağına ilişkin ayrıntılar için lütfen yardımı okuyun. 
         \n 
         \nİşlemin etkili olabilmesi için 白い熊 雫 yeniden başlatılmalı.</string>
+    <!-- Application management - context menu -->
+    <!-- Application management - search / filter / sort -->
     <!-- Application management -->
     <string name="app_management_dialog_adb_is_limited_title">ADB’nin izni sınırlıdır</string>
     <string name="app_management_dialog_adb_is_limited_message"><![CDATA[Cihaz üreticinizin adb iznini sınırlaması son derece olasıdır. <p>Bu belgede<b><a href="%1$s">sisteminiz için bir çözüm olabilir</a></b>.]]></string>
@@ -175,7 +176,6 @@
     <string name="settings_use_system_color">Sistem tema rengini kullan</string>
     <string name="settings_watchdog">Bekçi köpeği</string>
     <string name="settings_watchdog_summary">Çökerse 白い熊 雫\'yu otomatik olarak yeniden başlat</string>
-    <string name="settings_tcp_mode">TCP modu</string>
     <string name="settings_tcp_mode_summary">"白い熊 雫'nun Wi-Fi olmadan yeniden başlatılmasına izin
         verir. (白い熊 雫'nun yeniden başlatıldıktan sonra bir kez başlatılmış olması gerekir)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapatılacaktır. TCP modunu
@@ -185,11 +185,6 @@
     <string name="settings_restart_dialog_message">白い熊 雫\'nun bu ayarı uygulayabilmesi için
         yeniden başlatması gerekiyor.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi zorunlu. 白い熊 雫 çalışmaya devam edecek ve Wi-Fi bağlantısını bekleyecek, sonra arka planda yeniden başlatacak.</b>]]></string>
-    <string name="settings_tcp_port">TCP bağlantı noktası</string>
-    <string name="settings_tcp_port_default">Varsayılan (5555)</string>
-    <string name="settings_tcp_port_hint">Varsayılanı (5555) kullanmak için boş bırakın</string>
-    <string name="settings_tcp_learn_more">白い熊 雫\'yu kontrol etmek için otomasyon uygulamalarının
-        kullanımı hakkında daha fazla bilgi edinin</string>
     <string name="settings_language">Dil</string>
     <string name="settings_translation">Çeviriye katılın</string>
     <string name="settings_translation_summary">%s , dilinize çevirmemize yardımcı olun</string>
@@ -197,7 +192,7 @@
     <string name="settings_legacy_pairing">Miras eşleştirmesi</string>
     <string name="settings_legacy_pairing_summary">Eşleştirme kodunu bildirim yerine bir iletişim
         kutusuna girin</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -237,26 +232,15 @@
     <string name="toast_no_email_app">E-posta uygulaması bulunamadı</string>
     <string name="toast_shizuku_already_starting">白い熊 雫 arka planda zaten başlıyor</string>
     <string name="toast_accessibility_tv_only">Bu hizmet yalnızca TV cihazlarında desteklenmektedir.</string>
-    <string name="toast_pairing_timeout">白い熊 雫 eşleştirme servisi zaman doldu.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">Tema</string>
     <string name="dark_theme_off">Her zaman hafif</string>
     <string name="dark_theme_on">Her zaman karanlık</string>
     <!-- About -->
-    <string name="action_about">Hakkında</string>
-    <string name="about_dialog_button_close">Kapalı</string>
-    <string name="about_view_source_code"><![CDATA[%s ’da kaynak kodunu görüntüle]]></string>
-    <!-- Start -->
-    <string name="action_start">白い熊 雫\'yu başlat</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">白い熊 雫’yu durdur</string>
     <string name="dialog_stop_message">白い熊 雫 hizmeti durdurulacak.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Hizmet başlangıç durumu</string>
-    <string name="notification_service_starting">白い熊 雫 hizmeti başlıyor…</string>
-    <string name="notification_service_start_failed">白い熊 雫 hizmeti başlatılamadı.</string>
-    <string name="notification_service_start_no_root">Kök izni sağlanamadı.</string>
-    <string name="notification_working">Çalışıyor…</string>
     <string name="notification_channel_adb_pairing">Kablosuz hata ayıklama eşleştirmesi</string>
     <string name="notification_adb_pairing_input_paring_code">Eşleştirme kodunu girin</string>
     <string name="notification_adb_pairing_searching_for_service_title">Eşleştirme hizmeti aranıyor</string>

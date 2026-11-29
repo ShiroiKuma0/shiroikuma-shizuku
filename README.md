@@ -1,20 +1,4 @@
 <div align="center">
-[[[ UPDATE ]]]
-
-Stable Release is heading your way... soon... have had some more issues creep up on me that I want to fix firsthand.
-
-Pre-releases are back in the meantime.
-
-I've been in the process of simplifying, restructuring, and improving the code quality, and visual quality of the app locally. 
-
-Releases have been, and will be less frequent as I'm doing more local testing before pushing releases.
-Pre-releases will return for simple things like bugs, crashes, issues and such. 
-
-I'm creating more checkpoints for myself and this project as I shift my focus to stability and improvement in visual quality & user experience ahead of new feature implementation.
-
-It's time to truly stabilize things instead of simply moving forward with development at lightspeed.
-Thank you for your patience, and much love to you all!
-
 
 <img src="manager/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="白い熊 雫 icon" />
 
@@ -34,7 +18,7 @@ authorized sister apps, and the house look driven through every screen. Installs
 
 **📥 Latest release: [`13.7.0.r2748+2026-10-05.00-19.gf34eaa8b+003`](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases)
 
-**🌐 Languages:** **English** · [Simplified Chinese](README.zh-CN.md) · [Help Translate on Crowdin](https://crowdin.com/project/ShizukuPlus)
+**🌐 Languages:** **English** · [Simplified Chinese](README.zh-CN.md)
 
 </div>
 
@@ -379,7 +363,7 @@ and the native starter — run with:
 
 ---
 
-</details>
+## 📃 License
 
 [Apache 2.0](LICENSE), as upstream. Upstream's acknowledgements, third-party attributions and full
 license inventory are preserved in [OPEN_SOURCE_LICENSES.md](OPEN_SOURCE_LICENSES.md) and

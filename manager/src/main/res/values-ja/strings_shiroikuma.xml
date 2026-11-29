@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  白い熊 雫 — Japanese for every default string that upstream's values-ja files do not carry.
+  Kept in its own file so that upstream's values-ja/strings.xml stays untouched and rebases stay
+  quiet. A key must live in only one values-ja file: when upstream starts translating one of
+  these, delete it here.
+-->
+<resources>
+    <!-- Arrays whose items are literal text -->
+    <string-array name="spoof_targets">
+        <item>自動検出 (システムの既定)</item>
+        <item>Pixel 10 Pro XL</item>
+        <item>Pixel 9 Pro XL</item>
+        <item>Pixel 8 Pro</item>
+        <item>Galaxy S25 Ultra</item>
+        <item>Galaxy S24 Ultra</item>
+        <item>Galaxy S23 Ultra</item>
+        <item>Galaxy S22 Ultra</item>
+        <item>OnePlus 13</item>
+        <item>OnePlus 12</item>
+        <item>Nothing Phone (3)</item>
+        <item>Nothing Phone (2)</item>
+        <item>Xiaomi 15 Pro</item>
+        <item>Xiaomi 14 Ultra</item>
+        <item>Oppo Find X8 Ultra</item>
+        <item>TCL 50 Pro</item>
+    </string-array>
+    <string-array name="corner_rounding_entries">
+        <item>@string/corner_style_sharp</item>
+        <item>小さめ — 8dp</item>
+        <item>控えめ — 14dp</item>
+        <item>緩やか — 20dp</item>
+        <item>中程度 — 24dp</item>
+        <item>標準 — 28dp</item>
+        <item>強め — 32dp (既定)</item>
+        <item>大きめ — 36dp</item>
+        <item>さらに大きめ — 40dp</item>
+        <item>最大 — 44dp</item>
+        <item>特大 / 錠剤形 — 52dp</item>
+        <item>システムの既定</item>
+    </string-array>
+    <string-array name="custom_accents">
+        <item>標準の青 (既定)</item>
+        <item>真夜中の紫</item>
+        <item>森の緑</item>
+        <item>深紅の薔薇</item>
+        <item>深海の青</item>
+        <item>琥珀色の夕焼け</item>
+        <item>薔薇の花びら</item>
+        <item>真夜中の灰青</item>
+        <item>電脳ネオンの水色</item>
+        <item>シンセウェーブのネオン</item>
+    </string-array>
+    <string-array name="floating_nav_label_modes">
+        <item>選択中のみ</item>
+        <item>常に表示</item>
+        <item>アイコンのみ</item>
+    </string-array>
+    <string-array name="app_icon_alias_entries">
+        <item>白い熊 雫 (既定)</item>
+        <item>Shizuku (従来)</item>
+        <item>システムサービス (偽装)</item>
+        <item>ツール (偽装)</item>
+        <item>ファイル (偽装)</item>
+        <item>メモ (偽装)</item>
+    </string-array>
+    <string-array name="icon_styles">
+        <item>塗りつぶし</item>
+        <item>輪郭線</item>
+        <item>2トーン</item>
+    </string-array>
+    <string-array name="icon_color_modes">
+        <item>単色</item>
+        <item>統一</item>
+        <item>動的</item>
+    </string-array>
+    <string-array name="shape_styles">
+        <item>禅 (葉 / しずく)</item>
+        <item>現代的 (Material 3)</item>
+        <item>従来型 (Material 2)</item>
+        <item>有機的 (スクワークル)</item>
+        <item>切り落とし (角張った形)</item>
+    </string-array>
+    <string-array name="animation_intensities">
+        <item>最小限</item>
+        <item>控えめ</item>
+        <item>標準</item>
+        <item>表現豊か</item>
+    </string-array>
+
+    <!-- Apps screen -->
+    <string name="settings_apps_controls_bottom">検索と絞り込みを下部に表示</string>
+    <string name="settings_apps_controls_bottom_summary">アプリ画面で、検索・絞り込み・並べ替えをナビゲーションバーの上の帯にまとめ、選択時の操作もそこに表示します</string>
+    <string name="dialog_adb_invalid_code">ペアリングコードは6桁の数字です。</string>
+    <string name="wss_permission_manual_command">白い熊 雫 は自身に WRITE_SECURE_SETTINGS 権限を付与できませんでした。コンピュータから次のADBコマンドを一度実行してください:\n\n%1$s</string>
+    <string name="dialog_adb_pairing_accessibility_permission">Android 13以降では、サイドロードしたアプリは安全のため既定で「制限付き設定」が使えない状態になっており、ペアリング用のアクセシビリティサービスを有効にできません。\n\nお使いのデバイスで手軽に許可するには:\n1. 下の「アプリ情報設定を開く」をタップします\n2. 右上の ⋮ (縦三点) メニューをタップします\n3. 「制限付き設定を許可」をタップし、生体認証またはPINで確認します\n4. ここに戻って「続ける」をタップします\n\nまたは、次のADBコマンドを実行することもできます:\n\n%2$s</string>
+    <plurals name="app_management_bulk_allowed">
+        <item quantity="other">%d 個のアプリを許可しました</item>
+    </plurals>
+    <plurals name="app_management_bulk_denied">
+        <item quantity="other">%d 個のアプリを拒否しました</item>
+    </plurals>
+    <string name="app_management_group_by_access">グループ分け</string>
+    <string name="app_management_section_allowed">許可 · %1$d</string>
+    <string name="app_management_section_not_allowed">未許可 · %1$d</string>
+    <string name="app_management_sort_granted_first">許可済みを先に</string>
+    <string name="app_management_sort_reverse">逆順</string>
+    <string name="app_management_sort_chip_cd">並べ替え: %1$s</string>
+    <string name="app_management_sort_chip_cd_reversed">並べ替え: %1$s、逆順</string>
+    <string name="app_management_item_summary_requires_plus">* 「アプリ内の 白い熊 雫 操作」が必要です</string>
+    <string name="terminal_tutorial_export_summary_no_su">ファイル (%1$s、%2$s、%3$s) を新しいディレクトリにエクスポートします。</string>
+    <string name="terminal_export_su">su もエクスポートする (SUブリッジ)</string>
+    <string name="terminal_export_su_note">SUブリッジ経由でrootを必要とするスクリプト専用です。ターミナルアプリにコピーすると、そのアプリ自身の su を置き換え、Magiskであると名乗るため、銀行アプリや Google ウォレットに検出されるおそれがあります。これをオフにしてもう一度エクスポートすると、ディレクトリから削除されます。Termux 本来の su に戻すには: pkg reinstall termux-tools</string>
+
+    <!-- Swipe actions -->
+    <string name="swipe_actions_right_title">右にスワイプ</string>
+    <string name="swipe_actions_left_title">左にスワイプ</string>
+    <string name="swipe_actions_long_press_title">長押しメニュー</string>
+    <string name="swipe_actions_long_press_summary">%2$d 件中 %1$d 件の操作がオン</string>
+    <string name="swipe_picker_right_subtitle">アプリを右にスワイプしたときの動作</string>
+    <string name="swipe_picker_left_subtitle">アプリを左にスワイプしたときの動作</string>
+    <string name="swipe_preview_caption">アプリ一覧でのスワイプの見え方</string>
+    <string name="swipe_sandbox_hint">行をどちらかへドラッグしてください。線を越えたところで指を離し、そのスワイプの動作を選びます。</string>
+    <string name="swipe_sandbox_right_will">右にスワイプすると…</string>
+    <string name="swipe_sandbox_left_will">左にスワイプすると…</string>
+    <string name="swipe_action_desc_open_app">アプリを起動します</string>
+    <string name="swipe_action_desc_app_info">Androidのアプリ情報ページを開きます</string>
+    <string name="swipe_action_desc_toggle_permission">Shizukuへのアクセスを付与または取り消します</string>
+    <string name="swipe_action_desc_hide_from_list">一覧から隠します (元に戻せます)</string>
+    <string name="swipe_action_desc_none">この方向へのスワイプでは何もしません</string>
+    <string name="settings_swipe_sandbox_title">スワイプ設定の試し場</string>
+    <string name="settings_swipe_sandbox_summary">「スワイプ操作」のプレビューを、自分でドラッグできる行に置き換えます。ドラッグしてから、そのスワイプの動作を選びます</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_restore_invalid">白い熊 雫 のバックアップではありません</string>
+    <string name="onboarding_setup_pair">ペアリング</string>
+    <string name="onboarding_setup_step_pair">手順 1 / 2: ペアリング</string>
+    <string name="onboarding_setup_step_start">手順 2 / 2: 起動</string>
+    <string name="onboarding_setup_running_hint">うまくいきました。「次へ」をタップして進んでください。</string>
+    <string name="onboarding_assistant_title">サービスドクターにどこまで手伝わせますか？</string>
+    <string name="onboarding_assistant_off">オフ</string>
+    <string name="onboarding_assistant_quiet">控えめ</string>
+    <string name="onboarding_assistant_balanced">バランス</string>
+    <string name="onboarding_assistant_active">積極的</string>
+    <string name="onboarding_assistant_desc_off">セキュリティに関する警告だけを表示します。ほかには何もしません。</string>
+    <string name="onboarding_assistant_desc_quiet">対応が必要なときに知らせます。設定を変更したり提案したりすることはありません。</string>
+    <string name="onboarding_assistant_desc_balanced">対応が必要なときに知らせ、修正を提案し、サービスの再起動や古くなった設定の消去を自動で行うこともあります。これは設定でいつでも変更できます。</string>
+    <string name="onboarding_assistant_desc_active">「バランス」のすべてに加えて、見つけた問題ごとに通知を出します。</string>
+    <string name="onboarding_assistant_preview_label">プレビュー</string>
+    <string name="onboarding_assistant_preview_off">手助けは表示されません。セキュリティ警告は引き続き表示されます。</string>
+    <string name="onboarding_assistant_preview_chip">対応が必要です</string>
+    <string name="onboarding_assistant_preview_fix_text">サービスが停止しました。もう一度起動しますか？</string>
+    <string name="onboarding_assistant_preview_fix_button">修正</string>
+    <string name="onboarding_assistant_preview_notification">サービスドクター: サービスが停止しました</string>
+    <string name="onboarding_returning_welcome_title">白い熊 雫 へおかえりなさい</string>
+    <string name="onboarding_returning_welcome_desc">これまでの権限、セットアップ、許可されたアプリはすべてそのまま保たれています。このリリースの新機能をご覧ください:</string>
+    <string name="onboarding_returning_status_preserved">セットアップとアプリはそのまま</string>
+    <string name="onboarding_returning_feat_m3e_title">Material 3 Expressive の画面</string>
+    <string name="onboarding_returning_feat_m3e_desc">より滑らかで遊び心のある見た目になりました。操作に合わせて要素が弾み、形を変えます。アプリアイコンも一覧から見て選べます。</string>
+    <string name="onboarding_returning_feat_gestures_title">つながるジェスチャーと操作</string>
+    <string name="onboarding_returning_feat_gestures_desc">行をスワイプして素早く操作できます。設定する前に、それぞれのスワイプの動作をプレビューで確かめられます。</string>
+    <string name="onboarding_returning_feat_doctor_title">使いながら助けてくれるサービスドクター</string>
+    <string name="onboarding_returning_feat_doctor_desc">すべての確認項目が平易な言葉で内容を説明し、お使いの端末に合わせた正確な手順を示します。どの程度知らせるかは設定で選べ、オフにもできます。</string>
+    <string name="onboarding_returning_feat_layout_nav_title">フローティングナビゲーションと新しいレイアウト</string>
+    <string name="onboarding_returning_feat_layout_nav_desc">画面を行き来するためのフローティングバー、並べ替えられるタブ、折りたためるセクションにまとめられた設定。</string>
+    <string name="onboarding_returning_feat_wireless_title">より簡単になったワイヤレスのセットアップ</string>
+    <string name="onboarding_returning_feat_wireless_desc">ペアリングコードをテンキーで入力でき、再起動後は 白い熊 雫 が自動で再接続します。</string>
+    <string name="onboarding_returning_action_jump">ダッシュボードへ進む</string>
+    <string name="swipe_hint_subtitle">アプリの行をスワイプすると、素早く操作できます</string>
+    <string name="swipe_hint_direction_right">右にスワイプ →</string>
+    <string name="swipe_hint_direction_left">← 左にスワイプ</string>
+    <string name="swipe_hint_customize">カスタマイズ</string>
+    <string name="swipe_hint_got_it">了解</string>
+
+    <!-- Settings -->
+    <string name="settings_grayscale_off_icons_title">オフのアイコンを無彩色にする</string>
+    <string name="settings_grayscale_off_icons_summary">設定がオフ、または利用できない間はアイコンの色が抜け、オンにすると色が戻ります。アプリ一覧では、アクセスを持たないアプリも同じように表示されます。</string>
+    <string name="settings_home_quick_move_title">カードを素早く移動</string>
+    <string name="settings_home_quick_move_summary">ホームでカードを長押しして別の場所へドラッグすると、指を離した時点でその場所に置かれ、「完了」をタップせずに済みます。動かさずに長押しした場合は、これまでどおり編集モードが開きます。</string>
+    <string name="settings_home_compact_cards_title">ホームカードを小さくまとめる</string>
+    <string name="settings_home_compact_cards_summary">ホームカードの見出しを小さく、余白を詰め、ボタンの間隔を狭めて、画面により多く収まるようにします。</string>
+    <string name="settings_expressive_controls_preview_title">Expressive 操作部品のプレビュー</string>
+    <string name="settings_expressive_controls_preview_summary">Material 3 Expressive の波形の進行状況バー、形が変わる読み込みインジケーター、分割ボタン、複数選択ボタングループ、高さを抑えた柔軟なナビゲーションバーを使います。変更を確認するには画面を開き直してください</string>
+    <string name="settings_problems_on_home">ホームに問題を表示</string>
+    <string name="settings_problems_on_home_summary">補助通知がオフでも、白い熊 雫 のステータスカードに問題の内容を表示します</string>
+    <string name="settings_toasts_over_other_apps">他のアプリの上にメッセージを表示</string>
+    <string name="settings_toasts_over_other_apps_summary">他のアプリを使っている間も 白い熊 雫 の短いメッセージを表示します。オフの場合、メッセージは 白い熊 雫 を開いている間だけ表示され、ペアリングの結果は通知で届きます</string>
+    <string name="settings_auto_restart_after_update">更新後に再起動する</string>
+    <string name="settings_auto_restart_after_update_summary">アプリが更新されたとき、接続中のアプリが動作し続けられるよう 白い熊 雫 を自動で再起動します。白い熊 雫 を使用しているアプリは数秒間接続が切れます。オフの場合は、代わりに「再起動」ボタンが表示されます。</string>
+    <string name="snackbar_server_restarting">白い熊 雫 が更新されたため、それに合わせて再起動しています。</string>
+    <string name="settings_watchdog_auto_restart">自動的に再起動する</string>
+    <string name="settings_watchdog_auto_restart_summary">オフの場合、ウォッチドッグは状態の通知を表示し、白い熊 雫 が停止したときに知らせるだけです</string>
+    <string name="settings_activity_log_mode_summary">Shizuku APIの呼び出しとイベントを記録します。「オン + ホーム」では、最新の記録をホームにカードとしても表示します。</string>
+    <string name="settings_open_activity_log">アクティビティログを開く</string>
+    <string name="activity_log_mode_off">オフ</string>
+    <string name="activity_log_mode_on">オン</string>
+    <string name="activity_log_mode_on_home">オン + ホーム</string>
+    <plurals name="settings_update_app_database_updated">
+        <item quantity="other">アプリ情報を更新しました (%d 個のアプリ)</item>
+    </plurals>
+    <string name="settings_update_app_database_disabled">無効 — このビルドはネットワークへ何も送信しません</string>
+    <string name="settings_numerical_pairing_keyboard">ペアリング用の数字キーボード</string>
+    <string name="settings_numerical_pairing_keyboard_summary">ワイヤレスペアリングのコードを入力するとき、専用のテンキーを使用します</string>
+    <string name="settings_swipe_gestures_title">アプリの行のスワイプ操作</string>
+    <string name="settings_swipe_gestures_summary">許可されたアプリを左右にスワイプして、管理操作をすぐに実行します</string>
+    <string name="swipe_actions_disabled_summary">スワイプ操作は現在無効です</string>
+    <string name="settings_apply_corner_rounding_to_home_title">角の丸みをホームカードに適用</string>
+    <string name="settings_apply_corner_rounding_to_home_summary">無効のままにするとホーム画面のカードは既定のレイアウトを保ちます。有効にすると、独自の角の丸みをホームカード全体に適用します</string>
+    <string name="settings_apply_corner_rounding_to_home_disabled_hint">有効にするには、既定以外の角の丸みを選んでください</string>
+
+    <!-- Dhizuku request -->
+    <string name="dhizuku_request_title">&lt;b&gt;%1$s&lt;/b&gt; にデバイス所有者の権限の使用を許可しますか？</string>
+    <string name="dhizuku_request_message">このアプリは Dhizuku を通じて要求しました。許可すると、アプリを隠す、設定を使えなくするなど、デバイスポリシーを変更できるようになります。また、Shizuku の要求を承認した場合と同じく、通常の 白い熊 雫 へのアクセスも得ます。どちらも後からアプリ一覧で取り消せます。</string>
+    <string name="dhizuku_request_allow">許可</string>
+    <string name="dhizuku_request_deny">許可しない</string>
+    <string name="settings_enhanced_api">白い熊 雫 拡張API</string>
+    <string name="settings_enhanced_api_summary">上級者向けの高度なシステムインターフェースを有効にします。白い熊 雫 独自の機能すべてに必要です。</string>
+    <string name="settings_storage_proxy_summary">バックアップアプリや掃除アプリのための高速なファイルアクセスです。他のアプリの非公開データには、開発者向けオプションの「アプリデータへの無制限アクセス」が必要です。</string>
+    <string name="help_storage_proxy_detail">ストレージブリッジは、許可されたアプリに共有ストレージへの高速なアクセスと、インストール済みAPK (/data/app/) への読み取り専用アクセスを提供します。他のアプリの非公開データ (/data/data/、Android/data、Android/obb) は、開発者向けオプションで「アプリデータへの無制限アクセス」をオンにしない限りロックされたままです。Neo Backup と SD Maid はアプリデータの処理にこれを必要とします。</string>
+    <string name="settings_hide_disabled_plus_features">無効なPlus機能を隠す</string>
+    <string name="settings_hide_disabled_plus_features_summary">このデバイスまたは構成で利用できないPlus機能を表示しません</string>
+    <string name="settings_experimental_warning_title">実験的な機能</string>
+    <string name="settings_experimental_warning_message">この機能は実験的なもので、システムが不安定になったりクラッシュしたりするおそれがあります。本当に有効にしますか？</string>
+
+    <!-- Service Doctor -->
+    <string name="doctor_action_auto_fix_all">適応型の自動修復</string>
+    <string name="doctor_action_auto_fix_all_running">自動修復中…</string>
+    <string name="doctor_auto_heal_complete">適応型の修復が完了しました: %1$d 件の問題を解決</string>
+    <string name="doctor_auto_heal_no_issues">診断項目はすべて合格しました</string>
+    <string name="doctor_adaptive_self_heal_title">適応型のバックグラウンド自己修復</string>
+    <string name="doctor_adaptive_self_heal_desc">バックグラウンドで正常性の確認を自動的に実行し、サービスの停止や権限の問題を修復します</string>
+    <string name="doctor_status_root_not_needed">root化されていません。不要です: ADBモードはrootなしで動作します</string>
+    <string name="doctor_status_root_not_granted">利用可能ですが、白い熊 雫 には付与されていません。ADBモードでは不要です</string>
+    <string name="doctor_check_port_discovery">ワイヤレスデバッグのポートの検出</string>
+    <string name="doctor_status_port_discovery_failed">%1$d 回連続でタイムアウトしました</string>
+    <string name="doctor_tip_port_discovery">このネットワークではポートの検出がタイムアウトし続けています。修正を行うとTCPモード (ポート 5555) がオンになり、白い熊 雫 はポートを探さずに起動できるようになります。</string>
+    <string name="doctor_check_adb_key">ADBキー</string>
+    <string name="doctor_status_adb_key_broken">キーストアから読み取れませんでした</string>
+    <string name="doctor_status_adb_auth_unanswered">「USBデバッグを許可しますか？」の確認に応答がないままです</string>
+    <string name="doctor_tip_adb_key">修正を行うと新しいADBキーを作成します。その後「開始」をタップし、「USBデバッグを許可しますか？」の確認を一度許可してください。</string>
+    <string name="doctor_fix_choose_title">修正する項目を選択</string>
+    <string name="doctor_fix_choose_message">チェックを外した修復は記憶され、バックグラウンドの自己修復でも行われません。</string>
+    <string name="doctor_fix_choose_positive">選択した項目を修正</string>
+    <string name="doctor_check_wallet_integrity">Google ウォレットとメッセージ (RCS)</string>
+    <string name="doctor_wallet_risk_root_compat">拡張root機能がオンです</string>
+    <string name="doctor_wallet_su_bridge_on">SUブリッジがオンのため、ウォレットやメッセージにrootを検出されるおそれがあります</string>
+    <string name="doctor_button_run">実行</string>
+    <string name="doctor_split_more_options">その他の修復オプション</string>
+    <string name="home_split_start_more">ペアリングとセットアップの手引き</string>
+    <string name="settings_root_mocking_group_title">インストール済みに見せかける</string>
+    <string name="settings_root_mocking_group_summary">これらのrootツールの有無を調べるアプリに「ある」と答えます</string>
+    <string name="doctor_split_choose_steps">手順を選択…</string>
+    <string name="in_dev_review_title">一部のPlus機能が既定でオフになりました</string>
+    <string name="in_dev_review_message">これらのPlus APIはまだ開発中のため、初期状態がオフになりました。あなたはこれらをオンにしていました。使っているものにチェックを入れるとオンのまま残せます。後から 設定 → 実験的 で変更できます。頼りにしている機能があれば、何に使っているかを GitHub でお知らせください。どれを先に仕上げるかを決める助けになります。</string>
+    <string name="in_dev_review_save">保存</string>
+    <string name="in_dev_review_share">保存して用途を共有</string>
+    <string name="in_dev_review_issue_title">Plus APIの用途: </string>
+    <string name="settings_developer_category_command_line">コマンドライン</string>
+    <string name="settings_plus_log_access_title">`plus log` のアクセス範囲</string>
+    <string name="settings_plus_log_access_summary">`plus log` コマンドを実行したターミナルアプリに、どのアクティビティを見せるかを決めます。白い熊 雫 自身には常にすべてが見えます。</string>
+    <string name="plus_log_access_off">オフ</string>
+    <string name="plus_log_access_own">このアプリ</string>
+    <string name="plus_log_access_all">すべてのアプリ</string>
+    <string name="settings_plus_log_show_commands_title">`plus log` にコマンドを表示</string>
+    <string name="settings_plus_log_show_commands_summary">アプリが実行した su コマンドの全文を含めます。ファイルパス、トークン、その他の個人的な情報が含まれることがあります。</string>
+    <string name="plus_log_all_warning_title">すべてのアプリのアクティビティを表示しますか？</string>
+    <string name="plus_log_all_warning_message">`plus log` を実行できるアプリはどれでも、どのアプリがいつ 白い熊 雫 を使ったかを見られるようになります。白い熊 雫 のコマンドラインに到達できるすべてのアプリを信頼している場合にのみ、オンにしてください。</string>
+    <string name="plus_log_commands_warning_message">`plus log` を実行できるアプリは、他のアプリが実行したコマンドをそのまま見られるようになります。そこにはパスワード、トークン、ファイルパスが含まれることがあります。</string>
+    <string name="update_migrate_device_owner">この更新は別のキーで署名されているため、Androidでは先に現在のアプリを削除する必要があります。しかし、デバイス所有者 (Dhizukuモード) になっているアプリは削除できません。切り替えるには、設定 → root連携 でDhizukuモードをオフにし (デバイス所有者を解除)、設定をバックアップしてから、更新をインストールしてください。</string>
+
+    <!-- Wallet repair -->
+    <string name="wallet_repair_title">ウォレットとメッセージの修復</string>
+    <string name="wallet_repair_learn_more">詳細</string>
+    <string name="wallet_step_remove_su">残っている su ファイルを削除する</string>
+    <string name="wallet_step_su_bridge_off">SUブリッジをオフにし、その su ファイルを削除する</string>
+    <string name="wallet_step_mocking_off">MagiskとBusyBoxの偽装をオフにする</string>
+    <string name="wallet_step_spoof_off">デバイス偽装と build.prop のリダイレクトをオフにする</string>
+    <string name="wallet_step_root_compat_off">拡張root、自動付与、ファイルインターセプターをオフにする</string>
+    <string name="wallet_step_refresh_integrity">Play Integrity を更新する (Google Play 開発者サービスを再起動します)</string>
+    <string name="wallet_step_restart_rcs">Google メッセージと Carrier Services (RCS) を再起動する</string>
+    <string name="wallet_step_clear_wallet">Google ウォレットのデータを消去する (ウォレットからログアウトされます)</string>
+    <string name="wallet_result_su_removed">su ファイルを削除しました。</string>
+    <string name="wallet_result_rcs_restarted">Google メッセージと Carrier Services を再起動しました。RCSの再接続には数分かかることがあります。</string>
+    <string name="wallet_result_rcs_needs_service">Google メッセージを再起動するには、先に 白い熊 雫 を起動してください。</string>
+    <string name="doctor_wallet_ok">rootの痕跡は見つかりませんでした</string>
+    <string name="doctor_wallet_risk_magisk">MagiskまたはBusyBoxの偽装がオンです</string>
+    <string name="doctor_wallet_risk_spoof">デバイス偽装または build.prop のリダイレクトがオンです</string>
+    <string name="doctor_tip_wallet_integrity">Google ウォレット、Google メッセージ (RCS)、銀行アプリは、rootの痕跡を見つけると動作を拒みます。痕跡とは、残っている su ファイル、SUブリッジ、Magisk/BusyBoxの偽装、デバイス偽装、拡張root機能のことです。サービスドクターで「ウォレットとメッセージの修復」を実行し、どれをオフにするかを選んで、それらのアプリが記憶している内容を更新してください。</string>
+    <string name="permission_manager_toggle_server_error">この権限を変更できませんでした。白い熊 雫 サービスを再起動してから、もう一度お試しください。</string>
+    <string name="snackbar_server_foreign">実行中のShizukuサービスは別のアプリまたは古いビルドが起動したもので、白い熊 雫 からは制御できません。そのアプリから停止するか、端末を再起動してから、白い熊 雫 を起動してください。</string>
+    <string name="stock_shizuku_restarting">再起動中…</string>
+    <string name="backup_plain_exported">暗号化なしのバックアップをエクスポートしました。暗号化されていないため、APIキー、信頼できるWi-Fiの名前、非表示アプリの一覧は含めていません。それでも、このファイルは他人に渡さないでください。</string>
+    <string name="restore_summary_title">設定を復元しました</string>
+    <string name="restore_summary_message">設定が元に戻りました。安全のため、バックアップからは次のものは決して復元されません:\n\n• どのアプリを許可したか。各アプリは、白い熊 雫 を最初に必要としたときに改めて許可を求めます。\n• 白い熊 雫 のADBキー。「USBデバッグを許可しますか？」の確認を一度承認してください。\n• クラッシュレポートとアクセシビリティへの同意。このデバイスで改めて尋ねられます。\n• APIキー、信頼できるWi-Fiの名前、非表示アプリ。ただし、設定で作成した暗号化バックアップの場合は復元されます。\n\n開発者向けオプションの「無制限アクセス」のような慎重に扱うべきスイッチは、あなたが自分でオンにするまでオフのままです。</string>
+    <string name="toast_pairing_timeout">白い熊 雫 のペアリングサービスがタイムアウトしました</string>
+
+    <!-- rish card -->
+    <string name="home_rish_title">Termux の rish</string>
+    <string name="home_rish_summary_working">✓ セットアップ済み — rish は確認を求めずに実行されます。</string>
+    <string name="home_rish_summary_working_since">✓ セットアップ済み — rish は確認を求めずに実行されます。\n最後の接続: %1$s。</string>
+    <string name="home_rish_summary_needs_setup">まだセットアップされていないため、rish はコマンドのたびに確認を求めます。\n\n下のボタンを押してセットアップ用コマンドをコピーし、Termux に貼り付けて実行してください。それ以降、rish は確認なしで実行されます。</string>
+    <string name="home_rish_summary_no_terminal">Termux がインストールされていないため、rish をセットアップする先がありません。</string>
+    <string name="home_rish_button_copy">セットアップ用コマンドをコピー</string>
+    <string name="home_rish_button_copy_again">セットアップ用コマンドをもう一度コピー</string>
+    <string name="home_rish_copy_failed">クリップボードにコピーできませんでした</string>
+    <string name="home_rish_dialog_title">セットアップ用コマンドをコピーしました</string>
+    <string name="home_rish_dialog_message">%1$s を開き、ターミナルを長押しして「貼り付け」を選び、Enter を押してください。\n\nrish コマンドが書き込まれ、確認のメッセージが表示されます。それ以降、rish は確認を求めずに実行されます。試すには:\n\nrish -c id\n\nrish が接続すると、このカードは自動的に緑になります。この作業をやり直す必要があるのは、認証トークンを再生成したときだけです。</string>
+
+    <!-- Watchdog, helper notifications -->
+    <string name="watchdog_status_running">白い熊 雫 は実行中です</string>
+    <string name="watchdog_status_stopped">白い熊 雫 は実行されていません</string>
+    <string name="helper_notifications_channel">補助通知</string>
+    <string name="recommendation_battery_saver_title">バッテリーセーバーがオンです</string>
+    <string name="recommendation_battery_saver_message">バッテリーセーバーがオンの間、Androidは 白い熊 雫 が停止したときに再起動するための確認処理を遅らせるため、アプリを開くまで停止したままになることがあります。バッテリーセーバーをオフにするか、その設定で 白い熊 雫 を対象外にしてください。</string>
+    <string name="recommendation_battery_saver_open">バッテリーセーバーを開く</string>
+    <string name="settings_assistant_level">サービスドクターの手助け</string>
+    <string name="settings_assistant_level_off">オフ — セキュリティ警告のみ</string>
+    <string name="settings_assistant_level_quiet">控えめ — 知らせるだけで、何も変更しない</string>
+    <string name="settings_assistant_level_balanced">バランス — ヒントと安全な自動修正</string>
+    <string name="settings_assistant_level_active">積極的 — すべての問題を通知でも知らせる</string>
+    <string name="settings_assistant_level_custom">カスタム — 下で一つずつ設定</string>
+    <string name="settings_helper_notifications">補助通知</string>
+    <string name="settings_helper_notifications_off">オフ</string>
+    <string name="settings_helper_notifications_stopped">白い熊 雫 が停止したとき、または対応が必要なとき</string>
+    <string name="settings_helper_notifications_all">すべての問題について</string>
+    <string name="issue_stopped_title">白い熊 雫 が停止しました</string>
+    <string name="issue_stopped_text">予期せず停止し、復帰していません。「再試行」をタップするともう一度起動します。</string>
+    <string name="issue_start_failed_title">白い熊 雫 を起動できませんでした</string>
+    <string name="issue_turn_on_tcp_mode">TCPモードをオンにする</string>
+    <string name="issue_open_doctor">サービスドクターを開く</string>
+    <plurals name="issue_doctor_failed_title">
+        <item quantity="other">自己修復で直せなかった問題が %d 件あります</item>
+    </plurals>
+    <string name="doctor_heal_pairing_helper_title">ペアリングヘルパーをオンにする</string>
+    <string name="doctor_heal_pairing_helper_desc">自己修復がペアリングヘルパーをオンに戻せるようにします。ペアリングヘルパーは設定を離れて1分後に自動でオフになるため、主に再び使える状態に戻すためのものです。</string>
+    <string name="doctor_report_failed_fixes_title">直せなかったものを知らせる</string>
+    <string name="doctor_report_failed_fixes_desc">自己修復がバックグラウンドで修正を試みてうまくいかなかったとき、補助通知に表示します</string>
+    <string name="watchdog_possible_cause">考えられる原因: %1$s。</string>
+    <string name="watchdog_cause_battery_saver">バッテリーセーバーがオンになっている</string>
+    <string name="watchdog_cause_battery_optimization">白い熊 雫 のバッテリー最適化がオンのままになっている</string>
+    <string name="settings_main_nav_advanced_diagnostics_summary">Plus API、診断、バックアップ</string>
+    <string name="home_all_cards_hidden_description">ほかのカードはすべて非表示です</string>
+
+    <!-- App safety check -->
+    <string name="settings_verify_apk_local_title">アクセス要求にアプリの詳細を表示</string>
+    <string name="safety_check_from_store">入手元: %1$s</string>
+    <string name="safety_check_from_file">APKファイルからインストール</string>
+    <string name="safety_check_from_app">%1$s によってインストール</string>
+    <string name="safety_check_from_unknown">インストール元は不明 (adbでサイドロードされた場合によくあります)</string>
+    <string name="safety_check_installed_today">今日インストール</string>
+    <plurals name="safety_check_installed_days">
+        <item quantity="other">%1$d 日前にインストール</item>
+    </plurals>
+    <string name="safety_check_signer">署名証明書 %1$s</string>
+    <string name="safety_check_checking">%1$s: 確認中…</string>
+    <string name="safety_check_clean">%1$s: 検出したエンジンはありません (%2$d 件中 0 件)</string>
+    <string name="safety_check_flagged">⚠ %1$s: %3$d 件中 %2$d 件のエンジンが検出</string>
+    <string name="safety_check_known_malware">⚠ %1$s: 既知のマルウェア (%2$s)</string>
+    <string name="safety_check_unknown">%1$s: このアプリと完全に一致する記録がありません</string>
+
+    <string name="safety_check_bad_key">%1$s: APIキーが拒否されました</string>
+    <string name="safety_check_unavailable">%1$s: 現在は確認できません</string>
+    <string name="settings_verify_apk_virustotal_title">VirusTotal による確認</string>
+    <string name="settings_verify_apk_pithus_title">Pithus による確認</string>
+    <string name="settings_verify_apk_local_badge">入手元と署名者、通信なし</string>
+    <string name="settings_verify_apk_virustotal_badge">ハッシュ照会、70以上の検査エンジン</string>
+    <string name="settings_verify_apk_pithus_badge">ハッシュ照会、マルウェア情報</string>
+    <string name="settings_app_management_category_verified_install">アプリの安全性確認</string>
+
+    <!-- Navigation bar customizer -->
+    <string name="settings_floating_nav_style_capsule">Expressive カプセル</string>
+    <string name="nav_customizer_title">ナビゲーションバーのカスタマイズ</string>
+    <string name="nav_customizer_subtitle">2〜5個の項目を選び、好みの順に並べてください</string>
+    <string name="nav_customizer_active_tabs">使用中のタブ (%1$d/5)</string>
+    <string name="nav_customizer_available_tabs">追加できるタブ</string>
+    <string name="nav_customizer_preset_center_5">ホームを中央に (5)</string>
+    <string name="nav_customizer_preset_center_3">ホームを中央に (3)</string>
+    <string name="nav_customizer_preset_default">既定 (4)</string>
+    <string name="nav_customizer_preset_all">ドクター + 設定 (5)</string>
+    <string name="nav_customizer_preset_terminal">ターミナル + 設定 (5)</string>
+    <string name="nav_customizer_center_badge">中央</string>
+    <string name="nav_customizer_min_error">タブは2個以上必要です</string>
+    <string name="nav_customizer_max_error">タブは5個までです</string>
+    <string name="nav_tab_home_desc">起点となる画面とサービスの状態</string>
+    <string name="nav_tab_apps_desc">アプリの権限、プロファイル、バックアップ</string>
+    <string name="nav_tab_hub_desc">システムの計測値、操作、スクリプト</string>
+    <string name="nav_tab_doctor_desc">診断と正常性の修復</string>
+    <string name="nav_tab_terminal_desc">対話型シェルとコマンド実行</string>
+    <string name="nav_tab_settings_desc">外観、動作、システムのオプション</string>
+
+    <!-- Icon morph, switch rows -->
+    <string name="settings_icon_morph_shape_star">星</string>
+    <string name="settings_icon_morph_shape_burst">放射</string>
+    <string name="settings_icon_morph_shape_circle">円</string>
+    <string name="settings_icon_morph_off_shape_title">オフのときの形</string>
+    <string name="settings_icon_morph_mode_title">変形の種類</string>
+    <string name="settings_icon_morph_mode_morph">変形</string>
+    <string name="settings_icon_morph_mode_spin">回転</string>
+    <string name="settings_icon_morph_mode_pop">弾む</string>
+    <string name="settings_icon_morph_mode_sweep">掃く</string>
+    <string name="settings_icon_morph_mode_liquid">液体</string>
+    <string name="settings_switch_row_design_title">スイッチ行のデザイン</string>
+    <string name="settings_switch_row_design_standard">標準のスイッチ</string>
+    <string name="settings_switch_row_design_icon_switch">アイコンがスイッチになる</string>
+    <string name="settings_switch_row_design_shape_thumb">形の変わるつまみ</string>
+    <string name="switch_state_on">オン</string>
+    <string name="switch_state_off">オフ</string>
+    <string name="settings_icon_morph_shape_classic">%1$s (従来型)</string>
+
+    <!-- Unrestricted access -->
+    <string name="settings_developer_category_unrestricted">無制限アクセス (危険)</string>
+    <string name="settings_unrestricted_app_data_title">アプリデータへの無制限アクセス</string>
+    <string name="settings_unrestricted_app_data_summary">許可されたアプリが、他のアプリの非公開データを読み取り、変更できるようにします。対象は、/data/data、Android/data、Android/obb に対するストレージブリッジ、一時デバッグ方式のバックアップ、アプリデータの復元です。Neo Backup と SD Maid がアプリデータを扱うために必要です。</string>
+    <string name="settings_unrestricted_personal_data_title">個人データとデバイスの制御</string>
+    <string name="settings_unrestricted_personal_data_summary">許可されたアプリが、SMS、連絡先、通話履歴、位置情報、クリップボード、通知、スクリーンショット、入力の注入、logcat、ヒープダンプ、再起動のPlus APIを使えるようにします。</string>
+    <string name="settings_unrestricted_confirm_title">危険なアクセスをオンにしますか？</string>
+    <string name="settings_unrestricted_confirm_message">念頭にある一つのアプリだけでなく、白い熊 雫 で許可したすべてのアプリがこのアクセスを得ます。そのすべてを信頼している場合にのみ、オンにしてください。</string>
+    <string name="settings_unrestricted_confirm_positive">オンにする</string>
+    <string name="settings_developer_options_summary">デバッグ用ツールと無制限アクセス</string>
+    <string name="settings_notification_system_title">通知機能</string>
+    <string name="settings_notification_system_summary">白い熊 雫 が状態、診断、クラッシュからの復旧についての通知を出すことを許可します</string>
+    <string name="settings_setting_disabling_optional_title">設定の無効化を任意にする</string>
+    <string name="settings_setting_disabling_optional_summary">依存関係の確認と操作不可の状態を回避し、すべての設定を有効かつ変更可能なままにします</string>
+    <string name="settings_hide_top_settings_with_navbar_title">ナビゲーションバーにあるときは上部の設定を隠す</string>
+    <string name="settings_hide_top_settings_with_navbar_summary">ナビゲーションバーに「設定」があるとき、上部アプリバーの設定ボタンを自動的に隠します</string>
+
+    <!-- Updates -->
+    <string name="settings_update_mode_title">自動更新</string>
+    <string name="settings_update_mode_summary">確認: アプリを開いたときに新しいバージョンを探します。インストール: さらにダウンロードして、インストールするかどうかを尋ねます (アプリのインストール権限が必要です)。</string>
+    <string name="update_mode_off">オフ</string>
+    <string name="update_mode_check">確認</string>
+    <string name="update_mode_install">インストール</string>
+    <string name="update_download_corrupt">ダウンロードした更新が破損しています (%1$s)。もう一度試すか、GitHub からダウンロードしてください。</string>
+    <string name="update_installing_title">更新をインストール中…</string>
+    <string name="update_installing_progress">白い熊 雫 %1$s をインストール中…</string>
+    <string name="update_run_in_background">バックグラウンドで実行</string>
+    <string name="update_installed_success">更新を正常にインストールしました！</string>
+    <string name="update_install_blocked_title">更新をインストールできませんでした</string>
+    <string name="update_install_blocked_conflict">この更新は、同じくインストールされている %1$s と衝突するため、Androidによって阻止されました。これは 白い熊 雫 のバグですので、GitHub で報告してください。現在のバージョンは引き続き動作します。</string>
+    <string name="update_install_blocked_unknown_app">別のアプリ</string>
+    <string name="update_signature_mismatch_title">署名の不一致</string>
+    <string name="update_signature_mismatch_migrate_message">現在インストールされているアプリは、この公式リリースとは別のキーで署名されています (手元でビルドしたデバッグ版など)。署名キーが異なる場合、Androidは通常の上書き更新を許可しません。\n\nShizukuが動作しているため、白い熊 雫 は設定のバックアップ、更新の再インストール、構成の復元を自動で行えます。\n\n今すぐ移行しますか？</string>
+    <string name="update_signature_mismatch_manual_message">ダウンロードした更新は公式リリースのキーで署名されていますが、現在インストールされているアプリの署名キーはそれと異なります (手元でビルドしたデバッグ版など)。キーが異なる場合、Androidは上書き更新を許可しません。\n\n更新するには、設定 → バックアップ &amp; 復元 で設定をバックアップし、このバージョンをアンインストールしてから、新しい更新をインストールしてください。</string>
+    <string name="update_migrate_now">今すぐ移行</string>
+    <string name="update_open_backup_settings">バックアップ &amp; 復元</string>
+    <string name="onboarding_restore_backup_title">以前の設定が見つかりました</string>
+    <string name="onboarding_restore_backup_desc">設定と構成のバックアップがこのデバイスで見つかりました。今すぐ復元すれば、セットアップを省いて設定を引き継げます。</string>
+    <string name="onboarding_restore_backup_action">設定を復元して続行</string>
+    <string name="onboarding_restore_pick_file">バックアップファイル (.json) を選択</string>
+    <string name="changelog_loading">リリースノートを読み込み中…</string>
+    <string name="changelog_badge_left_off">前回はここまで</string>
+    <string name="changelog_read_more">続きを読む</string>
+    <string name="changelog_expand_all">すべて展開</string>
+    <string name="changelog_collapse_all">すべて折りたたむ</string>
+    <plurals name="changelog_highlights_more">
+        <item quantity="other">下にさらに %d 件の新機能</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="other">%d 件の変更</item>
+    </plurals>
+    <string name="settings_update_check_interval_title">バックグラウンドで更新を確認</string>
+    <string name="settings_update_check_interval_open">アプリを開いたときのみ</string>
+    <string name="settings_update_check_interval_6h">6時間ごと</string>
+    <string name="settings_update_check_interval_12h">12時間ごと</string>
+    <string name="settings_update_check_interval_daily">1日1回</string>
+    <string name="update_available_channel">更新のお知らせ</string>
+    <string name="update_available_notification_title">白い熊 雫 %1$s が利用可能です</string>
+    <string name="update_available_notification_title_pre">白い熊 雫 %1$s (プレリリース) が利用可能です</string>
+    <string name="update_available_notification_text">タップして新機能を確認し、更新します。</string>
+
+    <!-- Dhizuku / Device Owner -->
+    <string name="dhizuku_setup_activate_now">今すぐ有効化</string>
+    <string name="settings_install_dhizuku_compat">Dhizuku Compat をインストール</string>
+    <string name="addon_menu_compat_hub">Compat Hub をインストール</string>
+    <string name="addon_menu_dhizuku_compat">Dhizuku Compat をインストール</string>
+    <string name="settings_install_dhizuku_compat_summary">Amarok 0.10.1 のように古い Dhizuku ライブラリで作られたアプリが 白い熊 雫 を見つけられるようにします</string>
+    <string name="dhizuku_compat_installing">Dhizuku Compat をインストール中…</string>
+    <string name="dhizuku_compat_installed">Dhizuku Compat をインストールしました</string>
+    <string name="dhizuku_compat_install_failed">Dhizuku Compat をインストールできませんでした</string>
+    <string name="dhizuku_activate_success">白い熊 雫 がデバイス所有者になりました</string>
+    <string name="dhizuku_activate_failed_title">有効化できませんでした</string>
+    <string name="dhizuku_activate_failed_message">Androidからの応答:\n\n%1$s\n\nアカウントや他のユーザーについて書かれている場合は、有効化の前にこのデバイスからそれらを削除する必要があります (設定 → アカウント)。削除したものは後で追加し直せます。別のアプリがすでにデバイス所有者になっている場合は、先にそのアプリ側で解除してください。</string>
+    <string name="dhizuku_activate_other_users_title">このデバイスにある他のプロファイル</string>
+    <string name="dhizuku_activate_other_users_message">このデバイスには他のユーザーまたはプロファイルがあります:\n\n%1$s\n\nこれには、セキュアフォルダ、仕事用プロファイル、プライベートスペース、デュアルメッセンジャー、デュアルアプリが含まれます。白い熊 雫 をデバイス所有者にすると、それらとその中身がすべて削除されるおそれがあるため、それらが存在する間は有効化されません。\n\n有効化のために自分で削除すると、取り返しがつかなくなることがあります。Samsung は、いずれかのアプリがデバイス所有者である間はセキュアフォルダの再作成を許可せず、One UI 8 以降では Samsung Cloud からも復元できません。復元できるのは、事前に作成した Smart Switch のバックアップ (PC または SD カード) だけです。</string>
+    <string name="dhizuku_limited_mode_use">制限モードを使う</string>
+    <string name="dhizuku_activate_confirm_title">有効化する前に</string>
+    <string name="dhizuku_activate_confirm_message">白い熊 雫 がデバイス所有者である間は:\n\n• セキュアフォルダ、仕事用プロファイル、プライベートスペース、デュアルメッセンジャー、デュアルアプリを作成できません\n• Samsung では、Galaxy Store が非表示になったり、Smart Switch が実行を拒んだりすることがあります\n• Androidが端末のバックアップサービスをオフにします。白い熊 雫 はオンに戻そうと試み、できなかった場合は知らせます\n• あなたが許可した Dhizuku アプリも制限を設定できます。プライベートスペースを禁止するアプリがあると、Androidはプライベートスペースを削除します\n\n後でデバイス所有者を解除すればAndroidによる制限はなくなりますが、一部の Samsung 端末では、初期化するまでセキュアフォルダが使えないままになることがあります。</string>
+    <string name="dhizuku_clear_owner_leftovers_title">一部の制限が残っています</string>
+    <string name="dhizuku_clear_owner_leftovers_message">デバイス所有者は解除されましたが、次のものがまだ設定されたままです:\n\n%1$s\n\nセキュアフォルダ、仕事用プロファイル、プライベートスペースは、まだ作成を拒まれることがあります。端末を再起動して、もう一度確認してください。Samsung (Knox) のフラグが設定されたまま残っている場合は、初期化しなければ消えないことがあります。</string>
+    <string name="dhizuku_limited_mode_title">制限モード (プロファイル所有者)</string>
+    <string name="dhizuku_limited_mode_message">白い熊 雫 は、デバイス所有者ではなく、メインプロファイルのプロファイル所有者になります。Androidはこれをセキュアフォルダや他のプロファイルと共存させることを認めており、それらを削除しません。\n\nDhizuku アプリは引き続き、アプリの非表示と一時停止、権限の付与、制限の設定を行えますが、アプリを無確認でインストールしたり、デバイス全体の設定を変更したりすることはできません。Androidはメインプロファイルのバックアップをオフにします。白い熊 雫 はオンに戻そうと試みます。\n\n実験的: すべての Samsung のバージョンでセキュアフォルダとの共存を検証したわけではありません。続行する前に、Smart Switch (PC または SD カード) でセキュアフォルダをバックアップしてください。One UI 8 以降では Samsung Cloud から復元できません。</string>
+    <string name="dhizuku_limited_mode_activate">制限モードを有効化</string>
+    <string name="dhizuku_activate_backup_off">Androidのバックアップサービスがオフのままです。設定 → Google → バックアップ でオンに戻してください。</string>
+    <string name="dhizuku_limited_mode_success">白い熊 雫 がプロファイル所有者になりました (制限モード)</string>
+    <string name="settings_dhizuku_limited_mode_title">Dhizuku 制限モード</string>
+    <string name="settings_dhizuku_limited_mode_summary">セキュアフォルダや他のプロファイルのためにデバイス所有者になれないとき、代わりにプロファイル所有者を提案します。無確認インストールはできません。一部の Samsung のバージョンでは、セキュアフォルダとの共存は未検証です</string>
+    <string name="dhizuku_status_active_limited">プロファイル所有者: 有効 (制限モード)</string>
+    <string name="settings_dhizuku_allowed_apps">Dhizuku の使用を許可されたアプリ</string>
+    <string name="settings_dhizuku_allowed_apps_none">まだアプリはありません。アプリは最初に接続するときに許可を求めます</string>
+    <string name="settings_dhizuku_allowed_apps_save">保存</string>
+    <plurals name="settings_dhizuku_allowed_apps_count">
+        <item quantity="other">%d 個のアプリ。タップして確認または削除</item>
+    </plurals>
+    <string name="settings_device_owner_tools_blocked">デバイス所有者が必要です — ホーム画面またはadbから設定してください。</string>
+    <string name="dhizuku_clear_owner_failure_title">デバイス所有者を解除できませんでした</string>
+    <string name="dhizuku_clear_owner_copy">エラーをコピー</string>
+
+    <!-- Hidden packages, stealth -->
+    <string name="settings_shadow_binder_hidden_packages_summary">白い熊 雫 を使用するアプリから隠すパッケージです。銀行アプリのようにAndroidへ直接問い合わせるアプリからは隠せません。標準Shizukuと 白い熊 雫 の両方をインストールしている場合は、競合を防ぐため両方 (moe.shizuku.privileged.api、shiroikuma.shizuku) を追加してください。</string>
+    <string name="settings_automation_auto_hide_packages_summary">これらのアプリのいずれかを開いている間、上の「非表示のパッケージ」の一覧に加えて、そのアプリも 白い熊 雫 を使用するアプリから隠されます。そのアプリから 白い熊 雫 を隠すものではありません。非表示のパッケージを手動で管理する場合は空のままにしてください。</string>
+    <plurals name="settings_shadow_binder_hidden_packages_count">
+        <item quantity="other">%d 個のアプリを選択中</item>
+    </plurals>
+    <string name="app_profile_filter_configured">設定済み</string>
+    <string name="app_profile_sort_configured">設定済み</string>
+    <string name="app_profile_sort_name">名前</string>
+    <string name="app_profile_sort_package">パッケージ</string>
+    <string name="settings_stealth_mode_pkg_query_summary">白い熊 雫 を通じて行われるパッケージ照会からShizukuを隠します</string>
+    <string name="help_stealth_mode_detail">アプリが<b>白い熊 雫 を通じて</b>行う PackageManager への照会に割り込み、白い熊 雫 とShizukuのパッケージについて「インストールされていない」と答えます。Androidへ直接問い合わせるアプリ (銀行アプリやDRMの確認を含みます) には効果がありません。それらからShizukuを隠すには、rootフック (LSPosed/Xposed) が必要です。開発者向けオプションとUSBデバッグは、Androidの設定を調べるアプリであればどれからでも見えます。</string>
+    <string name="permission_manager_filter_all">すべて</string>
+    <string name="permission_manager_filter_privileged">特権</string>
+    <string name="permission_manager_filter_runtime">実行時</string>
+    <string name="permission_manager_filter_granted">付与済み</string>
+    <string name="permission_manager_filter_revoked">取り消し済み</string>
+    <string name="permission_manager_sort_name">名前</string>
+    <string name="permission_manager_sort_status">状態</string>
+    <string name="permission_manager_sort_type">種類</string>
+
+    <!-- Trusted networks -->
+    <string name="settings_automation_trusted_networks_desc">アプリ接続ファイアウォールは、これらのWi-Fiネットワークではオフになり、モバイルデータ通信を含むそれ以外の場所ではオンに戻ります。</string>
+    <string name="trusted_networks_tcp_subtitle">「信頼できるネットワークのみ」の保護では、ワイヤレスADBはこれらのネットワークでは到達可能なまま保たれ、それ以外では閉じられます。</string>
+    <string name="trusted_networks_connected">現在接続中</string>
+    <string name="trusted_networks_saved_label">このデバイスに保存済み</string>
+    <string name="trusted_networks_not_saved">このデバイスに保存されていません</string>
+    <string name="trusted_networks_needs_service">このデバイスに保存されているネットワークを一覧表示するには、白い熊 雫 を起動してください。</string>
+    <string name="trusted_networks_type_name">ネットワーク名を入力</string>
+    <string name="trusted_networks_add">追加</string>
+    <string name="trusted_networks_choose">ネットワークを選択</string>
+    <string name="trusted_networks_trust_current">%1$s を信頼する</string>
+    <string name="update_migrate_failed">このビルドへ自動で切り替えられませんでした。白い熊 雫 をアンインストールしてから、手動でインストールしてください。</string>
+    <string name="app_picker_names_and_more">%1$s ほか %2$d 件</string>
+    <string name="trusted_networks_comma">カンマを含む名前はこの一覧に使えません</string>
+    <string name="log_entry_watchdog_recovered_n">ウォッチドッグ: 再起動 #%1$s の後、サーバーが復帰しました</string>
+    <string name="log_entry_watchdog_recovered_retry">ウォッチドッグ: 再起動 #%1$s の2回目の試行でサーバーが復帰しました</string>
+    <string name="log_entry_watchdog_retrying">ウォッチドッグ: 再起動 #%1$s で復帰しなかったため、もう一度試します</string>
+    <string name="action_close">閉じる</string>
+
+    <!-- TCP mode, recommendations -->
+    <string name="settings_tcp_mode">TCPモード (ポート 5555)</string>
+    <string name="recommendation_dont_show_again">このおすすめを今後表示しない</string>
+    <string name="recommendation_not_now">今はしない</string>
+    <string name="recommendation_tcp_mode_title">TCPモード (ポート 5555) を有効にしますか？</string>
+    <string name="recommendation_tcp_mode_message">TCPモードを有効にすると、ワイヤレスデバッグがポート 5555 で待ち受け続けるため、Wi-FiやmDNSによるポート検出がなくても、白い熊 雫 はすぐに起動、再接続、自動復旧できます。\n\nTCPモードと「Wi-Fiなしで強制起動」を有効にしますか？</string>
+    <string name="recommendation_tcp_mode_enable">TCPモードを有効にする</string>
+    <string name="recommendation_usb_tcp_title">USBを抜いた後も 白い熊 雫 を動かし続けますか？</string>
+    <string name="recommendation_usb_tcp_message">既定では、USBケーブルを外すとAndroidはADBセッションを終了します。TCPモード (ポート 5555) を有効にすると、ADBが端末内で待ち受け続けるため、白い熊 雫 はケーブルを抜いても動作し続け、端末上で再接続できます。</string>
+    <string name="recommendation_usb_tcp_enable">TCPモード (ポート 5555) を有効にする</string>
+    <string name="home_adb_dialog_tcp_toggle">USBを抜いた後も動かし続ける (TCPモードを有効にする)</string>
+    <string name="tip_tcp_mode_desc">ADBをポート 5555 で待ち受けさせ、Wi-FiやmDNSによる検出がなくても 白い熊 雫 が再接続と起動を行えるようにします</string>
+    <string name="tip_device_hardening_desc">特権によるOSの最適化を適用し、ファントムプロセスの強制終了やバックグラウンドでの凍結を防ぎます</string>
+    <string name="diagnostics_warning_tcp_mode_disabled">TCPモード (ポート 5555) が無効です。タップすると、Wi-FiなしでワイヤレスADBへすぐに再接続できるようになります。</string>
+    <string name="diagnostics_warning_device_hardening_disabled">デバイス強化が無効です。タップすると、バックグラウンドでのプロセス強制終了から 白い熊 雫 を保護します。</string>
+    <string name="diagnostics_tcp_mode_enabled_toast">TCPモード (ポート 5555) を有効にしました。次に 白い熊 雫 を起動したときから適用されます。</string>
+    <string name="settings_reset_recommendations_title">閉じたおすすめを元に戻す</string>
+    <string name="settings_reset_recommendations_summary">閉じた適応型のヒントと診断の警告をすべて再び表示します</string>
+    <string name="settings_reset_recommendations_toast">閉じたおすすめを元に戻しました</string>
+    <string name="settings_startup_scripts_title">起動時とウォッチドッグのスクリプト</string>
+    <string name="settings_startup_scripts_summary">サービスの起動時とウォッチドッグによる再起動時に自動実行されるシェルスニペットを管理します</string>
+    <string name="settings_lock_home_layout">ホーム画面のレイアウトを固定</string>
+    <string name="settings_lock_home_layout_summary">ホーム画面のカードを長押ししても並べ替えモードに入らないようにします</string>
+    <string name="settings_rearrange_home_cards">ホーム画面のカードを並べ替え</string>
+    <string name="settings_rearrange_home_cards_summary">ホーム画面をカード並べ替えモードで開きます</string>
+
+    <!-- API scopes -->
+    <string name="app_management_context_api_scopes">APIアクセスとスコープ…</string>
+    <string name="app_management_context_select_multiple">複数のアプリを選択</string>
+    <string name="app_management_selected_count">%1$d 件選択中</string>
+    <string name="api_scopes_dialog_title">APIスコープ · %1$s</string>
+    <string name="api_scopes_dialog_note">コマンドは、sh -c 経由のものも含め、アプリが開始する時点で検査されます。これらのいずれかがオフの間、そのアプリは対話型シェルを開くことも、実行内容をその場で組み立てるコマンドを実行することもできません。そうしたものは検査できないためです。同じ理由で、Shizukuのアクセスで動作する独自のバックグラウンドサービスを起動することもできません。それらが何を実行するかも検査できないからです。</string>
+    <string name="api_scopes_restricted_badge">スコープ: %1$d/%2$d 件を許可</string>
+    <string name="api_scope_shell">シェル、プロセス、ユーザーサービス</string>
+    <string name="api_scope_package_manager">パッケージマネージャー (インストール、アンインストール、一時停止)</string>
+    <string name="api_scope_activity_manager">アクティビティとプロセスの管理 (強制停止、タスク)</string>
+    <string name="api_scope_appops">AppOps と実行時の権限</string>
+    <string name="api_scope_system_settings">システム設定と電源の制御</string>
+    <string name="recommendation_tcp_guard_title">公共Wi-FiでTCPポートを保護しますか？</string>
+    <string name="recommendation_tcp_guard_message">TCPモードが有効な間、ADBはポート 5555 で待ち受けます。「オープン / 公共Wi-Fi保護」を有効にすると、暗号化されていないWi-Fiや、ログイン画面を経由するWi-Fiに接続するたびに、ポートが自動的に閉じられます。</string>
+    <string name="recommendation_tcp_guard_enable">保護を有効にする</string>
+    <string name="recommendation_tcp_guard_enabled_toast">「オープン / 公共Wi-Fi保護」を有効にしました</string>
+    <string name="recommendation_tcp_mode_enabled_toast">TCPモード (ポート 5555) を有効にしました</string>
+    <string name="adb_pairing_fallback_title">標準のペアリングを利用できません</string>
+    <string name="adb_pairing_fallback_message">お使いのデバイスのファームウェアが、標準のワイヤレスペアリング用ライブラリ (libadb.so) を制限しています。それでも、TCPモード (ポート 5555) を有効にするか、ADBから起動コマンドを一度実行すれば、白い熊 雫 を確実に起動して使用できます。</string>
+    <string name="adb_pairing_fallback_enable_tcp">TCPモード (5555) を使う</string>
+
+    <!-- Plus benefits, free-form -->
+    <string name="app_management_context_plus_benefits">このアプリに役立つPlus機能…</string>
+    <string name="plus_benefits_dialog_title">Plus機能 · %1$s</string>
+    <string name="plus_benefits_item_status_on">%1$s (オン) →</string>
+    <string name="plus_benefits_item_status_off">%1$s (オフ) →</string>
+    <string name="plus_benefits_badge_hint">役立つ機能: %1$s (オフ) →</string>
+    <string name="lp_action_enable_freeform">自由形式 / サイズ変更を許可</string>
+    <string name="lp_action_disable_freeform">自由形式 / サイズ変更の強制を解除</string>
+    <string name="toast_freeform_enabled">%1$s の自由形式でのサイズ変更を有効にしました。次にアプリを開いたときから適用されます。</string>
+    <string name="toast_freeform_disabled">%1$s の自由形式でのサイズ変更を元に戻しました。次にアプリを開いたときから適用されます。</string>
+    <string name="settings_adaptive_recommendations_title">適応型のおすすめ</string>
+    <string name="settings_adaptive_recommendations_summary">状況に応じたセットアップや安定性のおすすめを、必要なときに表示します</string>
+    <string name="settings_adb_loopback_probe_title">ループバックポートの自動探索</string>
+    <string name="settings_adb_loopback_probe_summary">mDNSによる検出を待つ前に、端末内のループバックポート (5555、カスタムTCP、前回のポート) を調べます</string>
+    <string name="settings_root_to_adb_fallback_title">rootからワイヤレスADBへの自動切り替え</string>
+    <string name="settings_root_to_adb_fallback_summary">端末の起動時、またはクイック設定タイルからのrootでの起動に失敗した場合、自動的にワイヤレスADBへ切り替えます</string>
+    <string name="settings_show_app_descriptions">アプリの説明を表示</string>
+    <string name="settings_show_app_descriptions_summary">アプリ一覧で、既知のアプリの下に、機能をまとめた説明を表示します</string>
+    <string name="settings_app_details_mode_summary">アプリ一覧で、既知のアプリの下に説明を表示します。そのアプリが使えるPlus機能のヒントを添えることもできます</string>
+    <string name="app_details_mode_off">オフ</string>
+    <string name="app_details_mode_on">オン</string>
+    <string name="app_details_mode_hints">オン + Plusのヒント</string>
+
+    <string name="settings_show_plus_feature_hints">Plus機能のヒントを表示</string>
+    <string name="settings_show_plus_feature_hints_summary">アプリに役立つのに無効になっている、全体設定のPlus機能を目立たせます</string>
+    <string name="settings_dpm_freeze_title">デバイス所有者の権限で凍結</string>
+    <string name="settings_dpm_freeze_summary">白い熊 雫 がデバイス所有者またはプロファイル所有者である場合、凍結はアプリを無効化する代わりに、デバイスポリシーで一時停止します。一時停止されたアプリはデータを保ち、「凍結解除」のために一覧に残ります。</string>
+    <string name="settings_lp_api_scopes">APIスコープ</string>
+    <string name="settings_lp_select_multiple">複数選択</string>
+    <string name="settings_lp_freeze_app">凍結 / 凍結解除</string>
+    <string name="settings_lp_freeform_resize">自由形式でのサイズ変更</string>
+    <string name="app_management_filter_user">ユーザー</string>
+    <string name="app_management_filter_system">システム</string>
+    <string name="backup_filter_frozen">凍結中</string>
+    <string name="app_picker_filter_selected">選択中</string>
+    <string name="sort_order_name">名前</string>
+    <string name="sort_order_package">パッケージ</string>
+    <string name="sort_order_selected">選択中</string>
+    <string name="sort_order_frozen">凍結中</string>
+    <string name="settings_verify_virustotal_key_row">VirusTotal のAPIキー</string>
+    <string name="settings_verify_pithus_key_row">Pithus のAPIキー</string>
+    <string name="settings_verify_key_not_set">未設定 · タップして追加</string>
+    <string name="settings_verify_key_missing">キーが必要です: 追加するまで、この確認は行われません</string>
+    <string name="settings_verify_key_cleared">APIキーを削除しました</string>
+    <string name="verify_pithus_key_required">Pithus による検査を使うにはAPIキーが必要です</string>
+    <string name="settings_animations_off">オフ</string>
+    <string name="settings_animations_system">システム設定に従う</string>
+    <string name="settings_animations_custom">カスタム</string>
+    <string name="settings_status_outline_off">オフ</string>
+    <string name="settings_status_outline_theme">テーマ</string>
+    <string name="settings_status_outline_status">状態の色</string>
+    <string name="settings_plus_category_plus_apis">Plus API</string>
+    <string name="settings_plus_app_controls">アプリ画面の 白い熊 雫 操作</string>
+    <string name="settings_plus_app_controls_summary">アプリ一覧に凍結とウィンドウの操作を表示し、白い熊 雫 のAPIを使用するアプリをそこで管理できるようにします。これをオフにしても、すでにアクセスを持つアプリが制限されることはありません。</string>
+    <string name="settings_experimental_category_in_development">開発中の機能</string>
+    <string name="settings_experimental_category_developer_previews">開発者向けプレビュー</string>
+    <string name="settings_usb_phone_switch_notify_in_development">開発中: 選択は保存されますが、通知はまだ表示されません</string>
+    <string name="settings_keystore_fallback_in_development">開発中: 選択は保存されますが、まだどこにも使われていません。予定: ハードウェアのキーストアが使えないとき、ADBキーをソフトウェアのキーストアに保管する</string>
+    <string name="settings_offer_crash_report_title">クラッシュ後にレポートの送信を提案</string>
+    <string name="settings_offer_crash_report_summary">自動クラッシュレポートのないビルドで、次の起動時に、直前のクラッシュのレポートを送信するかどうかを尋ねます</string>
+
+    <!-- Home status card: server control -->
+    <string name="home_status_action_start">白い熊 雫 サーバーを起動</string>
+    <string name="home_status_action_restart">白い熊 雫 サーバーを再起動</string>
+    <string name="home_status_action_stop">停止</string>
+    <string name="home_status_server_info">これが再起動するのは、アプリではなく特権<b>サーバー</b>です。両者は別々のプロセスです。サーバーは 白い熊 雫 の横で <i>shell</i> として動作し、アプリを閉じても強制停止しても動き続けます。そのため、アプリを終了して起動し直してもサーバーは読み込み直され<b>ません</b>。更新の後も、ここで再起動するまでは、古いサーバーが古いコードのまま応答し続けます。\n\n再起動にはシェルが必要です。サーバーがすでに実行中であれば、そのサーバー自身のシェルを使うので、ほかには何も要りません。そうでない場合は、端末がケーブルで接続され、TCP経由のADBが有効になっている必要があります。そうなっていなければ、ボタンを押すと代わりにワイヤレスデバッグの再接続が始まります。</string>
+    <string name="home_status_starting">起動中…</string>
+    <string name="home_status_restarting">再起動中…</string>
+    <string name="home_status_stopping">停止中…</string>
+    <string name="home_status_tcp_adb_title">TCP経由のADBを一度有効にする</string>
+    <string name="home_status_tcp_adb_message">使えるシェルがありません。シェルを貸してくれる実行中のサーバーがなく、rootも利用できません。このアプリはUSB経由のADBとは通信できません。その接続は、アプリが使えるソケットではないためです。\n\nケーブルを接続した状態で、PCから次のコマンドを一度実行してください:\n\n%1$s\n\nその後はこのデバイス自身でADBが待ち受けるようになり、白い熊 雫 は自力でサーバーを起動・再起動できます。ケーブル経由で、Wi-Fiもペアリングも要りません。この状態は、ADBがUSBモードに戻されるか、端末が再起動されるまで続きます。</string>
+    <string name="home_status_tcp_adb_use_wireless">代わりにワイヤレスを使う</string>
+    <string name="home_status_restart_ok">サーバーを再起動しました — インストール済みのビルドで動作しています。</string>
+    <string name="home_status_restart_failed">サーバーが復帰しませんでした。%1$s</string>
+    <string name="home_status_stop_ok">サーバーを停止しました。</string>
+
+    <!-- Boot setup card -->
+    <string name="boot_setup_title">端末の起動後に 白い熊 雫 を自動的に起動する</string>
+    <string name="boot_setup_description">サービスが自力で立ち上がるために必要なものです。サービスが起動するのは端末の起動中ではなく、最初のロック解除の後です。それまでは暗号化されたストレージを読み取れないためです。</string>
+    <string name="boot_setup_all_done">準備完了 — 再起動のたびに、ロックを解除するとサービスが自動で起動します。</string>
+    <string name="boot_setup_notifications">1. 通知を許可する</string>
+    <string name="boot_setup_notifications_todo">ペアリングコードは通知で届くため、これがなければペアリングを始めることすらできません。</string>
+    <string name="boot_setup_notifications_done">許可済み。</string>
+    <string name="boot_setup_pair">2. ワイヤレスデバッグでペアリングする</string>
+    <string name="boot_setup_pair_todo">設定 → 開発者向けオプション → ワイヤレスデバッグ → 「ペアリングコードでデバイスをペアリング」と進み、表示されたコードを、このアプリが出す通知に入力します。ペアリングとは、端末にこのアプリのadbキーを信頼させることです。サーバーの起動は手順3です。\n\nまた、再起動を越えて使える道はこれだけです (「adb tcpip」のポートは再起動で消えます)。そのため、今日はケーブル経由で動かせたとしても、端末の起動後に無人で起動するにはこれが必要です。</string>
+    <string name="boot_setup_pair_done">ペアリング済み — 端末はこのアプリのadbキーを信頼しています。ここから行ったペアリングしか確認できないため、その後にキーが取り消された場合 (開発者向けオプション → 「USBデバッグの許可の取り消し」、または開発者向けオプションをオフにした場合) は、もう一度ペアリングしてください。</string>
+    <string name="boot_setup_start">3. サーバーを起動する</string>
+    <string name="boot_setup_start_paired">ペアリング済みなので、あとはこれだけです: ワイヤレスデバッグをオンにして「開始」をタップします。アプリが自分でポートを見つけ、ペアリングで信頼されたキーで接続します。PCもケーブルも要りません。</string>
+    <string name="boot_setup_start_ready">adbがポート %1$d で応答しています — PCを接続せずに、ここからサーバーを起動します。</string>
+    <string name="boot_setup_start_again">以前はポート %1$d で起動しましたが、今はそこで何も応答していません。ワイヤレスデバッグも「adb tcpip」のポートも、再起動を越えては残りません。ワイヤレスデバッグをオンに戻して「開始」をタップしてください。</string>
+    <string name="boot_setup_start_todo">まだペアリングされていないため、一度だけPCが必要です。端末を接続し、PCで「adb tcpip 5555」を実行してください。これは端末自身のadbをポート 5555 で起動し直すもので、PCとの通信路ではありません。そのため、その後はこのボタンだけでサーバーを起動でき、ケーブルはすぐに抜いて構いません。ペアリング (手順2) なら、PCを一切使わずに同じことができます。</string>
+    <string name="boot_setup_start_done">実行中。</string>
+    <string name="boot_setup_secure">4. セキュア設定の権限を付与する</string>
+    <string name="boot_setup_secure_todo">再起動の後、アプリが自分でワイヤレスデバッグをオンに戻せるようにします。実行中のサービスを通じてここで付与します。PCは要りません。</string>
+    <string name="boot_setup_secure_todo_adb">再起動の後、アプリが自分でワイヤレスデバッグをオンに戻せるようにします。実行中のサービスを通じてここで付与します。PCは要りません。adbにもポート %1$d で到達できるため、サーバーが停止していても付与できます。</string>
+    <string name="boot_setup_secure_done">付与済み。</string>
+    <string name="boot_setup_secure_adb">サーバーは実行されていませんが、adbがポート %1$d で待ち受けています。その接続を使って、端末から付与を行います。「USBデバッグを許可しますか？」の確認が表示されたら承認してください。</string>
+    <string name="boot_setup_secure_blocked">先にサーバーを起動するか (手順3)、ケーブルを接続したPCから「adb tcpip 5555」を一度実行してください。そうすれば、ここから付与できます。</string>
+    <string name="boot_setup_battery">5. バッテリー最適化の対象から外す</string>
+    <string name="boot_setup_battery_todo">端末起動後の起動はバックグラウンドの処理です。対象から外さないと、Doze によって遅らされるか、強制終了されます。</string>
+    <string name="boot_setup_battery_done">対象外。</string>
+    <string name="boot_setup_boot">6. 「起動時にスタート」をオンにする</string>
+    <string name="boot_setup_boot_todo">端末起動後の起動を明示的に記録します。起動レシーバーは最初から有効になっているので、これは起動を有効にするスイッチというより、念のための二重の備えです。</string>
+    <string name="boot_setup_boot_done">オン。</string>
+    <string name="boot_setup_oem">7. バックグラウンドでの起動を許可する</string>
+    <string name="boot_setup_oem_available">白い熊 雫 が自分で起動し、バックグラウンドで動き続けることを許可してください。許可しないと、端末起動後の起動は、何もできないうちにシステムに強制終了されます。お使いのROMの起動管理画面を開きます。状態を読み取れないため、この行には状態が表示されません。</string>
+    <string name="boot_setup_oem_emui">設定 → バッテリー → アプリ起動 → 白い熊 雫 と進み、「自動的に管理」をオフにしてから、「自動起動」「他のアプリによる起動」「バックグラウンドで実行」を許可してください。そうしないと、端末起動後の起動は、実行される前にシステムに強制終了されます。\n\nEMUI はその画面をシステム専用の権限で守っているため、ここから開くことも、状態を読み取ることもできません。このデバイスでは状態もボタンも表示されません。</string>
+    <string name="boot_setup_oem_manual">お使いのROMに起動管理の機能がある場合は、白い熊 雫 の自動起動とバックグラウンドでの実行を許可してください。設定 → バッテリー、または 設定 → アプリ の中を探してください。このデバイスでは、ここから開くことも、状態を読み取ることもできません。</string>
+    <string name="boot_setup_oem_bg_allowed">許可済み — バックグラウンドでの使用がオンなので、端末起動後の起動を妨げるものはありません。</string>
+    <string name="boot_setup_oem_bg_blocked">バックグラウンドでの使用がオフのため、端末起動後の起動は、実行される前にシステムに強制終了されます。設定 → アプリ → 白い熊 雫 → アプリのバッテリー使用量 → バックグラウンドでの使用を許可。</string>
+    <string name="boot_setup_action_allow">許可</string>
+    <string name="boot_setup_action_pair">ペアリング</string>
+    <string name="boot_setup_action_pair_again">もう一度ペアリング</string>
+    <string name="boot_setup_action_start">開始</string>
+    <string name="boot_setup_action_grant">今すぐ付与</string>
+    <string name="boot_setup_action_grant_adb">adb経由で付与</string>
+    <string name="boot_setup_action_open">開く</string>
+    <string name="boot_setup_action_fix">修正</string>
+    <string name="boot_setup_action_working">処理中…</string>
+    <string name="boot_setup_do_heading">アプリを「デバイス所有者」にする</string>
+    <string name="boot_setup_do">デバイス所有者</string>
+    <string name="boot_setup_do_active">有効。</string>
+    <string name="boot_setup_do_todo">未設定。adbなしでデバイスポリシーを制御できるようになります。Dhizukuモードが他のアプリに委任するのは、この権限です。</string>
+    <string name="boot_setup_do_blocked">システムが現在、デバイス所有者の設定を拒否しています。デバイスからすべてのアカウントと追加のユーザーを削除してから、もう一度お試しください。</string>
+    <string name="boot_setup_do_action">所有者にする</string>
+    <string name="boot_setup_do_granted">デバイス所有者になりました。</string>
+    <string name="boot_setup_do_failed_title">デバイス所有者を設定できませんでした</string>
+    <string name="boot_setup_do_failed_message">dpm が要求を拒否しました。\n\n%1$s\n\nデバイス所有者になるには、デバイスにアカウントが一つもないこと (Google アカウント、Huawei ID、メールアカウントのすべてが対象です)、ユーザーが一人だけであること、所有者がまだ設定されていないことが必要です。メーカーのビルドによっては、それでも拒否されます。</string>
+    <string name="boot_setup_do_unavailable">サービスもrootも利用できないため、ここからコマンドを実行できません。</string>
+    <string name="boot_setup_do_clear">デバイス所有者を解除</string>
+    <string name="boot_setup_do_clear_available">後に何も残さない唯一の解除方法です。アプリが自分で権限を手放すので、adbも実行中のサービスも要りません。</string>
+    <string name="boot_setup_do_clear_na">デバイス所有者ではありません — 解除するものがありません。</string>
+    <string name="boot_setup_do_clear_action">解除</string>
+    <string name="boot_setup_do_clear_warning">⚠ 解除する前によく考えてください。デバイス所有者を再び設定できるのは、アカウントが一つもないデバイスだけで、メーカーのビルドによっては最初から拒否されます。そうなった場合、元に戻す方法は初期化しかありません。</string>
+
+    <!-- Device policy powers -->
+    <string name="policy_authorize_title">アプリを許可する</string>
+    <string name="policy_authorize_action">アプリを選択</string>
+    <string name="policy_authorize_summary_none">デバイスポリシーの権限を持つアプリはありません。この権限を与えると、アプリは、設定からは元に戻せない形で権限を固定したり、アプリを一時停止したりできるようになります。</string>
+    <string name="policy_authorize_summary_some">許可済み: %1$s</string>
+    <string name="policy_powers_link_title">デバイスポリシーの権限</string>
+    <string name="policy_powers_link_summary">アクセシビリティの禁止、ユーザー制限、常時接続VPN、カメラ — そして、そのすべてを元に戻す方法。</string>
+    <string name="policy_powers_link_action">開く</string>
+    <string name="app_picker_search_hint">名前またはパッケージIDで検索</string>
+    <string name="app_picker_no_match">一致するアプリがありません。</string>
+    <string name="policy_authorized_title">許可されたアプリ</string>
+    <string name="policy_authorized_action">管理</string>
+    <string name="policy_authorized_summary">%1$s — 「管理」をタップすると、プラットフォームが報告するスコープを確認したり、取り消したりできます。</string>
+
+    <!-- Server / app version skew -->
+    <string name="dialog_server_skew_title">サーバーを再起動してください</string>
+    <string name="dialog_server_skew_message">白い熊 雫 は更新されましたが、特権サーバーは別のプロセスであり、まだ古いビルドのまま動いています。再起動するまで古いコードで応答し続けるため、これを通じて接続するアプリが、何の表示もなく動かなくなることがあります。\n\n今すぐ再起動しますか？</string>
+    <string name="dialog_server_skew_unverified_message">白い熊 雫 は更新されました。特権サーバーが実行中ですが、どのビルドが起動したものかを 白い熊 雫 は判別できません。そのため、まだ古いコードで応答している可能性があり、これを通じて接続するアプリが、何の表示もなく動かなくなることがあります。\n\n念のため再起動しますか？</string>
+    <string name="dialog_server_skew_restart">サーバーを再起動</string>
+    <string name="dialog_server_skew_later">後で</string>
+    <string name="dialog_server_skew_use_card">ステータスカードの「白い熊 雫 サーバーを再起動」を使ってください。</string>
+    <string name="home_status_server_stale">⚠ 実行中のサーバーは古いビルドのものです。接続中のアプリが動作し続けられるよう、再起動してください。</string>
+    <string name="home_status_server_unverified">⚠ サーバーが実行中ですが、どのビルドが起動したものかは不明です。このアプリと一致させるため、念のため再起動してください。</string>
+
+    <!-- Onboarding v2 -->
+    <string name="onboarding_v2_page_position">%2$d ページ中 %1$d ページ目</string>
+    <string name="onboarding_v2_setup_suggested">この端末へのおすすめ</string>
+    <string name="onboarding_v2_setup_other_ways">ほかの起動方法</string>
+    <string name="onboarding_v2_status_running">実行中</string>
+    <string name="onboarding_v2_status_starting">起動中</string>
+    <string name="onboarding_v2_status_failed">起動しませんでした</string>
+    <string name="onboarding_v2_status_not_running">停止中</string>
+    <string name="onboarding_v2_status_blocked">先に必要な手順があります</string>
+    <string name="onboarding_v2_setup_starting_title">%1$s を起動中…</string>
+    <string name="onboarding_v2_setup_starting_desc">数秒かかります。</string>
+    <string name="onboarding_v2_setup_failed_title">起動しませんでした</string>
+    <string name="onboarding_v2_setup_failed_desc">もう一度試すか、サービスドクターを開いて原因を確認してください。</string>
+    <string name="onboarding_v2_setup_retry">もう一度試す</string>
+    <string name="onboarding_v2_setup_open_doctor">サービスドクターを開く</string>
+    <string name="onboarding_v2_setup_root_title">rootで起動</string>
+    <string name="onboarding_v2_setup_old_android_title">ワイヤレスペアリングには Android 11 が必要です</string>
+    <string name="onboarding_v2_setup_old_android_desc">この端末は Android %1$s で動作しています。コンピュータからADBコマンドを一つ実行して、一度起動してください。その後は、端末を再起動するまで自力で再起動できます。</string>
+    <string name="onboarding_v2_setup_dev_off_title">開発者向けオプションをオンにする</string>
+    <string name="onboarding_v2_setup_dev_off_desc">設定で「デバイス情報」を開き (端末によっては「ソフトウェア情報」の中にあります)、「ビルド番号」を7回タップしてください。その後、ここに戻ってください。</string>
+    <string name="onboarding_v2_setup_open_about">「デバイス情報」を開く</string>
+    <string name="onboarding_v2_setup_wifi_off_title">Wi-Fiに接続する</string>
+    <string name="onboarding_v2_setup_wifi_off_desc">ワイヤレスデバッグは、この端末がWi-Fiに接続している間だけ動作します。インターネットは必要なく、Wi-Fiを通じて何かが送信されることもありません。</string>
+    <string name="onboarding_v2_setup_open_wifi">Wi-Fi設定を開く</string>
+    <string name="onboarding_v2_setup_pair_title">この端末をペアリングする</string>
+    <string name="onboarding_v2_setup_pair_desc">一度だけの手順です。Androidが表示するペアリングコードを、ここに入力します。コンピュータは要りません。</string>
+    <string name="onboarding_v2_setup_start_title">%1$s を起動</string>
+    <string name="onboarding_v2_setup_start_desc">この端末はペアリング済みです。起動するには、ワイヤレスデバッグがオンで、Wi-Fiに接続されている必要があります。</string>
+    <string name="onboarding_v2_setup_pair_again">もう一度ペアリング</string>
+    <string name="onboarding_v2_preview_card_title">サービス</string>
+    <string name="onboarding_v2_preview_card_status">停止中</string>
+    <string name="onboarding_v2_preview_notification_header">%1$s · たった今</string>
+    <string name="onboarding_v2_preview_notification_title">サービスが停止しました</string>
+    <string name="onboarding_v2_preview_notification_text">「開始」をタップすると復帰します。</string>
+    <string name="onboarding_v2_preview_a11y_off">プレビュー: 追加の表示は何もありません。セキュリティ警告は引き続き表示されます。</string>
+    <string name="onboarding_v2_preview_a11y_quiet">プレビュー: メイン画面に、対応が必要であることを知らせる小さなラベルが表示されます。</string>
+    <string name="onboarding_v2_preview_a11y_balanced">プレビュー: メイン画面に、サービスが停止したことを知らせるカードが「修正」ボタン付きで表示されます。</string>
+    <string name="onboarding_v2_preview_a11y_active">プレビュー: メイン画面に同じカードが表示され、さらにサービスが停止したことを知らせる通知が届きます。</string>
+
+    <!-- Pairing v2 -->
+    <string name="pairing_v2_word_needs_you">対応が必要</string>
+    <string name="pairing_v2_word_working">処理中</string>
+    <string name="pairing_v2_word_problem">問題</string>
+    <string name="pairing_v2_word_done">完了</string>
+    <string name="pairing_v2_devopts_off_title">開発者向けオプションがオフです</string>
+    <string name="pairing_v2_devopts_off_text">「デバイス情報」を開き、「ビルド番号」を7回タップしてオンにしてから、ここに戻ってください。</string>
+    <string name="pairing_v2_action_open_about">「デバイス情報」を開く</string>
+    <string name="pairing_v2_action_open_devopts">開発者向けオプションを開く</string>
+    <string name="pairing_v2_no_wifi_title">Wi-Fiに接続していません</string>
+    <string name="pairing_v2_no_wifi_text">ワイヤレスデバッグはWi-Fiネットワーク上でのみ動作します。インターネットは必要ないので、別の端末のテザリングを含め、どのWi-Fiでも構いません。</string>
+    <string name="pairing_v2_no_wifi_text_hotspot">ワイヤレスデバッグはWi-Fiネットワーク上でのみ動作します。インターネットは必要ないので、どのWi-Fiでも構いません。この端末自身のモバイルホットスポットをオンにしても使えます。</string>
+    <string name="pairing_v2_action_wifi">Wi-Fi設定</string>
+    <string name="pairing_v2_action_hotspot">モバイルホットスポット設定</string>
+    <string name="pairing_v2_wd_off_title">ワイヤレスデバッグがオフです</string>
+    <string name="pairing_v2_wd_off_text">ワイヤレスデバッグをオンにしてから、「ペアリングコードでデバイスをペアリング」をタップしてください。</string>
+    <string name="pairing_v2_action_open_wd">ワイヤレスデバッグを開く</string>
+    <string name="pairing_v2_local_net_title">ローカルネットワークへのアクセスが必要です</string>
+    <string name="pairing_v2_local_net_text">これがないと、Androidはペアリングサービスを 白い熊 雫 から隠します。この端末のワイヤレスデバッグに到達するためだけに使われます。</string>
+    <string name="pairing_v2_action_allow">許可</string>
+    <string name="pairing_v2_action_app_info">アプリ情報を開く</string>
+    <string name="pairing_v2_notif_blocked_title">通知がオフです</string>
+    <string name="pairing_v2_notif_blocked_text">白い熊 雫 は通知でペアリングコードの入力を求めます。通知を許可するか、白い熊 雫 と設定を分割画面で並べて、ここにコードを入力してください。</string>
+    <string name="pairing_v2_action_allow_notifications">通知を許可</string>
+    <string name="pairing_v2_action_enter_here">ここにコードを入力</string>
+    <string name="pairing_v2_searching_title">ペアリングコードを待っています</string>
+    <string name="pairing_v2_searching_text">ワイヤレスデバッグで「ペアリングコードでデバイスをペアリング」をタップしてください。開かれると 白い熊 雫 が検知します。</string>
+    <string name="pairing_v2_expired_title">ペアリングコードが閉じられました</string>
+    <string name="pairing_v2_expired_text">設定がペアリングのダイアログを閉じたため、そのコードはもう使えません。「ペアリングコードでデバイスをペアリング」をもう一度開いて、新しいコードを表示してください。</string>
+    <string name="pairing_v2_action_new_code">新しいコードを取得</string>
+    <string name="pairing_v2_found_title">ペアリングコードの準備ができました</string>
+    <string name="pairing_v2_found_text">設定に表示されている6桁のコードを、白い熊 雫 の通知に入力してください。</string>
+    <string name="pairing_v2_found_text_legacy">白い熊 雫 の通知をタップし、設定に表示されている6桁のコードを入力してください。</string>
+    <string name="pairing_v2_action_use_dialog">返信欄がない場合はダイアログを使う</string>
+    <string name="pairing_v2_pairing_title">ペアリング中</string>
+    <string name="pairing_v2_pairing_text">Androidにコードを照合しています。数秒かかります。</string>
+    <string name="pairing_v2_wrong_code_title">コードが一致しませんでした</string>
+    <string name="pairing_v2_wrong_code_text">設定に表示されている6桁を確かめて、もう一度お試しください。設定がダイアログを閉じてしまった場合は、「ペアリングコードでデバイスをペアリング」をもう一度開いて、新しいコードを表示してください。</string>
+    <string name="pairing_v2_cant_connect_title">ペアリングサービスに接続できませんでした</string>
+    <string name="pairing_v2_cant_connect_text">ペアリングのダイアログが閉じられたか、Wi-Fiネットワークが変わった可能性があります。「ペアリングコードでデバイスをペアリング」をもう一度開いてください。</string>
+    <string name="pairing_v2_key_title">ペアリング用のキーを読み込めませんでした</string>
+    <string name="pairing_v2_key_text">Androidのキーストアが応答しませんでした。たいていは端末の再起動で直ります。サービスドクターでADBキーを作り直すこともできます。</string>
+    <string name="pairing_v2_failed_title">ペアリングできませんでした</string>
+    <string name="pairing_v2_failed_text">予期しない問題が発生しました。新しいコードでもう一度お試しください。失敗が続く場合は、サービスドクターで原因を調べられます。</string>
+    <string name="pairing_v2_timed_out_title">待機を終了しました</string>
+    <string name="pairing_v2_timed_out_text">Androidは、白い熊 雫 がバックグラウンドで待機できる時間を制限しています。ペアリングの準備ができたら「もう一度探す」をタップしてください。</string>
+    <string name="pairing_v2_action_look_again">もう一度探す</string>
+    <string name="pairing_v2_action_try_again">もう一度試す</string>
+    <string name="pairing_v2_action_service_doctor">サービスドクターを開く</string>
+    <string name="pairing_v2_paired_title">ペアリングしました</string>
+    <string name="pairing_v2_paired_text">この端末は 白い熊 雫 を信頼するようになりました。ペアリングは一度だけで済みます。</string>
+    <string name="pairing_v2_action_start_now">今すぐ開始</string>
+    <string name="pairing_v2_starting_title">ペアリング済み、白い熊 雫 を起動中</string>
+    <string name="pairing_v2_starting_text">実行が始まると、この画面は閉じます。</string>
+    <string name="pairing_v2_split_title">分割画面を使ってください</string>
+    <string name="pairing_v2_split_text">設定は、ダイアログが画面から外れるとコードを破棄します。白い熊 雫 と設定を並べて表示し、「ペアリングコードでデバイスをペアリング」を開いてから、ここにコードを入力してください。</string>
+    <string name="pairing_v2_ready_title">ペアリングコードを入力</string>
+    <string name="pairing_v2_ready_text">ポート %1$d でペアリングサービスを見つけました。設定に表示されている6桁のコードを入力してください。</string>
+    <string name="pairing_v2_success_starting">白い熊 雫 を起動しています。</string>
+    <string name="pairing_v2_code_error_a11y">ペアリングコードのエラー: %1$s</string>
+    <string name="pairing_v2_legacy_switch">ダイアログでコードを入力する</string>
+    <string name="pairing_v2_legacy_switch_summary">通知に返信欄がない端末向けです。通知をタップすると、代わりに小さなコード入力ダイアログが開きます。</string>
+    <string name="pairing_v2_legacy_enabled">通知をタップするとコード入力ダイアログが開くようになりました。</string>
+    <string name="pairing_v2_notif_searching_text">ワイヤレスデバッグで「ペアリングコードでデバイスをペアリング」を開いてください。</string>
+    <string name="pairing_v2_notif_found_text">「ペアリングコードを入力」をタップし、設定に表示されている6桁を入力してください。</string>
+    <string name="pairing_v2_notif_found_text_legacy">ここをタップし、設定に表示されている6桁を入力してください。</string>
+    <string name="pairing_v2_restricted_title">先に「制限付き設定」を許可してください</string>
+    <string name="pairing_v2_restricted_text">Android 13 以降では、アプリストア以外からインストールしたアプリのアクセシビリティサービスは、あなたが許可するまで使えません。\n\n1. 「ユーザー補助」をタップし、白い熊 雫 ペアリングヘルパーをオンにしようとしてください。最初はAndroidに阻止されますが、これは想定どおりです。\n2. ここに戻り、「アプリ情報を開く」、続いて上部の ⋮ メニュー、「制限付き設定を許可」の順にタップします。\n3. もう一度ここに戻り、「続ける」をタップします。\n\nコンピュータからは、次のコマンドで同じことができます:\n\n%1$s</string>
+    <string name="pairing_v2_action_accessibility">ユーザー補助</string>
+    <string name="pairing_v2_helper_title">ペアリングヘルパーをオンにする</string>
+    <string name="pairing_v2_helper_ready_title">ペアリングヘルパーがオンです</string>
+    <string name="pairing_v2_start_failed_title">白い熊 雫 を起動できませんでした</string>
+    <string name="pairing_v2_start_failed_after_pair">ペアリングはできましたが、起動できませんでした。</string>
+
+    <!-- Arrays that only reference other strings: repeated unchanged -->
+    <string-array name="night_mode">
+        <item>@string/dark_theme_off</item>
+        <item>@string/dark_theme_on</item>
+        <item>@string/follow_system</item>
+    </string-array>
+    <string-array name="swipe_actions">
+        <item>@string/settings_action_none</item>
+        <item>@string/settings_action_open_app</item>
+        <item>@string/settings_action_app_info</item>
+        <item>@string/settings_action_toggle_permission</item>
+        <item>@string/settings_action_hide_from_list</item>
+    </string-array>
+    <string-array name="activity_log_mode_entries">
+        <item>@string/activity_log_mode_off</item>
+        <item>@string/activity_log_mode_on</item>
+        <item>@string/activity_log_mode_on_home</item>
+    </string-array>
+    <string-array name="update_mode_entries">
+        <item>@string/update_mode_off</item>
+        <item>@string/update_mode_check</item>
+        <item>@string/update_mode_install</item>
+    </string-array>
+    <string-array name="update_channel_entries">
+        <item>@string/update_channel_stable</item>
+        <item>@string/update_channel_dev</item>
+    </string-array>
+    <string-array name="changelog_styles">
+        <item>@string/changelog_style_classic</item>
+        <item>@string/changelog_style_timeline</item>
+    </string-array>
+    <string-array name="tcp_network_protection_entries">
+        <item>@string/tcp_protection_off</item>
+        <item>@string/tcp_protection_open</item>
+        <item>@string/tcp_protection_trusted</item>
+    </string-array>
+    <string-array name="dark_styles">
+        <item>@string/settings_dark_style_standard</item>
+        <item>@string/settings_dark_style_black</item>
+        <item>@string/settings_dark_style_amoled</item>
+    </string-array>
+    <string-array name="haptics_modes">
+        <item>@string/settings_haptics_off</item>
+        <item>@string/settings_haptics_system</item>
+        <item>@string/settings_haptics_always</item>
+    </string-array>
+    <string-array name="floating_nav_styles">
+        <item>@string/settings_floating_nav_style_floating</item>
+        <item>@string/settings_floating_nav_style_docked</item>
+        <item>@string/settings_floating_nav_style_compact</item>
+        <item>@string/settings_floating_nav_style_capsule</item>
+    </string-array>
+    <string-array name="floating_nav_optional_tabs">
+        <item>@string/nav_apps</item>
+        <item>@string/nav_hub</item>
+    </string-array>
+    <string-array name="assistant_levels">
+        <item>@string/settings_assistant_level_off</item>
+        <item>@string/settings_assistant_level_quiet</item>
+        <item>@string/settings_assistant_level_balanced</item>
+        <item>@string/settings_assistant_level_active</item>
+    </string-array>
+    <string-array name="helper_notifications">
+        <item>@string/settings_helper_notifications_off</item>
+        <item>@string/settings_helper_notifications_stopped</item>
+        <item>@string/settings_helper_notifications_all</item>
+    </string-array>
+    <string-array name="update_check_interval_entries">
+        <item>@string/settings_update_check_interval_open</item>
+        <item>@string/settings_update_check_interval_6h</item>
+        <item>@string/settings_update_check_interval_12h</item>
+        <item>@string/settings_update_check_interval_daily</item>
+    </string-array>
+    <string-array name="icon_morph_modes">
+        <item>@string/settings_icon_morph_mode_spin</item>
+        <item>@string/settings_icon_morph_mode_morph</item>
+        <item>@string/settings_icon_morph_mode_pop</item>
+        <item>@string/settings_icon_morph_mode_sweep</item>
+        <item>@string/settings_icon_morph_mode_liquid</item>
+    </string-array>
+    <string-array name="switch_row_designs">
+        <item>@string/settings_switch_row_design_standard</item>
+        <item>@string/settings_switch_row_design_icon_switch</item>
+        <item>@string/settings_switch_row_design_shape_thumb</item>
+    </string-array>
+    <string-array name="animations_modes">
+        <item>@string/settings_animations_off</item>
+        <item>@string/settings_animations_system</item>
+        <item>@string/settings_animations_custom</item>
+    </string-array>
+    <string-array name="status_outline_modes">
+        <item>@string/settings_status_outline_off</item>
+        <item>@string/settings_status_outline_theme</item>
+        <item>@string/settings_status_outline_status</item>
+    </string-array>
+    <string-array name="app_details_mode_entries">
+        <item>@string/app_details_mode_off</item>
+        <item>@string/app_details_mode_on</item>
+        <item>@string/app_details_mode_hints</item>
+    </string-array>
+    <string-array name="plus_log_access_entries">
+        <item>@string/plus_log_access_off</item>
+        <item>@string/plus_log_access_own</item>
+        <item>@string/plus_log_access_all</item>
+    </string-array>
+</resources>

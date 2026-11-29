@@ -155,6 +155,15 @@ ext {
 
 logger.lifecycle("shiroikuma-shizuku ${ext.versionName} (versionCode ${ext.versionCode})")
 
+// KSP 2.3.13 can silently drop generated code when two KSP executions overlap in one JVM
+// (google/ksp#3286: one run clears the shared CoreJarFileSystem cache under the other).
+// Serialize only the KSP tasks; compilation and tests stay parallel. Remove when moving to
+// KSP 2.3.14+, which contains the fix.
+abstract class KspSerialService implements org.gradle.api.services.BuildService<org.gradle.api.services.BuildServiceParameters.None> {}
+def kspSerialService = gradle.sharedServices.registerIfAbsent("kspSerial", KspSerialService) {
+    maxParallelUsages = 1
+}
+
 subprojects {
     apply plugin: "io.gitlab.arturbosch.detekt"
 

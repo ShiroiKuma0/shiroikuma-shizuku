@@ -21,8 +21,6 @@ import android.Manifest
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
-import android.widget.Toast
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -709,10 +707,6 @@ object ServiceDoctor {
         if (isAutoHealingActive.compareAndSet(false, true)) {
             doctorScope.launch {
                 try {
-                    Telemetry.addBreadcrumb(
-                        message = "ServiceDoctor: Triggering adaptive background self-healing",
-                        category = "shizuku.doctor",
-                    )
                     delay(1500) // Brief delay to let transient state settle
                     val report = autoHeal(context)
                     Timber.i("ServiceDoctor adaptive background healing: ${report.resolvedCount} fixed")

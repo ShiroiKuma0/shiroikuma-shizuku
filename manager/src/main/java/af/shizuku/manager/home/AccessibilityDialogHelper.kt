@@ -18,6 +18,9 @@ import android.text.SpannableString
 import android.text.style.TypefaceSpan
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Gets the pairing accessibility service turned on: automatically when the app can (run off the

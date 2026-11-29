@@ -54,11 +54,11 @@
         மற்றும் \"வயர்லெஸ் பிழைத்திருத்தம்\" என்பதை இயக்கவும்\n- \"வயர்லெஸ் பிழைத்திருத்தம்\" இன்
         இடது பக்கத்தைத் தட்டவும்\n- \"இணைப்பு குறியீட்டுடன் சாதனத்தை இணை\" என்பதைத் தட்டவும்\n-
         அறிவிப்பில் இணைத்தல் குறியீட்டை உள்ளிடவும்</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14 இல், தொகுப்பு நிறுவி மூலம்
-        白い熊 雫 ஐ நிறுவுதல்/புதுப்பித்தல், இணைப்பதற்கான அணுகல் சேவையை இயக்க தேவையான ^1 அனுமதியை
-        ரத்து செய்கிறது.\n\nஇதை வழங்க, பின்வரும் ADB கட்டளையை இயக்கவும்:\n\n^2\n\nகட்டளையை இயக்கிய
-        பிறகு, நீங்கள் இணைத்தல் செயல்முறையைத் தொடரலாம்.\n\nகுறிப்பு: ADB மூலம் 白い熊 雫 ஐ
-        நிறுவுதல்/புதுப்பித்தல் மூலம் இதை நீங்கள் புறக்கணிக்கலாம்.</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">இணைத்தல் செயல்முறையைத் தொடங்க அணுகல்
         சேவையை இயக்கவும். இது ஷிசுகுவை இணைத்தல் குறியீட்டைக் கண்டறிய அனுமதிக்கிறது.\n\nகுறியீடு
         கண்டுபிடிக்கப்பட்டதும் அல்லது 1 நிமிடத்திற்குப் பிறகு ஆற்றலைச் சேமிக்க அணுகல் சேவை
@@ -177,7 +177,6 @@
     <string name="settings_use_system_color">சிஸ்டம் தீம் நிறத்தைப் பயன்படுத்து</string>
     <string name="settings_watchdog">கண்காணிப்பு நாய்</string>
     <string name="settings_watchdog_summary">ஷிசுகு செயலிழந்தால் தானாகவே மறுதொடக்கம் செய்யுங்கள்.</string>
-    <string name="settings_tcp_mode">TCP பயன்முறை</string>
     <string name="settings_tcp_mode_summary">"Wi-Fi இல்லாமல் 白い熊 雫வை மறுதொடக்கம் செய்ய
         அனுமதிக்கிறது. (மறுதொடக்கம் செய்யப்பட்டதிலிருந்து 白い熊 雫 ஒரு முறை தொடங்கியிருக்க வேண்டும்)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP போர்ட் உடனடியாக மூடப்படும். TCP
@@ -187,11 +186,6 @@
     <string name="settings_restart_dialog_message">இந்த அமைப்பைப் பயன்படுத்த 白い熊 雫 மறுதொடக்கம்
         செய்ய வேண்டும்.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi தேவை. 白い熊 雫 தொடர்ந்து இயங்கும் மற்றும் பின்னணியில் மறுதொடக்கம் செய்வதற்கு முன் Wi-Fi இணைப்புக்காக காத்திருக்கும்.</b>]]></string>
-    <string name="settings_tcp_port">TCP போர்ட்</string>
-    <string name="settings_tcp_port_default">இயல்புநிலை (5555)</string>
-    <string name="settings_tcp_port_hint">இயல்புநிலையைப் பயன்படுத்த காலியாக விடவும் (5555)</string>
-    <string name="settings_tcp_learn_more">ஷிசுகுவை கட்டுப்படுத்த ஆட்டோமேஷன் பயன்பாடுகளைப்
-        பயன்படுத்துவது பற்றி மேலும் அறிக.</string>
     <string name="settings_language">மொழி</string>
     <string name="settings_translation">மொழிபெயர்ப்பில் பங்கேற்கவும்.</string>
     <string name="settings_translation_summary">%s ஐ உங்கள் மொழியில் மொழிபெயர்க்க எங்களுக்கு
@@ -200,7 +194,7 @@
     <string name="settings_legacy_pairing">லெகஸி இணைத்தல்</string>
     <string name="settings_legacy_pairing_summary">அறிவிப்புக்குப் பதிலாக உரையாடலில் இணைத்தல்
         குறியீட்டை உள்ளிடவும்.</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -242,18 +236,12 @@
     <string name="toast_no_email_app">மின்னஞ்சல் பயன்பாடு எதுவும் கிடைக்கவில்லை.</string>
     <string name="toast_shizuku_already_starting">ஷிசுகு ஏற்கனவே பின்னணியில் தொடங்குகிறது.</string>
     <string name="toast_accessibility_tv_only">இந்த சேவை டிவி சாதனங்களில் மட்டுமே ஆதரிக்கப்படுகிறது.</string>
-    <string name="toast_pairing_timeout">白い熊 雫 இணைத்தல் சேவை நேரம் முடிந்துவிட்டது.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">தீம்</string>
     <string name="dark_theme_off">எப்போதும் வெளிச்சம்</string>
     <string name="dark_theme_on">எப்போதும் இருள்</string>
     <!-- About -->
-    <string name="action_about">பற்றி</string>
-    <string name="about_dialog_button_close">மூடு</string>
-    <string name="about_view_source_code"><![CDATA[%sஇல் மூலக் குறியீட்டைக் காண்க]]></string>
-    <!-- Start -->
-    <string name="action_start">白い熊 雫 ஐத் தொடங்கவும்</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">ஷிசுகுவை நிறுத்து</string>
     <string name="dialog_stop_message">ஷிசுகு சேவை நிறுத்தப்படும்.</string>
     <!-- Notification -->

@@ -21,7 +21,7 @@ public class DhizukuProviderProxy extends ContentProvider {
 
 
     private static final String[] MANAGER_AUTHORITIES = {
-        "af.shizuku.plus.api.dhizuku_server.provider",
+        "shiroikuma.shizuku.dhizuku_server.provider",
         "moe.shizuku.privileged.api.dhizuku_server.provider", // Drop-In flavor
     };
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="companion_conflict_title">순정 Shizuku 감지됨</string>
-    <string name="companion_conflict_description">순정 Shizuku와 白い熊 雫를 함께 설치하면 권한 충돌 및 앱 비정상 종료가 발생할 수 있습니다. 白い熊 雫가 정상 작동하도록 순정 Shizuku 앱을 제거하거나 사용 중지해 주세요.\n\n다음 방법으로 진행할 수 있습니다:\n1. 설정 -> 애플리케이션 -> Shizuku -> 사용 안함/삭제\n2. 아래 버튼 (白い熊 雫 서비스가 실행 중인 경우)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
+    <string name="companion_conflict_description">순정 Shizuku와 白い熊 雫를 함께 설치하면 권한 충돌 및 앱 비정상 종료가 발생할 수 있습니다. 白い熊 雫가 정상 작동하도록 순정 Shizuku 앱을 제거하거나 사용 중지해 주세요.\n\n다음 방법으로 진행할 수 있습니다:\n1. 설정 -&gt; 애플리케이션 -&gt; Shizuku -&gt; 사용 안함/삭제\n2. 아래 버튼 (白い熊 雫 서비스가 실행 중인 경우)\n3. ADB: adb shell pm disable-user --user 0 moe.shizuku.privileged.api</string>
     <string name="companion_action_disable">순정 앱 사용 중지</string>
     <string name="companion_action_uninstall">순정 앱 제거</string>
     <string name="companion_disable_success">순정 Shizuku를 성공적으로 사용 중지했습니다.</string>

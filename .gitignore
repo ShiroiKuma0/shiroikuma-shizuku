@@ -52,3 +52,10 @@ _archive/logs/
 
 # Agent working files — never committed (see CLAUDE.md)
 .scratch/
+
+# Build output of the optional Dhizuku Compat add-on (upstream r3424 line)
+manager/src/main/assets/dhizuku_compat.apk
+
+# Python bytecode
+__pycache__/
+*.pyc

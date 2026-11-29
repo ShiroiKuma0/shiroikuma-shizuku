@@ -1,5 +1,7 @@
 package af.shizuku.manager.shiroikuma
 
+import af.shizuku.manager.shiroikuma.chrome.SkRole
+import af.shizuku.manager.shiroikuma.chrome.SkRoles
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
@@ -17,8 +19,7 @@ import android.widget.Toast
  * on a visible screen, so the foreground path is the only one that matters. If a background caller
  * ever appears it degrades to the system text toast rather than failing.
  *
- * Colours come from the 白い熊 雫 store, so the flash follows the accent/background knobs like
- * everything else.
+ * Its colours are roles (the message bar's ground, text and frame), its font and size the page's.
  */
 object ShiroikumaToast {
 
@@ -33,13 +34,16 @@ object ShiroikumaToast {
         val d = app.resources.displayMetrics.density
         fun dp(v: Int) = (v * d).toInt()
 
-        val accent = ShiroikumaUiPrefs.getInt(app, ShiroikumaUiPrefs.KEY_COLOR_ACCENT)
-        val fill = ShiroikumaUiPrefs.getInt(app, ShiroikumaUiPrefs.KEY_COLOR_BACKGROUND)
+        // A flash shares the message bar's three roles: ground, text and frame.
+        SkRoles.attach(app)
+        val ink = SkRoles[SkRole.SNACK_TEXT]
+        val frame = SkRoles[SkRole.SNACK_FRAME]
+        val fill = SkRoles[SkRole.SNACK_GROUND]
         val border = ShiroikumaUiPrefs.getInt(app, ShiroikumaUiPrefs.KEY_BORDER_WIDTH).coerceAtLeast(1)
 
         val view = TextView(app).apply {
             text = message
-            setTextColor(accent)
+            setTextColor(ink)
             typeface = ShiroikumaFonts.current(app)
             setTextSize(
                 TypedValue.COMPLEX_UNIT_SP,
@@ -51,7 +55,7 @@ object ShiroikumaToast {
                 shape = GradientDrawable.RECTANGLE
                 cornerRadius = dp(18).toFloat()
                 setColor(fill)
-                setStroke(dp(border), accent)
+                setStroke(dp(border), frame)
             }
         }
 

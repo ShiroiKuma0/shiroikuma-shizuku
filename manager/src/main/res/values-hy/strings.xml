@@ -54,12 +54,11 @@
         «Մշակողի ընտրանքներ»\n- Միացրեք «USB վրիպազերծում» և «Անլար վրիպազերծում»\n- Հպեք «Անլար
         վրիպազերծում» բաժնի ձախ կողմին\n- Հպեք «Զուգակցել սարքը զուգակցման կոդով»\n- Մուտքագրեք
         զուգակցման կոդը ծանուցման մեջ</string>
-    <string name="dialog_adb_pairing_accessibility_permission">Android 14-ում 白い熊 雫-ի
-        տեղադրումը/թարմացումը Package Installer-ի միջոցով չեղարկում է ^1 թույլտվությունը, որը
-        անհրաժեշտ է զուգավորման համար հասանելիության ծառայությունը միացնելու համար:\n\nԱյն
-        տրամադրելու համար գործարկեք հետևյալ ADB հրամանը՝\n\n^2\n\nՀրամանը գործարկելուց հետո կարող եք
-        շարունակել զուգավորման գործընթացը:\n\nՆշում. կարող եք շրջանցել սա՝ տեղադրելով/թարմացնելով
-        白い熊 雫-ն ADB-ի միջոցով:</string>
+    <!-- Service Doctor -->
+    <!-- Root Compatibility -->
+    <!-- Shell Tutorial -->
+    <!-- Adb Pairing Dialog -->
+    <!-- App Management -->
     <string name="dialog_adb_pairing_accessibility_enable">Խնդրում ենք միացնել մատչելիության
         ծառայությունը՝ զուգավորման գործընթացը սկսելու համար: Սա թույլ է տալիս Շիզուկուին հայտնաբերել
         զույգավորման կոդը։\n\nՄատչելիության ծառայությունն անջատվելու է, երբ կոդը գտնվի կամ 1 րոպե
@@ -79,7 +78,6 @@
     <string name="enable">Թույլատրել</string>
     <string name="development_settings">Ծրագրավորողի կարգավորումներ</string>
     <string name="notification_settings">Ծանուցման տարբերակներ</string>
-    <string name="adb_pairing_tutorial_title">Զուգակցեք 白い熊 雫-ն ձեր սարքի հետ</string>
     <string name="adb_pairing_tutorial_content_notification">Շիզուկուից ստացված ծանուցումը կօգնի ձեզ
         ավարտել զույգավորումը։</string>
     <string name="adb_pairing_tutorial_content_steps">Անցեք «Մշակողի ընտրանքներ» բաժին, այնուհետև
@@ -177,7 +175,6 @@
     <string name="settings_use_system_color">Օգտագործել համակարգի տեսաձեւի գույնը</string>
     <string name="settings_watchdog">Հսկիչ</string>
     <string name="settings_watchdog_summary">Ավտոմատ վերագործարկեք Շիզուկուն, եթե այն խափանվի</string>
-    <string name="settings_tcp_mode">TCP ռեժիմ</string>
     <string name="settings_tcp_mode_summary">"Թույլ է տալիս 白い熊 雫-ին վերագործարկել առանց Wi-Fi-ի:
         (白い熊 雫-ն պետք է որ մեկ անգամ սկսել է վերագործարկումից հետո)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP միացքը անմիջապես կփակվի: TCP ռեժիմը
@@ -187,11 +184,6 @@
     <string name="settings_restart_dialog_message">Այս կարգավորումը կիրառելու համար Շիզուկուն պետք է
         վերագործարկվի։</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Պահանջվում է Wi-Fi: 白い熊 雫-ն կշարունակի աշխատել և կսպասի Wi-Fi կապի, նախքան ֆոնային ռեժիմով վերագործարկվելը:</b>]]></string>
-    <string name="settings_tcp_port">TCP նավահանգիստ</string>
-    <string name="settings_tcp_port_default">Լռելյայն (5555)</string>
-    <string name="settings_tcp_port_hint">Թողնել դատարկ՝ լռելյայն օգտագործելու համար (5555)</string>
-    <string name="settings_tcp_learn_more">Իմացեք ավելին ավտոմատացման հավելվածների օգտագործման
-        մասին՝ 白い熊 雫-ն վերահսկելու համար</string>
     <string name="settings_language">Լեզու</string>
     <string name="settings_translation">Մասնակցել թարգմանության մեջ</string>
     <string name="settings_translation_summary">Օգնեք մեզ թարգմանել %s-ը Ձեր լեզվով</string>
@@ -199,7 +191,7 @@
     <string name="settings_legacy_pairing">Ժառանգական զուգավորում</string>
     <string name="settings_legacy_pairing_summary">Մուտքագրեք զուգավորման կոդը երկխոսության մեջ
         ծանուցման փոխարեն</string>
-    <!-- Shizuku+ Features -->
+    <!-- 白い熊 雫 Features -->
     <!-- Plus feature short titles (used in settings preference titles) -->
     <!-- Dhizuku admin tools -->
     <!-- Backup / Restore settings -->
@@ -245,20 +237,10 @@
     <string name="dark_theme_off">Միշտ թեթեւ</string>
     <string name="dark_theme_on">Միշտ մութ</string>
     <!-- About -->
-    <string name="action_about">Ծրագրի մասին</string>
-    <string name="about_dialog_button_close">Փակել</string>
-    <string name="about_view_source_code"><![CDATA[Տեսնել կոդի աղբյուրը %s-ում]]></string>
-    <!-- Start -->
-    <string name="action_start">Սկսեք 白い熊 雫-ն</string>
-    <!-- Stop -->
+    <!-- Start/Stop -->
     <string name="action_stop">Անջատել 白い熊 雫-ն</string>
     <string name="dialog_stop_message">白い熊 雫-ի ծառայությունը կանջատվի։</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Ծառայության վիճակ</string>
-    <string name="notification_service_starting">白い熊 雫-ի ծառայությունը միանում է…</string>
-    <string name="notification_service_start_failed">白い熊 雫-ի միացումը ձախողվեց։</string>
-    <string name="notification_service_start_no_root">Չհաջողվեց ստանալ root թույլտվություն։</string>
-    <string name="notification_working">Աշխատում է…</string>
     <string name="notification_channel_adb_pairing">Անլար կարգաբերման զուգավորում</string>
     <string name="notification_adb_pairing_input_paring_code">Մուտքագրեք զուգավորման կոդը</string>
     <string name="notification_adb_pairing_searching_for_service_title">Զուգավորման ծառայության

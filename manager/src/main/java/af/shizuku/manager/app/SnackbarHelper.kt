@@ -1,15 +1,21 @@
 package af.shizuku.manager.app
 
 import af.shizuku.manager.R
+import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
+import af.shizuku.manager.shiroikuma.chrome.SkWidgets
+import af.shizuku.manager.widget.FloatingNavBar
+import android.animation.TimeInterpolator
+import android.app.Activity
 import android.content.Context
-import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
+import java.lang.ref.WeakReference
 
 /**
  * The app's snackbars. On a screen with the floating nav bar, the message sits just above the
@@ -82,36 +88,102 @@ object SnackbarHelper {
         newSnackbar.view.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
             if (top != oldTop || bottom != oldBottom) place(newSnackbar)
         }
-        ThemeHelper.applySnackbarTheme(context, newSnackbar)
-        applyHouseBorder(context, newSnackbar)
+        // FORK: after styleForBar, which only reshapes Material's own background.
+        applyHouseBorder(context, newSnackbar, onBar = liveBar != null && ShizukuSettings.isFloatingNavBarEnabled())
         newSnackbar.show()
         snackbar = newSnackbar
     }
 
+    /** The screen's nav bar appeared or went away (null). */
+    fun attachBar(navBar: View?) {
+        bar = navBar?.let { WeakReference(it) }
+        snackbar?.let { place(it) }
+    }
+
+    /** The bar is sliding away ([hide]) or back; the message moves with it on the same curve. */
+    fun followBar(
+        navBar: View,
+        hide: Boolean,
+        duration: Long,
+        interpolator: TimeInterpolator,
+    ) {
+        bar = WeakReference(navBar)
+        val sb = snackbar ?: return
+        val target = if (hide) 0f else -lift(sb.view, navBar)
+        sb.view
+            .animate()
+            .translationY(target)
+            .setDuration(duration)
+            .setInterpolator(interpolator)
+            .start()
+    }
+
+    private fun styleForBar(
+        sb: Snackbar,
+        navBar: View,
+    ) {
+        val context = sb.view.context
+        (sb.view.background as? MaterialShapeDrawable)?.let {
+            it.shapeAppearanceModel = it.shapeAppearanceModel.withCornerSize(FloatingNavBar.messageRadius(context))
+        }
+        // A floating bar: the message lines up with its edges. A docked one spans the screen,
+        // so the message keeps its own width.
+        if (!FloatingNavBar.isDocked() && navBar.width > 0) {
+            val lp = sb.view.layoutParams
+            lp.width = navBar.width
+            if (lp is ViewGroup.MarginLayoutParams) {
+                lp.leftMargin = 0
+                lp.rightMargin = 0
+            }
+            if (lp is FrameLayout.LayoutParams) lp.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            sb.view.layoutParams = lp
+        }
+    }
+
+    /** Puts the message above the bar when it is showing, at its own resting place otherwise. */
+    private fun place(sb: Snackbar) {
+        val navBar = bar?.get()
+        val shown = navBar != null && navBar.isAttachedToWindow && navBar.visibility == View.VISIBLE && navBar.translationY == 0f
+        sb.view.translationY = if (shown) -lift(sb.view, navBar!!) else 0f
+    }
+
+    /** How far the message, at rest, must rise to clear the top of the bar, ignoring both translations. */
+    private fun lift(
+        message: View,
+        navBar: View,
+    ): Float {
+        if (message.height == 0 || navBar.height == 0) return 0f
+        // Layout positions through the parents, so the message's fade-in scale and either
+        // translation don't skew it.
+        val messageParent = message.parent as? View ?: return 0f
+        val barParent = navBar.parent as? View ?: return 0f
+        val mp = IntArray(2).also { messageParent.getLocationInWindow(it) }
+        val bp = IntArray(2).also { barParent.getLocationInWindow(it) }
+        val messageBottom = (mp[1] + message.bottom).toFloat()
+        val barTop = (bp[1] + navBar.top).toFloat()
+        val gap = GAP_DP * message.resources.displayMetrics.density
+        return (messageBottom - barTop + gap).coerceAtLeast(0f)
+    }
+
     /**
-     * The house border, major tier — a snackbar is a prompt in its own right, not a list row.
+     * The house look — a message bar is a prompt in its own right, not a list row.
      *
-     * [ThemeHelper.applySnackbarTheme] fills it with `colorPrimaryContainer`, and in this theme every
-     * container role is the same pure black as the page behind it. With nothing but that fill the bar
-     * has no edge at all: a black slab on a black screen, which is the standing "every `surface*`
-     * container MUST carry a visible border" trap. Mirrors `ShiroikumaDialogs.style` — same knobs,
-     * same `coerceAtLeast(1)`, so a snackbar can never end up borderless.
+     * Upstream's snackbar is Material's default (inverse-surface fill). In this theme a container
+     * is the ground with a visible frame — the standing "every `surface*` container MUST carry a
+     * visible border" rule — so the fill, the frame, the text and the action (a small pill) are
+     * set from the message-bar roles by `SkWidgets`. The corner [styleForBar] settled for a
+     * message riding on the floating nav bar is kept; elsewhere it is the page's corner slider.
      */
     private fun applyHouseBorder(
         context: Context,
         snackbar: Snackbar,
+        onBar: Boolean,
     ) {
         val p = ShiroikumaUiPrefs
         val density = context.resources.displayMetrics.density
-        val border = p.getInt(context, p.KEY_BORDER_WIDTH).coerceAtLeast(1)
-        // The tint list would recolour whatever drawable we install, undoing the border with it.
-        snackbar.view.backgroundTintList = null
-        snackbar.view.background =
-            GradientDrawable().apply {
-                setColor(p.getInt(context, p.KEY_COLOR_BACKGROUND))
-                cornerRadius = p.getInt(context, p.KEY_CORNER_RADIUS) * density
-                setStroke((border * density).toInt(), p.getInt(context, p.KEY_COLOR_BORDER))
-            }
+        val corner =
+            if (onBar) FloatingNavBar.messageRadius(context) else p.getInt(context, p.KEY_CORNER_RADIUS) * density
+        SkWidgets.snackbarBar(snackbar.view, corner)
     }
 
     fun dismiss() {

@@ -3,10 +3,8 @@ package af.shizuku.manager.authorization
 import af.shizuku.core.ui.AppActivity
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.databinding.ConfirmationDialogBinding
 import af.shizuku.manager.utils.Logger.LOGGER
-import af.shizuku.manager.utils.ShizukuStateMachine
-import android.app.Dialog
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.IBinder
 import android.os.Parcel
@@ -14,161 +12,132 @@ import android.view.WindowManager
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
 import rikka.html.text.HtmlCompat
-import rikka.shizuku.Shizuku
 
 /**
- * Fork: the target of Dhizuku-API's `Dhizuku.requestPermission()`.
+ * Answers Dhizuku.requestPermission() from Dhizuku-API 2.5+ clients (MDPC, OwnDroid forks…),
+ * which start `<owner>.action.REQUEST_DHIZUKU_PERMISSION` when we're the device owner. Without
+ * this activity the library reports "denied" straight away (#670).
  *
- * The library starts `<owner package>.action.REQUEST_DHIZUKU_PERMISSION` with the caller's `uid`
- * and a `request_permission_binder` (an `IDhizukuRequestPermissionListener`), both at the top level
- * and nested under `bundle`. Upstream declares no activity for it, so `startActivity` threw
- * `ActivityNotFoundException` and the library answered DENIED at once, with no prompt.
+ * Users who never turned on Dhizuku Mode never see anything: the request is denied silently. So
+ * is a request for an app that never connected to DhizukuProvider, because the uid in the
+ * request can't be checked here.
+ * Allowing stores a Dhizuku grant that works without the Shizuku service (DhizukuGrants), plus a
+ * normal Shizuku+ grant while the service runs, so the app shows up (and can be revoked) in the
+ * usual app list.
  *
- * Dhizuku access shares the Shizuku grant table: `DhizukuProvider` authorizes through
- * [AuthorizationManager.granted], so an app already allowed for Shizuku is answered GRANTED here
- * without a dialog, and allowing one here allows it for both.
- *
- * The `uid` extra is the caller's own claim — a plain `startActivity` carries no trustworthy
- * sender. That is acceptable for this one decision: the prompt names the app that `uid` belongs to,
- * and a grant only ever benefits that uid, so a forged request can at most ask the user to allow a
- * different, named app. It can never obtain the binder for itself.
+ * Fork (r3424 sync): the fork had added its own activity for the same action in fa622fa9, which
+ * shared the Shizuku grant table and so needed a running Shizuku service. Upstream's version
+ * replaces it whole — its local DhizukuGrants store and the "only uids that really connected"
+ * check are both stricter and work after a reboot. What stays ours: the house dialog styling
+ * and error-level logging (Timber is unarmed in release, and EMUI keeps only E/ lines).
  */
 class DhizukuRequestPermissionActivity : AppActivity() {
-    private var dialog: Dialog? = null
     private var listener: IBinder? = null
     private var answered = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val nested = intent.getBundleExtra("bundle")
-        val uid = intent.getIntExtra("uid", nested?.getInt("uid", -1) ?: -1)
-        listener = intent.extras?.getBinder("request_permission_binder")
-            ?: nested?.getBinder("request_permission_binder")
-        if (uid < 0 || listener == null || !ShizukuSettings.isDhizukuModeEnabled()) {
-            reply(granted = false)
+        // The library puts the values both in the extras and in a nested "bundle" (older form).
+        val extras = intent.getBundleExtra("bundle") ?: intent.extras
+        val uid = extras?.getInt(PARAM_CLIENT_UID, -1) ?: -1
+        listener = extras?.getBinder(PARAM_CLIENT_REQUEST_PERMISSION_BINDER)
+        val packageName = if (uid >= 0) packageManager.getPackagesForUid(uid)?.firstOrNull() else null
+
+        // The uid is only what the request claims; see DhizukuProvider.rememberClient.
+        if (!ShizukuSettings.isDhizukuModeEnabled() ||
+            packageName == null ||
+            listener == null ||
+            !af.shizuku.manager.DhizukuProvider
+                .hasConnected(uid)
+        ) {
+            reply(false)
             finish()
             return
         }
-
-        val packageName = packageManager.getPackagesForUid(uid)?.firstOrNull()
-        if (packageName == null) {
-            reply(granted = false)
-            finish()
-            return
-        }
-
         lifecycleScope.launch {
-            val binderReady = awaitShizukuBinder()
-            if (isFinishing || isDestroyed) return@launch
-            if (!binderReady) {
-                reply(granted = false)
+            val alreadyGranted = withContext(Dispatchers.IO) { DhizukuGrants.isGranted(packageName, uid) }
+            if (alreadyGranted) {
+                reply(true)
                 finish()
                 return@launch
             }
-            val already = withContext(Dispatchers.IO) { AuthorizationManager.granted(packageName, uid) }
             if (isFinishing || isDestroyed) return@launch
-            if (already) {
-                reply(granted = true)
-                finish()
-                return@launch
-            }
-            showPrompt(packageName, uid)
+            showDialog(packageName, uid)
         }
     }
 
-    // Same wait as RequestPermissionActivity: the provider or this activity may be what cold-started
-    // the process, and AuthorizationManager reads the grant table through the Shizuku binder.
-    private suspend fun awaitShizukuBinder(): Boolean =
-        try {
-            withTimeout(5000) {
-                while (true) {
-                    if (ShizukuStateMachine.get() == ShizukuStateMachine.State.RUNNING) {
-                        val alive =
-                            withContext(Dispatchers.IO) {
-                                try {
-                                    Shizuku.pingBinder()
-                                } catch (_: Exception) {
-                                    false
-                                }
-                            }
-                        if (alive) break
-                    }
-                    delay(100)
-                }
-            }
-            true
-        } catch (e: TimeoutCancellationException) {
-            LOGGER.e(e, "Dhizuku permission: Shizuku binder not received in 5s")
-            false
-        }
-
-    private fun showPrompt(
+    private fun showDialog(
         packageName: String,
         uid: Int,
     ) {
         val label =
             try {
                 packageManager.getApplicationInfo(packageName, 0).loadLabel(packageManager)
-            } catch (_: Exception) {
+            } catch (_: PackageManager.NameNotFoundException) {
                 packageName
             }
-
-        val binding =
-            ConfirmationDialogBinding.inflate(layoutInflater).apply {
-                button1.setOnClickListener {
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) { AuthorizationManager.grant(packageName, uid) }
-                        reply(granted = true)
-                        dialog?.dismiss()
-                    }
-                }
-                button3.setOnClickListener {
-                    reply(granted = false)
-                    dialog?.dismiss()
-                }
-                title.text =
-                    HtmlCompat.fromHtml(
-                        getString(R.string.permission_warning_template, label, getString(R.string.permission_group_description)),
-                    )
-            }
-
-        val d =
+        val dialog =
             MaterialAlertDialogBuilder(this)
-                .setView(binding.root)
+                .setTitle(HtmlCompat.fromHtml(getString(R.string.dhizuku_request_title, label)))
+                .setMessage(R.string.dhizuku_request_message)
+                .setPositiveButton(R.string.dhizuku_request_allow) { _, _ ->
+                    lifecycleScope.launch {
+                        val ok =
+                            withContext(Dispatchers.IO) {
+                                // Dhizuku needs only the local grant. With Shizuku running it's
+                                // stored there too, so the app shows (and can be revoked) in the
+                                // app list.
+                                DhizukuGrants.grant(packageName, uid)
+                                try {
+                                    if (rikka.shizuku.Shizuku.pingBinder()) AuthorizationManager.grant(packageName, uid)
+                                } catch (t: Throwable) {
+                                    LOGGER.e(t, "Dhizuku: Shizuku grant skipped for %s", packageName)
+                                }
+                                true
+                            }
+                        af.shizuku.manager.database.ActivityLogManager
+                            .log(label.toString(), packageName, if (ok) "Dhizuku: Granted by user" else "Dhizuku: Grant failed")
+                        reply(ok)
+                        finish()
+                    }
+                }.setNegativeButton(R.string.dhizuku_request_deny) { _, _ ->
+                    af.shizuku.manager.database.ActivityLogManager
+                        .log(label.toString(), packageName, "Dhizuku: Denied by user")
+                    reply(false)
+                }.setOnDismissListener { if (answered) finish() }
                 .setCancelable(false)
-                .setOnDismissListener { finish() }
                 .create()
-        d.setCanceledOnTouchOutside(false)
-        dialog = d
+        dialog.setCanceledOnTouchOutside(false)
         try {
-            d.show()
+            dialog.show()
             // An Activity-owned AlertDialog, so installGlobalStyling never sees it — see
             // RequestPermissionActivity for why this must follow show().
             af.shizuku.manager.shiroikuma.ShiroikumaDialogs
-                .style(d)
+                .style(dialog)
+            // Ignore taps that pass through another app's overlay (tapjacking). Only where the
+            // system doesn't block those itself (Android 11 and older): on newer releases this
+            // would also swallow taps under a screen dimmer or blue-light filter.
+            if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) {
+                dialog.window?.decorView?.filterTouchesWhenObscured = true
+            }
         } catch (_: WindowManager.BadTokenException) {
+            reply(false)
             finish()
         }
     }
 
     override fun onDestroy() {
-        // Leaving without an answer (the task was swept away) must still unblock the caller.
-        reply(granted = false)
+        // Leaving without an answer must still unblock the caller (but not on rotation; the
+        // recreated activity asks again).
+        if (!isChangingConfigurations) reply(false)
         super.onDestroy()
     }
 
-    /**
-     * `IDhizukuRequestPermissionListener.onRequestPermission(int grantResult)` — transaction 1,
-     * oneway, interface token written. Dhizuku-API's PERMISSION_GRANTED is 0 and DENIED is -1
-     * (the library itself answers -1 when no activity resolves). Answers at most once.
-     */
+    // IDhizukuRequestPermissionListener.onRequestPermission(int) — oneway, so safe on main.
     private fun reply(granted: Boolean) {
         if (answered) return
         answered = true
@@ -176,12 +145,17 @@ class DhizukuRequestPermissionActivity : AppActivity() {
         val data = Parcel.obtain()
         try {
             data.writeInterfaceToken("com.rosan.dhizuku.aidl.IDhizukuRequestPermissionListener")
-            data.writeInt(if (granted) 0 else -1)
+            data.writeInt(if (granted) PackageManager.PERMISSION_GRANTED else PackageManager.PERMISSION_DENIED)
             binder.transact(IBinder.FIRST_CALL_TRANSACTION, data, null, IBinder.FLAG_ONEWAY)
-        } catch (e: Throwable) {
+        } catch (e: Exception) {
             LOGGER.e(e, "Dhizuku permission: reply to listener failed")
         } finally {
             data.recycle()
         }
+    }
+
+    private companion object {
+        const val PARAM_CLIENT_UID = "uid"
+        const val PARAM_CLIENT_REQUEST_PERMISSION_BINDER = "request_permission_binder"
     }
 }

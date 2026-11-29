@@ -6,6 +6,7 @@ import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.databinding.HomeShizukuCompanionBinding
 import af.shizuku.manager.migration.MigrationHelper
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.IconStyleHelper
 import af.shizuku.manager.utils.StockShizukuCompat
 import android.content.Context
@@ -124,13 +125,13 @@ class ShizukuCompanionViewHolder(
             withContext(Dispatchers.Main) {
                 hideProgress()
                 if (error == null) {
-                    Toast.makeText(ctx, R.string.dhizuku_compat_installed, Toast.LENGTH_SHORT).show()
+                    ShiroikumaToast.show(ctx, R.string.dhizuku_compat_installed, Toast.LENGTH_SHORT)
                 } else {
                     MaterialAlertDialogBuilder(ctx)
                         .setTitle(R.string.dhizuku_compat_install_failed)
                         .setMessage(error)
                         .setPositiveButton(android.R.string.ok, null)
-                        .show()
+                        .showHouse()
                 }
             }
         }
@@ -204,6 +205,7 @@ class ShizukuCompanionViewHolder(
                         }
                     if (apkBytes == null) {
                         withContext(Dispatchers.Main) {
+                            hideProgress()
                             ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT)
                             homeModel.reload()
                         }
@@ -339,6 +341,9 @@ class ShizukuCompanionViewHolder(
                         }
                     }
                     withContext(Dispatchers.Main) {
+                        updateProgress(v.context.getString(if (success) R.string.compat_hub_install_success else R.string.compat_hub_progress_finishing), 100)
+                        kotlinx.coroutines.delay(350)
+                        hideProgress()
                         // Upstream's per-reason message selection, routed through the house toast.
                         when {
                             success ->
@@ -400,7 +405,7 @@ class ShizukuCompanionViewHolder(
                 .setMessage(v.context.getString(R.string.companion_uninstall_confirm_message, StockShizukuCompat.PACKAGE))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(binding.button2.text) { _, _ -> uninstallStockPackage(v) }
-                .show()
+                .showHouse()
         }
     }
 
@@ -416,7 +421,7 @@ class ShizukuCompanionViewHolder(
                 kotlinx.coroutines.delay(350)
                 hideProgress()
                 if (privilegedSuccess) {
-                    Toast.makeText(v.context, R.string.compat_hub_uninstall_success, Toast.LENGTH_SHORT).show()
+                    ShiroikumaToast.show(v.context, R.string.compat_hub_uninstall_success, Toast.LENGTH_SHORT)
                     homeModel.reload()
                 } else {
                     try {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run tour, second pass: setup states, the Service Doctor preview and screen reader text.
-     %1$s in these strings is the app's name (Shizuku+, or Shizuku in the Drop-In build). -->
+     %1$s in these strings is the app's name (白い熊 雫, or Shizuku in the Drop-In build). -->
 <resources>
 
     <!-- Screen reader text for the page dots at the bottom of the tour. %1$d is the page shown, %2$d the number of pages. -->

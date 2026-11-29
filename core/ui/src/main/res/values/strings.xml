@@ -115,7 +115,6 @@
     <string name="adb_pairing_status_pairing">Pairing with device…</string>
     <string name="adb_pairing_status_failed">Pairing failed.</string>
     <!-- App Management -->
-    <string name="app_management_badge_format">&lt;b&gt;&lt;font color=\"%1$s\"&gt;[%2$s]&lt;/font&gt;&lt;/b&gt; %3$s</string>
     <string name="dialog_adb_pairing_accessibility_enable">Please enable the accessibility service to start the pairing process. This allows 白い熊 雫 to detect the pairing code.\n\nThe accessibility service will be turned off when the code is found or after 1 minute to save energy.</string>
     <string name="dialog_adb_pairing_accessibility_navigate">Please start pairing by performing the following steps:\n- Navigate to \"Developer Options\"\n- Enable \"USB debugging\" and \"Wireless debugging\"\n- Tap the left side of \"Wireless debugging\"\n- Tap \"Pair device with pairing code.\" 白い熊 雫 will automatically detect the pairing code.</string>
     <string name="adb_pairing_requires_multi_window">Please enter split-screen (multi-window) mode first.</string>
@@ -126,7 +125,6 @@
     <string name="enable">Enable</string>
     <string name="development_settings">Developer options</string>
     <string name="notification_settings">Notification options</string>
-    <string name="adb_pairing_tutorial_title">Pair 白い熊 雫 with your device</string>
     <string name="adb_pairing_tutorial_content_notification">A notification from 白い熊 雫 will help you complete the pairing.</string>
     <string name="adb_pairing_tutorial_content_steps">Navigate to \"Developer Options\", then enable \"USB debugging\" and \"Wireless debugging\".</string>
     <string name="adb_pairing_tutorial_content_enter_pairing_code">Tap the left side of \"Wireless debugging\", then tap \"Pair device with pairing code.\" Enter the code in the notification to complete pairing.</string>
@@ -197,11 +195,6 @@
     <string name="app_management_item_summary_partial_root">⚠ Partially supported — some functions still need 白い熊 雫 with root</string>
     <string name="app_management_item_summary_requires_plus">* requires 白い熊 雫 Enhanced API</string>
     <string name="app_management_item_summary_shizuku_aware">白い熊 雫-aware: Supports 白い熊 雫 natively</string>
-    <string name="app_management_item_context">About this app: %s</string>
-    <string name="app_management_enhancements">Enhancements</string>
-    <string name="app_management_enhancements_desc">Enable Plus features for this app to improve performance and compatibility.</string>
-    <string name="app_management_badge_enhanced">Enhanced</string>
-    <string name="app_management_badge_upgrade">Plus upgrade available</string>
     <string name="app_management_toggle_all">Toggle all</string>
     <string name="app_management_bulk_grant">Grant selected</string>
     <string name="app_management_bulk_revoke">Revoke selected</string>
@@ -265,16 +258,13 @@
     <string name="settings_use_system_color">Use system theme color</string>
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Automatically restart 白い熊 雫 if it crashes</string>
-    <string name="settings_tcp_mode">TCP mode</string>
     <string name="settings_tcp_mode_summary">"Allows 白い熊 雫 to restart without Wi-Fi. (白い熊 雫 must have started once since reboot)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"The TCP port will be closed immediately. You will need Wi-Fi to turn on TCP mode again. Continue?"</string>
     <string name="settings_tcp_mode_closing_port">Closing TCP port...</string>
     <string name="settings_restart_dialog_title">Restart Required</string>
     <string name="settings_restart_dialog_message">白い熊 雫 needs to restart in order to apply this setting.</string>
     <string name="settings_restart_dialog_message_wifi_required"><![CDATA[<br><br><b>Wi-Fi is required. 白い熊 雫 will continue running and wait for a Wi-Fi connection before restarting in the background.</b>]]></string>
-    <string name="settings_tcp_port">TCP port</string>
-    <string name="settings_tcp_port_default">Default (5555)</string>
-    <string name="settings_tcp_port_hint">Leave blank to use default (5555)</string>
+    <string name="settings_tcp_mode">TCP mode</string>
     <string name="settings_auto_disable_usb_debugging">Auto-disable USB debugging</string>
     <string name="settings_auto_disable_usb_debugging_summary">Disable USB debugging when stopping 白い熊 雫</string>
     <string name="settings_language">Language</string>
@@ -365,9 +355,7 @@
     <string name="help_root_busybox_title">About BusyBox Simulation</string>
     <string name="help_root_busybox_detail">BusyBox is a suite of Unix utilities common on rooted devices. Some older root apps check for its existence before running their logic. This module returns a simulated successful response for the \'busybox\' command.</string>
     <string name="settings_vector_summary">Enable hardware-accelerated vector rendering for improved graphics performance</string>
-    <string name="settings_experimental_root">Root Compatibility</string>
     <string name="settings_experimental_root_summary">Enable compatibility layer for root-based operations via 白い熊 雫</string>
-    <string name="settings_spoof_device">Spoof Device Identity</string>
     <string name="settings_spoof_device_summary">Report a different device model to apps for compatibility or testing purposes</string>
     <string name="settings_vector_experimental">Vector acceleration</string>
     <string name="settings_experimental_root_experimental">Extended root compatibility</string>
@@ -388,8 +376,6 @@
     <string name="settings_fake_su_summary">Provide a 白い熊 雫-backed \'su\' binary for legacy root apps that support custom paths.</string>
     <string name="settings_root_integration_hub">Root Integration Hub</string>
     <string name="settings_root_integration_hub_summary">Configure and manage root apps to work with 白い熊 雫 privileges.</string>
-    <string name="settings_root_compatibility_hub">Root Compatibility Hub</string>
-    <string name="settings_root_compatibility_hub_summary">Configure and manage root apps to work with 白い熊 雫 privileges.</string>
     <string name="su_bridge_title">SU Bridge</string>
     <string name="su_bridge_description">Provide root access to apps that don\'t support 白い熊 雫 by creating a custom \'su\' binary.</string>
     <string name="su_bridge_suggested_apps">Suggested Apps</string>
@@ -400,22 +386,16 @@
     <string name="su_bridge_magic_setup">Magic Setup</string>
     <string name="su_bridge_magic_setup_success">Magic Setup completed! 白い熊 雫 has configured %s for you.</string>
     <string name="su_bridge_magic_setup_fail">Magic Setup failed. Please use manual copy path instead.</string>
-    <string name="su_bridge_magic_setup_all">Magic Setup All</string>
     <string name="su_bridge_magic_setup_all_summary">白い熊 雫 configured %d apps for you!</string>
     <string name="su_bridge_magic_setup_all_no_apps">No supported root apps found for automation.</string>
     <string name="su_bridge_copy_open">Copy path &amp; open</string>
     <string name="su_bridge_no_export">No SU path set. Export 白い熊 雫 files first from the Home screen.</string>
     <string name="root_hub_shizuku_aware_note">The SU Bridge provides root-like access to non-rooted devices. However, "Magic Setup" (automatic configuration) requires 白い熊 雫 in Root mode to modify other apps. In ADB mode, use "Copy path" and configure your apps manually.</string>
-    <string name="su_bridge_magic_setup_root_required">Magic Setup requires 白い熊 雫 in Root mode.</string>
-    <string name="su_bridge_no_custom_path_support">This app has no custom path setting. Requires real root.</string>
-    <string name="su_bridge_manual_setup_required">Manual setup required in ADB mode</string>
     <string name="su_bridge_how_to_use">How to use:</string>
     <string name="su_bridge_step_1">1. Export 白い熊 雫 files from the Home screen.</string>
     <string name="su_bridge_step_2">2. In your root app, look for "SU Path" or "Binary Path" in its settings.</string>
     <string name="su_bridge_step_3">3. Change it to the path of the exported \'su\' file.</string>
     <string name="su_bridge_step_4">4. For apps without a custom path setting, enable "SU Bridge" in 白い熊 雫 settings. This automatically redirects many legacy su calls.</string>
-    <string name="su_bridge_app_instruction">Set path in Settings > %s</string>
-    <string name="su_bridge_path_label">Exported su path</string>
     <string name="su_bridge_su_path_label">Exported su path</string>
     <string name="su_bridge_copy_path">Copy path</string>
     <string name="su_bridge_default_nav_hint">Set custom SU path in app settings</string>
@@ -425,6 +405,7 @@
     <string name="su_bridge_device_identity_real">Real: %s</string>
     <string name="su_bridge_device_identity_spoofed">Spoofed: %s</string>
     <string name="su_bridge_device_identity_none">None (Real device shown)</string>
+    <!-- Sentry Offline Notice -->
     <string name="manual_report_title">Manual Crash Report</string>
     <string name="manual_report_summary">Generate a detailed report with logs to help us debug issues manually.</string>
     <string name="manual_report_button_github">Copy Report &amp; Go to GitHub</string>
@@ -434,7 +415,6 @@
     <string name="manual_report_clipboard_label">Crash Report</string>
     <string name="manual_report_copied_dialog_share">Share File</string>
     <string name="crash_detected_dialog_message">白い熊 雫 detected a crash from your last session. Would you like to generate a report to help us fix it?</string>
-    <string name="crash_detected_dialog_short_message">The report is copied. Open GitHub to paste it, or share the report as a file instead?</string>
     <string name="crash_detected_dialog_ignore">Ignore</string>
     <string name="shortcut_open_terminal">Open Terminal</string>
     <string name="watchdog_shizuku_crashed_action_report_manually">Report Manually</string>
@@ -452,12 +432,10 @@
     <!-- Service Doctor -->
     <string name="home_service_doctor_title">Service Doctor</string>
     <string name="home_service_doctor_summary">Having trouble starting 白い熊 雫? Tap to run a diagnostic check.</string>
-    <string name="doctor_dialog_title">System Diagnostics</string>
     <string name="doctor_check_battery">Battery optimization: %1$s</string>
     <string name="doctor_check_adb">Wireless debugging: %1$s</string>
     <string name="doctor_check_root">Root access: %1$s</string>
     <string name="doctor_check_secure_settings">Secure Settings: %1$s</string>
-    <string name="doctor_check_permission">ADB permission: %1$s</string>
     <string name="doctor_check_server">白い熊 雫 server: %1$s</string>
     <string name="doctor_check_background">Background limits: %1$s</string>
     <string name="doctor_status_ok">OK</string>
@@ -481,7 +459,6 @@
     <string name="toast_shizuku_already_starting">白い熊 雫 is already starting in the background</string>
     <string name="toast_accessibility_tv_only">This automation is for TV or Samsung One UI devices with TLS support.</string>
     <string name="toast_pairing_timeout">白い熊 雫 pairing service timed out</string>
-    <string name="toast_adb_ssl_error">Wireless ADB handshake failed (SSL protocol error). Please use \'Reset ADB Keys\' in Developer Options and try again.</string>
     <string name="adb_error_ssl_title">Connection Error</string>
     <string name="adb_error_ssl_message">Wireless ADB handshake failed (SSL protocol error). This typically happens when ADB keys are corrupted. Would you like to reset them in Developer Options?</string>
     <string name="adb_error_ssl_button_reset">Go to Developer Options</string>
@@ -499,9 +476,6 @@
     <string name="action_stop">Stop 白い熊 雫</string>
     <string name="dialog_stop_message">白い熊 雫 service will be stopped.</string>
     <!-- Notification -->
-    <string name="notification_channel_service_status">Service start status</string>
-    <string name="notification_service_starting">白い熊 雫 service is starting…</string>
-    <string name="notification_service_start_failed">Start 白い熊 雫 service failed.</string>
     <string name="notification_service_start_no_root">Failed to request root permission.</string>
     <string name="notification_channel_adb_pairing">Wireless debugging pairing</string>
     <string name="notification_adb_pairing_input_paring_code">Enter pairing code</string>
@@ -539,7 +513,6 @@
     <string name="wadb_error_title">Error while starting on boot</string>
     <string name="wadb_permission_error_notification_title">Permission Error</string>
     <string name="wadb_permission_error_notification_content">白い熊 雫 needs WRITE_SECURE_SETTINGS to start on boot. Tap to learn how to grant it.</string>
-    <string name="wadb_notification_channel">ADB auto-start service</string>
     <!-- Watchdog -->
     <string name="watchdog_running">Watchdog is running</string>
     <string name="watchdog_turn_off">Turn Off</string>
@@ -578,31 +551,16 @@
     <string name="accessibility_button_view_guide">View guide button</string>
     <string name="accessibility_button_view_intents">View intents button</string>
     <string name="accessibility_button_pairing">Pairing button</string>
-    <string name="accessibility_button_developer_options">Developer options button</string>
-    <string name="accessibility_button_notification_settings">Notification settings button</string>
-    <string name="accessibility_button_export_files">Export files button</string>
-    <string name="accessibility_button_activity_log">Activity log button</string>
-    <string name="accessibility_swipe_right">Swipe right for quick action</string>
-    <string name="accessibility_swipe_left">Swipe left for quick action</string>
-    <string name="accessibility_action_grant_permission">Grant 白い熊 雫 permission</string>
-    <string name="accessibility_action_revoke_permission">Revoke 白い熊 雫 permission</string>
-    <string name="accessibility_action_open_app">Open application</string>
     <string name="accessibility_action_app_info">Open app info settings</string>
     <string name="accessibility_permission_granted">Permission granted</string>
     <!-- Empty State Views -->
     <string name="empty_state_title_no_results">No results found</string>
     <string name="empty_state_description_no_results">No apps match your current filter or search criteria.</string>
-    <string name="empty_state_title_no_apps">No apps yet</string>
-    <string name="empty_state_description_no_apps">Apps that have requested or declared the 白い熊 雫 permission will show here.</string>
     <string name="empty_state_title_no_home_cards">All cards hidden</string>
     <string name="empty_state_description_no_home_cards">You\'ve hidden all home screen cards. Go to Settings to restore them.</string>
     <string name="empty_state_action_restore_home_cards">Restore cards</string>
-    <string name="empty_state_title_no_plus_features">All features disabled</string>
-    <string name="empty_state_description_no_plus_features">You\'ve disabled all 白い熊 雫 features. Enable features to see them here.</string>
     <string name="empty_state_title_activity_log_empty">No activity recorded</string>
     <string name="empty_state_description_activity_log_empty">白い熊 雫 API calls and events will appear here when activity logging is enabled.</string>
-    <string name="empty_state_title_hidden_apps">No hidden apps</string>
-    <string name="empty_state_description_hidden_apps">Apps you hide from the management list will appear here.</string>
     <!-- Update Settings -->
     <!-- Developer Options -->
     <string name="settings_developer_options">Developer Options</string>
@@ -630,13 +588,6 @@
     <string name="update_download_failed_title">Download failed</string>
     <string name="update_download_failed_message">Failed to download the update. Please try again.</string>
     <!-- Migration Dialog -->
-<string name="migration_dialog_title">Important: Reinstall Required</string>
-    <string name="migration_dialog_message">白い熊 雫 changed its package ID from moe.shizuku.privileged.api to shiroikuma.shizuku. Your old version and this version are treated as separate apps, so a direct update was not possible.\n\nYou can migrate your settings from the old version and then uninstall it.</string>
-    <string name="migration_dialog_message_root">白い熊 雫 changed its package ID from moe.shizuku.privileged.api to shiroikuma.shizuku. Your old version and this version are treated as separate apps, so a direct update was not possible.\n\nRoot access is available — tap Migrate Settings to copy your settings from the old version, then uninstall it.</string>
-    <string name="migration_migrate_settings">Migrate Settings</string>
-    <string name="migration_uninstall_old">Uninstall Old Version</string>
-    <string name="migration_dismiss">Dismiss</string>
-    <string name="migration_success_title">Settings Migrated</string>
     <string name="migration_success_message">Your settings have been copied from the old version. You can now safely uninstall moe.shizuku.privileged.api.</string>
     <!-- Update Dialogs -->
     <string name="update_available_title">Update Available</string>
@@ -660,18 +611,7 @@
     <string name="shell_export_failed">Export failed — no files could be written</string>
     <string name="shell_export_partial">%1$d of %2$d files exported (some failed)</string>
     <!-- Settings backup/restore -->
-    <string name="settings_backup_category">Backup &amp; Restore</string>
-    <string name="settings_export_title">Export Settings</string>
-    <string name="settings_export_summary">Save all 白い熊 雫 settings to a JSON file</string>
-    <string name="settings_import_title">Import Settings</string>
-    <string name="settings_import_summary">Restore settings from a previously exported JSON file</string>
-    <string name="settings_export_success">Settings exported successfully</string>
-    <string name="settings_export_failed">Export failed</string>
-    <string name="settings_import_success">Settings imported — restart the app to apply all changes</string>
-    <string name="settings_import_failed">Import failed: invalid or incompatible file</string>
     <string name="adb_native_unavailable">ADB pairing is not available on this device</string>
-    <string name="shizuku_not_available">白い熊 雫 service is not available</string>
-    <string name="su_bridge_magic_setup_success_global_setting">Magic Setup completed! System global setting configured.</string>
     <string name="changelog_title">What\'s New</string>
     <string name="changelog_close">Close</string>
     <string name="aicore_plus_label">AICore+ Automation Bridge</string>
@@ -716,7 +656,6 @@
     <string name="settings_companion_fallback_summary">After 3 consecutive crashes, show an option to open stock Shizuku in the crash notification</string>
     <string name="home_companion_title">Stock Shizuku</string>
     <string name="home_companion_description">Stock Shizuku is installed. Use it as a fallback if 白い熊 雫 has issues.</string>
-    <string name="home_companion_not_installed">Stock Shizuku is not installed. Install it from GitHub to use as a fallback.</string>
     <string name="home_companion_open">Open</string>
     <string name="watchdog_open_stock_shizuku">Open Stock Shizuku</string>
     <string name="settings_live_activity">Live Activity Notifications</string>
@@ -725,25 +664,8 @@
     <string name="app_management_empty">No apps found</string>
     <string name="app_management_search_hint">Search apps</string>
     <!-- Root Compatibility Hub -->
-    <string name="root_hub_title">Root Compatibility Hub</string>
-    <string name="root_hub_global_config_title">Global SU Path</string>
-    <string name="root_hub_global_config_desc">All apps use this path. Auto Setup will attempt to configure supported apps for you.</string>
-    <string name="root_hub_setup_all">Setup All</string>
-    <string name="root_hub_setup_all_success">Attempted auto setup for all compatible apps.</string>
-    <string name="root_hub_magic_setup_all_summary">白い熊 雫 configured %d apps for you!</string>
-    <string name="root_hub_magic_setup_all_no_apps">No root apps found that support automated setup.</string>
-    <string name="root_hub_magic_setup_success">Magic Setup complete! 白い熊 雫 configured %s for you.</string>
-    <string name="root_hub_magic_setup_fail">Magic Setup failed. Please try copying the path manually.</string>
-    <string name="root_hub_path_copied">SU path copied to clipboard</string>
-    <string name="root_hub_no_export">SU path not set. Please export the 白い熊 雫 files from the home screen first.</string>
-    <string name="root_hub_device_identity_title">Device Identity</string>
-    <string name="root_hub_device_identity_none">None (show real device)</string>
-    <string name="root_hub_device_identity_real">Real: %s</string>
-    <string name="root_hub_device_identity_spoofed">Spoofed: %s</string>
     <!-- Home Automation dialog labels -->
     <!-- Misc -->
-    <string name="action_start">Start</string>
-    <string name="settings_tcp_learn_more">Learn more about using automation tools to control 白い熊 雫</string>
     <string name="settings_help">Help</string>
     <string name="settings_diagnostics_category">Diagnostics</string>
 </resources>

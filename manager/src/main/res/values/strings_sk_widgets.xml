@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: what the black-yellow widgets (shiroikuma/chrome) need from the resources: the view
+     tags they mark their work with. It holds no string yet; one added here gets its Japanese in
+     values-ja/strings_sk_widgets.xml, under the same key, in the same change. -->
+<resources>
+    <!-- a dialog window, a menu list, a row or a bar that was already given its look -->
+    <item name="tag_sk_dialog_styled" type="id" />
+    <!-- a view (and everything under it) that keeps the colours its owner gave it -->
+    <item name="tag_sk_dialog_keep" type="id" />
+    <!-- the colour generation a switch, a button or a row was last drawn from -->
+    <item name="tag_sk_widget_generation" type="id" />
+    <!-- whether upstream's style drew a button filled: that marks the main action of its block -->
+    <item name="tag_sk_was_filled" type="id" />
+    <!-- a dialog button marked as the destructive choice: it stays red across every pass -->
+    <item name="tag_sk_destructive" type="id" />
+    <!-- the preference a settings row is bound to now (the base settings fragment sets it) -->
+    <item name="tag_sk_row_preference" type="id" />
+</resources>

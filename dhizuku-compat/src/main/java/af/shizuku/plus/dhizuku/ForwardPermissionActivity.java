@@ -11,7 +11,7 @@ import android.os.Bundle;
  */
 public class ForwardPermissionActivity extends Activity {
 
-    private static final String[] MANAGER_PACKAGES = {"af.shizuku.plus.api", "moe.shizuku.privileged.api"};
+    private static final String[] MANAGER_PACKAGES = {"shiroikuma.shizuku", "moe.shizuku.privileged.api"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
