@@ -12,17 +12,17 @@ upstream Shizuku+.
 - `upstream` = `https://github.com/thejaustin/ShizukuPlus.git` (https, fetch only) — the **only**
   sync source. Set `fetchRecurseSubmodules=no` on it: upstream's parent repo pins `api` commits that
   were never published to any branch or PR ref, so a recursing fetch always ends in
-  `Errors during submodule fetch: api`. We manage `api` by hand against our own fork anyway, and the
-  sync skill runs `git submodule update --init --recursive` explicitly, so nothing depends on
-  fetch-time recursion. `origin` keeps the default — our own pins are always fetchable.
+  `Errors during submodule fetch: api`. We manage `api` by hand against our own fork anyway, and a
+  sync runs `git submodule update --init --recursive` explicitly, so nothing depends on fetch-time
+  recursion. `origin` keeps the default — our own pins are always fetchable. Its push address is
+  `DISABLED`.
 - `djchi` = `https://github.com/thedjchi/Shizuku.git` — upstream's own base, a **reference remote
   only** (push URL `DISABLED`, `fetchRecurseSubmodules=no`). Read to see what ShizukuPlus has not
   absorbed yet; **never merged or rebased onto**. ShizukuPlus *replays* djchi's history rather than
   fast-forwarding from it, so the git merge base collapses to 2017 and a merge would pull ~1300
   duplicate commits. Anything taken from djchi is a per-item cherry-pick 白い熊 approved. The
-  review ledger is `.claude/skills/upstream-new-version/djchi-base`.
-- **`master`** mirrors `upstream/master` (currently the `13.6.0.r2195` line). Fast-forward only —
-  no fork work ever lives here.
+  review ledger is `djchi-base` at the repository root (sourceable: `. ./djchi-base`).
+- **`master`** mirrors `upstream/master`. Fast-forward only — no fork work ever lives here.
 - **`custom`** carries all our work, rebased onto `master` on each upstream sync. **All development
   happens on `custom`**, and it is the GitHub default branch.
 - **`api/` is a git submodule** — `origin` is **our** fork `ShiroiKuma0/ShizukuPlus-API` on branch
@@ -34,6 +34,7 @@ upstream Shizuku+.
 **The remote tweaks above live in `.git/config`, so a fresh clone does not have them.** Re-apply:
 
 ```bash
+git remote set-url --push upstream DISABLED
 git remote add djchi https://github.com/thedjchi/Shizuku.git
 git remote set-url --push djchi DISABLED
 git config remote.djchi.fetchRecurseSubmodules no
@@ -42,38 +43,29 @@ git config remote.upstream.fetchRecurseSubmodules no
 - **Do not rename the `af.shizuku.manager` code namespace** — only the installed `applicationId`
   differs (`shiroikuma.shizuku`). Renaming would make every rebase a mass-conflict.
 
-## Skills (`.claude/skills/`)
+## Sync, commit, release
 
-- **`build-apk`** — build the signed release APK via the `buildApk` Gradle task, then deliver it
-  automatically via the global `/after-build` skill (adb push to `/sdcard/tmp/` if the phone is
-  reachable, else scp to skhw) — **no transfer prompt**, never pause to ask how to transfer.
-- **`upstream-new-version`** — check upstream for new commits, **and** report the `djchi`
-  reference-remote delta (what ShizukuPlus has not yet absorbed from its own base, plus the standing
-  outstanding items in `djchi-base`); **⛔ before any rebase, present a proceed-gated descriptive
-  table of the new upstream version's features and wait for 白い熊's explicit go-ahead**; then
-  fast-forward `master`, rebase `custom`, refresh the version pins, reset `BUILD_NUMBER`, build the
-  new `+1`. A "proceed" authorizes the rebase only — djchi cherry-picks are approved item by item.
-- **`publish-version`** — publish the latest tested APK as a GitHub release: tag `<version>` (no `v`
-  prefix), attach the APK, refresh README + `CHANGELOG-shiroikuma.md`, keep the default branch on
-  `custom`. Pin `gh` with `-R ShiroiKuma0/shiroikuma-shizuku` (the `upstream` remote otherwise wins).
+Sync, commit and release are the global skills “up”, “c” and “p”, with this repository’s sheet
+`~/.claude/skills/up/repos/shiroikuma-shizuku.md` (build command, checks after a sync, the djchi
+report, the `api/`-first push).
 
 ## Build, versioning, signing
 
 - **Build env (this machine):** default `java` is JDK 11 (can't run Gradle 9.x). Always:
   `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/home/shiroikuma/android-sdk`.
   Keep the gitignored `local.properties` (`sdk.dir=/home/shiroikuma/android-sdk`) at the repo root.
-- **Build:** `./gradlew buildApk` (release, signed; copies the APK to `~/tmp` and bumps
-  `BUILD_NUMBER`). Fast dev iteration: `./gradlew :manager:assembleShizukuplusDebug`.
+- **Build:** `./gradlew buildApk` (release, signed; copies the APK to `~/tmp`, refuses to overwrite
+  an existing one, and raises `BUILD_NUMBER` and `FORK_VERSION_CODE`). Fast dev iteration: `./gradlew :manager:assembleShizukuplusDebug`.
 - **Toolchain:** Gradle 9.1, AGP 9.0, Kotlin 2.3.6 (KSP), JDK 21, compileSdk/targetSdk 35,
   minSdk 24. Native code via CMake 3.22.1 in `manager/src/main/jni`. Views + Compose + Glance
   widgets, Koin DI, Mavericks, Room. Cold builds are slow — run them with `run_in_background`.
 - **Versioning:** upstream derives `versionCode` from `git rev-list --count HEAD` and its
   `versionName` from the same count (`Shizuku+ 13.6.0.r2178`). **We cannot reuse that** — on `custom`
   the count includes our own commits. So `gradle.properties` **pins** upstream's numbers:
-  `UPSTREAM_VERSION_CODE` (2178) and `UPSTREAM_VERSION_NAME` (`13.6.0.r2178`), refreshed by
-  `upstream-new-version` on each sync. `BUILD_NUMBER` is our increment — bumped every build, reset
-  to 1 on each new upstream version, and **zero-padded to three digits in the name** (`+008`, never
-  `+8`) so a shared `~/tmp` sorts in build order; `versionCode` keeps the plain integer.
+  `UPSTREAM_VERSION_CODE` and `UPSTREAM_VERSION_NAME`, refreshed on each sync. `BUILD_NUMBER` is
+  our counter — raised by every build, restarted at `+000` on each new upstream pin, and
+  **zero-padded to three digits in the name** (`+008`, never `+8`) so a shared `~/tmp` sorts in
+  build order.
 - **Upstream tracking: `git`** — `custom` is rebased onto every upstream commit, not onto release
   tags, so the fork `versionName` pins the upstream base:
   `<UPSTREAM_VERSION_NAME>+<base commit date>.<HH-MM>.g<8-char merge-base sha>+<BUILD_NUMBER, 3 digits>`
@@ -85,8 +77,9 @@ git config remote.upstream.fetchRecurseSubmodules no
   sync. Upstream's `rNNNN` already counts upstream commits, but it is pinned **by hand** in
   `gradle.properties`; the merge-base is read from git and cannot go stale. No git, or no local
   `master`, degrades to `<UPSTREAM_VERSION_NAME>+<NNN>` — the build never fails over a missing pin.
-  `versionCode = UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER` (`21950008`) is untouched by any of
-  this: the sha carries no ordering.
+  `versionCode` is `FORK_VERSION_CODE` in `gradle.properties` — a plain number, one higher with
+  every build, never reset and computed from nothing (from `35110002`, 2026-12-08; before that
+  `UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER`). The sha carries no ordering.
 - **`UpdateChecker.parseVersionCode` reads `rNNNN * 1000 + N`**, not `rNNNN` alone. The date and
   sha are ignored on purpose — they say *which* upstream code is in the build, not whether it is
   newer. Before this, every build on one upstream base compared equal, so a newer fork release of
@@ -100,23 +93,14 @@ git config remote.upstream.fetchRecurseSubmodules no
   ⚠ Upstream's `signing.gradle` **falls back to the Android debug keystore** when
   `signing.properties` is absent instead of failing — the APK then builds but carries the wrong
   identity and refuses to update an existing install. Check the file exists before delivering.
-- **Delivery:** APK to `~/tmp`, then `/after-build` (adb push to `/sdcard/tmp/` or scp to skhw);
-  **白い熊 installs from the on-device file manager** (never `adb install`).
+- **Delivery:** APK to `~/tmp`, pushed to the phone; **白い熊 installs from the on-device file
+  manager** (never `adb install`).
 
 ## Working rules (override harness defaults where noted)
 
 - **No `Co-Authored-By: Claude` / "Generated with Claude" trailer** in commits or PR bodies — end
   the message at the last line of the body. (Overrides the harness default; global rule in
   `~/.claude/CLAUDE.md`.)
-- **Never commit or push until 白い熊 says "Push".** Treat the working tree as scratch between
-  "Push" commands; multiple uncommitted fixes can stack. "Push" = `git commit` + `git push origin
-  custom` (and `master` after an upstream sync). 白い熊 tests each build on-device first.
-- **"Push" pushes *everything*** (白い熊, 2026-07-30) — including the `api/` submodule. When `api/`
-  has changes, commit and push inside it first (`git -C api push origin custom`), then commit the
-  moved submodule pointer in the parent and push that. One word, both repos: never stop after the
-  parent, never ask which repo to push, never report the submodule as needing separate approval.
-- **After every successful build, deliver the APK automatically via `/after-build`** — never ask how
-  to transfer it, never pause.
 - **Commit subjects:** plain descriptive summary, no prefix.
 - Fork changelog notes go to `CHANGELOG-shiroikuma.md` only (upstream owns `CHANGES.md`).
 - `git push` / `gh` / `scp` need `~/.ssh` and `~/.config/gh`, which the command sandbox blocks — run
@@ -131,7 +115,7 @@ git config remote.upstream.fetchRecurseSubmodules no
 | Namespace | `af.shizuku.manager` (**never rename**) | `manager/build.gradle` → `android.namespace` |
 | Label | `白い熊 雫` | `app_name` resValue, `shizukuplus` flavor |
 | Icon | black-yellow traced mark (yellow `#FFFF00` line-art on black) | `manager/src/main/res/mipmap-*` |
-| Version logic | pinned upstream props + the `* 10000` fork block | `build.gradle` |
+| Version logic | pinned upstream props, the pin, `FORK_VERSION_CODE` | `build.gradle`, `gradle.properties` |
 | Signing | `signing.properties` → `~/.android-keystores/shiroikuma-shizuku.jks` | `signing.gradle` |
 | Single ABI | `ndk { abiFilters "arm64-v8a" }` | `manager/build.gradle` |
 | Telemetry | none — see "No phone-home" below | many |
@@ -205,7 +189,7 @@ that are hard to diagnose, because it still builds and still launches.
 
 | String | Why it must not change |
 | --- | --- |
-| `af.shizuku.plus.api.intent.extra.BINDER` | The key the privileged server uses to hand the binder to the manager. The receiving side is `rikka.shizuku.ShizukuProvider.EXTRA_BINDER` in the **`api` submodule**, which we do not fork. Rename it and the service never connects. Appears in `ServiceStarter.kt`, `ShizukuManagerProvider.kt`, `ShizukuService.java`. |
+| `af.shizuku.plus.api.intent.extra.BINDER` | The key the privileged server uses to hand the binder to the manager. The receiving side is `rikka.shizuku.ShizukuProvider.EXTRA_BINDER` in the **`api` submodule**, which we fork only for our own patches and never for this. Rename it and the service never connects. Appears in `ServiceStarter.kt`, `ShizukuManagerProvider.kt`, `ShizukuService.java`. |
 | `af.shizuku.plus.API` | A meta-data key **third-party client apps** set to advertise Plus-API support, read by `AuthorizationManager.isPlusApiSupported`. Rename it and no client is ever detected as Plus-capable. |
 
 The **custom permissions also keep upstream's names** — `af.shizuku.plus.permission.API_V23` and
@@ -618,7 +602,7 @@ failure or cancel — a truncated archive would otherwise silently become "the l
 
 The dialog chain is specified: a **successful export** closes the info dialog, the panel *and* the
 UI page; a **successful import** does the same on either button ("Restart now" also restarts).
-**Failures leave the panel open.** The no-backup-folder message is **red** until a folder is set —
+**Failures leave the panel open.** The no-backup-directory message is **red** until a directory is set —
 in the panel and on the UI page row alike.
 
 **Automation (保存復元).** Token-gated, master switch **default OFF**, both rows **inside** the
@@ -756,9 +740,9 @@ it does, what it breaks, and how to undo it*, in that order.
 - `compat/` — the Compat Hub stub (package `moe.shizuku.privileged.api`).
 - `common/`, `database/`, `core/ui/` — shared code, Room storage, UI components.
 - `api/` — **submodule**, the client-facing API library (`rikka.shizuku.*`).
-- `_archive/`, `.agent/`, `.agents/`, `AGENTS.md`, `JULES.md`, `skills/`, `.skills/` — upstream's own
-  scratch and AI tooling; not ours, not used here. Our working rules live in this file and
-  `.claude/skills/`.
+- `_archive/`, `.agents/AGENTS.md`, `AGENTS.md`, `JULES.md` — upstream's own scratch and
+  AI notes; not ours, not used here (upstream's skills are removed). Our working rules live in this
+  file and the global sheet.
 
 ## Current status
 
