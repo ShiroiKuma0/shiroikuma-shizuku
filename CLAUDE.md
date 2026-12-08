@@ -56,8 +56,8 @@ report, the `api/`-first push).
   Keep the gitignored `local.properties` (`sdk.dir=/home/shiroikuma/android-sdk`) at the repo root.
 - **Build:** `./gradlew buildApk` (release, signed; copies the APK to `~/tmp`, refuses to overwrite
   an existing one, and raises `BUILD_NUMBER` and `FORK_VERSION_CODE`). Fast dev iteration: `./gradlew :manager:assembleShizukuplusDebug`.
-- **Toolchain:** Gradle 9.1, AGP 9.0, Kotlin 2.3.6 (KSP), JDK 21, compileSdk/targetSdk 35,
-  minSdk 24. Native code via CMake 3.22.1 in `manager/src/main/jni`. Views + Compose + Glance
+- **Toolchain:** Gradle 9.1, AGP 9.0, Kotlin 2.3.6 (KSP), JDK 21, compileSdk 37 (minor 2),
+  targetSdk 36, minSdk 24 — set in the root `build.gradle`. Native code via CMake 3.22.1 in `manager/src/main/jni`. Views + Compose + Glance
   widgets, Koin DI, Mavericks, Room. Cold builds are slow — run them with `run_in_background`.
 - **Versioning:** upstream derives `versionCode` from `git rev-list --count HEAD` and its
   `versionName` from the same count (`Shizuku+ 13.6.0.r2178`). **We cannot reuse that** — on `custom`
@@ -311,7 +311,7 @@ rows are gone. The Backup & Restore move from Feature Hub to About that came in 
 - **"Switches match icon colour" is hidden** in `ExperimentalSettingsFragment` (白い熊): our
   switches are outlined pills, so there is nothing to tint.
 - **The automatic `adb_wifi_enabled` restore in `ReconnectTrigger` is kept as upstream's** (白い熊).
-- `LocalNetworkConsent` acts only with targetSdk 37 on Android 17; inert while we target 35.
+- `LocalNetworkConsent` acts only with targetSdk 37 on Android 17; inert while we target 36.
 
 ## Shell access — how `rish` gets the binder without a prompt (2026-08-16)
 
