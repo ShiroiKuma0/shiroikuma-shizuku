@@ -3,6 +3,9 @@ package af.shizuku.manager.settings.compose
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.settings.SettingsSearchEngine
+import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
+import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
+import af.shizuku.manager.shiroikuma.FilledTonalButton // FORK
 import android.content.res.ColorStateList
 import android.widget.FrameLayout
 import android.widget.ImageView
