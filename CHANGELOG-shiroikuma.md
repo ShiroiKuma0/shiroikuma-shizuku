@@ -8,6 +8,36 @@ resets to 1 on each upstream sync. Builds from `13.6.0.r2201.2026-08-01.g14550b5
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+001
+
+Rebased onto upstream `13.7.0.r3511` (52 upstream commits since `r3459`).
+
+- **From upstream — Android 17 user list.** The server lists users through its own `UserListCompat`;
+  the old helper answered “user 0 only” on Android 17, so work profiles were skipped.
+- **From upstream — the start-up grant scan trusts less.** An OS permission grant counts as the
+  user's allow only when a trusted package defines that permission as dangerous. The never-defined
+  legacy name `af.shizuku.manager.permission.API_V23` is no longer accepted.
+- **From upstream — boot and reconnect.** “Auto-disable USB debugging” is applied after a reboot
+  even with start-on-boot off; a stale `persist.adb.tcp.port` no longer hides that Wi-Fi is needed;
+  the “enable USB debugging” dialog no longer blocks a start when wireless debugging is usable;
+  wireless debugging is switched back on when Wi-Fi returns to a trusted network during a
+  wireless-ADB session.
+- **From upstream — `clearAppData` is safer.** It refuses boot-critical packages, honours the
+  caller's user and reports a wipe that timed out as a failure.
+- **From upstream — the settings layout editor (experimental, off by default).** Rename, re-icon,
+  reorder and move settings rows, make your own sections, save layouts, use presets, export and
+  import them. Here it wears the house look: a framed edit sheet, pill buttons, an accent ring on
+  the chosen icon, house toasts and menus, and no accent tint on the page while editing.
+- **From upstream — the restore summary** says what a newer backup could not bring back.
+- **Hidden: “Switches match icon colour”.** The switches here are outlined pills; there is nothing
+  to tint.
+- **Not taken: upstream's stop-then-start restart of an outdated server.** The prompt here keeps
+  restarting through the status card's own routine, which never stops the server first.
+- **Full Japanese** for the 69 strings new in upstream.
+- Android 17's local-network consent prompt arrives with upstream but acts only for apps targeting
+  SDK 37; this build targets 35.
+- No new outbound path; upstream's new CI workflow is removed like the rest of `.github/`.
+
 ## 13.7.0.r3459+2026-11-28.06-22.gdd12c440+001
 
 Rebased onto upstream `13.7.0.r3459` (through `r3424`, which was never built).
