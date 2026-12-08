@@ -57,6 +57,10 @@ class ExperimentalSettingsFragment : BaseSettingsFragment() {
 
         // Developer previews: the riskier in-development features, kept behind the Developer
         // options unlock (About > tap the version 7 times), as before they moved here.
+        // FORK (白い熊, 2026-12-08): our switches are outlined pills, so "match switch colour to the
+        // row icon" has nothing to tint. The row is hidden; the setting keeps its default (off).
+        findPreference<androidx.preference.Preference>(ShizukuSettings.Keys.KEY_SWITCH_MATCH_ICON_COLOR)?.isVisible = false
+
         findPreference<androidx.preference.Preference>("category_experimental")?.isVisible =
             ShizukuSettings.isDevOptionsUnlocked()
 

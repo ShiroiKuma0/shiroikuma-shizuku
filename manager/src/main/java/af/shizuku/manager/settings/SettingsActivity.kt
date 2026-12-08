@@ -127,9 +127,9 @@ open class SettingsActivity :
         layoutEditing = !layoutEditing
         currentSettingsFragment()?.setLayoutEditing(layoutEditing)
         if (layoutEditing) {
-            android.widget.Toast
-                .makeText(this, R.string.settings_layout_editing_hint, android.widget.Toast.LENGTH_LONG)
-                .show()
+            // FORK: the house toast
+            af.shizuku.manager.shiroikuma.ShiroikumaToast
+                .show(this, R.string.settings_layout_editing_hint, android.widget.Toast.LENGTH_LONG)
         }
     }
 
@@ -585,6 +585,9 @@ open class SettingsActivity :
     }
 
     companion object {
+        // Upstream keeps this in a private companion of its own (r3511); a class has only one.
+        private const val STATE_LAYOUT_EDITING = "layout_editing"
+
         /** Fully-qualified name of a settings fragment to push on top of the settings root. */
         const val EXTRA_OPEN_FRAGMENT = "af.shizuku.manager.extra.OPEN_FRAGMENT"
 

@@ -311,6 +311,24 @@ manifest entries, the `initPeerSettingsSync()` call, the HomeActivity resume hoo
 rows are gone. The Backup & Restore move from Feature Hub to About that came in the same commit
 **was** taken, with our toasts, house dialog and `shiroikuma-shizuku_settings_*` filenames.
 
+## Decisions of the `r3511` sync (2026-12-08) — a rebase will try to undo each
+
+- **Upstream's stale-server restart (`955e3ec58`) is not taken.** `HomeActivity.restartStaleServer()`
+  and `RESTART_WAIT_MS` stay deleted: our skew prompt drives the status card's own routine
+  (`ServerRestartRequest`) and never stops the server first.
+- **`SettingsActivity` has one companion object.** Upstream keeps `STATE_LAYOUT_EDITING` in a
+  private companion of its own; ours already exists, so the constant lives in ours. A clean rebase
+  restores the second companion and the build fails with "Only one companion object is allowed".
+- **The settings layout editor is kept, off by default, in the house look** (白い熊): the edit sheet
+  is framed by `ShiroikumaDialogs.styleSheet`, its code-built buttons go through `Pills.style`, the
+  chosen icon has an accent ring instead of a container fill, toasts are `ShiroikumaToast`, and
+  `SettingsScreen.kt` imports our `DropdownMenu` / `DropdownMenuItem` / `FilledTonalButton`.
+  The edit-mode page tint is blended at `0f` (upstream `0.10f` gives olive on black).
+- **"Switches match icon colour" is hidden** in `ExperimentalSettingsFragment` (白い熊): our
+  switches are outlined pills, so there is nothing to tint.
+- **The automatic `adb_wifi_enabled` restore in `ReconnectTrigger` is kept as upstream's** (白い熊).
+- `LocalNetworkConsent` acts only with targetSdk 37 on Android 17; inert while we target 35.
+
 ## Shell access — how `rish` gets the binder without a prompt (2026-08-16)
 
 Upstream asks for consent on **every** `REQUEST_BINDER`, and it is right to. That action is the

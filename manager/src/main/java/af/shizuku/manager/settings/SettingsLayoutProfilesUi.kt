@@ -65,7 +65,7 @@ object SettingsLayoutProfilesUi {
                 // Re-saving a name that already exists overwrites that layout rather than piling up copies.
                 val same = SettingsLayoutStore.profiles().firstOrNull { it.name.equals(name.trim(), true) }
                 if (SettingsLayoutStore.saveProfile(name, overwrite?.id ?: same?.id) == null) {
-                    Toast.makeText(context, R.string.settings_layout_limit, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.settings_layout_limit, Toast.LENGTH_SHORT) // FORK
                 } else {
                     done()
                 }
