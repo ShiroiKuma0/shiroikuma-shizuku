@@ -1,13 +1,14 @@
 # Reference-upstream ledger — thedjchi/Shizuku
 #
 # `djchi` is a REFERENCE remote, not a sync source. We never merge or rebase onto it.
-# See SKILL.md "Step 1b" for why, and for the cherry-pick mechanic when something is worth taking.
+# Why, and the cherry-pick mechanic when something is worth taking: the sheet of the global skill
+# "up", ~/.claude/skills/up/repos/shiroikuma-shizuku.md (heading 8), and CLAUDE.md.
 #
-# Sourceable: `. .claude/skills/upstream-new-version/djchi-base`
+# Sourceable: `. ./djchi-base`
 
 # The djchi commit this fork has REVIEWED through. Everything at or below it has been
 # examined and either absorbed (usually by thejaustin, re-homed) or deliberately skipped —
-# see the ledger below. Step 1b reports only what is NEWER than this.
+# see the ledger below. Each "up" reports only what is NEWER than this.
 DJCHI_REVIEWED_SHA=15ade0e40042dc72f0e502d50b4cb16e3a19095e
 DJCHI_REVIEWED_DATE=2026-07-14
 DJCHI_REVIEWED_VERSION=13.7.0
@@ -61,5 +62,5 @@ DJCHI_SUBJECT_SYNC_DATE=2026-02-14
 #
 # ---------------------------------------------------------------------------------------------
 # Standing context: djchi announced a MAINTENANCE PAUSE in the README on 2026-07-14. The gap is
-# not expected to grow. If djchi stays dormant, Step 1b should report "no new commits" every sync.
+# not expected to grow. If djchi stays dormant, "up" should report "no new commits" every sync.
 # ---------------------------------------------------------------------------------------------
