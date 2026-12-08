@@ -18,7 +18,7 @@ object SettingsLayoutFiles {
             } catch (_: Exception) {
                 false
             }
-        Toast.makeText(context, if (ok) R.string.settings_layout_export_done else R.string.settings_layout_export_failed, Toast.LENGTH_SHORT).show()
+        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, if (ok) R.string.settings_layout_export_done else R.string.settings_layout_export_failed, Toast.LENGTH_SHORT) // FORK
     }
 
     fun import(
@@ -74,7 +74,7 @@ object SettingsLayoutFiles {
     private fun fail(
         context: Context,
         reason: String,
-    ) = Toast.makeText(context, context.getString(R.string.settings_layout_import_failed, reason), Toast.LENGTH_LONG).show()
+    ) = af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, context.getString(R.string.settings_layout_import_failed, reason), Toast.LENGTH_LONG) // FORK
 
     private fun preview(
         context: Context,
@@ -110,9 +110,9 @@ object SettingsLayoutFiles {
             .setPositiveButton(R.string.settings_layout_import_action) { _, _ ->
                 val saved = SettingsLayoutStore.saveImported(name, l)
                 if (saved == null) {
-                    Toast.makeText(context, R.string.settings_layout_limit, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.settings_layout_limit, Toast.LENGTH_SHORT) // FORK
                 } else {
-                    Toast.makeText(context, context.getString(R.string.settings_layout_imported, saved.name), Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, context.getString(R.string.settings_layout_imported, saved.name), Toast.LENGTH_SHORT) // FORK
                     onChanged()
                 }
             }.show()

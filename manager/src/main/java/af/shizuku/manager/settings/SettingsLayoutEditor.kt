@@ -460,6 +460,9 @@ object SettingsLayoutEditor {
                             .getColor(context, com.google.android.material.R.attr.colorSurfaceContainerLow, 0),
                     )
                 }
+            // FORK: every surface role is black here, so the sheet gets the house frame.
+            af.shizuku.manager.shiroikuma.ShiroikumaDialogs
+                .styleSheet(dialog)
         }
 
         val root =
@@ -525,6 +528,12 @@ object SettingsLayoutEditor {
                 setColor(
                     com.google.android.material.color.MaterialColors
                         .getColor(context, com.google.android.material.R.attr.colorSecondaryContainer, 0),
+                )
+                // FORK: a container fill is invisible on black; the chosen icon gets an accent ring.
+                setColor(android.graphics.Color.TRANSPARENT)
+                setStroke(
+                    (2 * dp).toInt(),
+                    af.shizuku.manager.shiroikuma.chrome.SkRoles[af.shizuku.manager.shiroikuma.chrome.SkRole.PILL_FRAME],
                 )
             }
 
@@ -664,6 +673,19 @@ object SettingsLayoutEditor {
             },
         )
         root.addView(buttons, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        // FORK: house pills — Save is the main (thick) one, the others thin; built in code, so the
+        // view inflater never sees them.
+        af.shizuku.manager.shiroikuma.chrome.Pills
+            .style(moveButton)
+        (buttons.getChildAt(0) as? MaterialButton)?.let {
+            af.shizuku.manager.shiroikuma.chrome.Pills
+                .style(it)
+            (it.layoutParams as? LinearLayout.LayoutParams)?.marginEnd = (8 * dp).toInt()
+        }
+        (buttons.getChildAt(1) as? MaterialButton)?.let {
+            af.shizuku.manager.shiroikuma.chrome.Pills
+                .style(it, main = true)
+        }
         dialog.setContentView(root)
         dialog.show()
         dialog.dismissWithOwner()

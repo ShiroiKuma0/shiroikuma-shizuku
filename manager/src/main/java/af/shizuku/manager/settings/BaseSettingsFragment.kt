@@ -149,8 +149,10 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                 .getColor(ctx, androidx.appcompat.R.attr.colorPrimary, base)
         val target =
             if (layoutEditing) {
+                // FORK: 0, not upstream's 0.10 — yellow over black composites to olive, which the
+                // house rules ban. The Done pill in the header and the hint toast mark edit mode.
                 androidx.core.graphics.ColorUtils
-                    .blendARGB(base, primary, 0.10f)
+                    .blendARGB(base, primary, 0f)
             } else {
                 base
             }
