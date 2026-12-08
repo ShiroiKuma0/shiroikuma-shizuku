@@ -66,6 +66,32 @@ class ShiroikumaChangelogTest : FunSpec({
         ShiroikumaChangelog.extractSection(changelog, "9.9.9.r1+001").shouldBeNull()
     }
 
+    test("finds a heading in the fork rules' dated form and skips Unreleased") {
+        val dated = """
+            # 白い熊 雫 — fork changelog
+
+            ## Unreleased
+
+            - not yet built
+
+            ## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+002 — 2026-12-08
+
+            ### 白い熊 雫
+
+            - dated prose
+
+            ## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+001
+
+            - bare prose
+        """.trimIndent()
+        val section = ShiroikumaChangelog.extractSection(dated, "13.7.0.r3511+2026-12-07.15-32.g48c1001e+002")!!
+        section shouldContain "dated prose"
+        section shouldNotContain "bare prose"
+        // Still no prefix match through the dated form.
+        ShiroikumaChangelog.extractSection(dated, "13.7.0.r3511+2026-12-07.15-32.g48c1001e+00").shouldBeNull()
+        ShiroikumaChangelog.extractSection(dated, "13.7.0.r3511+2026-12-07.15-32.g48c1001e+001")!! shouldContain "bare prose"
+    }
+
     test("keeps the heading line so the dialog shows which build it describes") {
         val section = ShiroikumaChangelog.extractSection(changelog, "13.6.0.r2195+5")!!
         section.lines().first() shouldBe "## 13.6.0.r2195+5"
