@@ -4,9 +4,31 @@ Fork-only notes. Upstream's own release notes live in `CHANGES.md` and, since `r
 root `CHANGELOG.md` — never fold fork notes into either.
 
 Versions are `<upstream version>+<upstream base date>.<HH-MM>.g<sha>+<our build number>`; the `+N`
-resets to 1 on each upstream sync. Builds from `13.6.0.r2201.2026-08-01.g14550b5e+004` through
+restarts at `+000` on each new upstream base (until 2026-12-08 it restarted at 1). The versionCode
+is a plain number, one higher with every build, never reset (from `35110002`, 2026-12-08; before
+that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01.g14550b5e+004` through
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
+
+## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+002 — 2026-12-08
+
+### 白い熊 雫
+
+- **The build now follows the shared fork rules.** The versionCode is a plain number kept in
+  `gradle.properties` (`FORK_VERSION_CODE`, `35110002` for this build) and raised by one with every
+  build, instead of being computed from the upstream code and the build counter. The build counter
+  restarts at `+000` on the next upstream base.
+- **A build never overwrites an older APK.** If an APK of the same name already exists in `~/tmp`,
+  `buildApk` stops instead of replacing it.
+- **Changelog headings carry the release date** (`## <version> — <yyyy-MM-dd>`), and work not yet
+  released collects under `## Unreleased`. The What’s New dialog and the build-time checks read
+  both forms.
+- The repository’s own Claude skills are gone (the shared global skills replace them); the
+  djchi review ledger moved to `djchi-base` at the repository root.
+
+### Upstream ShizukuPlus
+
+- Nothing new — still based on `13.7.0.r3511` (`48c1001e`).
 
 ## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+001
 

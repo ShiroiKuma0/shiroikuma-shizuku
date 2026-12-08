@@ -64,23 +64,24 @@ def getGitCommitCount() {
 // includes OUR commits, so every fork commit would silently inflate the version and the number
 // would no longer mean "the upstream release we are based on".
 //
-// Instead the upstream numbers are PINNED in gradle.properties and refreshed by the
-// `upstream-new-version` skill on each sync:
+// Instead the upstream numbers are PINNED in gradle.properties and refreshed by the global
+// skill "up" on each sync:
 //   UPSTREAM_VERSION_CODE  — upstream's versionCode (its commit count) at our base, e.g. 2178
 //   UPSTREAM_VERSION_NAME  — upstream's version without the brand prefix, e.g. 13.6.0.r2178
-//   BUILD_NUMBER           — OUR increment, bumped by every buildApk, reset to 1 on each sync
+//   BUILD_NUMBER           — OUR counter, raised by every buildApk, restarted at 0 on each new pin
+//   FORK_VERSION_CODE      — the Android versionCode, raised by every buildApk, never reset
 //
 // Fork versionName = "<UPSTREAM_VERSION_NAME><upstream pin>+<BUILD_NUMBER, 3 digits>"
 //                                                     e.g. 13.6.0.r2195.2026-07-30.gac2ae085+008
-// Fork versionCode = UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER    e.g. 21950008
-//
-// Ceiling check: versionCode must stay under Android's hard limit of 2100000000, so
-// UPSTREAM_VERSION_CODE must stay under 210000. It is ~2195 (one per upstream commit), so there is
-// room for roughly a century of upstream development.
+// Fork versionCode = FORK_VERSION_CODE — a plain number, one higher with every build and computed
+// from nothing (the global fork rules, 2026-12-08). Until then it was
+// UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER; the plain counter started one above the last such
+// code (35110001), so no installed build ever sees a downgrade.
 // ---------------------------------------------------------------------------------------------
 def upstreamVersionCode = Integer.parseInt(project.property("UPSTREAM_VERSION_CODE").toString())
 def upstreamVersionName = project.property("UPSTREAM_VERSION_NAME").toString()
 def shiroikumaBuild = Integer.parseInt(project.property("BUILD_NUMBER").toString())
+def forkVersionCode = Integer.parseInt(project.property("FORK_VERSION_CODE").toString())
 
 // Pass null (not []) so the subprocess inherits PATH — same reason as getGitCommitCount above.
 def gitOutput = { String... command ->
@@ -142,9 +143,9 @@ if (upstreamBaseSha.length() != 8) {
 // convention, already carried by the sister apps (shiroikuma-oyokanri 4.1.0+057,
 // shiroikuma-rindenwa …+002). Unpadded, `~/tmp` sorts +10 before +2 and a directory shared by
 // every sister app's builds stops reading in build order. The padding is cosmetic to versionCode,
-// which stays UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER and keeps ordering on its own.
+// which is FORK_VERSION_CODE and keeps ordering on its own.
 ext {
-    versionCode = upstreamVersionCode * 10000 + shiroikumaBuild
+    versionCode = forkVersionCode
     versionName = "${upstreamVersionName}${upstreamPin}+${String.format('%03d', shiroikumaBuild)}"
     forkUpstreamVersionCode = upstreamVersionCode
     forkUpstreamVersionName = upstreamVersionName

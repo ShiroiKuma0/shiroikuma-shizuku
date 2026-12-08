@@ -255,9 +255,11 @@ def generateBundledChangelog = tasks.register("generateBundledChangelog") {
 
         def history = forkChangelogSource.exists() ? forkChangelogSource.getText("UTF-8") : ""
 
-        // The newest `## <version>` heading is the last release we wrote prose for.
+        // The newest `## <version>` heading is the last release we wrote prose for. Headings take the
+        // fork rules' form `## <version> — <yyyy-MM-dd>` (the bare `## <version>` of older sections
+        // still matches); `## Unreleased` is not a release and is skipped.
         def documented = ""
-        def headingMatcher = history =~ /(?m)^##[ \t]+(\S+)[ \t]*$/
+        def headingMatcher = history =~ /(?m)^##[ \t]+(?!Unreleased[ \t]*$)(\S+)(?:[ \t]+—[ \t]+\d{4}-\d{2}-\d{2})?[ \t]*$/
         if (headingMatcher.find()) {
             documented = headingMatcher.group(1)
         }
@@ -353,7 +355,7 @@ def verifyBundledChangelog = tasks.register("verifyBundledChangelog") {
         def bytes = bundledChangelogAsset.length()
         def newest = ""
         def newestAt = -1
-        def newestMatcher = asset =~ /(?m)^##[ \t]+(\S+)[ \t]*$/
+        def newestMatcher = asset =~ /(?m)^##[ \t]+(?!Unreleased[ \t]*$)(\S+)(?:[ \t]+—[ \t]+\d{4}-\d{2}-\d{2})?[ \t]*$/
         if (newestMatcher.find()) {
             newest = newestMatcher.group(1)
             newestAt = newestMatcher.end()
@@ -594,17 +596,19 @@ androidComponents {
 //   ./gradlew buildApk
 //
 // Assembles the signed shizukuplus release, copies it to ~/tmp under the house filename, and
-// bumps BUILD_NUMBER in gradle.properties so the next build is a fresh +N (never overwrite an
-// older APK — that is a standing rule).
+// raises BUILD_NUMBER and FORK_VERSION_CODE in gradle.properties so the next build is a fresh +N
+// with a fresh versionCode. An APK of that name already in ~/tmp stops the build: an older build
+// is never overwritten (a standing rule).
 // ---------------------------------------------------------------------------------------------
 tasks.register("buildApk") {
-    description = "Build the release APK, copy it to ~/tmp, and bump BUILD_NUMBER for next time."
+    description = "Build the release APK, copy it to ~/tmp, and raise BUILD_NUMBER and FORK_VERSION_CODE."
     group = "build"
     dependsOn("assembleShizukuplusRelease")
 
     def fvName = rootProject.ext.versionName
     def fvCode = rootProject.ext.versionCode
     def currentBuildNumber = rootProject.ext.forkBuildNumber
+    def currentVersionCode = rootProject.ext.versionCode
     def releaseApkDir = layout.buildDirectory.dir("outputs/apk/shizukuplus/release")
     def userHome = providers.systemProperty("user.home")
     def propsFile = rootProject.file("gradle.properties")
@@ -621,17 +625,26 @@ tasks.register("buildApk") {
         }
 
         def targetFile = new File(targetDir, apkName)
-        java.nio.file.Files.copy(apk.toPath(), targetFile.toPath(),
-            java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        if (targetFile.exists()) {
+            throw new GradleException("${targetFile} already exists — an older build is never overwritten. " +
+                "Raise BUILD_NUMBER in gradle.properties and build again.")
+        }
+        java.nio.file.Files.copy(apk.toPath(), targetFile.toPath())
         println("[1;36m>>> ${targetFile.absolutePath}[0m")
         println("[1;36m>>> versionCode ${fvCode}[0m")
 
-        // Auto-increment BUILD_NUMBER for the next build.
+        // Raise BUILD_NUMBER and FORK_VERSION_CODE for the next build. Anchored at the line start,
+        // so `BUILD_NUMBER=` never matches inside another key.
         def nextBuildNumber = currentBuildNumber + 1
-        propsFile.text = propsFile.text.replace(
-            "BUILD_NUMBER=${currentBuildNumber}\n",
-            "BUILD_NUMBER=${nextBuildNumber}\n")
-        println("[1;36m>>> BUILD_NUMBER bumped to ${nextBuildNumber}[0m")
+        def nextVersionCode = currentVersionCode + 1
+        def raised = propsFile.text
+            .replaceFirst(/(?m)^BUILD_NUMBER=${currentBuildNumber}$/, "BUILD_NUMBER=${nextBuildNumber}")
+            .replaceFirst(/(?m)^FORK_VERSION_CODE=${currentVersionCode}$/, "FORK_VERSION_CODE=${nextVersionCode}")
+        if (!(raised =~ /(?m)^BUILD_NUMBER=${nextBuildNumber}$/) || !(raised =~ /(?m)^FORK_VERSION_CODE=${nextVersionCode}$/)) {
+            throw new GradleException("Could not raise BUILD_NUMBER / FORK_VERSION_CODE in ${propsFile}")
+        }
+        propsFile.text = raised
+        println("[1;36m>>> BUILD_NUMBER raised to ${nextBuildNumber}, FORK_VERSION_CODE to ${nextVersionCode}[0m")
     }
 }
 

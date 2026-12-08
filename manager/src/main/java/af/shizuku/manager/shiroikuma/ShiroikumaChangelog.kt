@@ -52,15 +52,26 @@ object ShiroikumaChangelog {
     internal fun extractSection(text: String, versionName: String): String? {
         val lines = text.lines()
         // Match the heading exactly: a prefix match would let "…+001" be served by "…+0011", and
-        // an unpublished "+001" must never be answered with a different build's prose.
-        val start = lines.indexOfFirst { it.trimEnd() == "## $versionName" }
+        // an unpublished "+001" must never be answered with a different build's prose. The heading
+        // is `## <version> — <yyyy-MM-dd>` (the fork rules' form) or the older bare `## <version>`.
+        val start = lines.indexOfFirst { isHeadingFor(it, versionName) }
         if (start < 0) return null
         return sectionFrom(lines, start)
     }
 
+    internal fun isHeadingFor(line: String, versionName: String): Boolean {
+        val heading = line.trimEnd()
+        val bare = "## $versionName"
+        return heading == bare ||
+            (heading.startsWith("$bare ") && DATED_SUFFIX.matches(heading.substring(bare.length)))
+    }
+
+    private val DATED_SUFFIX = Regex("""[ \t]+—[ \t]+\d{4}-\d{2}-\d{2}""")
+
     private fun extractFirstSection(text: String): String? {
         val lines = text.lines()
-        val start = lines.indexOfFirst { it.startsWith("## ") }
+        // `## Unreleased` collects work not yet released — never the notes of an installed build.
+        val start = lines.indexOfFirst { it.startsWith("## ") && it.trimEnd() != "## Unreleased" }
         if (start < 0) return null
         return sectionFrom(lines, start)
     }
