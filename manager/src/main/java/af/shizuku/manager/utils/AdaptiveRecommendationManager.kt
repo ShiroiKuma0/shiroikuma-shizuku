@@ -253,23 +253,13 @@ object AdaptiveRecommendationManager {
                     if (forceStartWadb) {
                         ShizukuSettings.setForceStartWadbEnabled(true)
                     }
-                    Toast
-                        .makeText(
-                            appContext,
-                            R.string.diagnostics_tcp_mode_enabled_toast,
-                            Toast.LENGTH_SHORT,
-                        ).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(appContext, R.string.diagnostics_tcp_mode_enabled_toast, Toast.LENGTH_SHORT)
                     val activity = context as? android.app.Activity
                     if (activity == null || (!activity.isFinishing && !activity.isDestroyed)) {
                         onEnabled()
                     }
                 } else {
-                    Toast
-                        .makeText(
-                            appContext,
-                            R.string.tcp_mode_enable_failed,
-                            Toast.LENGTH_LONG,
-                        ).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(appContext, R.string.tcp_mode_enable_failed, Toast.LENGTH_LONG)
                 }
             }
         }
@@ -300,12 +290,7 @@ object AdaptiveRecommendationManager {
                     ?.putString(NetworkTrust.KEY_MODE, NetworkTrust.MODE_OPEN)
                     ?.putBoolean(NetworkTrust.KEY_AUTO_CLOSE, true)
                     ?.apply()
-                Toast
-                    .makeText(
-                        context,
-                        R.string.recommendation_tcp_guard_enabled_toast,
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, R.string.recommendation_tcp_guard_enabled_toast, Toast.LENGTH_SHORT)
                 onEnabled()
             },
         )

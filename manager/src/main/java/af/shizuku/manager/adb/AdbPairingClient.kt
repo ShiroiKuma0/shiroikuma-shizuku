@@ -1,9 +1,7 @@
 package af.shizuku.manager.adb
 
-import af.shizuku.telemetry.Telemetry
-import af.shizuku.telemetry.TelemetryLevel
-import android.net.ssl.SSLSockets
 import af.shizuku.manager.ShizukuSettings
+import android.net.ssl.SSLSockets
 import android.os.Build
 import androidx.annotation.RequiresApi
 import com.android.org.conscrypt.Conscrypt
