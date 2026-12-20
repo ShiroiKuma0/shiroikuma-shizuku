@@ -1,6 +1,8 @@
 package af.shizuku.manager.utils
 
 import af.shizuku.manager.R
+import af.shizuku.manager.shiroikuma.chrome.SkRole // FORK
+import af.shizuku.manager.shiroikuma.chrome.SkRoles // FORK
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.TypedValue
@@ -89,55 +91,56 @@ object ActionSheet {
         }
         dialog.setContentView(root)
         dialog.show()
+        // FORK: the house sheet — black panel with the major border (black-yellow-theme).
+        af.shizuku.manager.shiroikuma.ShiroikumaDialogs
+            .styleSheet(dialog)
         return dialog
     }
 
+    /**
+     * FORK: every action row is an outlined pill spanning the full width, its icon inside at the
+     * left (the black-yellow-theme menu rule) — never upstream's filled icon pill. A destructive
+     * action is red throughout.
+     */
     private fun row(
         context: Context,
         a: Action,
         dp: (Int) -> Int,
         onClick: () -> Unit,
     ): View {
-        val pillBg = if (a.destructive) com.google.android.material.R.attr.colorErrorContainer else com.google.android.material.R.attr.colorSecondaryContainer
-        val pillFg = if (a.destructive) com.google.android.material.R.attr.colorOnErrorContainer else com.google.android.material.R.attr.colorOnSecondaryContainer
-        val ripple = TypedValue().also { context.theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }
+        val color = SkRoles[if (a.destructive) SkRole.DELETE else SkRole.PILL_FRAME]
         return LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(56)
-            setPadding(dp(8), dp(4), dp(8), dp(4))
-            setBackgroundResource(ripple.resourceId)
+            minimumHeight = dp(48)
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            background =
+                af.shizuku.manager.shiroikuma.chrome.Pills
+                    .background(context, color)
             isClickable = true
             isFocusable = true
             setOnClickListener { onClick() }
             addView(
                 ImageView(context).apply {
                     setImageDrawable(ContextCompat.getDrawable(context, a.icon))
-                    setPadding(dp(10), dp(10), dp(10), dp(10))
-                    background = ContextCompat.getDrawable(context, R.drawable.shape_droplet_background)?.mutate()
-                    backgroundTintList =
-                        android.content.res.ColorStateList
-                            .valueOf(MaterialColors.getColor(context, pillBg, 0))
                     imageTintList =
                         android.content.res.ColorStateList
-                            .valueOf(MaterialColors.getColor(context, pillFg, 0))
+                            .valueOf(color)
                 },
-                LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(16) },
+                LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(12) },
             )
             addView(
                 TextView(context).apply {
                     text = a.label
-                    setTextAppearance(context.theme.resolveStyle(com.google.android.material.R.attr.textAppearanceBodyLarge))
-                    setTextColor(
-                        MaterialColors.getColor(
-                            context,
-                            if (a.destructive) androidx.appcompat.R.attr.colorError else com.google.android.material.R.attr.colorOnSurface,
-                            0,
-                        ),
-                    )
+                    setTextColor(color)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                 },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
             )
+            layoutParams =
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    topMargin = dp(6)
+                }
         }
     }
 

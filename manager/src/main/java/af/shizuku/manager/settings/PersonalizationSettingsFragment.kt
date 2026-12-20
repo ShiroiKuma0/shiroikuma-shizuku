@@ -174,6 +174,9 @@ class PersonalizationSettingsFragment : BaseSettingsFragment() {
         // Greyed (not hidden) while system colours win; its summary says why. isEnabled is
         // inverted from use_system_color, so android:dependency can't express it.
         paletteStylePreference.apply {
+            // FORK (白い熊, 2026-12-20): hidden. The house overlay goes on last and repaints every
+            // colour role, so a palette style chosen here would change nothing that can be seen.
+            isVisible = false
             isEnabled = !ThemeHelper.isUsingSystemColor()
             setOnPreferenceChangeListener { _, newValue ->
                 // The palette style changes every colour role: recreate, as for the accent.

@@ -1000,6 +1000,9 @@ class OnboardingActivity : AppActivity() {
             binding.btnPickBackupFile.applySpringTouch()
 
             // New installs start on the Shizuku palette; this is where they can pick the phone's colours instead.
+            // FORK (白い熊, 2026-12-20): the colour choice is hidden — the house overlay repaints
+            // every colour, so neither button would change what the app looks like.
+            binding.toggleColors.visibility = View.GONE
             binding.toggleColors.check(if (ThemeHelper.isUsingSystemColor()) R.id.btn_colors_system else R.id.btn_colors_shizuku)
             binding.toggleColors.addOnButtonCheckedListener { _, id, checked ->
                 if (!checked) return@addOnButtonCheckedListener

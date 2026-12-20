@@ -345,12 +345,15 @@ class PlusFeaturePreference(
             val cardView =
                 com.google.android.material.card.MaterialCardView(context).apply {
                     radius = (24 * context.resources.displayMetrics.density)
-                    // FORK: strokeWidth was 0 over a surface fill. In this theme every surface role
-                    // is the same pure black as the page, so that card had no edge at all — not flat,
-                    // but genuinely invisible. Ordinary content inside a panel: the MINOR border tier.
+                    // strokeWidth was 0 over a colorSurfaceVariant fill. In this theme every surface role
+                    // is the same pure black as the page, so that card had no edge at all — not flat, but
+                    // genuinely invisible. Ordinary content inside a panel, so the MINOR border tier.
                     val p = af.shizuku.manager.shiroikuma.ShiroikumaUiPrefs
-                    strokeWidth = (p.getInt(context, p.KEY_CARD_BORDER).coerceAtLeast(1) *
-                        context.resources.displayMetrics.density).toInt()
+                    strokeWidth =
+                        (
+                            p.getInt(context, p.KEY_CARD_BORDER).coerceAtLeast(1) *
+                                context.resources.displayMetrics.density
+                        ).toInt()
                     strokeColor = p.getInt(context, p.KEY_COLOR_BORDER_MINOR)
                     cardElevation = 0f
                     setCardBackgroundColor(

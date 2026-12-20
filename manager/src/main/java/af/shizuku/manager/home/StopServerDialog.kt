@@ -1,6 +1,7 @@
 package af.shizuku.manager.home
 
 import af.shizuku.manager.R
+import af.shizuku.manager.shiroikuma.showHouse // FORK
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.utils.UserStopFlag
 import android.content.Context
@@ -19,5 +20,5 @@ fun showStopServerDialog(context: Context) {
                 Shizuku.exit()
             }
         }.setNegativeButton(android.R.string.cancel, null)
-        .show()
+        .showHouse() // FORK: the house dialog
 }

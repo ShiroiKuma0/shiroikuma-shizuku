@@ -10,6 +10,58 @@ that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3590+2026-12-15.10-01.g9c94db8c+000 — 2026-12-20
+
+### 白い熊 雫
+
+- **Rebased onto upstream `r3590`** (`9c94db8c`, 2026-12-15) — 79 upstream commits, every fork
+  change carried over: no phone-home, the house look, prompt-free `rish`, Device Owner powers.
+- **The new action sheet of the Apps list is in the house look**: a black sheet with the yellow
+  border, every action an outlined pill across the full width with its icon inside at the left,
+  destructive actions red.
+- **Upstream’s new Palette style picker and the colour choice in onboarding are hidden** — the
+  house colours go on last and repaint every colour, so neither could change what the app looks like.
+- **The home top bar follows upstream’s new rule**: the stop button sits on the status card’s icon,
+  and the × in the top bar appears only when “Stop button in top bar” is on (Experimental). The
+  long-press on the cog still opens the 白い熊 雫 UI page.
+- The stop confirmation and upstream’s new TCP-mode messages use the house dialog and the house
+  toast.
+- Japanese for all 42 new upstream strings, and the reworded API-scopes note brought up to date.
+
+### Upstream ShizukuPlus r3511 → r3590 (`48c1001e..9c94db8c`)
+
+- **Security (#739–#746):** the server re-checks an app’s scope and feature on every Plus
+  sub-binder call, so a client no longer keeps a binder after its access is removed; an authorised
+  client can no longer grant Shizuku access to another app; silent installs no longer pre-grant
+  every runtime permission; restore archives are checked before extraction (no writing outside the
+  target directory); `elevateApp` and the SELinux mapping obey the caller’s API scopes; per-app
+  scopes, the firewall and the unrestricted options survive a server restart; permission
+  capture and re-grant fail closed.
+- **Turning off a tool scope also blocks an app’s shell commands** (Package Manager, Activity,
+  AppOps or System Settings), because a command cannot be matched to one scope. New: “Scopes also
+  block shell” in Startup & behavior (on), and “Keep shell commands” per app in the API scopes
+  dialog.
+- **New per-app “Personal data & device control” scope**: AICore+ screen capture, input injection
+  and window hierarchy, and ContinuityBridge, need it.
+- **Start no longer turns USB debugging back on** when wireless debugging already reaches adbd; new
+  setting “Turn on USB debugging to start” (on). A TCP-mode restore no longer restarts adbd when
+  both debugging switches are off.
+- **Auto-restart pauses when you switch wireless debugging off on Wi-Fi** (setting “Pause restart
+  when wireless debugging turns off”).
+- Ports from sister forks: the manager-APK watch re-arms after an app update without a server
+  restart; pairing uses `SSLSockets` on Android 12+; with no Wi-Fi the start worker no longer waits
+  for an authorisation that never comes.
+- The in-app update streams the APK into `pm` on stdin instead of staging it in the shell-writable
+  `/data/local/tmp`.
+- AICore+ window hierarchies report bounds and are streamed, so large dumps no longer fail.
+- Home: status-card icons, the stop button on the status card, fluid card motion by default, cards
+  make room half way over a neighbour, Titles-only keeps each card’s title, no more jumping of the
+  held card; widget and pairing glyphs.
+- Settings: Service Doctor rows, a new action sheet, layout editor can hide settings, collapsible
+  fixes; Motion styles moved to Developer options.
+- `ACCESS_FINE_LOCATION` dropped; the ADB private key is no longer logged in debug builds; nav bar
+  labels sized from the system font’s real line height.
+
 ## 13.7.0.r3511+2026-12-07.15-32.g48c1001e+002 — 2026-12-08
 
 ### 白い熊 雫

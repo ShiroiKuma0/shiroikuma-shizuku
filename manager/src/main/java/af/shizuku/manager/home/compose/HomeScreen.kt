@@ -18,6 +18,9 @@ import af.shizuku.manager.shiroikuma.TextButton // FORK
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -118,8 +121,21 @@ fun HomeScreen(
                             )
                         }
                     } else {
-                        // Upstream r3424: Stop only while a server is running.
-                        if (isServerRunning) {
+                        // Upstream r3590: Stop is an X here only if the user opted in
+                        // (Experimental); otherwise it lives on the status card icon.
+                        var stopInTopBar by remember { mutableStateOf(ShizukuSettings.isStopInTopBarEnabled()) }
+                        DisposableEffect(context) {
+                            val prefs = ShizukuSettings.getPreferences()
+                            val listener =
+                                android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                                    if (key == ShizukuSettings.Keys.KEY_STOP_IN_TOP_BAR) {
+                                        stopInTopBar = ShizukuSettings.isStopInTopBarEnabled()
+                                    }
+                                }
+                            prefs.registerOnSharedPreferenceChangeListener(listener)
+                            onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+                        }
+                        if (stopInTopBar && isServerRunning) {
                             IconButton(onClick = {
                                 HapticUtils.tap(localView)
                                 onStopClick()

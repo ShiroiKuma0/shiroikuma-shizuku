@@ -259,7 +259,7 @@ class BehaviorSettingsFragment :
                                         ?.putBoolean("on_device_adb_tcp", false)
                                         ?.apply()
                                 }
-                                Toast.makeText(appContext, R.string.tcp_mode_enable_failed, Toast.LENGTH_LONG).show()
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(appContext, R.string.tcp_mode_enable_failed, Toast.LENGTH_LONG)
                             }
                         }
                     } else {

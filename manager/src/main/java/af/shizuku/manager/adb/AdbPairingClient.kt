@@ -1,7 +1,7 @@
 package af.shizuku.manager.adb
 
-import android.net.ssl.SSLSockets
 import af.shizuku.manager.ShizukuSettings
+import android.net.ssl.SSLSockets
 import android.os.Build
 import androidx.annotation.RequiresApi
 import com.android.org.conscrypt.Conscrypt

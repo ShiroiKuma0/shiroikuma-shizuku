@@ -111,40 +111,6 @@ class ThemeDelegateImpl : ThemeDelegate {
         // Outline-only High contrast: system colours always (they have no generated scheme), and
         // every colour source while Full colour schemes is off.
         if (ShizukuSettings.isHighContrastEnabled() &&
-            (ThemeHelper.isUsingSystemColor() || !ShizukuSettings.isExperimentalColorSchemesEnabled())
-        ) {
-            val dark = context.resources.configuration.isNight()
-            theme.applyStyle(if (dark) R.style.ThemeOverlay_HighContrast_Dark else R.style.ThemeOverlay_HighContrast, true)
-        }
-
-        // View progress indicators: the overlay swaps in MDC's Wavy styles (waveAmplitude,
-        // wavelength, waveSpeed, indicatorTrackGapSize), so no per-layout code is needed.
-        if (ShizukuSettings.isWavyProgressEnabled()) {
-            theme.applyStyle(R.style.ThemeOverlay_Expressive_Progress, true)
-        }
-
-        if (!ShizukuSettings.isExpressiveMotionScheme()) {
-            theme.applyStyle(R.style.ThemeOverlay_Motion_Standard, true)
-        }
-
-        if (!ShizukuSettings.isExpressiveDialogsEnabled()) {
-            theme.applyStyle(R.style.ThemeOverlay_Dialogs_Classic, true)
-        }
-
-        val blackStyle = ThemeHelper.getThemeStyleRes(context)
-        theme.applyStyle(blackStyle, true)
-        // AMOLED's dim outlines only at standard contrast; with High contrast or a raised level the
-        // stronger outlines stay (applied after them, Black's used to silently replace them).
-        if (!ShizukuSettings.isHighContrastEnabled() && contrastLevel(context) == 0) {
-            when (blackStyle) {
-                R.style.ThemeOverlay_Black -> theme.applyStyle(R.style.ThemeOverlay_Black_Outlines, true)
-                R.style.ThemeOverlay_Black_Plus -> theme.applyStyle(R.style.ThemeOverlay_Black_Plus_Outlines, true)
-            }
-        }
-
-        // Outline-only High contrast: system colours always (they have no generated scheme), and
-        // every colour source while Full colour schemes is off.
-        if (ShizukuSettings.isHighContrastEnabled() &&
             (ThemeHelper.isUsingSystemColor() || (!ShizukuSettings.isExperimentalColorSchemesEnabled() && !usesPalette()))
         ) {
             val dark = context.resources.configuration.isNight()
