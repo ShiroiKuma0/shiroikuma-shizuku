@@ -117,11 +117,12 @@ class ReleaseDigestTest {
 
     @Test
     fun onlyReleasesUpToTheInstalledBuildAreNew() {
-        assertTrue(UpdateChecker.isNewSince("13.7.0.r15", 10, 20))
-        assertTrue(UpdateChecker.isNewSince("v13.7.0.r20", 10, 20))
-        assertFalse(UpdateChecker.isNewSince("13.7.0.r10", 10, 20))
-        assertFalse(UpdateChecker.isNewSince("13.7.0.r21", 10, 20))
-        assertFalse(UpdateChecker.isNewSince("13.7.0.r15", 0, 20))
+        // FORK: parseVersionCode reads rNNNN * 1000 + our build counter.
+        assertTrue(UpdateChecker.isNewSince("13.7.0.r15", 10_000, 20_000))
+        assertTrue(UpdateChecker.isNewSince("v13.7.0.r20", 10_000, 20_000))
+        assertFalse(UpdateChecker.isNewSince("13.7.0.r10", 10_000, 20_000))
+        assertFalse(UpdateChecker.isNewSince("13.7.0.r21", 10_000, 20_000))
+        assertFalse(UpdateChecker.isNewSince("13.7.0.r15", 0, 20_000))
     }
 
     @Test

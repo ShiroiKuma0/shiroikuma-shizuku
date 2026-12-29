@@ -625,4 +625,6 @@
     <string name="doctor_check_background">バックグラウンド制限: %1$s</string>
     <string name="settings_companion_mode_summary">標準Shizukuへすばやく切り替えるためのカードをホーム画面に表示します</string>
     <string name="home_companion_description">標準Shizukuがインストールされています。白い熊 雫 に問題があるときの予備として使えます。</string>
+    <string name="settings_auto_disable_wireless_debugging">ワイヤレスデバッグを自動で無効にする</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">白い熊 雫 の起動を確認したら、ワイヤレスデバッグをオフにします。ペアリング中や起動に失敗した後は、やり直せるようにオンのままにします</string>
 </resources>

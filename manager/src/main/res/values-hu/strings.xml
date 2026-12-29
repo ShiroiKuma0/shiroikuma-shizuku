@@ -177,9 +177,7 @@
         hitelesítési párbeszédpanel felugrik.</string>
     <string name="settings_use_system_color">Használja a rendszertéma színét</string>
     <string name="settings_watchdog">Őrzőkutya</string>
-    <string name="settings_watchdog_summary">A 白い熊 雫 automatikus újraindítása összeomlás esetén</string>
-    <string name="settings_tcp_mode_summary">"Lehetővé teszi a 白い熊 雫 újraindítását Wi-Fi nélkül.
-        (A 白い熊 雫nak egyszer el kellett indulnia az újraindítás óta.)"</string>
+    <string name="settings_watchdog_summary">A Shizuku automatikus újraindítása összeomlás esetén</string>
     <string name="settings_tcp_mode_dialog_close_port">"A TCP port azonnal lezárásra kerül. A TCP
         mód újbóli bekapcsolásához Wi-Fi-kapcsolatra lesz szüksége. Folytatja?"</string>
     <string name="settings_tcp_mode_closing_port">TCP port lezárása...</string>

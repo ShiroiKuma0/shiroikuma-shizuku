@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">白い熊 雫</string>
     <!-- To translators: you can leave your here -->
     <string name="translation_contributors">thejaustin</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">Ekspressiv İkon Formaları</string>
     <string name="settings_expressive_shapes_summary">İkonlar üçün asimmetrik yarpaq və damla formalarından istifadə edin</string>
@@ -593,7 +592,6 @@
     <string name="changelog_title">Yeniliklər</string>
     <string name="changelog_close">Bağla</string>
     <string name="aicore_plus_label">AICore+ Avtomatlaşdırma Körpüsü</string>
-    <string name="aicore_plus_description">白い熊 雫 AICore+ funksiyaları üçün tələb olunur. Sİ ilə idarə olunan avtomatlaşdırma üçün imtiyazlı Arayüz iyerarxiyasının çıxarılmasını və fiziki daxiletmə simulyasiyasını təmin edir. Şifrələri və ya şəxsi məlumatları izləmir.</string>
     <!-- Common action labels -->
     <string name="action_clear_all">Hamısını Təmizlə</string>
     <string name="action_continue">Davam et</string>

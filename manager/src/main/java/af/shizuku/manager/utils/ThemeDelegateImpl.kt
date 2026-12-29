@@ -23,6 +23,7 @@ class ThemeDelegateImpl : ThemeDelegate {
             ShizukuSettings.isBoldTypographyEnabled() + ShizukuSettings.isExpandedHeadersEnabled() +
             ShizukuSettings.getCornerRoundingOverride() + ShizukuSettings.isAmoledPlusEnabled() +
             ShizukuSettings.isHighContrastEnabled() + ShizukuSettings.isExpressiveAnimationsEnabled() +
+            ShizukuSettings.getDesignTheme() +
             ShizukuSettings.isExperimentalColorSchemesEnabled() + contrastLevel(context) +
             ShizukuSettings.isExpressiveDialogsEnabled() +
             (ShizukuSettings.getPreferences()?.let { listOf("style_status_buttons", "style_nav_bar", "corners_nav_bar").joinToString { k -> it.getString(k, "") ?: "" } } ?: "")

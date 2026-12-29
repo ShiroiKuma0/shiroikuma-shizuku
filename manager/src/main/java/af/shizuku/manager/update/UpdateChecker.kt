@@ -1,7 +1,6 @@
 package af.shizuku.manager.update
 
 import af.shizuku.manager.BuildConfig
-import af.shizuku.telemetry.Telemetry
 import android.util.Xml
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -332,7 +331,7 @@ object UpdateChecker {
                     requestMethod = "GET"
                     connectTimeout = CONNECT_TIMEOUT_MS
                     readTimeout = READ_TIMEOUT_MS
-                    setRequestProperty("User-Agent", "Shizuku+/${BuildConfig.VERSION_NAME}")
+                    setRequestProperty("User-Agent", "shiroikuma-shizuku/${BuildConfig.VERSION_NAME}")
                 }
             } catch (e: Exception) {
                 Timber.tag(TAG).w(e, "Failed to open connection to Atom feed")
@@ -420,7 +419,7 @@ object UpdateChecker {
             requestMethod = "GET"
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
-            setRequestProperty("User-Agent", "白い熊 雫/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "shiroikuma-shizuku/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) return null
@@ -476,7 +475,7 @@ object UpdateChecker {
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
             setRequestProperty("Accept", "application/vnd.github.v3+json")
-            setRequestProperty("User-Agent", "白い熊 雫/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "shiroikuma-shizuku/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {

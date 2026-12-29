@@ -1,13 +1,10 @@
 package af.shizuku.manager.update
 
-import af.shizuku.manager.BuildConfig
 import af.shizuku.manager.R
-import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.home.ChangelogDialogFragment
-import af.shizuku.manager.home.ChangelogDialogFragment.ReleaseItem
-import af.shizuku.manager.home.changelog.ReleaseStore
-import af.shizuku.manager.home.changelog.TimelineRelease
-import af.shizuku.manager.home.changelog.UpdateSummaryBinder
+import af.shizuku.manager.home.changelog.ChangelogParser
+import af.shizuku.manager.shiroikuma.ShiroikumaDialogs
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.CustomTabsHelper
 import android.content.Intent
 import android.net.Uri
@@ -19,8 +16,8 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import io.noties.markwon.Markwon
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -31,69 +28,40 @@ import java.util.Locale
  * and graceful signature mismatch handling.
  */
 object UpdateDialogHelper {
-    private const val RELEASES_PAGE = "https://github.com/thejaustin/ShizukuPlus/releases"
+    private const val RELEASES_PAGE = "https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases"
 
     /**
-     * "Update available": sums up everything between the installed version and [info], not only the
-     * notes of the newest build. The newest build's notes show at once; the rest fills in when loaded.
+     * "Update available". FORK: the notes come with the update check itself; upstream fetches every
+     * release in between and opens its own timeline, this fork makes no second request and its
+     * "Release notes" button opens our release page.
      */
     fun showUpdateAvailableDialog(
         activity: FragmentActivity,
         info: UpdateChecker.UpdateInfo,
         onDownload: () -> Unit,
     ) {
-        val view = activity.layoutInflater.inflate(R.layout.dialog_update_summary, null)
-        val binder = UpdateSummaryBinder(view)
-        val installed = TimelineRelease.installedTag
-        binder.bindVersions(installed, info.versionName)
-        binder.setLoading(true)
-        if (info.requiresManualDownload) {
-            binder.note = activity.getString(R.string.update_available_manual_message, info.versionName)
-        }
-
-        val pending =
-            activity.lifecycleScope.async {
-                UpdateChecker.fetchReleasesSince(
-                    sinceVersionCode = UpdateChecker.parseVersionCode(BuildConfig.VERSION_NAME),
-                    upToVersionCode = info.versionCode,
-                )
-            }
-        val fill =
-            activity.lifecycleScope.launch {
-                val newest =
-                    ReleaseItem(info.versionName, info.publishedAt, info.releaseNotes, isNew = true, isPrerelease = info.isPrerelease)
-                var shown = info.releaseNotes.isNotBlank() && binder.bind(listOf(newest), installed)
-                val all = pending.await().map { ReleaseItem(it.tagName, it.publishedAt, it.body, it.isNew, it.isPrerelease) }
-                if (all.any { it.isNew }) shown = binder.bind(all, installed)
-                binder.setLoading(false)
-                if (!shown) binder.showMessage(R.string.update_no_release_notes)
-            }
-
+        val published =
+            info.publishedAt.takeIf { it.isNotEmpty() }?.let { UpdateChecker.formatPublishedDate(it) }
+        val notes =
+            ChangelogParser
+                .plainify(info.releaseNotes.substringBefore("## 📦 Recent Releases"))
+                .trim()
+                .ifEmpty { activity.getString(R.string.update_no_release_notes) }
+        val head = listOfNotNull(info.versionName, published).joinToString(" · ")
+        val manual = if (info.requiresManualDownload) activity.getString(R.string.update_available_manual_message, info.versionName) + "\n\n" else ""
+        val openReleases = { CustomTabsHelper.launchUrlOrCopy(activity, RELEASES_PAGE) }
         val builder =
             MaterialAlertDialogBuilder(activity)
-                .setTitle(R.string.update_available_title)
-                .setView(view)
+                .setTitle(activity.getString(R.string.update_available_title) + if (info.isPrerelease) " ⚠ Dev" else "")
+                .setMessage(Markwon.create(activity).toMarkdown("**$head**\n\n$manual$notes"))
                 .setNegativeButton(R.string.update_later, null)
-                .setNeutralButton(R.string.changelog_all_changes) { _, _ ->
-                    activity.lifecycleScope.launch {
-                        ReleaseStore.put(activity.applicationContext, pending.await())
-                        val fm = activity.supportFragmentManager
-                        if (!fm.isStateSaved) {
-                            // The full list, whatever the style: the Popup one would only repeat this dialog.
-                            ChangelogDialogFragment
-                                .newInstance(info.versionName, forceTimeline = ShizukuSettings.getChangelogStyle() != "classic")
-                                .show(fm, ChangelogDialogFragment.TAG)
-                        }
-                    }
-                }.setOnDismissListener { fill.cancel() }
+                .setNeutralButton(R.string.update_release_notes) { _, _ -> openReleases() }
         if (info.requiresManualDownload) {
-            builder.setPositiveButton(R.string.update_view_on_github) { _, _ ->
-                CustomTabsHelper.launchUrlOrCopy(activity, RELEASES_PAGE)
-            }
+            builder.setPositiveButton(R.string.update_view_on_github) { _, _ -> openReleases() }
         } else {
             builder.setPositiveButton(R.string.update_download) { _, _ -> onDownload() }
         }
-        builder.show()
+        builder.showHouse()
     }
 
     fun showDownloadProgressDialog(
@@ -125,6 +93,7 @@ object UpdateDialogHelper {
                 .create()
 
         dialog.show()
+        ShiroikumaDialogs.style(dialog)
 
         var handledCompletion = false
 
@@ -165,7 +134,7 @@ object UpdateDialogHelper {
                         if (dialog.isShowing) {
                             dialog.dismiss()
                         }
-                        Toast.makeText(activity, state.message, Toast.LENGTH_SHORT).show()
+                        ShiroikumaToast.show(activity, state.message, Toast.LENGTH_SHORT)
                     }
                     is UpdateManager.UpdateState.Error -> {
                         if (dialog.isShowing) {
@@ -178,7 +147,7 @@ object UpdateDialogHelper {
                                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases"))
                                 activity.startActivity(intent)
                             }.setNegativeButton(android.R.string.cancel, null)
-                            .show()
+                            .showHouse()
                     }
                     is UpdateManager.UpdateState.Idle -> {
                         // Idle
@@ -197,7 +166,7 @@ object UpdateDialogHelper {
     ) {
         when (result) {
             is UpdateManager.InstallResult.Success -> {
-                Toast.makeText(activity, R.string.update_installed_success, Toast.LENGTH_SHORT).show()
+                ShiroikumaToast.show(activity, R.string.update_installed_success, Toast.LENGTH_SHORT)
             }
             is UpdateManager.InstallResult.NeedsSystemInstaller -> {
                 if (!updateManager.canRequestPackageInstalls()) {
@@ -213,7 +182,7 @@ object UpdateDialogHelper {
                 showSignatureMismatchManualDialog(activity)
             }
             is UpdateManager.InstallResult.Failed -> {
-                Toast.makeText(activity, result.message, Toast.LENGTH_LONG).show()
+                ShiroikumaToast.show(activity, result.message, Toast.LENGTH_LONG)
             }
         }
     }
@@ -235,7 +204,7 @@ object UpdateDialogHelper {
                 .setTitle(R.string.update_signature_mismatch_title)
                 .setMessage(R.string.update_migrate_device_owner)
                 .setPositiveButton(android.R.string.ok, null)
-                .show()
+                .showHouse()
             return
         }
         MaterialAlertDialogBuilder(activity)
@@ -247,12 +216,12 @@ object UpdateDialogHelper {
                     val success = unchanged && UpdateInstaller.forceUpdateWithShizuku(activity, file)
                     if (!success) {
                         withContext(Dispatchers.Main) {
-                            Toast.makeText(activity, R.string.update_migrate_failed, Toast.LENGTH_LONG).show()
+                            ShiroikumaToast.show(activity, R.string.update_migrate_failed, Toast.LENGTH_LONG)
                         }
                     }
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     fun showSignatureMismatchManualDialog(activity: FragmentActivity) {
@@ -263,7 +232,7 @@ object UpdateDialogHelper {
                 val intent = Intent(activity, af.shizuku.manager.settings.SettingsActivity::class.java)
                 activity.startActivity(intent)
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private fun showPermissionRequiredDialog(
@@ -282,7 +251,7 @@ object UpdateDialogHelper {
                     activity.startActivity(intent)
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private fun formatBytes(bytes: Long): String {

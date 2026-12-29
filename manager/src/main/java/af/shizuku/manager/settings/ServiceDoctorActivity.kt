@@ -337,7 +337,9 @@ class ServiceDoctorActivity : AppBarActivity() {
                             if (Shizuku.pingBinder()) {
                                 val lifted = withContext(Dispatchers.IO) { DeviceOptimizer.liftPhantomLimit() }
                                 withContext(Dispatchers.Main) {
-                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.service_doctor_fix_phantom_attempted, Toast.LENGTH_SHORT)
+                                    val msg = if (lifted) R.string.service_doctor_fix_phantom_attempted_v2 else R.string.service_doctor_fix_blocked_generic
+                                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, msg, Toast.LENGTH_SHORT)
+                                    runDiagnostics()
                                 }
                             } else {
                                 withContext(Dispatchers.Main) {
@@ -383,7 +385,7 @@ class ServiceDoctorActivity : AppBarActivity() {
 
     private fun fixUsbMode() {
         setBusy(true)
-        Toast.makeText(this, R.string.usb_mode_fixing, Toast.LENGTH_SHORT).show()
+        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this, R.string.usb_mode_fixing, Toast.LENGTH_SHORT)
         serviceScope.launch {
             val fixed =
                 try {
@@ -395,7 +397,7 @@ class ServiceDoctorActivity : AppBarActivity() {
             // The screen may be gone by now; its messages go with it.
             ensureActive()
             if (fixed) {
-                Toast.makeText(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT).show()
+                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(this@ServiceDoctorActivity, R.string.doctor_fix_applied, Toast.LENGTH_SHORT)
             } else {
                 SettingsPage.Developer.HighlightDefaultUsbMode.launch(this@ServiceDoctorActivity)
             }

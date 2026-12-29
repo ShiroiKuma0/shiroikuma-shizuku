@@ -3,7 +3,6 @@ package af.shizuku.manager.home
 import af.shizuku.manager.R
 import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.databinding.HomePluginsItemBinding
-import af.shizuku.manager.plugin.PluginManager
 import af.shizuku.manager.settings.SettingsActivity
 import af.shizuku.manager.utils.IconStyleHelper
 import android.view.LayoutInflater
@@ -38,13 +37,7 @@ class PluginsHomeViewHolder(
         HomeEditMode.applyOverlay(containerBinding)
         IconStyleHelper.applyToCardIcon(binding.icon, originalIcon, "home_plugins")
         binding.text1.setText(R.string.home_plugins_title)
-        val installedCount = PluginManager.getInstalledPlugins(context).size
-        binding.text2.text =
-            if (installedCount > 0) {
-                context.getString(R.string.home_plugins_summary_active, installedCount)
-            } else {
-                context.getString(R.string.home_plugins_summary)
-            }
+        binding.text2.setText(R.string.home_plugins_summary)
     }
 
     override fun onClick(v: View) {

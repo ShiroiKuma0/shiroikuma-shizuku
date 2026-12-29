@@ -2,12 +2,11 @@ package af.shizuku.manager.settings
 
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.plugin.PluginInstallState
-import af.shizuku.manager.plugin.PluginManager
 import af.shizuku.manager.plugin.PlusFeatureRegistry
 import af.shizuku.manager.scripting.PendingModule
 import af.shizuku.manager.scripting.ScriptModule
 import af.shizuku.manager.scripting.ScriptModules
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.widget.FloatingNavBar
 import android.net.Uri
 import android.os.Bundle
@@ -27,7 +26,7 @@ import kotlinx.coroutines.withContext
  * Accessible as a top-level Settings entry, a Floating Nav Bar tab, and/or a Home screen card
  * (users can choose any combination in the Visibility & Placement section).
  */
-class PluginsSettingsFragment : AddOnInstallFragment() {
+class PluginsSettingsFragment : BaseSettingsFragment() {
     private var scriptModules: List<ScriptModule> = emptyList()
     private var isCheckingModule = false
 
@@ -124,7 +123,7 @@ class PluginsSettingsFragment : AddOnInstallFragment() {
         lifecycleScope.launch {
             try {
                 ScriptModules.install(ctx.applicationContext, pending)
-                Toast.makeText(ctx, getString(R.string.addon_installed, pending.info.name), Toast.LENGTH_SHORT).show()
+                ShiroikumaToast.show(ctx, getString(R.string.addon_installed, pending.info.name), Toast.LENGTH_SHORT)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -178,17 +177,11 @@ class PluginsSettingsFragment : AddOnInstallFragment() {
                 setOnPreferenceClickListener {
                     // Any type: file managers disagree on what a .zip is, and the contents decide anyway.
                     runCatching { pickModule.launch(arrayOf("*/*")) }
-                        .onFailure { Toast.makeText(ctx, R.string.addon_error_no_picker, Toast.LENGTH_LONG).show() }
+                        .onFailure { ShiroikumaToast.show(ctx, R.string.addon_error_no_picker, Toast.LENGTH_LONG) }
                     true
                 }
             },
         )
-    }
-
-    override fun onAddOnsChanged() = rebuildScreen()
-
-    override fun onAddOnInstalled() {
-        SettingsActivity.openSentryPlugin(context ?: return)
     }
 
     private fun rebuildScreen() = keepingScrollPosition { rebuildScreenContent() }
@@ -198,54 +191,7 @@ class PluginsSettingsFragment : AddOnInstallFragment() {
         val screen = preferenceScreen ?: return
         screen.removeAll()
 
-        // 1. Optional Downloadable Plugins (crash reporting is the only one)
-        val optionalCat =
-            CollapsiblePreferenceCategory(ctx).apply {
-                key = "category_plugins_optional"
-                openByDefault()
-                title = getString(R.string.plugins_category_optional)
-                setIcon(R.drawable.ic_integration_instructions_24)
-            }
-        screen.addPreference(optionalCat)
-
-        optionalCat.addPreference(
-            Preference(ctx).apply {
-                key = "plugin_sentry_entry"
-                title = getString(R.string.sentry_plugin_title)
-                summary = sentryStatusSummary(ctx)
-                setIcon(R.drawable.ic_bug_report_24)
-                fragment = SentryPluginSettingsFragment::class.java.name
-            },
-        )
-
-        optionalCat.addPreference(
-            Preference(ctx).apply {
-                key = "plugins_add_from_file"
-                title = getString(if (isInstalling) R.string.addon_installing else R.string.addon_from_file_title)
-                summary = getString(R.string.addon_from_file_summary)
-                setIcon(R.drawable.ic_install_24)
-                isEnabled = !isInstalling
-                setOnPreferenceClickListener {
-                    pickAddOnFile()
-                    true
-                }
-            },
-        )
-
-        if (PluginManager.isSentryPluginInstalled(ctx)) {
-            optionalCat.addPreference(
-                Preference(ctx).apply {
-                    key = "plugins_update"
-                    title = getString(R.string.plugins_refresh_title)
-                    setIcon(R.drawable.ic_refresh_24)
-                    isEnabled = !isInstalling
-                    setOnPreferenceClickListener {
-                        updateAddOn()
-                        true
-                    }
-                },
-            )
-        }
+        // FORK: upstream's first section, the downloadable add-ons, is not here.
 
         // 2. Script modules
         addScriptModules(screen)
@@ -321,7 +267,7 @@ class PluginsSettingsFragment : AddOnInstallFragment() {
                     if (wantOn) {
                         if ("plugins" !in currentKeys) {
                             if (currentKeys.size >= 5) {
-                                Toast.makeText(ctx, R.string.plugins_placement_navbar_full, Toast.LENGTH_LONG).show()
+                                ShiroikumaToast.show(ctx, R.string.plugins_placement_navbar_full, Toast.LENGTH_LONG)
                                 return@setOnPreferenceChangeListener false
                             }
                             // Insert before Settings when present, otherwise append
@@ -353,19 +299,5 @@ class PluginsSettingsFragment : AddOnInstallFragment() {
                 }
             },
         )
-    }
-
-    companion object {
-        fun sentryStatusSummary(ctx: android.content.Context): String =
-            when (PluginManager.getSentryInstallState(ctx)) {
-                PluginInstallState.NOT_INSTALLED -> ctx.getString(R.string.sentry_plugin_status_not_installed)
-                PluginInstallState.INSTALLED_DISABLED -> ctx.getString(R.string.sentry_plugin_status_disabled)
-                PluginInstallState.ACTIVE -> ctx.getString(R.string.sentry_plugin_status_active)
-                PluginInstallState.QUOTA_REACHED -> ctx.getString(R.string.sentry_plugin_status_quota)
-                PluginInstallState.LOAD_FAILED -> {
-                    val err = PluginManager.getLastLoadError(ctx, PluginManager.PLUGIN_ID_SENTRY)
-                    err ?: ctx.getString(R.string.sentry_plugin_status_error)
-                }
-            }
     }
 }

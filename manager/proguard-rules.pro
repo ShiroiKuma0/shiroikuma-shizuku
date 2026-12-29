@@ -201,8 +201,6 @@
 
 
 
-# Keep telemetry plugin contract intact so dynamically loaded .spp plugins can bind to it.
--keep class af.shizuku.telemetry.** { *; }
 -dontwarn androidx.compose.**
 
 # android.hardware.fingerprint.FingerprintManager and its inner classes were removed from

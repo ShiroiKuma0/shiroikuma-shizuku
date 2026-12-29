@@ -162,8 +162,6 @@
     <string name="settings_watchdog">看門狗</string>
     <string name="settings_watchdog_summary">如果 白い熊 雫 崩潰，則自動重新啟動。</string>
     <string name="settings_watchdog_not_running">已開啟，目前未執行</string>
-    <string name="settings_device_hardening_summary">讓 Shizuku 與終端機用戶端不受 Doze 限制、自動授予 WRITE_SECURE_SETTINGS、同步啟動器二進位檔，並在看門狗開啟時解除此應用程式的背景與電池限制</string>
-    <string name="settings_tcp_mode_summary">"讓雫能在沒有 Wi-Fi 的情況下重新開始。（雫自重啟後應該開始過一次）"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP連接埠將立即關閉。您需要連接Wi-Fi才能重新啟用TCP模式。是否繼續？"</string>
     <string name="settings_tcp_mode_closing_port">正在關閉 TCP 連接埠...</string>
     <string name="settings_restart_dialog_title">需要重啟</string>
@@ -187,7 +185,6 @@
     <!-- Root Integration (renamed from Legacy Compatibility) -->
     <string name="settings_usb_phone_switch_notify">USB 連線與切換通知</string>
     <string name="settings_fake_su">Root 應用程式轉譯器（SU Bridge）</string>
-    <string name="settings_fake_su_summary">讓標準僅限 root 的應用程式（例如 NeoBackup、AdAway 與 Swift Backup）透過 白い熊 雫 運作，而無需永久 root 手機。</string>
     <string name="settings_root_integration_hub">Root 相容性中心</string>
     <string name="root_hub_shizuku_aware_note">SU Bridge 讓未 root 的裝置透過 Shizuku shell 或暫時的 root 權限獲得類似 root 的指令存取能力。點按「一鍵設定」可自動設定支援的應用程式，或點按「複製路徑並開啟」將具有自訂 SU 設定的應用程式直接指向此橋接。</string>
     <string name="su_bridge_step_1">1. 從主畫面匯出 Shizuku 檔案，或將 SU bridge 部署到 /data/local/tmp。</string>
@@ -202,7 +199,6 @@
     <string name="su_bridge_configure_dialog_message">1. SU bridge 路徑已複製到剪貼簿：\n\n%1$s\n\n2. 開啟 %2$s，找到其 root／二進位檔路徑設定：\n\n%3$s\n\n3. 貼上已複製的 SU bridge 路徑。</string>
     <string name="su_bridge_open_app">開啟應用程式</string>
     <!-- Sentry Offline Notice -->
-    <string name="sentry_offline_report_github">在 GitHub 上回報</string>
     <!-- Bug Report Dialog -->
     <string name="bug_report_dialog_before_reporting">首先，請執行以下操作：</string>
     <string name="bug_report_dialog_link_update">最新版本</string>
@@ -344,7 +340,6 @@
     <string name="settings_binder_firewall">應用程式連線防火牆（Binder 防護）</string>
     <string name="settings_binder_firewall_summary">檢查並封鎖應用程式在未經您同意的情況下，試圖存取受限 Android 系統服務的隱匿背景請求</string>
     <string name="settings_shadow_binder">應用程式偽裝與隱形防護</string>
-    <string name="settings_shadow_binder_summary">讓 白い熊 雫 與所選的敏感應用程式不被 root 偵測工具、銀行應用程式與遊戲掃描器察覺</string>
     <!-- Automation Engine (Issue #435) -->
     <!-- Companion Mode -->
     <string name="settings_live_activity_summary">在看門狗通知中顯示即時的服務活動</string>

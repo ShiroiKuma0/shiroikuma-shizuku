@@ -167,7 +167,7 @@ class ScriptModuleFragment : BaseSettingsFragment() {
                 copy.visibility = View.VISIBLE
                 copy.setOnClickListener {
                     ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(sensitivePlainText(module.info.name, output.text.toString()))
-                    Toast.makeText(ctx, R.string.scripting_output_copied, Toast.LENGTH_SHORT).show()
+                    af.shizuku.manager.shiroikuma.ShiroikumaToast.show(ctx, R.string.scripting_output_copied, Toast.LENGTH_SHORT)
                 }
             }
         }

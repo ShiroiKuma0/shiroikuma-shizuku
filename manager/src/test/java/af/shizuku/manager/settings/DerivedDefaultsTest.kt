@@ -48,9 +48,21 @@ class DerivedDefaultsTest :
 
         test("an update with hardening on gets every part on") {
             val prefs = FakePrefs()
-            prefs.edit().putInt(Keys.KEY_LAST_SEEN_VERSION, 1).commit()
+            prefs
+                .edit()
+                .putInt(Keys.KEY_LAST_SEEN_VERSION, 1)
+                .putBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, true)
+                .commit()
             DerivedDefaults.seed(prefs)
             parts.map { prefs.getBoolean(it, false) } shouldBe listOf(true, true, true, true)
+        }
+
+        // FORK: hardening is off by default here, so an unset master was never "on".
+        test("an update that never touched hardening keeps the two system-wide parts off") {
+            val prefs = FakePrefs()
+            prefs.edit().putInt(Keys.KEY_LAST_SEEN_VERSION, 1).commit()
+            DerivedDefaults.seed(prefs)
+            parts.map { prefs.getBoolean(it, false) } shouldBe listOf(true, true, false, false)
         }
 
         test("an update with hardening off gets every part off") {

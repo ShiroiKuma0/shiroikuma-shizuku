@@ -3,6 +3,7 @@ package af.shizuku.manager.settings
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.ShizukuSettings.Keys.KEY_DHIZUKU_MODE
+import af.shizuku.manager.shiroikuma.showHouse
 import android.app.admin.DevicePolicyManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -56,6 +57,10 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                 true
             }
         }
+
+        // FORK: Device policy powers — the delegation hand-off, in its own file so a rebase touches
+        // this one line. It follows the Device Owner controls, which upstream moved here (r3804).
+        DevicePolicyPowersSection.attach(this)
 
         findPreference<Preference>("install_dhizuku_compat")?.setOnPreferenceClickListener { pref ->
             installDhizukuCompat(pref)
@@ -274,7 +279,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                     updateDhizukuAllowedApps(isDeviceOwnerActive(ctx))
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private fun showDhizukuCodeApps(
@@ -314,10 +319,10 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                         .setMessage(R.string.dhizuku_code_warning)
                         .setPositiveButton(R.string.dhizuku_request_allow) { _, _ -> save() }
                         .setNegativeButton(android.R.string.cancel, null)
-                        .show()
+                        .showHouse()
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     // The add-on answers apps on the older Dhizuku library; it claims the real Dhizuku app's
@@ -352,7 +357,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_compat_install_failed)
                     .setMessage(error)
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
@@ -378,46 +383,50 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_clear_owner_leftovers_title)
                     .setMessage(getString(R.string.dhizuku_clear_owner_leftovers_message, left.joinToString("\n") { "• $it" }))
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
 
+    /**
+     * FORK: the clear itself lives in [af.shizuku.manager.admin.DeviceOwnerHelper], because the home
+     * boot-setup card needs the very same operation and this is the only clean exit from Device
+     * Owner — it puts Cancel in the positive slot, verifies the clear took effect and reports the
+     * real reason when it did not. Upstream's leftover report (Knox flags that outlive the owner)
+     * runs after a clear that succeeded.
+     */
     private fun showClearDeviceOwnerDialog(ctx: Context) {
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.dhizuku_clear_owner_title)
-            .setMessage(R.string.dhizuku_clear_owner_message)
-            .setPositiveButton(R.string.dhizuku_clear_owner_confirm) { _, _ ->
-                clearDeviceOwner(ctx)
-            }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+        af.shizuku.manager.admin.DeviceOwnerHelper.confirmAndClear(ctx) {
+            if (!isAdded) return@confirmAndClear
+            reportOwnerLeftovers(ctx)
+            val dhizukuPref = findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE) ?: return@confirmAndClear
+            dhizukuPref.isChecked = false
+            updateDhizukuDeviceOwnerStatus(dhizukuPref)
+            DevicePolicyPowersSection.refresh(this)
+        }
     }
 
-    private fun clearDeviceOwner(ctx: Context) {
-        try {
-            val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-            if (dpm.isDeviceOwnerApp(ctx.packageName)) {
-                dpm.clearDeviceOwnerApp(ctx.packageName)
-            } else if (dpm.isProfileOwnerApp(ctx.packageName)) {
-                val admin = ComponentName(ctx, af.shizuku.manager.admin.DhizukuAdminReceiver::class.java)
-                dpm.clearProfileOwner(admin)
-            }
-            notifyUser(R.string.dhizuku_clear_owner_success, long = true)
-            reportOwnerLeftovers(ctx)
-            val dhizukuPref = findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE)
-            if (dhizukuPref != null) {
-                ShizukuSettings.setDhizukuModeEnabled(false)
-                dhizukuPref.isChecked = false
-                updateDhizukuDeviceOwnerStatus(dhizukuPref)
-            }
-        } catch (_: Exception) {
-            notifyUser(R.string.dhizuku_clear_owner_failure, long = true)
+    override fun onResume() {
+        super.onResume()
+        // FORK: Device Owner can be granted or dropped from outside this screen (the boot-setup
+        // card, `dpm` over adb), and the delegated scopes are read back from the platform rather
+        // than remembered — so both sections are rebuilt on every return.
+        if (isAdded) {
+            DevicePolicyPowersSection.refresh(this)
+            findPreference<TwoStatePreference>(KEY_DHIZUKU_MODE)?.let { updateDhizukuDeviceOwnerStatus(it) }
         }
     }
 
     private fun showDhizukuSetupDialog(ctx: Context) {
-        val component = "${ctx.packageName}/af.shizuku.manager.admin.DhizukuAdminReceiver"
-        val command = "adb shell dpm set-device-owner $component"
+        // FORK: derived, never spelled — applicationId and namespace differ here, and a wrong
+        // component in this command costs a factory reset (see CLAUDE.md).
+        val component =
+            af.shizuku.manager.admin.DeviceOwnerHelper
+                .component(ctx)
+                .flattenToString()
+        val command =
+            af.shizuku.manager.admin.DeviceOwnerHelper
+                .setupCommand(ctx)
         val builder =
             MaterialAlertDialogBuilder(ctx)
                 .setTitle(R.string.dhizuku_setup_title)
@@ -432,7 +441,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
         if (serverCanSetDeviceOwner()) {
             builder.setNeutralButton(R.string.dhizuku_setup_activate_now) { _, _ -> activateDeviceOwner(ctx, component) }
         }
-        builder.show()
+        builder.showHouse()
     }
 
     private fun serverCanSetDeviceOwner(): Boolean =
@@ -467,7 +476,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                             runActivation(appContext, af.shizuku.manager.admin.OwnerActivation.Mode.DEVICE_OWNER)
                         }
                     }.setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                    .showHouse()
             }
         }
     }
@@ -487,7 +496,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
         if (others != null && ShizukuSettings.isDhizukuLimitedModeEnabled()) {
             builder.setNeutralButton(R.string.dhizuku_limited_mode_use) { _, _ -> confirmLimitedMode() }
         }
-        builder.show()
+        builder.showHouse()
     }
 
     private fun confirmLimitedMode() {
@@ -500,7 +509,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                     runActivation(appContext, af.shizuku.manager.admin.OwnerActivation.Mode.PROFILE_OWNER)
                 }
             }.setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .showHouse()
     }
 
     private suspend fun runActivation(
@@ -530,7 +539,7 @@ class DhizukuModuleFragment : BaseSettingsFragment() {
                     .setTitle(R.string.dhizuku_activate_failed_title)
                     .setMessage(getString(R.string.dhizuku_activate_failed_message, output.ifBlank { "-" }))
                     .setPositiveButton(android.R.string.ok, null)
-                    .show()
+                    .showHouse()
             }
         }
     }

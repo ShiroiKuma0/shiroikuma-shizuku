@@ -171,9 +171,7 @@
         ponovno avtorizirati omrežje tako, da tapnete »Dovoli«, ko se pojavi okno za avtorizacijo.</string>
     <string name="settings_use_system_color">Uporabi sistemsko barvo teme</string>
     <string name="settings_watchdog">Nadzorni pes</string>
-    <string name="settings_watchdog_summary">Samodejni ponovni zagon 白い熊 雫ja, če se sesuje</string>
-    <string name="settings_tcp_mode_summary">"Omogoča 白い熊 雫, da se ponovno zažene brez Wi-Fi-ja.
-        (白い熊 雫 je morala enkrat začeti od ponovnega zagona)"</string>
+    <string name="settings_watchdog_summary">Samodejni ponovni zagon Shizukuja, če se sesuje</string>
     <string name="settings_tcp_mode_dialog_close_port">"Vrata TCP bodo takoj zaprta. Za ponovni
         vklop načina TCP boste potrebovali Wi-Fi. Želite nadaljevati?"</string>
     <string name="settings_tcp_mode_closing_port">Zapiranje TCP vrat ...</string>

@@ -5,8 +5,6 @@ import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.home.HomeActivity
 import af.shizuku.manager.utils.AppToast
 import af.shizuku.manager.utils.EnvironmentUtils
-import af.shizuku.telemetry.Telemetry
-import af.shizuku.telemetry.TelemetryLevel
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.os.SystemClock
@@ -118,7 +116,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
                 // The dialog may show the code before mDNS resolves its port and then send no
                 // further events: look again once the port is known.
                 if (AdbPairingService.discoveredPairingPort > 0) {
-                    rootInActiveWindow?.let { scan(it) }
+                    withContext(scanDispatcher) { rootInActiveWindow?.let { scan(it) } }
                     if (pairingStarted) return@launch
                 }
                 val now = SystemClock.elapsedRealtime()
@@ -148,6 +146,7 @@ class AdbPairingAccessibilityService : AccessibilityService() {
         if (pairingStarted) return
         var port: Int? = null
         var code: String? = null
+        nodeBudget = MAX_NODES_PER_SCAN
         walk(root, 0) { text ->
             if (code == null) {
                 val compact = text.trim()

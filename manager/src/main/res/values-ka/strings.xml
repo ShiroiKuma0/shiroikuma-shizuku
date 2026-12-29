@@ -172,9 +172,7 @@
         ფანჯარა გამოჩნდება.</string>
     <string name="settings_use_system_color">გამოიყენეთ სისტემის თემის ფერი</string>
     <string name="settings_watchdog">მაკონტროლებელი</string>
-    <string name="settings_watchdog_summary">ავტომატური გადატვირთვა 白い熊 雫-სთვის, თუ ის გაითიშება</string>
-    <string name="settings_tcp_mode_summary">"საშუალებას აძლევს 白い熊 雫-ს გადატვირთოს Wi-Fi-ის
-        გარეშე. (შიზუკუ გადატვირთვის შემდეგ ერთხელ უნდა დაიწყოს)"</string>
+    <string name="settings_watchdog_summary">ავტომატური გადატვირთვა Shizuku-სთვის, თუ ის გაითიშება</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP პორტი დაუყოვნებლივ დაიხურება. TCP
         რეჟიმის ხელახლა ჩასართავად Wi-Fi დაგჭირდებათ. გსურთ გაგრძელება?"</string>
     <string name="settings_tcp_mode_closing_port">TCP პორტის დახურვა...</string>

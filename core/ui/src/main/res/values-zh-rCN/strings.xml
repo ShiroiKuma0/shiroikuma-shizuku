@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">白い熊 雫</string>
     <!-- To translators: you can leave your here -->
     <string name="translation_contributors">thejaustin, Yizutt</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">表现力图标形状</string>
     <string name="settings_expressive_shapes_summary">为图标使用不对称的叶片与水滴形状</string>
@@ -242,7 +241,6 @@
     <string name="settings_use_system_color">使用系统主题颜色</string>
     <string name="settings_watchdog">看门狗</string>
     <string name="settings_watchdog_summary">在崩溃或意外停止后自动重启 白い熊 雫。当底层网络断开时（例如使用 RNDIS/USB ADB 时拔出 USB 数据线）无法重新连接。</string>
-    <string name="settings_tcp_mode_summary">\"允许 白い熊 雫 在没有 Wi-Fi 的情况下重启。（白い熊 雫 必须在重启后启动过一次）\"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP 端口将立即关闭。您需要连接 Wi-Fi 才能重新启用 TCP 模式。是否继续？"</string>
     <string name="settings_tcp_mode_closing_port">正在关闭 TCP 端口...</string>
     <string name="settings_restart_dialog_title">需要重启</string>
@@ -594,7 +592,6 @@
     <string name="changelog_title">更新内容</string>
     <string name="changelog_close">关闭</string>
     <string name="aicore_plus_label">AICore+ 自动化桥接</string>
-    <string name="aicore_plus_description">白い熊 雫 AICore+ 功能所需。为 AI 驱动的自动化提供特权 UI 层级转储与物理输入模拟能力，不会读取密码或个人数据。</string>
     <!-- Common action labels -->
     <string name="action_clear_all">全部清除</string>
     <string name="action_continue">继续</string>
@@ -646,5 +643,5 @@
     <!-- Misc -->
     <string name="settings_help">帮助</string>
     <string name="settings_diagnostics_category">诊断</string>
-    <string name="settings_shadow_binder_hidden_packages_summary">以逗号分隔的包名列表，用于对其他应用隐藏这些包。如果你同时安装了原版 Shizuku 和 Shizuku+，请把两者的包名（moe.shizuku.privileged.api, af.shizuku.manager）都加上，以免冲突。</string>
+    <string name="settings_shadow_binder_hidden_packages_summary">以逗号分隔的包名列表，用于对其他应用隐藏这些包。如果你同时安装了原版 Shizuku 和 白い熊 雫，请把两者的包名（moe.shizuku.privileged.api, af.shizuku.manager）都加上，以免冲突。</string>
 </resources>

@@ -5,6 +5,7 @@ import af.shizuku.manager.R
 import af.shizuku.manager.databinding.HomeItemContainerBinding
 import af.shizuku.manager.databinding.HomeShizukuCompanionBinding
 import af.shizuku.manager.migration.MigrationHelper
+import af.shizuku.manager.utils.BundledApkInstaller
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.IconStyleHelper
@@ -367,6 +368,25 @@ class ShizukuCompanionViewHolder(
                                 ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_storage, Toast.LENGTH_SHORT)
                             installOutput.contains("INSTALL_FAILED_NO_MATCHING_ABIS") ->
                                 ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_abi, Toast.LENGTH_SHORT)
+                            installOutput.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE") ->
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(v.context, R.string.compat_hub_install_signature_conflict, Toast.LENGTH_LONG)
+                            installOutput.contains("INSTALL_FAILED_VERSION_DOWNGRADE") ->
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail_downgrade, Toast.LENGTH_LONG)
+                            installOutput.contains("INSTALL_FAILED_DUPLICATE_PERMISSION") ||
+                                installOutput.contains("INSTALL_FAILED_CONFLICTING_PROVIDER") ||
+                                installOutput.contains("redeclare permission") -> {
+                                val owner =
+                                    Regex("already (?:owned|used) by ([A-Za-z0-9_.]+)").find(installOutput)?.groupValues?.get(1)
+                                        ?: v.context.getString(R.string.compat_hub_install_fail_permission_owner_unknown)
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(v.context, v.context.getString(R.string.compat_hub_install_fail_permission_conflict, owner), Toast.LENGTH_LONG)
+                            }
+                            installOutput.contains("DeadObjectException") ||
+                                installOutput.contains("EXIT:137") ->
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(v.context, R.string.compat_hub_install_fail, Toast.LENGTH_SHORT)
+                            OEM_INSTALL_CODE.containsMatchIn(installOutput) -> {
+                                val code = OEM_INSTALL_CODE.find(installOutput)!!.groupValues[1]
+                                af.shizuku.manager.shiroikuma.ShiroikumaToast.show(v.context, v.context.getString(R.string.compat_hub_install_fail_oem, code), Toast.LENGTH_LONG)
+                            }
                             installOutput.contains("INSTALL_FAILED_USER_RESTRICTED") ||
                                 installOutput.contains("INSTALL_FAILED_VERIFICATION_FAILURE") ||
                                 installOutput.contains("INSTALL_FAILED_BLOCKED") ||

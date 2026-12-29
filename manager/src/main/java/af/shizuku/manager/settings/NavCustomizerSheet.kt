@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import af.shizuku.manager.shiroikuma.FilledTonalButton // FORK
+import af.shizuku.manager.shiroikuma.TextButton // FORK
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
@@ -56,7 +58,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -67,7 +68,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -505,6 +505,7 @@ class NavCustomizerSheet : BottomSheetDialogFragment() {
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.tertiaryContainer,
+            border = af.shizuku.manager.shiroikuma.majorBorder(), // FORK: containers are all black here
         ) {
             Column(modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -906,7 +907,7 @@ class NavCustomizerSheet : BottomSheetDialogFragment() {
                 isCenter -> MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
                 else -> null
             }
-        val border = borderColor?.let { androidx.compose.foundation.BorderStroke(if (picking || focused) 2.dp else 1.dp, it) }
+        val border = borderColor?.let { androidx.compose.foundation.BorderStroke(if (picking || focused) 2.dp else 1.dp, it) } ?: af.shizuku.manager.shiroikuma.minorBorder() // FORK
         val rowColor = if (picking) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceContainer
 
         val dragModifier =
@@ -1264,7 +1265,7 @@ class NavCustomizerSheet : BottomSheetDialogFragment() {
                     }.semantics { customActions = a11yActions },
             shape = RoundedCornerShape(28.dp),
             color = if (isPending) MaterialTheme.colorScheme.tertiaryContainer else tonal,
-            border = if (isPending) androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.tertiary) else null,
+            border = if (isPending) androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.tertiary) else af.shizuku.manager.shiroikuma.minorBorder(), // FORK
         ) {
             Row(
                 modifier =

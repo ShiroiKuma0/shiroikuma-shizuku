@@ -125,7 +125,7 @@ class DhizukuProvider : ContentProvider() {
                         .canRunCode(pkg, uid)
                 ) {
                     throw SecurityException(
-                        "Shizuku+ does not let $pkg run code. The user can allow it in Shizuku+: " +
+                        "白い熊 雫 does not let $pkg run code. The user can allow it in 白い熊 雫: " +
                             ctx.getString(R.string.settings_dhizuku_code_apps),
                     )
                 }
@@ -337,7 +337,7 @@ class DhizukuProvider : ContentProvider() {
                 if (!enforceAnyInterface(data, "com.rosan.dhizuku.aidl.IDhizuku")) return false
                 reply?.writeException(
                     if (isCallerAuthorized()) {
-                        UnsupportedOperationException("Shizuku+ does not support this Dhizuku call")
+                        UnsupportedOperationException("白い熊 雫 does not support this Dhizuku call")
                     } else {
                         SecurityException("Not authorized for Dhizuku")
                     },
@@ -468,6 +468,7 @@ class DhizukuProvider : ContentProvider() {
     private fun rememberClient(extras: Bundle?) {
         val uid = Binder.getCallingUid()
         if (uid == android.os.Process.myUid()) return
+        rememberClientBinder(uid, Binder.getCallingPid(), extras)
         val pm = context?.packageManager ?: return
         val isCompatAddOn =
             pm.getPackagesForUid(uid)?.contains(COMPAT_PACKAGE) == true &&

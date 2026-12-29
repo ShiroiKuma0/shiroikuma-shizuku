@@ -69,7 +69,6 @@
     <string name="doctor_status_xiaomi_adb_unknown">ڈیولپر آپشنز میں فعال کریں</string>
     <string name="doctor_check_xiaomi_autostart">Xiaomi/HyperOS آٹو اسٹارٹ</string>
     <string name="doctor_status_xiaomi_autostart_unknown">سروس کو چلتا رکھنے کے لیے آٹو اسٹارٹ کی اجازت دیں</string>
-    <string name="doctor_tip_xiaomi_battery"><b>HyperOS بیٹری</b>: بیٹری سیٹنگز کھولیں اور 白い熊 雫 کو <b>No restrictions</b> پر سیٹ کریں۔ ورنہ HyperOS اپنے Doze وقفے (~30 منٹ) پر بیک گراؤنڈ پروسیسز بند کر دیتا ہے۔</string>
     <string name="doctor_check_oppo_permission">ColorOS/OxygenOS پرمیشن مانیٹرنگ</string>
     <string name="doctor_check_oppo_battery">ColorOS/OxygenOS آٹو لانچ</string>
     <string name="doctor_status_oppo_battery_unknown">سروس کو چلتا رکھنے کے لیے آٹو لانچ فعال کریں</string>
@@ -78,7 +77,6 @@
     <string name="doctor_status_tcl_autostart_unknown">آٹو اسٹارٹ اجازت فہرست میں شامل کریں</string>
     <string name="doctor_tip_background_restricted"><b>بیک گراؤنڈ پابندی</b>: Android نے 白い熊 雫 کو بیک گراؤنڈ پابندی والے موڈ میں رکھا ہے۔ App Info → Battery میں جا کر Unrestricted پر سیٹ کریں تاکہ سروس کی قابل اعتمادی بحال ہو۔</string>
     <string name="doctor_check_local_network">لوکل نیٹ ورک تک رسائی</string>
-    <string name="doctor_tip_local_network"><b>لوکل نیٹ ورک تک رسائی (%1$s)</b>: Android 16/17 کو وائرلیس ڈیبگنگ سروس ڈھونڈنے اور جڑنے کے لیے یہ اجازت درکار ہے۔ اس کے بغیر 白い熊 雫 ADB موڈ میں خاموشی سے شروع ہونے میں ناکام رہتا ہے۔ اجازت دینے کے لیے Fix پر ٹیپ کریں۔</string>
     <string name="doctor_wallet_risk_tmp_su">سیکیورٹی خطرہ (su بائنری ملی)</string>
     <string name="doctor_fix_wallet_failed">root بائنریز خودکار طور پر حذف نہیں کی جا سکیں۔ آپ نیچے دی گئی ADB کمانڈ کاپی کر کے ٹرمنل کے ذریعے دستی طور پر انہیں ہٹا سکتے ہیں۔</string>
     <string name="doctor_action_clear_gms_cache">Play Services ڈیٹا صاف کریں</string>
@@ -365,7 +363,7 @@
     <string name="settings_experimental_category_color">نظر اور حرکت</string>
     <string name="settings_experimental_screen_transitions_title">Material اسکرین منتقلی</string>
     <string name="settings_experimental_screen_transitions_summary">اسکرینز اور ترتیب کے صفحات آگے اور پیچھے سلائڈ کرتے ہیں بجائے دھماکے سے یا کاٹنے سے</string>
-    <string name="custom_icon_studio_saved_success">آئیکن Downloads/ShizukuPlus/Icons میں محفوظ کیا گیا</string>
+    <string name="custom_icon_studio_saved_success">آئیکن Downloads/白い熊 雫/Icons میں محفوظ کیا گیا</string>
     <string name="custom_icon_studio_save_png_short">PNG محفوظ کریں</string>
     <string name="custom_icon_studio_saved_to">آئیکن %1$s میں محفوظ کیا گیا</string>
     <string name="custom_icon_studio_saved_error">آئیکن محفوظ نہیں ہو سکا</string>
@@ -412,10 +410,7 @@
     <string name="settings_plus_category_core">بنیادی</string>
     <string name="settings_crash_reporting_title">Crash کی رپورٹیں بھیجیں</string>
     <string name="settings_crash_reporting_summary">جب 白い熊 雫 کریش ہو، غلطی، ڈیوائس ماڈل، Android ورژن اور حالیہ ایپ لاگ لائنیں (IP پتے اور نیٹ ورک کے نام ہٹا کر) ڈیولپر کو بھیجیں۔ کوئی اسکرین شاٹ نہیں، کوئی ذاتی ڈیٹا نہیں۔</string>
-    <string name="crash_reporting_prompt_title">Crashes کو ٹھیک کرنے میں مدد دیں؟</string>
     <string name="crash_reporting_prompt_message">اگر 白い熊 雫 کریش ہو، یہ غلطی، آپ کا ڈیوائس ماڈل، Android ورژن اور ایپ کی حالیہ لاگ لائنیں ڈیولپر کو بھیج سکتا ہے۔ IP پتے اور نیٹ ورک کے نام ہٹایا جاتا ہے، اور جب تک آپ اتفاق نہ کریں کچھ نہیں بھیجا جاتا۔ آپ Advanced &amp; diagnostics میں کسی بھی وقت یہ تبدیل کر سکتے ہیں۔</string>
-    <string name="crash_reporting_prompt_yes">رپورٹیں بھیجیں</string>
-    <string name="crash_reporting_prompt_no">نہ بھیجیں</string>
     <string name="privileged_setting_tcp_mode">TCP موڈ (ADB port کھلا رکھا ہوا)</string>
     <string name="restore_privileged_title">یہ بھی چالو کریں؟</string>
     <string name="restore_privileged_message">بیک اپ میں یہ حساس ترتیبات چالو ہیں۔ انہیں بند رکھا گیا تاکہ بیک اپ 白い熊 雫 جو کر سکتا ہے اسے خاموشی سے وسیع نہ کر سکے:\n\n%1$s</string>
@@ -450,7 +445,6 @@
     <string name="su_bridge_configure_dialog_title">%s کو ترتیب دیں</string>
     <string name="su_bridge_configure_dialog_message">1. SU bridge کا راستہ آپ کے کلپ بورڈ پر کاپی ہو گیا ہے:\n\n%1$s\n\n2. %2$s کھولیں اور اس کی root/binary path ترتیب تلاش کریں:\n\n%3$s\n\n3. کاپی شدہ SU bridge کا راستہ چسپاں کریں۔</string>
     <string name="su_bridge_open_app">ایپ کھولیں</string>
-    <string name="sentry_offline_report_github">GitHub پر رپورٹ کریں</string>
     <string name="manual_report_pick_crashes_title">شامل کرنے کے لیے کریشز</string>
     <string name="doctor_tips_title">مسائل کا حل &amp; اصلاحات</string>
     <string name="doctor_action_rerun">دوبارہ چلائیں</string>

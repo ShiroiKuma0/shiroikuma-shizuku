@@ -313,6 +313,23 @@ rows are gone. The Backup & Restore move from Feature Hub to About that came in 
 - **The automatic `adb_wifi_enabled` restore in `ReconnectTrigger` is kept as upstream's** (白い熊).
 - `LocalNetworkConsent` acts only with targetSdk 37 on Android 17; inert while we target 36.
 
+## Decisions of the `r3804` sync (2026-12-30) — a rebase will try to undo each
+
+- **No downloadable add-ons, no `telemetry-api`.** Upstream moved Sentry into a signed plugin that
+  the app downloads and loads into its own process. `PluginManager`, `DexPluginLoader`,
+  `PluginManifest`, `PluginSignatureVerifier`, `AddOnInstallFragment`, `PluginSystemIntroDialog`,
+  `SentryPluginSettingsFragment`, `plugin-sentry/`, `telemetry-api/`, every `Telemetry.` call and the
+  `PLUGIN_*` / `MAPPING_UUID` build fields stay deleted. `AddOnPackage` keeps only `copyCapped`,
+  which the script modules use. The built-in modules and the script modules stay.
+- **“What’s New” reads our bundled changelog**; `WhatsNewPopupFragment` and the style “popup” stay
+  deleted, and nothing calls `UpdateChecker.fetchReleasesSince`.
+- **Device hardening**: the master switch is off by default and gates all four parts, also in
+  `hardeningChild` and `DerivedDefaults`. Upstream’s “unset means on” must not come back.
+- **`HomeScreen.kt` is ours whole.** `HomeAdapter` is upstream’s plus our cards: IDs 11 to 16 are
+  ours, upstream’s start card is `ID_START = 17` (upstream: 16) and `ID_PLUGINS = 18` (upstream: 15).
+- **Never rename the brand blindly in resources**: `Motion.ShizukuPlus.*` in `themes_overlay.xml` is a
+  style name, and replacing it breaks resource linking.
+
 ## Shell access — how `rish` gets the binder without a prompt (2026-08-16)
 
 Upstream asks for consent on **every** `REQUEST_BINDER`, and it is right to. That action is the
@@ -676,8 +693,9 @@ running Shizuku service — and it does not need one, since DPM runs in this app
 owner. And device-policy powers are a *different* consent from shell access, worth granting per app
 deliberately rather than inheriting.
 
-UI: the **Device policy powers** category on the 白い熊 雫 UI page (Feature Hub), beneath the Device
-Owner controls. `DevicePolicyGrantUi` owns the grant/revoke flow so it belongs to no single screen.
+UI: the **Device policy powers** category on the Dhizuku page (`DhizukuModuleFragment`,
+`settings_module_dhizuku.xml`; Root integration → Dhizuku since `r3804`), beneath the Device Owner
+controls. `DevicePolicyGrantUi` owns the grant/revoke flow so it belongs to no single screen.
 The master switch does **both halves** — the allowlist *and* `setDelegatedScopes` — so the two can
 never be out of step. Note the category is **collapsed by default**, like every category on that
 page: `CollapsiblePreferenceCategory` reads `android:defaultValue` as *defaultExpanded*, and all of

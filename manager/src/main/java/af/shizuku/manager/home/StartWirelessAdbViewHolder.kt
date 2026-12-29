@@ -115,7 +115,7 @@ class StartWirelessAdbViewHolder(
         ) {
             if (ShizukuStateMachine.get() == ShizukuStateMachine.State.STARTING) {
                 ShiroikumaToast.show(context, context.getString(R.string.toast_shizuku_already_starting), Toast.LENGTH_SHORT)
-                return@setOnClickListener
+                return
             }
 
             context.sendBroadcast(Intent(context, NotifCancelReceiver::class.java))

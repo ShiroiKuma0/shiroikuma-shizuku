@@ -36,7 +36,11 @@ object SettingsBackupManager {
             ShizukuSettings.Keys.KEY_HOME_NOTIF_PERMISSION_REQUESTED,
             ShizukuSettings.Keys.KEY_MIGRATED_APPCOMPAT_LOCALES,
             ShizukuSettings.Keys.KEY_LAST_SEEN_CHANGELOG_VERSION,
+            ShizukuSettings.Keys.KEY_CHANGELOG_BASELINE,
+            UsbModeGuard.KEY_LAST_MODE,
+            UsbModeGuard.KEY_PROVEN_MODE,
             ShizukuSettings.Keys.KEY_SYNCED_START_ON_BOOT_DEFAULT,
+            ShizukuSettings.Keys.KEY_START_ON_BOOT_DECOUPLED,
             ShizukuSettings.Keys.KEY_WATCHDOG_DEFAULT,
             // Per-flavor default (on for Drop-In, off for Shizuku+) - syncing it between the two
             // flavors would switch off MT Manager compatibility on the Drop-In build.
@@ -53,6 +57,8 @@ object SettingsBackupManager {
             ShizukuSettings.Keys.KEY_WATCHDOG_VENDOR_BATTERY_REPORTED,
             // Ephemeral runtime state
             ShizukuSettings.Keys.KEY_SERVER_STARTED_BUILD,
+            ShizukuSettings.Keys.KEY_LAST_START_TRANSPORT,
+            ShizukuSettings.Keys.KEY_LAST_START_PORT,
             ShizukuSettings.Keys.KEY_LAST_SETTLED_STATE,
             af.shizuku.manager.doctor.StartFailureLog.KEY_KIND,
             af.shizuku.manager.doctor.StartFailureLog.KEY_COUNT,

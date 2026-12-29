@@ -1556,7 +1556,7 @@ private fun exportLogsToText(
     dateFormat: DateFormat,
 ): String {
     val sb = StringBuilder()
-    sb.appendLine("=== Shizuku+ Activity Log Export (${records.size} events) ===")
+    sb.appendLine("=== 白い熊 雫 Activity Log Export (${records.size} events) ===")
     records.sortedByDescending { it.timestamp }.forEach { record ->
         val timeStr = dateFormat.format(Date(record.timestamp))
         val typeStr = record.eventType.name

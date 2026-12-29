@@ -60,7 +60,7 @@ object KnowledgebaseRegistry {
                 KnowledgebaseTopic(
                     id = TOPIC_SECURITY_PRIVACY,
                     title = "Security & Sandboxing Architecture",
-                    subtitle = "Why ShizukuPlus is safer than root and protects Play Integrity",
+                    subtitle = "Why 白い熊 雫 is safer than root and protects Play Integrity",
                     assetFileName = "knowledgebase/privacy_sandboxing.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus/tree/master/README.md#developer-guide",
                     iconRes = R.drawable.ic_server_24,

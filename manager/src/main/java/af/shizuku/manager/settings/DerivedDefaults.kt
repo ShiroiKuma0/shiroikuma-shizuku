@@ -37,11 +37,17 @@ object DerivedDefaults {
             // (the phantom-process limit, other apps' Doze exemptions) off.
             Entry(Keys.KEY_DEVICE_HARDENING_OWN_BATTERY) { p, _ -> hardeningParent(p) },
             Entry(Keys.KEY_DEVICE_HARDENING_STAGE_BINARY) { p, _ -> hardeningParent(p) },
-            Entry(Keys.KEY_DEVICE_HARDENING_PHANTOM_LIMIT) { p, existing -> existing && hardeningParent(p) },
-            Entry(Keys.KEY_DEVICE_HARDENING_ALLOW_OTHERS) { p, existing -> existing && hardeningParent(p) },
+            // FORK: the master switch is off by default here and gates every part, so an unset master
+            // was never "on": the two system-wide parts start on only where it had been switched on.
+            Entry(Keys.KEY_DEVICE_HARDENING_PHANTOM_LIMIT) { p, existing -> existing && hardeningChosen(p) },
+            Entry(Keys.KEY_DEVICE_HARDENING_ALLOW_OTHERS) { p, existing -> existing && hardeningChosen(p) },
         )
 
-    private fun hardeningParent(p: SharedPreferences) = p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, true)
+    /** FORK: on unless the master was switched off; while it is unset it stays off and gates every part. */
+    private fun hardeningParent(p: SharedPreferences) =
+        !p.contains(Keys.KEY_DEVICE_HARDENING_ENABLED) || p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, false)
+
+    private fun hardeningChosen(p: SharedPreferences) = p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, false)
 
     @JvmStatic
     val keys: Set<String> get() = entries.mapTo(HashSet()) { it.key }

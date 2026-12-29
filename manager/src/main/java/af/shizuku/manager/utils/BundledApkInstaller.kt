@@ -34,7 +34,7 @@ object BundledApkInstaller {
                     Timber.w(e, "%s isn't bundled", asset)
                     return@withContext e.message ?: "missing $asset"
                 }
-            if (!Shizuku.pingBinder()) return@withContext "Shizuku+ isn't running"
+            if (!Shizuku.pingBinder()) return@withContext "白い熊 雫 isn't running"
             val script = installCommand(bytes.size.toLong())
             val process =
                 try {

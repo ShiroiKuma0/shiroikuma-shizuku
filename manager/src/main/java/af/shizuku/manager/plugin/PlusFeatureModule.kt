@@ -13,7 +13,7 @@ import androidx.annotation.StringRes
  * Dhizuku and virus-scanning rows were moved out of Experimental, Root integration and Startup &
  * behavior into modules (same keys and defaults, so stored values and backups carry over), and
  * each old screen keeps one row that opens the module. These are bundled with the app, not
- * downloadable plugins; [PluginManager] only loads Sentry's pinned entry class.
+ * downloadable plugins, which this fork does not have.
  */
 interface PlusFeatureModule {
     /** Stable, unique identifier - used as the registry key. */

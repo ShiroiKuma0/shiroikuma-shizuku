@@ -11,7 +11,6 @@
     <string name="server_memory_usage">Penggunaan Memori Server</string>
     <string name="server_memory_uncapped">Tanpa batas</string>
     <string name="server_clients_connected">%1$d aplikasi terhubung</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <string name="settings_expressive_shapes">Bentuk Ikon Ekspresif</string>
     <string name="settings_expressive_shapes_summary">Gunakan bentuk daun dan tetesan asimetris untuk ikon</string>
     <string name="settings_expressive_animations">Animasi Elastis</string>
@@ -55,18 +54,8 @@
     <string name="doctor_status_samsung_max_restrictions_on">Aktif (Harus Mati)</string>
     <string name="doctor_status_su_bridge_path_set">path ekspor telah diatur</string>
     <string name="doctor_status_su_bridge_no_path">Path ekspor belum dikonfigurasi</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: \'Pembatasan Maksimum\' di Auto Blocker menonaktifkan ADB. Matikan untuk menggunakan Shizuku.</string>
-    <string name="doctor_tip_su_bridge_a16">Android 16+ membatasi penulisan ke /data/local/tmp dari shell ADB. Buka Root Compat Hub dan ketuk \"Ekspor\" untuk mengatur path SU Bridge yang berfungsi di perangkat Anda.</string>
-    <string name="doctor_tip_samsung_autoblocker"><b>Samsung Auto Blocker</b>: Pastikan dalam keadaan <b>MATI</b> atau \'Pembatasan Maksimum\' dinonaktifkan. Fitur ini diam-diam memblokir perintah ADB di One UI 7/8+.</string>
     <string name="doctor_tip_oneui_connectivity"><b>Konektivitas One UI 7/8</b>: Jika Pairing Nirkabel gagal, coba gunakan <b>mode Layar Terpisah</b> dengan 白い熊 雫 dan Opsi Pengembang terbuka bersamaan.</string>
-    <string name="doctor_tip_s22_ultra"><b>Tips S22 Ultra</b>: Untuk ADB yang konsisten, tekan `*#0808#` dan pilih `MTP + ADB` jika koneksi sering terputus.</string>
-    <string name="doctor_tip_secure_folder"><b>Folder Aman Terdeteksi</b>: 白い熊 雫 bekerja paling baik di Pengguna Utama (Pemilik). Menjalankan di dalam Folder Aman atau Profil Kerja mungkin mengharuskan Anda memulai server dari Pengguna Utama terlebih dahulu.</string>
-    <string name="doctor_tip_phantom_process"><b>Phantom Process Killer</b>: Android 12-15+ dapat menghentikan 白い熊 雫 jika terlalu banyak perintah dijalankan. Tombol \'Perbaiki\' mencoba menonaktifkan batas ini.</string>
-    <string name="doctor_tip_samsung_optimization"><b>Optimasi Otomatis Samsung</b>: Nonaktifkan \'Mulai ulang otomatis\' di Perawatan Perangkat agar 白い熊 雫 tidak dihentikan pada malam hari.</string>
     <string name="doctor_tip_samsung_sleeping"><b>Aplikasi Tidur Samsung</b>: Mengetuk Perbaiki membuka daftar <b>\'Aplikasi yang tidak pernah tidur\'</b> secara langsung. Ketuk tombol <b>+</b> dan tambahkan 白い熊 雫 agar Samsung tidak membekukan layanan latar belakang.</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: Jika respons layanan lambat, coba nonaktifkan <b>\'RAM Plus\'</b> di Perawatan Perangkat > Memori.</string>
-    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: Pastikan \'Pemrosesan Ditingkatkan\' aktif di Pengaturan Cepat untuk throughput perintah maksimum.</string>
-    <string name="doctor_system_well_configured">Sistem Anda tampaknya sudah dikonfigurasi dengan baik untuk 白い熊 雫.</string>
     <string name="su_bridge_other_detected_apps">Aplikasi Root Lain yang Terdeteksi</string>
     <string name="su_bridge_installed_root_app">Aplikasi Root Terpasang</string>
     <string name="su_bridge_suggested_root_app">Aplikasi Root yang Disarankan</string>
@@ -240,7 +229,6 @@
     <string name="help_avf_manager_title">Tentang Manajer AVF</string>
     <string name="help_storage_proxy_title">Tentang Jembatan Penyimpanan</string>
     <string name="help_continuity_bridge_title">Tentang Kontinuitas Multi-Perangkat</string>
-    <string name="help_continuity_bridge_detail">Jembatan Kontinuitas memungkinkan perangkat 白い熊 雫 pada jaringan yang sama menyerahkan tugas dan menyinkronkan papan klip/status aplikasi. Ini memanfaatkan API Handoff Android 17 (di-backport jika memungkinkan) untuk transisi tugas otomatisasi yang mulus antara ponsel dan tablet Anda.</string>
     <string name="help_ai_core_plus_title">Tentang Jembatan Intelijen</string>
     <string name="help_window_manager_plus_title">Tentang Penyetel Jendela</string>
     <string name="help_overlay_manager_plus_title">Tentang Jembatan Tema Sistem</string>
@@ -340,7 +328,6 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: Aktifkan "Debugging USB (Pengaturan Keamanan)" di Opsi Pengembang.</string>
     <string name="doctor_check_xiaomi_autostart">Autostart Xiaomi/HyperOS</string>
     <string name="doctor_status_xiaomi_autostart_unknown">Berikan Autostart agar layanan tetap hidup</string>
-    <string name="doctor_tip_xiaomi_battery"><b>Baterai HyperOS</b>: Buka pengaturan Baterai dan setel 白い熊 雫 ke <b>Tanpa batasan</b>. HyperOS menghentikan proses latar belakang pada interval Doze-nya (~30 menit) kecuali ini diatur.</string>
     <string name="doctor_check_oppo_permission">Pemantauan Izin ColorOS/OxygenOS</string>
     <string name="doctor_check_oppo_battery">Peluncuran Otomatis ColorOS/OxygenOS</string>
     <string name="doctor_status_oppo_battery_unknown">Aktifkan Peluncuran Otomatis agar layanan tetap hidup</string>
@@ -352,7 +339,6 @@
     <string name="doctor_tip_background_restricted"><b>Latar Belakang Dibatasi</b>: Android telah menempatkan 白い熊 雫 dalam mode latar belakang terbatas. Buka Info Aplikasi → Baterai → lalu setel ke Tidak dibatasi untuk memulihkan keandalan layanan.</string>
     <string name="doctor_tip_adb">Debugging nirkabel harus aktif agar 白い熊 雫 dapat dimulai dalam mode non-root setelah reboot.</string>
     <string name="doctor_check_local_network">Akses Jaringan Lokal</string>
-    <string name="doctor_tip_local_network"><b>Akses Jaringan Lokal (%1$s)</b>: Android 16/17 memerlukan izin ini untuk menemukan dan terhubung ke layanan debugging nirkabel. Tanpanya, 白い熊 雫 gagal dimulai secara diam-diam dalam mode ADB. Ketuk Perbaiki untuk memberikannya.</string>
     <string name="doctor_button_fix">Perbaiki</string>
     <string name="doctor_wallet_risk_tmp_su">Risiko Keamanan (biner su terdeteksi)</string>
     <string name="doctor_fix_wallet_failed">Tidak dapat menghapus biner root secara otomatis. Anda dapat menyalin perintah ADB di bawah untuk menghapusnya secara manual melalui terminal.</string>
@@ -594,7 +580,6 @@
     <string name="changelog_older_retry">Tidak dapat memuat rilis lama. Coba lagi</string>
     <string name="changelog_summary_up_to_date">Anda sudah menggunakan versi terbaru</string>
     <string name="aicore_plus_label">Jembatan Otomatisasi AICore+</string>
-    <string name="aicore_plus_description">Diperlukan untuk fitur AICore+ 白い熊 雫. Menyediakan dump hierarki UI istimewa dan simulasi input fisik untuk otomatisasi berbasis AI. Tidak memantau kata sandi atau data pribadi.</string>
     <string name="action_clear_all">Hapus Semua</string>
     <string name="action_continue">Lanjutkan</string>
     <string name="action_open_github">GitHub</string>
@@ -729,7 +714,7 @@
     <string name="settings_experimental_category_color">Tampilan &amp; gerakan</string>
     <string name="settings_experimental_screen_transitions_title">Transisi layar Material</string>
     <string name="settings_experimental_screen_transitions_summary">Layar dan halaman pengaturan meluncur maju mundur alih-alih meledak atau terpotong</string>
-    <string name="custom_icon_studio_saved_success">Ikon disimpan ke Downloads/ShizukuPlus/Icons</string>
+    <string name="custom_icon_studio_saved_success">Ikon disimpan ke Downloads/白い熊 雫/Icons</string>
     <string name="custom_icon_studio_save_png_short">Simpan PNG</string>
     <string name="custom_icon_studio_saved_to">Ikon disimpan ke %1$s</string>
     <string name="custom_icon_studio_saved_error">Tidak dapat menyimpan ikon</string>
@@ -776,10 +761,7 @@
     <string name="settings_plus_category_core">Inti</string>
     <string name="settings_crash_reporting_title">Kirim laporan kerusakan</string>
     <string name="settings_crash_reporting_summary">Saat 白い熊 雫 mengalami kerusakan, kirim pesan kesalahan, model perangkat, versi Android, dan baris log aplikasi terbaru (dengan alamat IP dan nama jaringan dihapus) ke pengembang. Tanpa tangkapan layar, tanpa data pribadi.</string>
-    <string name="crash_reporting_prompt_title">Bantu perbaiki kerusakan?</string>
     <string name="crash_reporting_prompt_message">Jika 白い熊 雫 mengalami kerusakan, aplikasi dapat mengirim pesan kesalahan, model perangkat Anda, versi Android, dan baris log aplikasi terbaru ke pengembang. Alamat IP dan nama jaringan dihapus, dan tidak ada yang dikirim hingga Anda setuju. Anda dapat mengubah ini kapan saja di Lanjutan &amp; diagnostik.</string>
-    <string name="crash_reporting_prompt_yes">Kirim laporan</string>
-    <string name="crash_reporting_prompt_no">Jangan kirim</string>
     <string name="privileged_setting_tcp_mode">Mode TCP (port ADB tetap terbuka)</string>
     <string name="restore_privileged_title">Aktifkan ini juga?</string>
     <string name="restore_privileged_message">Cadangan ini mengaktifkan setelan sensitif berikut. Setelan ini dibiarkan nonaktif agar cadangan tidak memperluas kemampuan 白い熊 雫 secara diam-diam:\n\n%1$s</string>
@@ -814,7 +796,6 @@
     <string name="su_bridge_configure_dialog_title">Konfigurasikan %s</string>
     <string name="su_bridge_configure_dialog_message">1. Jalur SU bridge telah disalin ke papan klip Anda:\n\n%1$s\n\n2. Buka %2$s dan cari setelan jalur root/biner miliknya:\n\n%3$s\n\n3. Tempel jalur SU bridge yang disalin.</string>
     <string name="su_bridge_open_app">Buka Aplikasi</string>
-    <string name="sentry_offline_report_github">Laporkan di GitHub</string>
     <string name="manual_report_pick_crashes_title">Kerusakan yang akan disertakan</string>
     <string name="doctor_tips_title">Pemecahan Masalah &amp; Perbaikan</string>
     <string name="doctor_action_rerun">Jalankan ulang</string>
@@ -1205,16 +1186,16 @@
     <string name="companion_action_disable">Nonaktifkan Versi Asli</string>
     <string name="companion_action_uninstall">Hapus Instalan Asli</string>
     <string name="companion_disable_success">Shizuku asli berhasil dinonaktifkan.</string>
-    <string name="companion_disable_failure">Gagal menonaktifkan Shizuku asli. Pastikan Shizuku+ berjalan atau gunakan ADB secara manual.</string>
+    <string name="companion_disable_failure">Gagal menonaktifkan Shizuku asli. Pastikan 白い熊 雫 berjalan atau gunakan ADB secara manual.</string>
     <string name="companion_action_disabling">Menonaktifkan…</string>
     <string name="compat_hub_installed_title">Compat Hub Terpasang</string>
-    <string name="compat_hub_installed_desc">Aplikasi pihak ketiga (seperti SwiftBackup) sekarang akan mendeteksi Shizuku+ secara lancar.</string>
+    <string name="compat_hub_installed_desc">Aplikasi pihak ketiga (seperti SwiftBackup) sekarang akan mendeteksi 白い熊 雫 secara lancar.</string>
     <string name="compat_hub_missing_title">Memerlukan Compat Hub</string>
-    <string name="compat_hub_missing_desc">Aplikasi pihak ketiga yang memeriksa Shizuku asli secara eksplisit tidak akan mendeteksi Shizuku+. Pasang Compat Hub yang ringan agar aplikasi dapat mendeteksi Shizuku+.</string>
+    <string name="compat_hub_missing_desc">Aplikasi pihak ketiga yang memeriksa Shizuku asli secara eksplisit tidak akan mendeteksi 白い熊 雫. Pasang Compat Hub yang ringan agar aplikasi dapat mendeteksi 白い熊 雫.</string>
     <string name="compat_hub_install_btn">Pasang Compat Hub</string>
     <string name="compat_hub_installing">Memasang…</string>
     <string name="compat_hub_install_success">Compat Hub berhasil dipasang!</string>
-    <string name="compat_hub_install_fail">Gagal memasang. Pastikan Shizuku+ atau Root aktif.</string>
+    <string name="compat_hub_install_fail">Gagal memasang. Pastikan 白い熊 雫 atau Root aktif.</string>
     <string name="compat_hub_install_fail_detail">Gagal memasang: %1$s</string>
     <string name="compat_hub_install_fail_restricted">Tidak dapat memasang: diblokir oleh pembatasan perangkat (misalnya Samsung Auto Blocker). Nonaktifkan Auto Blocker di Pengaturan → Keamanan → Auto Blocker dan coba lagi.</string>
     <string name="compat_hub_install_signature_conflict">Tidak dapat memasang: aplikasi lain (misalnya Shizuku asli) telah terpasang sebagai moe.shizuku.privileged.api dengan tanda tangan yang tidak kompatibel. Hapus instalan aplikasi tersebut terlebih dahulu.</string>

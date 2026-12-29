@@ -108,7 +108,7 @@ public class PlusShell {
         List<String> logs = service.getRecentLogs();
         String access = service.getPlusSetting("plus_log_access");
         if ("off".equals(access)) {
-            LOGGER.i("plus log is turned off. Change it in Shizuku+ > Settings > Developer options > Command line.");
+            LOGGER.i("plus log is turned off. Change it in 白い熊 雫 > Settings > Developer options > Command line.");
             return;
         }
         if (logs == null || logs.isEmpty()) {
@@ -120,7 +120,7 @@ public class PlusShell {
             }
         }
         if (!"all".equals(access)) {
-            LOGGER.i("(Showing this app's activity only. Other apps' activity can be shown from Shizuku+ > Developer options > Command line.)");
+            LOGGER.i("(Showing this app's activity only. Other apps' activity can be shown from 白い熊 雫 > Developer options > Command line.)");
         }
     }
 

@@ -45,25 +45,28 @@ class HomeAdapter(
         // offering a feature, and it belongs directly under the status card.
         const val ID_RISH = 12L
 
-        // Fork id allocation. 11L/12L/13L are reserved by the fork and persist in saved card
-        // orders: ID_BOOT_SETUP (11) and ID_RISH (12). Upstream's App Backup card first collided
-        // on 11L (r2431) and was moved to 13L; its Device Control and Permission Manager cards
-        // (r2702) and its All-cards-hidden notice (r3424) take the next free ids. Nothing references these numerically, so the values
-        // only have to stay unique.
+        // Fork id allocation: saved card orders, hidden cards and folded cards persist these
+        // numbers, so they never change. 11 and 12 are the fork's own cards; upstream's cards that
+        // collided took the next free numbers (upstream: backup 11, device control 12, permission
+        // manager 13, all hidden 14, plugins 15, adaptive start card 16). 17 is ID_START below.
         const val ID_BACKUP = 13L
         const val ID_DEVICE_CONTROL = 14L
         const val ID_PERMISSION_MANAGER = 15L
         const val ID_ALL_HIDDEN = 16L
+        const val ID_PLUGINS = 18L
+        const val ID_START = StartCardMigration.ID_START
 
         private val DEFAULT_ORDER =
             listOf(
                 ID_TERMINAL,
+                ID_START,
                 ID_START_ROOT,
                 ID_BOOT_SETUP,
                 ID_START_WADB,
                 ID_START_ADB,
                 ID_AUTOMATION,
                 ID_BACKUP,
+                ID_PLUGINS,
                 ID_DEVICE_CONTROL,
                 ID_PERMISSION_MANAGER,
                 ID_LEARN_MORE,
@@ -71,36 +74,29 @@ class HomeAdapter(
             )
     }
 
-    private val cardOrder: MutableList<Long> =
-        run {
-            val saved = ShizukuSettings.getCardOrder()
-            if (saved.isNullOrEmpty()) {
-                DEFAULT_ORDER.toMutableList()
-            } else {
-                val parsed = saved.split(",").mapNotNull { it.trim().toLongOrNull() }
-                val merged = parsed.toMutableList()
-                var migrated = false
-                // Merge in ids the saved order predates. Appending them — what this used to do — drops
-                // every new card at the bottom of the home screen on existing installs, wherever it
-                // actually belongs: the boot-setup card has to sit *above* the wireless-adb card, since
-                // it is what makes that card's start survive a reboot. So a missing id goes in front of
-                // the first card that follows it in DEFAULT_ORDER and is actually present, and only
-                // falls back to the end when nothing following it is.
-                DEFAULT_ORDER.forEachIndexed { index, id ->
-                    if (id in merged) return@forEachIndexed
-                    val anchor =
-                        DEFAULT_ORDER
-                            .drop(index + 1)
-                            .firstNotNullOfOrNull { next -> merged.indexOf(next).takeIf { it >= 0 } }
-                    if (anchor != null) merged.add(anchor, id) else merged.add(id)
-                    migrated = true
-                }
-                // Persist at once: the placement is a one-time migration, so leaving it unsaved would
-                // redo it on every launch and fight any reorder the user makes afterwards.
-                if (migrated) ShizukuSettings.setCardOrder(merged.joinToString(","))
-                merged
-            }
+    /** Saved orders from before the adaptive card gain it in place of the first old start card. */
+    private fun loadCardOrder(): MutableList<Long> {
+        val saved = ShizukuSettings.getCardOrder()?.split(",")?.mapNotNull { it.trim().toLongOrNull() }
+        if (saved.isNullOrEmpty()) return DEFAULT_ORDER.toMutableList()
+        val merged = StartCardMigration.mergeOrder(saved, emptyList()).toMutableList()
+        // FORK: merge in ids the saved order predates. Appending them drops every new card at the
+        // bottom of the home screen on existing installs, wherever it belongs: the boot-setup card
+        // has to sit *above* the wireless-adb card, since it is what makes that card's start survive
+        // a reboot. So a missing id goes in front of the first card that follows it in DEFAULT_ORDER
+        // and is present, and only falls back to the end when nothing following it is.
+        DEFAULT_ORDER.forEachIndexed { index, id ->
+            if (id in merged) return@forEachIndexed
+            val anchor =
+                DEFAULT_ORDER
+                    .drop(index + 1)
+                    .firstNotNullOfOrNull { next -> merged.indexOf(next).takeIf { it >= 0 } }
+            if (anchor != null) merged.add(anchor, id) else merged.add(id)
         }
+        // Persist at once: the placement is a one-time migration, so leaving it unsaved would redo
+        // it on every launch and fight any reorder made afterwards.
+        if (merged != saved) ShizukuSettings.setCardOrder(merged.joinToString(","))
+        return merged
+    }
 
     private val cardOrder: MutableList<Long> = loadCardOrder()
 
@@ -364,6 +360,10 @@ class HomeAdapter(
             if (!StartCardMigration.isRendered(id, combinedStart)) return@forEach
             when (id) {
                 ID_TERMINAL -> addItem(TerminalViewHolder.CREATOR, status, id)
+                ID_START ->
+                    if (isEditMode || isPrimaryUser) {
+                        addItem(startAdaptiveCreator, status, id)
+                    }
                 ID_START_ROOT ->
                     if (isEditMode || (isPrimaryUser && (EnvironmentUtils.isRooted() || ShizukuSettings.isSamsungSystemUidEscalationEnabled()))) {
                         addItem(StartRootViewHolder.CREATOR, rootRestart, id)

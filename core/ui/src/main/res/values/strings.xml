@@ -267,6 +267,8 @@
     <string name="settings_tcp_mode">TCP mode</string>
     <string name="settings_auto_disable_usb_debugging">Auto-disable USB debugging</string>
     <string name="settings_auto_disable_usb_debugging_summary">Disable USB debugging when stopping 白い熊 雫</string>
+    <string name="settings_auto_disable_wireless_debugging">Auto-disable Wireless debugging</string>
+    <string name="settings_auto_disable_wireless_debugging_summary">Turn off Wireless debugging once 白い熊 雫 is confirmed running. Left on during pairing or after a failed start so you can retry</string>
     <string name="settings_language">Language</string>
     <string name="settings_translation_contributors">Translation contributors</string>
     <string name="settings_translation">Participate in translation</string>

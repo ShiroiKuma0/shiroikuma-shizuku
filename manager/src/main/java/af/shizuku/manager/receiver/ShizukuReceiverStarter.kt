@@ -17,8 +17,6 @@ import af.shizuku.manager.starter.Starter
 import af.shizuku.manager.utils.SettingsPage
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.worker.AdbStartWorker
-import af.shizuku.telemetry.Telemetry
-import af.shizuku.telemetry.TelemetryLevel
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.Notification
 import android.app.NotificationChannel
@@ -742,6 +740,7 @@ object ShizukuReceiverStarter {
         context: Context,
         forceStart: Boolean = false,
     ) {
+        ShizukuSettings.recordStartTransport("root", 0)
         if (!Shell.getShell().isRoot) {
             Shell.getCachedShell()?.close()
             // Plan B: Try direct su binary execution if su lives outside standard PATH (e.g. KernelSU / APatch / custom_su_path)

@@ -10,7 +10,6 @@ import af.shizuku.manager.utils.AppToast
 import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.SettingsPage
 import af.shizuku.manager.utils.ShizukuStateMachine
-import af.shizuku.telemetry.Telemetry
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.app.Activity
 import android.content.Context

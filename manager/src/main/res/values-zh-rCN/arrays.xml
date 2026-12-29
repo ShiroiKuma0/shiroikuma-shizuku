@@ -60,7 +60,7 @@
 
     <!-- Tiles show the text before " (" only, so the Chinese name must come first. -->
     <string-array name="app_icon_alias_entries">
-        <item>默认 (Shizuku+)</item>
+        <item>默认 (白い熊 雫)</item>
         <item>经典 (Shizuku)</item>
         <item>系统服务 (System Service)</item>
         <item>工具 (Tools)</item>

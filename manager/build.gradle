@@ -12,12 +12,6 @@ plugins {
     id "com.diffplug.spotless"
 }
 
-// Names the R8 mapping of one app and version. CI uploads the mapping under this id and the crash
-// reporting plugin sends it, so reports from a minified build can be read.
-def mappingUuid = { String appId ->
-    "\"${UUID.nameUUIDFromBytes("${appId}:${rootProject.ext.versionName}".getBytes("UTF-8"))}\""
-}
-
 android {
     // Code namespace stays upstream's — only the installed applicationId differs, so rebases
     // never turn into a mass-rename conflict.
@@ -75,7 +69,6 @@ android {
         dropin {
             dimension = "distribution"
             applicationId = "moe.shizuku.privileged.api"
-            buildConfigField "String", "MAPPING_UUID", mappingUuid("moe.shizuku.privileged.api")
             resValue "string", "app_name", "Shizuku"
         }
     }
@@ -88,7 +81,7 @@ android {
             minifyEnabled = true
             shrinkResources = true
             vcsInfo.include = false
-            proguardFiles = ["proguard-rules.pro", "proguard-plugin-host.pro"]
+            proguardFiles = ["proguard-rules.pro"]
         }
     }
     externalNativeBuild {
@@ -674,15 +667,3 @@ configurations.all {
 }
 
 apply from: rootProject.file("signing.gradle")
-
-// Release builds must pin a plugin signing key; a blank key would leave plugin verification
-// unable to succeed (and is almost certainly a CI misconfiguration), so fail the build loudly.
-gradle.taskGraph.whenReady { graph ->
-    def key = (project.findProperty('PLUGIN_PUBLIC_KEY') ?: '').toString().trim()
-    def releaseTask = graph.allTasks.find {
-        it.project == project && it.name ==~ /^(assemble|bundle|package)\w*Release$/
-    }
-    if (releaseTask != null && key.isEmpty()) {
-        throw new GradleException("PLUGIN_PUBLIC_KEY is blank: release builds require a pinned plugin signing key (-PPLUGIN_PUBLIC_KEY=<base64 Ed25519 public key>)")
-    }
-}

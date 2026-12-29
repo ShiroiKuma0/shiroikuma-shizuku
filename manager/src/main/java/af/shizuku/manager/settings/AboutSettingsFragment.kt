@@ -12,7 +12,6 @@ import af.shizuku.manager.shiroikuma.ShiroikumaChangelog
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.CustomTabsHelper
-import af.shizuku.manager.utils.HapticUtils
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -63,22 +62,6 @@ class AboutSettingsFragment : BaseSettingsFragment() {
 
         val navDevOptions = findPreference<Preference>("nav_developer_options")
         navDevOptions?.setAvailable(ShizukuSettings.isDevOptionsUnlocked())
-
-        findPreference<Preference>("about_crash_reporting_plugin")?.apply {
-            setCustomSummary(
-                if (af.shizuku.manager.plugin.PluginManager
-                        .isSentryPluginInstalled(context)
-                ) {
-                    PluginsSettingsFragment.sentryStatusSummary(context)
-                } else {
-                    getString(R.string.about_crash_reporting_plugin_summary_off)
-                },
-            )
-            setOnPreferenceClickListener {
-                PluginSystemIntroDialog.openOrShowIntro(requireContext())
-                true
-            }
-        }
 
         findPreference<Preference>("version")?.apply {
             setCustomSummary(BuildConfig.VERSION_NAME)
@@ -312,29 +295,10 @@ class AboutSettingsFragment : BaseSettingsFragment() {
     }
 
     private fun showUpdateAvailableDialog(info: UpdateChecker.UpdateInfo) {
-        val context = context ?: return
-        val devBadge = if (info.isPrerelease) " ⚠ Dev" else ""
-        val builder =
-            MaterialAlertDialogBuilder(context)
-                .setTitle(getString(R.string.update_available_title) + devBadge)
-                .setNegativeButton(R.string.update_later, null)
-                // Fork: our release page, not an in-app fetch of the release list.
-                .setNeutralButton(R.string.update_release_notes) { _, _ -> openReleasesPage() }
-
-        if (info.requiresManualDownload) {
-            builder
-                .setMessage(getString(R.string.update_available_manual_message, info.versionName))
-                .setPositiveButton(R.string.update_view_on_github) { _, _ -> openReleasesPage() }
-        } else {
-            builder
-                .setMessage(getString(R.string.update_available_message, info.versionName))
-                .setPositiveButton(R.string.update_download) { _, _ ->
-                    val activity = activity as? androidx.fragment.app.FragmentActivity ?: return@setPositiveButton
-                    UpdateDialogHelper.showDownloadProgressDialog(activity, updateManager, info)
-                }
+        val activity = activity as? androidx.fragment.app.FragmentActivity ?: return
+        UpdateDialogHelper.showUpdateAvailableDialog(activity, info) {
+            UpdateDialogHelper.showDownloadProgressDialog(activity, updateManager, info)
         }
-
-        builder.showHouse()
     }
 
     private fun showUpToDateDialog() {

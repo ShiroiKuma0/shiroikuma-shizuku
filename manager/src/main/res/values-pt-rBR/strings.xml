@@ -6,7 +6,6 @@
     <string name="server_memory_uncapped">Sem limite</string>
     <string name="server_clients_connected">%1$d aplicativos conectados</string>
     <!-- To translators: you can leave your here -->
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">Formas de Ícone Expressivas</string>
     <string name="settings_expressive_shapes_summary">Usar formas assimétricas de folha e gota para os ícones</string>
@@ -105,18 +104,8 @@
     <string name="doctor_status_samsung_max_restrictions_on">Ativado (Deve estar DESATIVADO)</string>
     <string name="doctor_status_su_bridge_path_set">caminho exportado definido</string>
     <string name="doctor_status_su_bridge_no_path">Caminho exportado não configurado</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: \'Restrições máximas\' no Auto Blocker desativa o ADB. Desative-o para usar o Shizuku.</string>
-    <string name="doctor_tip_su_bridge_a16">O Android 16+ restringe gravações em /data/local/tmp pelo shell ADB. Abra o Hub de Compatibilidade Root e toque em \"Exportar\" para definir um caminho do SU Bridge que funcione no seu dispositivo.</string>
-    <string name="doctor_tip_samsung_autoblocker"><b>Bloqueador Automático Samsung</b>: Certifique-se de que esteja <b>DESATIVADO</b> ou que \"Restrições Máximas\" esteja desativado. Ele bloqueia silenciosamente comandos ADB no One UI 7/8+.</string>
-    <string name="doctor_tip_oneui_connectivity"><b>Conectividade One UI 7/8</b>: Se o Pareamento sem Fio falhar, tente usar o modo de <b>Tela Dividida</b> com o 白い熊 雫 e as Opções do Desenvolvedor abertos simultaneamente.</string>
-    <string name="doctor_tip_s22_ultra"><b>Dica para o S22 Ultra</b>: Para um ADB consistente, disque `*#0808#` e selecione `MTP + ADB` caso ocorram quedas de conexão.</string>
-    <string name="doctor_tip_secure_folder"><b>Pasta Segura Detectada</b>: O 白い熊 雫 funciona melhor no Usuário Principal (Proprietário). Executá-lo na Pasta Segura ou em um Perfil de Trabalho pode exigir que o servidor seja iniciado primeiro pelo Usuário Principal.</string>
-    <string name="doctor_tip_phantom_process"><b>Eliminador de Processos Fantasma</b>: O Android 12-15+ pode encerrar o 白い熊 雫 se muitos comandos forem executados. O botão \"Corrigir\" tenta desativar esse limite.</string>
-    <string name="doctor_tip_samsung_optimization"><b>Otimização Automática Samsung</b>: Desative \"Reinicialização Automática\" em Cuidados com o Dispositivo para evitar que o 白い熊 雫 seja encerrado durante a noite.</string>
+    <string name="doctor_tip_oneui_connectivity"><b>Conectividade One UI 7/8</b>: Se o Pareamento sem Fio falhar, tente usar o modo de <b>Tela Dividida</b> com o Shizuku e as Opções do Desenvolvedor abertos simultaneamente.</string>
     <string name="doctor_tip_samsung_sleeping"><b>Aplicativos Adormecidos Samsung</b>: Certifique-se de que o 白い熊 雫 esteja na lista de <b>\"Aplicativos nunca adormecidos\"</b> em *Cuidados com o Dispositivo &gt; Bateria &gt; Limites de uso em segundo plano* para evitar o encerramento do serviço em segundo plano.</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: Se a resposta do serviço estiver lenta, tente desativar o <b>\"RAM Plus\"</b> em Cuidados com o Dispositivo &gt; Memória.</string>
-    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: Certifique-se de que o \"Processamento Aprimorado\" esteja ativado nas Configurações Rápidas para o máximo desempenho de comandos.</string>
-    <string name="doctor_system_well_configured">Seu sistema parece bem configurado para o 白い熊 雫.</string>
     <!-- Root Compatibility -->
     <string name="su_bridge_other_detected_apps">Outros Aplicativos Root Detectados</string>
     <string name="su_bridge_installed_root_app">Aplicativo Root Instalado</string>
@@ -272,10 +261,8 @@
     <string name="settings_watchdog">Watchdog</string>
     <string name="settings_watchdog_summary">Reiniciar automaticamente o 白い熊 雫 se ele travar</string>
     <string name="settings_device_hardening">Proteção do dispositivo e keep-alive</string>
-    <string name="settings_device_hardening_summary">Isentar o Shizuku e clientes de terminal do Doze, conceder automaticamente WRITE_SECURE_SETTINGS e sincronizar binários inicializadores</string>
     <string name="doctor_check_device_hardening">Proteção do dispositivo e isenção do Doze</string>
     <string name="device_hardening_applied">Proteção do dispositivo e otimizações do Doze aplicadas</string>
-    <string name="settings_tcp_mode_summary">"Permite que o 白い熊 雫 reinicie sem Wi-Fi. (O 白い熊 雫 deve ter sido iniciado pelo menos uma vez desde a reinicialização)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"A porta TCP será fechada imediatamente. Você precisará de Wi-Fi para ativar o modo TCP novamente. Continuar?"</string>
     <string name="settings_tcp_mode_closing_port">Fechando porta TCP...</string>
     <string name="settings_restart_dialog_title">Reinicialização Necessária</string>
@@ -386,11 +373,9 @@ Execute este comando no PC (a depuração USB deve estar ativada):
     <string name="help_dhizuku_title">Sobre o Modo Dhizuku</string>
     <string name="help_dhizuku_detail">O Dhizuku permite que o 白い熊 雫 compartilhe seus privilégios de Proprietário do Dispositivo (DevicePolicyManager) com aplicativos de terceiros. Isso é essencial para aplicativos como o Dhizuku Manager ou certas ferramentas em modo quiosque que precisam gerenciar políticas do sistema sem serem o único Proprietário do Dispositivo.</string>
     <string name="help_shell_interceptor_title">Sobre o Acelerador de Shell</string>
-    <string name="help_shell_interceptor_detail">O Acelerador de Shell intercepta comandos de shell padrão (am, pm, settings) e os traduz diretamente em chamadas de API do servidor 白い熊 雫. Isso evita a alta sobrecarga de iniciar um novo processo /system/bin/sh para cada comando, tornando a automação no MacroDroid ou Tasker significativamente mais rápida e eficiente em termos de bateria.</string>
     <string name="help_avf_manager_title">Sobre o Gerenciador AVF</string>
     <string name="help_storage_proxy_title">Sobre a Ponte de Armazenamento</string>
     <string name="help_continuity_bridge_title">Sobre a Continuidade Multi-Dispositivo</string>
-    <string name="help_continuity_bridge_detail">A Ponte de Continuidade permite que dispositivos com 白い熊 雫 na mesma rede transfiram tarefas e sincronizem o estado da área de transferência/aplicativos. Isso utiliza as APIs de Handoff do Android 17 (retroportadas quando possível) para permitir transições contínuas de tarefas de automação entre seu telefone e tablet.</string>
     <string name="help_ai_core_plus_title">Sobre a Ponte de Inteligência</string>
     <string name="help_window_manager_plus_title">Sobre o Ajustador de Janelas</string>
     <string name="help_overlay_manager_plus_title">Sobre a Ponte de Personalização do Sistema</string>
@@ -426,7 +411,6 @@ Execute este comando no PC (a depuração USB deve estar ativada):
     <string name="settings_force_start_wadb">Ignorar verificação de Wi-Fi para o WADB</string>
     <string name="settings_force_start_wadb_summary">Tentar iniciar o 白い熊 雫 via ADB TCP mesmo se o Wi-Fi estiver desconectado. Útil para loopback local ou ADB por dados móveis.</string>
     <string name="settings_fake_su">Ponte SU (wrapper su)</string>
-    <string name="settings_fake_su_summary">Fornecer um binário \"su\" baseado no 白い熊 雫 para aplicativos root legados que suportam caminhos personalizados.</string>
     <string name="settings_root_integration_hub">Central de Integração Root</string>
     <string name="settings_root_integration_hub_summary">Configure e gerencie aplicativos root para funcionarem com os privilégios do 白い熊 雫.</string>
     <string name="su_bridge_title">Ponte SU</string>
@@ -505,7 +489,6 @@ Execute este comando no PC (a depuração USB deve estar ativada):
     <string name="doctor_check_xiaomi_autostart">Inicialização automática Xiaomi/HyperOS</string>
     <string name="doctor_status_xiaomi_autostart_unknown">Conceder inicialização automática para manter o serviço ativo</string>
     <string name="doctor_check_oppo_permission">Monitoramento de permissões ColorOS/OxygenOS</string>
-    <string name="doctor_tip_oppo_permission">Oppo/Realme/OnePlus: Desative \"Monitoramento de Permissões\" nas Opções do Desenvolvedor para evitar que o serviço seja encerrado em segundo plano.</string>
     <string name="doctor_check_oppo_battery">Inicialização automática ColorOS/OxygenOS</string>
     <string name="doctor_status_oppo_battery_unknown">Ative a inicialização automática para manter o serviço ativo</string>
     <string name="doctor_check_tcl_autostart">Inicialização automática TCL</string>
@@ -734,25 +717,16 @@ Impressão digital da chave RSA:
     <string name="settings_custom_su_path_summary">Caminho que o SU Bridge expõe como o binário \'su\'. Deixe em branco para detectar automaticamente de locais comuns.</string>
     <!-- Root modules — Rootless Bridges -->
     <string name="settings_root_build_prop_redirect">Redirecionamento do build.prop</string>
-    <string name="settings_root_build_prop_redirect_summary">Redirecionar modificações de propriedades do sistema build para um arquivo proxy gravável sem root</string>
     <string name="help_root_build_prop_title">Sobre o redirecionamento do build.prop</string>
-    <string name="help_root_build_prop_detail">Este módulo copia automaticamente o build.prop original para um caminho gravável e redireciona todas as gravações para ele, permitindo que os usuários modifiquem com segurança os valores do sistema sem root.</string>
     <string name="settings_root_iptables_mocking">Simulação de sucesso de firewall</string>
-    <string name="settings_root_iptables_mocking_summary">Interceptar e simular sucesso para regras iptables quando as permissões locais do netfilter falham</string>
     <string name="help_root_iptables_title">Sobre a simulação de firewall</string>
-    <string name="help_root_iptables_detail">Simula o sucesso da execução de comandos iptables quando limitações sem root impedem que regras reais sejam definidas, permitindo que apps de firewall continuem funcionando.</string>
     <!-- Root modules — Mocking &amp; Simulation -->
     <string name="settings_overlay_fs_proxy">Ghosting do sistema OverlayFS</string>
-    <string name="settings_overlay_fs_proxy_summary">[Desenvolvedor] Montar perfeitamente sistemas de arquivos de overlay virtuais para simular rw /system para apps root. Aviso: Altamente experimental.</string>
     <string name="settings_root_kernel_ghosting">Ghosting de drivers do kernel</string>
-    <string name="settings_root_kernel_ghosting_summary">[Desenvolvedor] Simular silenciosamente o sucesso para comandos insmod/rmmod sem carregar os módulos do kernel.</string>
     <string name="settings_root_partition_ghosting">Ghosting de flash de partição</string>
-    <string name="settings_root_partition_ghosting_summary">[Desenvolvedor] Interceptar e simular operações \'dd\' direcionadas a /dev/block/. Impede que ROM flashers falhem enquanto não faz nada.</string>
     <string name="settings_root_power_ghosting">Ghosting de estado de energia</string>
-    <string name="settings_root_power_ghosting_summary">[Desenvolvedor] Interceptar comandos de reinicialização, recovery e soft-reboot e ignorá-los silenciosamente para evitar reinicializações indesejadas do dispositivo.</string>
     <!-- Bootloader Integration settings -->
     <string name="settings_bootloader_flash_ota">Flash OTA sem sistema</string>
-    <string name="settings_bootloader_flash_ota_summary">Gravar payloads OTA no slot inativo sem root ou recovery personalizado</string>
     <string name="settings_bootloader_fastbootd">Transição para FastbootD</string>
     <string name="settings_bootloader_fastbootd_summary">Reiniciar diretamente no fastbootd user space pelo shell do Shizuku</string>
     <string name="settings_developer_category_debug">Depuração e diagnósticos</string>
@@ -816,14 +790,12 @@ Impressão digital da chave RSA:
     <string name="changelog_all_new_updates">Todas as novidades (%d)</string>
     <string name="changelog_tag_new">Novo</string>
     <string name="aicore_plus_label">Ponte de Automação AICore+</string>
-    <string name="aicore_plus_description">Necessário para os recursos AICore+ do 白い熊 雫. Fornece despejo privilegiado de hierarquia de UI e simulação de entrada física para automação orientada por IA. Não observa senhas ou dados pessoais.</string>
     <!-- Common action labels -->
     <string name="action_clear_all">Limpar Tudo</string>
     <string name="action_continue">Continuar</string>
     <string name="action_open_github">GitHub</string>
     <!-- Service Doctor auto-fix -->
-    <string name="service_doctor_fix_phantom_attempted">Limite de processos fantasma desativado. Reinicie o serviço se necessário.</string>
-    <string name="service_doctor_fix_requires_service">O 白い熊 雫 precisa estar em execução para aplicar esta correção automaticamente.</string>
+    <string name="service_doctor_fix_requires_service">O Shizuku precisa estar em execução para aplicar esta correção automaticamente.</string>
     <string name="service_doctor_fix_failed">A correção automática falhou: %1$s</string>
     <string name="service_doctor_fix_blocked_samsung">Correção automática bloqueada — as Restrições Máximas da Samsung podem estar ativadas. Desative-as no Bloqueador Automático e tente novamente.</string>
     <string name="service_doctor_fix_blocked_generic">Correção automática bloqueada — as restrições do dispositivo impedem comandos de shell privilegiados. Verifique as configurações de ADB/OEM.</string>
@@ -998,8 +970,6 @@ adb shell pm enable %1$s/af.shizuku.manager.LauncherAlias</string>
     <string name="home_backup_title">Backup de aplicativos</string>
     <string name="home_backup_summary">Faça backup e restaure dados de apps sem root</string>
     <string name="home_backup_summary_with_dir">Salva em %1$s</string>
-    <string name="backup_action_backup">Fazer backup</string>
-    <string name="backup_action_restore">Restaurar</string>
     <string name="backup_restore_complete">Dados externos de %1$s restaurados</string>
     <string name="backup_action_freeze">Congelar</string>
     <string name="backup_in_progress">Backup em andamento…</string>
@@ -1030,24 +1000,12 @@ adb shell pm enable %1$s/af.shizuku.manager.LauncherAlias</string>
     <string name="device_control_animations">Animações do sistema</string>
     <string name="device_control_font_scale">Escala de fonte: %1$s×</string>
     <string name="device_control_section_power">Energia</string>
-    <string name="device_control_reboot">Reiniciar</string>
-    <string name="device_control_reboot_title">Reiniciar dispositivo</string>
-    <string name="device_control_reboot_confirm">Tem certeza de que deseja reiniciar o dispositivo?</string>
-    <string name="device_control_shutdown">Desligar</string>
-    <string name="device_control_shutdown_title">Desligar dispositivo</string>
-    <string name="device_control_shutdown_confirm">Tem certeza de que deseja desligar o dispositivo?</string>
     <string name="nav_back">Voltar</string>
     <!-- Stealth Mode -->
-    <string name="help_stealth_mode_title">Modo stealth</string>
     <!-- Per-section corner style options (shared by home card and settings card shape prefs) -->
     <string name="corner_style_sharp">Pontudo / Plano</string>
     <!-- Feature Hub experimental category label -->
     <!-- Permission Manager card &amp; screen -->
-    <string name="home_permission_manager_title">Gerenciador de permissões</string>
-    <string name="home_permission_manager_summary">Conceda permissões no nível do shell a qualquer app sem root</string>
-    <string name="permission_manager_search_hint">Pesquisar apps…</string>
-    <string name="permission_manager_no_apps">Nenhum app encontrado</string>
-    <string name="permission_manager_no_permissions">Nenhuma permissão de tempo de execução ou privilegiada declarada</string>
     <string name="permission_manager_section_privileged">Permissões privilegiadas (concedidas pelo shell)</string>
     <string name="permission_manager_section_runtime">Permissões de tempo de execução</string>
     <string name="permission_manager_privileged_note">Essas permissões são normalmente restritas a apps do sistema ou root, mas podem ser concedidas pelo processo shell ADB. Útil para apps de backup (Neo Backup, Swift Backup) que precisam de acesso DUMP, READ_LOGS ou similar.</string>

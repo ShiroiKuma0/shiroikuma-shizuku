@@ -2,11 +2,11 @@ package af.shizuku.manager.home
 
 /**
  * Pure rules that map the old three start cards (root 3, wireless 4, computer 5) onto the one
- * adaptive card (16), so saved card orders, hidden cards and backups from any version keep working.
+ * adaptive card (17 here; upstream uses 16, which is the fork's all-hidden notice), so saved card orders, hidden cards and backups from any version keep working.
  * The old ids stay in the saved order; they are only skipped when the adaptive card is shown.
  */
 object StartCardMigration {
-    const val ID_START = 16L
+    const val ID_START = 17L
     private val OLD = listOf(3L, 4L, 5L)
 
     /** The saved order plus anything missing: the adaptive card takes the place of the first old start card. */

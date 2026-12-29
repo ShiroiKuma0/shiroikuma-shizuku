@@ -177,6 +177,17 @@ public class ShizukuSettings {
         public static final String KEY_PEER_INITIAL_IMPORT_DONE = "peer_initial_import_done";
 
         public static final String KEY_EXPRESSIVE_SHAPES = "expressive_shapes";
+        // Modules & Plugins hub placement toggles
+        public static final String KEY_EXPERIMENTAL_MODULES_PLUGINS = "experimental_modules_plugins_enabled";
+        public static final String KEY_SHOW_PLUGINS_IN_SETTINGS = "show_plugins_in_settings";
+        public static final String KEY_SHOW_PLUGINS_HOME_CARD = "show_plugins_home_card";
+        // Starting Shizuku+: pinned method (auto/root/wadb/adb) and the Home start card options
+        public static final String KEY_PREFERRED_START_METHOD = "preferred_start_method";
+        public static final String KEY_COMBINED_START_CARD = "combined_start_card";
+        public static final String KEY_SHOW_UNAVAILABLE_START_METHODS = "show_unavailable_start_methods";
+        // Recorded transport used for the most recent server start (root / wireless_adb / adb_tcp / adb_usb / device_owner)
+        public static final String KEY_LAST_START_TRANSPORT = "last_start_transport";
+        public static final String KEY_LAST_START_PORT = "last_start_port";
         public static final String KEY_EXPRESSIVE_ANIMATIONS = "expressive_animations";
         public static final String KEY_CHANGELOG_STYLE = "changelog_style";
         public static final String KEY_HAPTIC_FEEDBACK = "haptic_feedback";
@@ -345,6 +356,23 @@ public class ShizukuSettings {
     private static SharedPreferences sPreferences;
     private static Context sContext;
 
+    public static int getLastSeenVersion() {
+        return getPreferences().getInt(Keys.KEY_LAST_SEEN_VERSION, -1);
+    }
+
+    public static void setLastSeenVersion(int versionCode) {
+        getPreferences().edit().putInt(Keys.KEY_LAST_SEEN_VERSION, versionCode).apply();
+    }
+
+    /** The version the user updated from last time, so What's New can still sum up that update later. */
+    public static int getChangelogBaseline() {
+        return getPreferences().getInt(Keys.KEY_CHANGELOG_BASELINE, -1);
+    }
+
+    public static void setChangelogBaseline(int versionCode) {
+        getPreferences().edit().putInt(Keys.KEY_CHANGELOG_BASELINE, versionCode).apply();
+    }
+
     /** The version the changelog dialog has already been shown for. */
     public static int getLastSeenChangelogVersion() {
         return getPreferences().getInt(Keys.KEY_LAST_SEEN_CHANGELOG_VERSION, -1);
@@ -366,6 +394,11 @@ public class ShizukuSettings {
      * Records that this app has started a server; EARLIER_BUILD_KEYS reads it as "not a new install".
      * It isn't the running server's build: ask the server for that (ServerBuild, #729).
      */
+    /** FORK: versionCode of the app build that started the running server (0 = unknown). */
+    public static int getServerStartedBuild() {
+        return getPreferences().getInt(Keys.KEY_SERVER_STARTED_BUILD, 0);
+    }
+
     public static void setServerStartedBuild(int versionCode) {
         getPreferences().edit().putInt(Keys.KEY_SERVER_STARTED_BUILD, versionCode).apply();
     }
@@ -1081,80 +1114,6 @@ public class ShizukuSettings {
         }
     }
 
-    public static boolean isSentryNonFatalEnabled() {
-        SharedPreferences p = getPreferences();
-        return p == null || p.getBoolean(Keys.KEY_SENTRY_NON_FATAL_ENABLED, true);
-    }
-
-    public static void setSentryNonFatalEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_NON_FATAL_ENABLED, enabled).apply();
-    }
-
-    /** Off by default so enabling crash reporting never beacons on launch unless opted in. */
-    public static boolean isSentrySessionTrackingEnabled() {
-        SharedPreferences p = getPreferences();
-        return p != null && p.getBoolean(Keys.KEY_SENTRY_SESSION_TRACKING_ENABLED, false);
-    }
-
-    public static void setSentrySessionTrackingEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_SESSION_TRACKING_ENABLED, enabled).apply();
-    }
-
-    public static boolean isSentryBreadcrumbsEnabled() {
-        SharedPreferences p = getPreferences();
-        return p == null || p.getBoolean(Keys.KEY_SENTRY_BREADCRUMBS_ENABLED, true);
-    }
-
-    public static void setSentryBreadcrumbsEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_BREADCRUMBS_ENABLED, enabled).apply();
-    }
-
-    public static boolean isSentryAnrEnabled() {
-        SharedPreferences p = getPreferences();
-        return p == null || p.getBoolean(Keys.KEY_SENTRY_ANR_ENABLED, true);
-    }
-
-    public static void setSentryAnrEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_ANR_ENABLED, enabled).apply();
-    }
-
-    public static boolean isSentryDeviceTagsEnabled() {
-        SharedPreferences p = getPreferences();
-        return p == null || p.getBoolean(Keys.KEY_SENTRY_DEVICE_TAGS_ENABLED, true);
-    }
-
-    public static void setSentryDeviceTagsEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_DEVICE_TAGS_ENABLED, enabled).apply();
-    }
-
-    public static boolean isSentryWifiOnlyEnabled() {
-        SharedPreferences p = getPreferences();
-        return p != null && p.getBoolean(Keys.KEY_SENTRY_WIFI_ONLY_ENABLED, false);
-    }
-
-    public static void setSentryWifiOnlyEnabled(boolean enabled) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_SENTRY_WIFI_ONLY_ENABLED, enabled).apply();
-    }
-
-    @NonNull
-    public static String getSentryCustomDsn() {
-        SharedPreferences p = getPreferences();
-        if (p == null) return "";
-        String v = p.getString(Keys.KEY_SENTRY_CUSTOM_DSN, "");
-        return v != null ? v : "";
-    }
-
-    public static void setSentryCustomDsn(@NonNull String dsn) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putString(Keys.KEY_SENTRY_CUSTOM_DSN, dsn.trim()).apply();
-    }
-
     /** Material Symbols Rounded icons on settings rows and the nav bar, instead of the classic set. */
     public static boolean isExperimentalIconSetEnabled() {
         SharedPreferences p = getPreferences();
@@ -1169,16 +1128,6 @@ public class ShizukuSettings {
     public static void setExperimentalModulesPluginsEnabled(boolean enabled) {
         SharedPreferences p = getPreferences();
         if (p != null) p.edit().putBoolean(Keys.KEY_EXPERIMENTAL_MODULES_PLUGINS, enabled).apply();
-    }
-
-    public static boolean isPluginIntroDismissed() {
-        SharedPreferences p = getPreferences();
-        return p != null && p.getBoolean(Keys.KEY_PLUGIN_INTRO_DISMISSED, false);
-    }
-
-    public static void setPluginIntroDismissed(boolean dismissed) {
-        SharedPreferences p = getPreferences();
-        if (p != null) p.edit().putBoolean(Keys.KEY_PLUGIN_INTRO_DISMISSED, dismissed).apply();
     }
 
     public static boolean isShowPluginsInSettings() {
@@ -2760,7 +2709,8 @@ public class ShizukuSettings {
     /** A hardening part is on when the master switch and its own switch are. Absent children read as their XML default. */
     private static boolean hardeningChild(String key, boolean def) {
         SharedPreferences p = getPreferences();
-        return p == null || (p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, true) && p.getBoolean(key, def));
+        // FORK: the master switch is off until 白い熊 turns it on, here as in isDeviceHardeningEnabled().
+        return p != null && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, false) && p.getBoolean(key, def);
     }
 
     /** Doze whitelist, standby bucket and app-ops for this app only. */
@@ -2771,14 +2721,14 @@ public class ShizukuSettings {
     /** The phantom-process limit, a system-wide device_config change. */
     public static boolean isHardeningPhantomLimitEnabled() {
         SharedPreferences p = getPreferences();
-        return p != null && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, true)
+        return p != null && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, false)
                 && p.getBoolean(Keys.KEY_DEVICE_HARDENING_PHANTOM_LIMIT, false);
     }
 
     /** Doze-exempting other apps (Termux and companions). */
     public static boolean isHardeningAllowOthersEnabled() {
         SharedPreferences p = getPreferences();
-        return p != null && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, true)
+        return p != null && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ENABLED, false)
                 && p.getBoolean(Keys.KEY_DEVICE_HARDENING_ALLOW_OTHERS, false);
     }
 

@@ -127,8 +127,7 @@
     <string name="settings_start_on_boot_bug">Kvůli chybě v systému Android 11-12 si bezdrátové ladění nepamatuje žádné autorizované sítě.\n\nPři každém restartu budete muset síť znovu autorizovat klepnutím na „Povolit“, jakmile se zobrazí dialogové okno pro autorizaci.</string>
     <string name="settings_use_system_color">Použít systémovou barvu motivu</string>
     <string name="settings_watchdog">Hlídací pes</string>
-    <string name="settings_watchdog_summary">Automaticky restartovat 白い熊 雫 v případě pádu</string>
-    <string name="settings_tcp_mode_summary">"Umožňuje 白い熊 雫 restartovat bez Wi-Fi. (白い熊 雫 musela od restartu začít jednou)"</string>
+    <string name="settings_watchdog_summary">Automaticky restartovat Shizuku v případě pádu</string>
     <string name="settings_tcp_mode_dialog_close_port">"Port TCP bude okamžitě uzavřen. Pro opětovné zapnutí režimu TCP budete potřebovat Wi-Fi. Pokračovat?"</string>
     <string name="settings_tcp_mode_closing_port">Zavírání TCP portu...</string>
     <string name="settings_restart_dialog_title">Vyžadován restart</string>

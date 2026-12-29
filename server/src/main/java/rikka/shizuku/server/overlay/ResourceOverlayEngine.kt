@@ -98,7 +98,7 @@ class ResourceOverlayEngine(
     }
 
     private fun <T> guarded(what: String, block: () -> T): T {
-        if (!isRoot()) throw UnsupportedOperationException("resource overlays need Shizuku+ running as root")
+        if (!isRoot()) throw UnsupportedOperationException("resource overlays need 白い熊 雫 running as root")
         check(!stuck) { "the system overlay service is not responding; restart the phone" }
         // Whoever claims it first decides: the work runs, or the caller gives up.
         val claimed = java.util.concurrent.atomic.AtomicBoolean()

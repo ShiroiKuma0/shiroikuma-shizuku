@@ -22,7 +22,7 @@ object AppToast {
             Timber.tag("AppToast").i("not shown over another app: %s", text)
             return false
         }
-        Toast.makeText(context, text, if (long) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
+        af.shizuku.manager.shiroikuma.ShiroikumaToast.show(context, text, if (long) Toast.LENGTH_LONG else Toast.LENGTH_SHORT)
         return true
     }
 }

@@ -182,8 +182,6 @@
     <string name="settings_watchdog">Wachhund</string>
     <string name="settings_watchdog_summary">白い熊 雫 wird automatisch neu gestartet, falls es
         abstürzt.</string>
-    <string name="settings_tcp_mode_summary">"Ermöglicht es 白い熊 雫, ohne WLAN neu zu starten.
-        (白い熊 雫 muss seit dem Reboot einmal angefangen haben)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"Der TCP-Port wird sofort geschlossen. Sie
         benötigen WLAN, um den TCP-Modus wieder zu aktivieren. Fortfahren?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-Port wird geschlossen...</string>

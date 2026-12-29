@@ -423,28 +423,45 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                 // A link to a whole group (category_app_interactions etc.) opens that group too.
                 (targetPref as? CollapsiblePreferenceCategory)?.expand()
 
-                val adapter = listView?.adapter
-                if (adapter != null) {
-                    var position = -1
-                    for (i in 0 until adapter.itemCount) {
-                        val pref = (adapter as? androidx.preference.PreferenceGroupAdapter)?.getItem(i)
-                        if (pref?.key == highlightKey) {
-                            position = i
-                            break
-                        }
-                    }
-
-                    if (position >= 0) {
-                        listView?.smoothScrollToPosition(position)
-                        listView?.postDelayed({
-                            val holder = listView?.findViewHolderForAdapterPosition(position)
-                            holder?.itemView?.let { flashRow(it) }
-                        }, 400)
-                    }
-                }
+                listView?.let { scrollToRow(it, highlightKey) }
             }
             arguments?.remove("highlight_key")
         }
+    }
+
+    /** Opening a folded group fills the list a moment later, so a row that isn't there yet is looked for again. */
+    private fun scrollToRow(
+        list: RecyclerView,
+        key: String,
+        triesLeft: Int = ROW_TRIES,
+    ) {
+        // The page was rebuilt meanwhile (rotation): the new list has its own scroll position.
+        if (view == null || listView !== list) return
+        // Not list.adapter: that is the wrapper from onCreateAdapter, which has no getItem().
+        val adapter = preferenceAdapter as? androidx.preference.PreferenceGroupAdapter
+        val position = adapter?.let { a -> (0 until a.itemCount).firstOrNull { a.getItem(it)?.key == key } }
+        if (position == null) {
+            if (triesLeft > 0) list.postDelayed({ scrollToRow(list, key, triesLeft - 1) }, ROW_RETRY_MS)
+            return
+        }
+        list.smoothScrollToPosition(position)
+        list.postDelayed({ highlightRow(list, position) }, 400)
+    }
+
+    /** Waits for a long scroll to reach the row, then washes it with colour once. */
+    private fun highlightRow(
+        list: RecyclerView,
+        position: Int,
+        triesLeft: Int = ROW_TRIES,
+    ) {
+        if (view == null || listView !== list) return
+        val itemView = list.findViewHolderForAdapterPosition(position)?.itemView
+        if (itemView == null) {
+            if (triesLeft > 0) list.postDelayed({ highlightRow(list, position, triesLeft - 1) }, ROW_RETRY_MS)
+            return
+        }
+        // FORK: the house flash, see [flashRow].
+        flashRow(itemView)
     }
 
     /**
@@ -822,6 +839,11 @@ abstract class BaseSettingsFragment : PreferenceFragmentCompat() {
                 if (pref != null && this@BaseSettingsFragment !is af.shizuku.manager.shiroikuma.ShiroikumaUiFragment) {
                     af.shizuku.manager.shiroikuma.chrome.SkPreferences
                         .styleRow(holder.itemView, pref)
+                }
+                // Tinted names (experimental): headings keep the full accent, and rows that can't be
+                // tapped keep their summary colour.
+                if (rowTitleColors != null && pref != null && pref.isSelectable && pref !is androidx.preference.PreferenceGroup && pref !is StatusBannerPreference) {
+                    holder.itemView.findViewById<android.widget.TextView>(android.R.id.title)?.setTextColor(rowTitleColors)
                 }
                 if (pref != null && pref !is PlusFeaturePreference) {
                     // No tooltip: the row's title and summary are already visible (M3 keeps

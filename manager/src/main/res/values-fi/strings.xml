@@ -172,8 +172,6 @@
     <string name="settings_watchdog">Vahtikoira</string>
     <string name="settings_watchdog_summary">Käynnistä 白い熊 雫 automaattisesti uudelleen, jos se
         kaatuu</string>
-    <string name="settings_tcp_mode_summary">"Sallii 白い熊 雫n aloittaa uudelleen ilman Wi-Fiä.
-        (白い熊 雫 on varmaan aloittanut kerran uudelleenkäynnistyksen jälkeen)"</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP-portti suljetaan välittömästi. Tarvitset
         Wi-Fi-yhteyden ottaaksesi TCP-tilan uudelleen käyttöön. Jatketaanko?"</string>
     <string name="settings_tcp_mode_closing_port">TCP-porttia suljetaan...</string>

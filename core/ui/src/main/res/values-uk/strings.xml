@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">白い熊 雫</string>
-    <string name="translation_contributors">白い熊</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
+    <string name="translation_contributors">thejaustin</string>
     <string name="settings_expressive_shapes">Виразні форми іконок</string>
     <string name="settings_expressive_shapes_summary">Використовувати асиметричні форми листка та краплі для іконок</string>
     <string name="settings_expressive_animations">Еластичні анімації</string>
@@ -542,7 +541,6 @@
     <string name="changelog_title">Що нового</string>
     <string name="changelog_close">Закрити</string>
     <string name="aicore_plus_label">Міст автоматизації AICore+</string>
-    <string name="aicore_plus_description">Потрібно для функцій AICore+ в 白い熊 雫. Надає привілейоване знімання ієрархії інтерфейсу та симуляцію фізичного вводу для AI-автоматизації. Не спостерігає за паролями чи особистими даними.</string>
     <string name="action_clear_all">Очистити все</string>
     <string name="action_continue">Продовжити</string>
     <string name="action_open_github">GitHub</string>

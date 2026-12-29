@@ -171,7 +171,7 @@ object ScriptModules {
     ): Int =
         withContext(Dispatchers.IO) {
             val action = module.info.action ?: throw IOException("This module has no action")
-            if (!Shizuku.pingBinder()) throw IOException("Shizuku+ isn't running")
+            if (!Shizuku.pingBinder()) throw IOException("白い熊 雫 isn't running")
             val dir = runtimeDir(module)
             val process =
                 Shizuku.newProcess(
@@ -243,7 +243,7 @@ object ScriptModules {
         return dir
     }
 
-    private fun log(text: String) = ActivityLogManager.log("Shizuku", "af.shizuku.plus.api", text)
+    private fun log(text: String) = ActivityLogManager.log("白い熊 雫", af.shizuku.manager.BuildConfig.APPLICATION_ID, text)
 
     private const val COPY =
         "mkdir -p \"$1\" && chmod 700 \"$1\" && rm -rf \"$2\" && mkdir \"$2\" && tar -x -C \"$2\" && echo \"$4\" > \"$3\""

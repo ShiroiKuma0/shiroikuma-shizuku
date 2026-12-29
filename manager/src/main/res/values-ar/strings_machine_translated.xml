@@ -11,7 +11,6 @@
     <string name="server_memory_usage">استخدام ذاكرة الخادم</string>
     <string name="server_memory_uncapped">بلا حد</string>
     <string name="server_clients_connected">%1$d تطبيقات متصلة</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <string name="settings_expressive_shapes">أشكال الأيقونات التعبيرية</string>
     <string name="settings_expressive_shapes_summary">استخدام أشكال غير متماثلة على هيئة ورقة وقطرة للأيقونات</string>
     <string name="settings_expressive_animations">حركات مرنة</string>
@@ -55,18 +54,8 @@
     <string name="doctor_status_samsung_max_restrictions_on">مفعّل (يجب إيقافه)</string>
     <string name="doctor_status_su_bridge_path_set">تم تعيين المسار المصدَّر</string>
     <string name="doctor_status_su_bridge_no_path">لم يتم إعداد المسار المصدَّر</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: خيار القيود القصوى في Auto Blocker يعطّل ADB. أوقفه لاستخدام Shizuku.</string>
-    <string name="doctor_tip_su_bridge_a16">يقيّد Android 16+ الكتابة إلى /data/local/tmp من صدفة ADB. افتح مركز توافق root واضغط \"تصدير\" لتعيين مسار جسر SU يعمل على جهازك.</string>
-    <string name="doctor_tip_samsung_autoblocker"><b>Samsung Auto Blocker</b>: تأكد من إيقافه <b>OFF</b> أو من تعطيل القيود القصوى. فهو يحظر أوامر ADB بصمت على One UI 7/8+.</string>
     <string name="doctor_tip_oneui_connectivity"><b>اتصال One UI 7/8</b>: إذا فشل الاقتران اللاسلكي، جرّب استخدام <b>وضع تقسيم الشاشة</b> مع 白い熊 雫 وخيارات المطور مفتوحَين معًا.</string>
-    <string name="doctor_tip_s22_ultra"><b>نصيحة S22 Ultra</b>: للحصول على ADB مستقر، اطلب `*#0808#` واختر `MTP + ADB` إذا واجهت انقطاعات في الاتصال.</string>
-    <string name="doctor_tip_secure_folder"><b>تم اكتشاف المجلد الآمن</b>: يعمل 白い熊 雫 بشكل أفضل في المستخدم الرئيسي (المالك). قد يتطلب التشغيل داخل المجلد الآمن أو ملف العمل بدء الخادم من المستخدم الرئيسي أولًا.</string>
-    <string name="doctor_tip_phantom_process"><b>قاتل العمليات الخفية</b>: قد يُنهي Android 12-15+ تطبيق 白い熊 雫 إذا شُغّلت أوامر كثيرة. يحاول زر الإصلاح تعطيل هذا الحد.</string>
-    <string name="doctor_tip_samsung_optimization"><b>التحسين التلقائي في Samsung</b>: عطّل إعادة التشغيل التلقائي في عناية الجهاز لمنع إنهاء 白い熊 雫 ليلًا.</string>
     <string name="doctor_tip_samsung_sleeping"><b>التطبيقات النائمة في Samsung</b>: الضغط على إصلاح يفتح قائمة <b>التطبيقات التي لا تنام أبدًا</b> مباشرة. اضغط زر <b>+</b> وأضف 白い熊 雫 لمنع Samsung من تجميد خدمة الخلفية.</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: إذا كانت استجابة الخدمة بطيئة، جرّب تعطيل <b>RAM Plus</b> في عناية الجهاز > الذاكرة.</string>
-    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: تأكد من تفعيل المعالجة المحسّنة في الإعدادات السريعة لأقصى إنتاجية للأوامر.</string>
-    <string name="doctor_system_well_configured">يبدو أن نظامك مهيأ جيدًا لـ 白い熊 雫.</string>
     <string name="su_bridge_other_detected_apps">تطبيقات root أخرى مكتشفة</string>
     <string name="su_bridge_installed_root_app">تطبيق root المثبّت</string>
     <string name="su_bridge_suggested_root_app">تطبيق root المقترح</string>
@@ -240,7 +229,6 @@
     <string name="help_avf_manager_title">حول مدير AVF</string>
     <string name="help_storage_proxy_title">حول جسر التخزين</string>
     <string name="help_continuity_bridge_title">حول الاستمرارية بين الأجهزة</string>
-    <string name="help_continuity_bridge_detail">يتيح جسر الاستمرارية لأجهزة 白い熊 雫 على الشبكة نفسها تسليم المهام ومزامنة الحافظة وحالة التطبيقات. يستخدم واجهات Android 17 Handoff (مع نقلها لإصدارات أقدم حيثما أمكن) للسماح بانتقال سلس لمهام الأتمتة بين هاتفك وجهازك اللوحي.</string>
     <string name="help_ai_core_plus_title">حول جسر الذكاء</string>
     <string name="help_window_manager_plus_title">حول ضبط النوافذ</string>
     <string name="help_overlay_manager_plus_title">حول جسر تخصيص مظهر النظام</string>
@@ -340,7 +328,6 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: فعّل «تصحيح USB (إعدادات الأمان)» في خيارات المطور.</string>
     <string name="doctor_check_xiaomi_autostart">التشغيل التلقائي في Xiaomi/HyperOS</string>
     <string name="doctor_status_xiaomi_autostart_unknown">امنح التشغيل التلقائي لإبقاء الخدمة حية</string>
-    <string name="doctor_tip_xiaomi_battery"><b>بطارية HyperOS</b>: افتح إعدادات البطارية وعيّن 白い熊 雫 على <b>بلا قيود</b>. يُنهي HyperOS العمليات الخلفية عند فترة Doze (~30 دقيقة) ما لم يُضبط هذا.</string>
     <string name="doctor_check_oppo_permission">مراقبة الأذونات في ColorOS/OxygenOS</string>
     <string name="doctor_check_oppo_battery">التشغيل التلقائي في ColorOS/OxygenOS</string>
     <string name="doctor_status_oppo_battery_unknown">فعّل التشغيل التلقائي لإبقاء الخدمة حية</string>
@@ -352,7 +339,6 @@
     <string name="doctor_tip_background_restricted"><b>الخلفية مقيّدة</b>: وضع Android تطبيق 白い熊 雫 في وضع تقييد الخلفية. انتقل إلى معلومات التطبيق ← البطارية ← واضبطه على غير مقيّد لاستعادة موثوقية الخدمة.</string>
     <string name="doctor_tip_adb">يجب أن يكون التصحيح اللاسلكي نشطًا ليبدأ 白い熊 雫 في وضع غير root بعد إعادة التشغيل.</string>
     <string name="doctor_check_local_network">الوصول إلى الشبكة المحلية</string>
-    <string name="doctor_tip_local_network"><b>الوصول إلى الشبكة المحلية (%1$s)</b>: يتطلب Android 16/17 هذا الإذن لاكتشاف خدمة التصحيح اللاسلكي والاتصال بها. بدونه يفشل 白い熊 雫 بصمت في البدء في وضع ADB. اضغط إصلاح لمنحه.</string>
     <string name="doctor_button_fix">إصلاح</string>
     <string name="doctor_wallet_risk_tmp_su">خطر أمني (تم اكتشاف ملف su تنفيذي)</string>
     <string name="doctor_fix_wallet_failed">تعذر حذف ملفات root التنفيذية تلقائيًا. يمكنك نسخ أمر ADB أدناه لإزالتها يدويًا عبر الطرفية.</string>
@@ -594,7 +580,6 @@
     <string name="changelog_older_retry">تعذر تحميل الإصدارات الأقدم. أعد المحاولة</string>
     <string name="changelog_summary_up_to_date">أنت على أحدث إصدار</string>
     <string name="aicore_plus_label">جسر أتمتة AICore+</string>
-    <string name="aicore_plus_description">مطلوب لميزات AICore+ في 白い熊 雫. يوفر تفريغ تسلسل الواجهة المميز ومحاكاة الإدخال الفعلي للأتمتة المدفوعة بالذكاء الاصطناعي. لا يراقب كلمات المرور أو البيانات الشخصية.</string>
     <string name="action_clear_all">مسح الكل</string>
     <string name="action_continue">متابعة</string>
     <string name="action_open_github">GitHub</string>
@@ -885,7 +870,7 @@
     <string name="settings_experimental_category_color">المظهر والحركة</string>
     <string name="settings_experimental_screen_transitions_title">انتقالات الشاشة المادية</string>
     <string name="settings_experimental_screen_transitions_summary">تنزلق الشاشات وصفحات الإعدادات للأمام والخلف بدلاً من الانفجار أو القطع</string>
-    <string name="custom_icon_studio_saved_success">تم حفظ الرمز في التنزيلات/ShizukuPlus/Icons</string>
+    <string name="custom_icon_studio_saved_success">تم حفظ الرمز في التنزيلات/白い熊 雫/Icons</string>
     <string name="custom_icon_studio_save_png_short">حفظ PNG</string>
     <string name="custom_icon_studio_saved_to">تم حفظ الرمز في %1$s</string>
     <string name="custom_icon_studio_saved_error">لم يتمكن من حفظ الرمز</string>
@@ -932,10 +917,7 @@
     <string name="settings_plus_category_core">الأساسي</string>
     <string name="settings_crash_reporting_title">إرسال تقارير الأعطال</string>
     <string name="settings_crash_reporting_summary">عند انهيار 白い熊 雫، أرسل الخطأ وموديل الجهاز وإصدار Android وسطور سجل التطبيق الأخيرة (مع إزالة عناوين IP وأسماء الشبكات) إلى المطور. بدون لقطات شاشة، بدون بيانات شخصية.</string>
-    <string name="crash_reporting_prompt_title">ساعد في إصلاح الأعطال؟</string>
     <string name="crash_reporting_prompt_message">إذا انهار 白い熊 雫، يمكنه إرسال الخطأ وموديل جهازك وإصدار Android وسطور السجل الأخيرة للتطبيق إلى المطور. يتم إزالة عناوين IP وأسماء الشبكات، ولا يتم إرسال أي شيء حتى توافق. يمكنك تغيير هذا في أي وقت في المتقدمة والتشخيص.</string>
-    <string name="crash_reporting_prompt_yes">إرسال التقارير</string>
-    <string name="crash_reporting_prompt_no">لا تُرسل</string>
     <string name="privileged_setting_tcp_mode">وضع TCP (منفذ ADB مفتوح)</string>
     <string name="restore_privileged_title">تفعيل هذه أيضًا؟</string>
     <string name="restore_privileged_message">النسخة الاحتياطية لها هذه الإعدادات الحساسة مفعلة. تم إيقافها حتى لا تتمكن النسخة الاحتياطية من توسيع ما يمكن لـ 白い熊 雫 القيام به بصمت:\n\n%1$s</string>
@@ -970,7 +952,6 @@
     <string name="su_bridge_configure_dialog_title">تكوين %s</string>
     <string name="su_bridge_configure_dialog_message">1. تم نسخ مسار جسر SU إلى الحافظة الخاصة بك:\n\n%1$s\n\n2. افتح %2$s وحدد موقع إعداد مساره الجذري/الثنائي:\n\n%3$s\n\n3. الصق مسار جسر SU المنسوخ.</string>
     <string name="su_bridge_open_app">فتح التطبيق</string>
-    <string name="sentry_offline_report_github">الإبلاغ على GitHub</string>
     <string name="manual_report_pick_crashes_title">الأعطال المراد إدراجها</string>
     <string name="doctor_tips_title">استكشاف الأخطاء والإصلاحات</string>
     <string name="doctor_action_rerun">إعادة التشغيل</string>
@@ -1280,9 +1261,7 @@
     <string name="recommendation_tcp_mode_message">يُبقي تفعيل وضع TCP ميزة تصحيح الأخطاء اللاسلكي في وضع الاستماع على المنفذ 5555 حتى يتمكن 白い熊 雫 من البدء وإعادة الاتصال والتعافي تلقائيًا على الفور، حتى بدون Wi-Fi أو اكتشاف المنفذ عبر mDNS.\n\nهل تريد تفعيل وضع TCP وفرض البدء بدون Wi-Fi؟</string>
     <string name="recommendation_tcp_mode_enable">تفعيل وضع TCP</string>
     <string name="tip_tcp_mode_desc">إبقاء ADB في وضع الاستماع على المنفذ 5555 حتى يتمكن 白い熊 雫 من إعادة الاتصال والبدء بدون Wi-Fi أو اكتشاف mDNS</string>
-    <string name="tip_device_hardening_desc">تطبيق تحسينات نظام ذات صلاحيات مميزة لمنع إنهاء العمليات الوهمية وتجميد التطبيقات في الخلفية</string>
     <string name="diagnostics_warning_tcp_mode_disabled">وضع TCP (المنفذ 5555) معطّل. انقر لتفعيل إعادة اتصال ADB اللاسلكي الفورية بدون Wi-Fi.</string>
-    <string name="diagnostics_warning_device_hardening_disabled">تقوية الجهاز معطّلة. انقر لحماية 白い熊 雫 من إنهاء العمليات في الخلفية.</string>
     <string name="diagnostics_tcp_mode_enabled_toast">تم تفعيل وضع TCP (المنفذ 5555). سيُطبَّق في المرة التالية التي يبدأ فيها 白い熊 雫.</string>
     <string name="settings_reset_recommendations_title">إعادة تعيين الاقتراحات المرفوضة</string>
     <string name="settings_reset_recommendations_summary">استعادة جميع النصائح التكيّفية وتحذيرات التشخيص التي تم رفضها</string>
@@ -1339,16 +1318,16 @@
     <string name="companion_action_disable">تعطيل النسخة الأصلية</string>
     <string name="companion_action_uninstall">إلغاء تثبيت النسخة الأصلية</string>
     <string name="companion_disable_success">تم تعطيل نسخة Shizuku الأصلية بنجاح.</string>
-    <string name="companion_disable_failure">فشل تعطيل نسخة Shizuku الأصلية. تأكد من تشغيل Shizuku+ أو استخدم ADB يدويًا.</string>
+    <string name="companion_disable_failure">فشل تعطيل نسخة Shizuku الأصلية. تأكد من تشغيل 白い熊 雫 أو استخدم ADB يدويًا.</string>
     <string name="companion_action_disabling">جارٍ التعطيل…</string>
     <string name="compat_hub_installed_title">تم تثبيت Compat Hub</string>
-    <string name="compat_hub_installed_desc">ستكتشف تطبيقات الطرف الثالث (مثل SwiftBackup) الآن Shizuku+ بسلاسة.</string>
+    <string name="compat_hub_installed_desc">ستكتشف تطبيقات الطرف الثالث (مثل SwiftBackup) الآن 白い熊 雫 بسلاسة.</string>
     <string name="compat_hub_missing_title">يلزم تثبيت Compat Hub</string>
-    <string name="compat_hub_missing_desc">لن تتمكن تطبيقات الطرف الثالث التي تبحث صراحةً عن نسخة Shizuku الأصلية من اكتشاف Shizuku+. ثبّت Compat Hub الخفيف للسماح للتطبيقات باكتشاف Shizuku+.</string>
+    <string name="compat_hub_missing_desc">لن تتمكن تطبيقات الطرف الثالث التي تبحث صراحةً عن نسخة Shizuku الأصلية من اكتشاف 白い熊 雫. ثبّت Compat Hub الخفيف للسماح للتطبيقات باكتشاف 白い熊 雫.</string>
     <string name="compat_hub_install_btn">تثبيت Compat Hub</string>
     <string name="compat_hub_installing">جارٍ التثبيت…</string>
     <string name="compat_hub_install_success">تم تثبيت Compat Hub بنجاح!</string>
-    <string name="compat_hub_install_fail">فشل التثبيت. تأكد من تشغيل Shizuku+ أو تفعيل Root.</string>
+    <string name="compat_hub_install_fail">فشل التثبيت. تأكد من تشغيل 白い熊 雫 أو تفعيل Root.</string>
     <string name="compat_hub_install_fail_detail">فشل التثبيت: %1$s</string>
     <string name="compat_hub_install_fail_restricted">تعذر التثبيت: تم الحظر بواسطة قيود الجهاز (مثل الحظر التلقائي من Samsung). عطّل الحظر التلقائي في الإعدادات ← الأمان ← الحظر التلقائي وحاول مجددًا.</string>
     <string name="compat_hub_install_signature_conflict">تعذر التثبيت: هناك تطبيق آخر (مثل نسخة Shizuku الأصلية) مثبت بالفعل كـ moe.shizuku.privileged.api بتوقيع غير متوافق. يرجى إلغاء تثبيته أولاً.</string>

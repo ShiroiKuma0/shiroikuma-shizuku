@@ -331,7 +331,7 @@ fun AppTheme(
     // 白い熊 雫 UI page has one installed; with no provider this is exactly upstream's choice. `shapes`
     // reaches MaterialTheme on either branch, so a custom font never undoes the corner settings.
     val houseTypography = remember(context, revision) { AppThemeOverride.typographyProvider?.invoke(context) }
-    val typography = houseTypography ?: if (isOneUi) oneUiTypography(baseTypography) else baseTypography
+    val typography = houseTypography ?: if (isOneUi) oneUiTypography(baseTypography, isBoldTypography) else baseTypography
 
     // M3 Expressive motion: springy, physics-based specs for every M3 component (switch thumbs,
     // sliders, tabs, segmented buttons, sheets). Standard scheme when the user turned it off; a

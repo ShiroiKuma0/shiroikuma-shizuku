@@ -9,7 +9,7 @@
     <string name="server_clients_connected">%1$d applications connected</string>
 
     <!-- To translators: you can leave your here -->
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
+    <string name="translation_url" translatable="false">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
 
     <!-- UI Settings - Expressive -->
     <string name="settings_expressive_shapes">Expressive container shapes</string>
@@ -21,10 +21,32 @@
     <string name="settings_animation_intensity">Animation intensity</string>
     <string name="settings_expressive_motion_scheme">Springy motion</string>
     <string name="settings_expressive_motion_scheme_summary">Bouncy Material 3 Expressive springs. Turn off for the calmer Standard motion. Animations above still decide whether anything moves</string>
-    <string name="settings_motion_preview_expressive">Expressive</string>
-    <string name="settings_motion_preview_standard">Standard</string>
+    <string name="settings_experimental_design_themes_title">Design themes</string>
+    <string name="settings_experimental_design_themes_summary">Choose how the app moves in Appearance: Standard, Expressive, Expressive Plus or One UI, plus a Feel and the one-handed header\'s height and motion</string>
+    <string name="settings_design_theme">Design theme</string>
+    <string name="design_theme_standard">Standard</string>
+    <string name="design_theme_expressive">Expressive</string>
+    <string name="design_theme_expressive_plus">Expressive+</string>
+    <string name="design_theme_oneui">One UI</string>
+    <string name="design_theme_standard_summary">Calm Material 3 motion with no bounce</string>
+    <string name="design_theme_expressive_summary">Google\'s Material 3 Expressive springs, as Android ships them</string>
+    <string name="design_theme_expressive_plus_summary">Expressive Plus: livelier, more fluid springs that still settle quickly</string>
+    <string name="design_theme_oneui_summary">Smooth, no-bounce timing that matches One UI</string>
+    <string name="settings_motion_feel">Feel</string>
+    <string name="settings_motion_feel_summary">Tunes the design theme: slower, quicker or with more bounce</string>
+    <string name="motion_feel_default">Default</string>
+    <string name="motion_feel_softer">Softer</string>
+    <string name="motion_feel_snappier">Snappier</string>
+    <string name="motion_feel_bouncy">Bouncy</string>
+    <string name="settings_one_handed_header_height">One-handed header height</string>
+    <string name="settings_one_handed_motion">One-handed header motion</string>
+    <string name="one_handed_motion_follow">Same as design theme</string>
     <string name="settings_wavy_progress">Wavy progress</string>
     <string name="settings_wavy_progress_summary">Progress bars and spinners draw the Material 3 Expressive wave instead of a flat line. Reopen screens to see the change</string>
+    <string name="settings_preview_pause">Pause</string>
+    <string name="settings_preview_play">Play</string>
+    <string name="settings_motion_preview_title">Motion</string>
+    <string name="settings_motion_preview_with_feel">%1$s · %2$s</string>
     <string name="settings_motion_preview_still">Animations are off, so this stays still</string>
 
     <!-- UI Settings - Display -->
@@ -32,10 +54,6 @@
     <string name="settings_blur_ui">Frosted glass effect</string>
     <string name="settings_expressive_dialogs">Expressive dialogs</string>
     <string name="settings_expressive_dialogs_summary">Material 3 Expressive layout and buttons for dialogs. Turn off for classic Material 3 dialogs.</string>
-    <string name="settings_expressive_dialogs_preview">Preview dialog</string>
-    <string name="settings_expressive_dialogs_preview_summary">Opens a sample dialog in the current style</string>
-    <string name="settings_expressive_dialogs_preview_title">Sample dialog</string>
-    <string name="settings_expressive_dialogs_preview_message">This is how alert dialogs look with your current settings.</string>
 
     <!-- UI Settings - One UI Theme -->
     <string name="settings_oneui_theme">One UI style</string>
@@ -181,18 +199,8 @@
     <string name="doctor_status_samsung_max_restrictions_on">Enabled (Must be OFF)</string>
     <string name="doctor_status_su_bridge_path_set">exported path set</string>
     <string name="doctor_status_su_bridge_no_path">Exported path not configured</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: \'Maximum Restrictions\' in Auto Blocker disables ADB. Turn it off to use 白い熊 雫.</string>
-    <string name="doctor_tip_su_bridge_a16">Android 16+ restricts /data/local/tmp writes from the ADB shell. Open the Root Compat Hub and tap \"Export\" to set a SU Bridge path that works on your device.</string>
-    <string name="doctor_tip_samsung_autoblocker"><b>Samsung Auto Blocker</b>: Ensure it is turned <b>OFF</b> or that \'Maximum Restrictions\' is disabled. It silently blocks ADB commands on One UI 7/8+.</string>
     <string name="doctor_tip_oneui_connectivity"><b>One UI 7/8 Connectivity</b>: If Wireless Pairing fails, try using <b>Split Screen mode</b> with 白い熊 雫 and Developer Options open simultaneously.</string>
-    <string name="doctor_tip_s22_ultra"><b>S22 Ultra Tip</b>: For consistent ADB, dial `*#0808#` and select `MTP + ADB` if you encounter connection drops.</string>
-    <string name="doctor_tip_secure_folder"><b>Secure Folder Detected</b>: 白い熊 雫 works best in the Main User (Owner). Running inside Secure Folder or a Work Profile may require starting the server from the Main User first.</string>
-    <string name="doctor_tip_phantom_process"><b>Phantom Process Killer</b>: Android 12-15+ may kill 白い熊 雫 if too many commands are run. The \'Fix\' button attempts to disable this limit.</string>
-    <string name="doctor_tip_samsung_optimization"><b>Samsung Auto-Optimization</b>: Disable \'Auto Restart\' in Device Care to prevent 白い熊 雫 from being killed at night.</string>
     <string name="doctor_tip_samsung_sleeping"><b>Samsung Sleeping Apps</b>: Tapping Fix opens the <b>\'Never sleeping apps\'</b> list directly. Tap the <b>+</b> button and add 白い熊 雫 to prevent Samsung from freezing the background service.</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: If service response is sluggish, try disabling <b>\'RAM Plus\'</b> in Device Care > Memory.</string>
-    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: Ensure \'Enhanced Processing\' is enabled in Quick Settings for maximum command throughput.</string>
-    <string name="doctor_system_well_configured">Your system seems well-configured for 白い熊 雫.</string>
 
     <!-- Root Compatibility -->
     <string name="su_bridge_other_detected_apps">Other Detected Root Apps</string>
@@ -508,7 +516,7 @@
     <string name="settings_expressive_controls_preview_title">Expressive controls preview</string>
     <string name="settings_expressive_controls_preview_summary">Wavy progress bars, the shape-morphing loading indicator, split buttons, multi-select button groups and the shorter flexible navigation bar from Material 3 Expressive. Reopen screens to see the change</string>
     <string name="settings_experimental_screen_transitions_summary">Screens and settings pages slide forward and back instead of exploding or cutting</string>
-    <string name="custom_icon_studio_saved_success">Icon saved to Downloads/ShizukuPlus/Icons</string>
+    <string name="custom_icon_studio_saved_success">Icon saved to Downloads/白い熊 雫/Icons</string>
     <string name="custom_icon_studio_save_png_short">Save PNG</string>
     <string name="custom_icon_studio_saved_to">Icon saved to %1$s</string>
     <string name="custom_icon_studio_saved_error">Couldn\'t save the icon</string>
@@ -579,7 +587,15 @@
     <string name="settings_watchdog_auto_restart_summary">Off, the Watchdog only shows the status notification and tells you when 白い熊 雫 stops</string>
     <string name="settings_watchdog_not_running">On, not running right now</string>
     <string name="settings_device_hardening">Device hardening &amp; keepalive</string>
-    <string name="settings_device_hardening_summary">Exempt 白い熊 雫 and terminal clients from Doze, auto-grant WRITE_SECURE_SETTINGS, sync starter binaries, and while the Watchdog is on, lift background and battery limits on this app</string>
+    <string name="settings_device_hardening_summary">Master switch for the options below. Turning it off turns all of them off</string>
+    <string name="settings_hardening_own_battery">Protect 白い熊 雫 from battery limits</string>
+    <string name="settings_hardening_own_battery_summary">Exempt this app from Doze, keep its standby bucket active, allow background app-ops and let it grant itself WRITE_SECURE_SETTINGS. Affects only this app</string>
+    <string name="settings_hardening_stage_binary">Stage the starter binary</string>
+    <string name="settings_hardening_stage_binary_summary">Copy the starter to /data/local/tmp so it can be launched from a shell</string>
+    <string name="settings_hardening_phantom_limit">Lift the phantom-process limit</string>
+    <string name="settings_hardening_phantom_limit_summary">Changes a system-wide Android setting so background processes of every app are no longer capped</string>
+    <string name="settings_hardening_allow_others">Exempt Termux and companion apps from Doze</string>
+    <string name="settings_hardening_allow_others_summary">Also keeps Termux, its API app and similar terminal clients out of battery optimization</string>
     <string name="doctor_check_device_hardening">Device Hardening &amp; Doze Exemption</string>
     <string name="device_hardening_applied">Device hardening &amp; Doze optimizations applied</string>
     <string name="settings_tcp_mode_summary">"Keeps an ADB port open so 白い熊 雫 can restart without Wi-Fi (after it has started once since reboot). Other devices on the same network can reach the port, though they still need your authorization."</string>
@@ -741,7 +757,6 @@
     <string name="help_dhizuku_detail">Dhizuku allows 白い熊 雫 to share its Device Owner (DevicePolicyManager) privileges with third-party apps. This is essential for apps like Dhizuku Manager or certain kiosk-mode tools that need to manage system policies without being the sole Device Owner themselves.\n\nWhen an app asks for Dhizuku access, 白い熊 雫 shows an Allow/Deny prompt. Apps built with an older Dhizuku library (for example, Amarok 0.10.1) only look for the official Dhizuku app. For those, install the optional 白い熊 雫 Dhizuku Compat APK from the GitHub release. It can\'t be installed alongside the real Dhizuku app.</string>
 
     <string name="help_shell_interceptor_title">About Shell Accelerator</string>
-    <string name="help_shell_interceptor_detail">The Shell Accelerator intercepts standard shell commands (am, pm, settings) and translates them directly into 白い熊 雫 server API calls. This avoids the high overhead of spawning a new /system/bin/sh process for every command, making automation in MacroDroid or Tasker significantly faster and more battery-efficient.</string>
 
     <string name="help_avf_manager_title">About AVF Manager</string>
 
@@ -749,7 +764,6 @@
     <string name="help_storage_proxy_detail">The Storage Bridge gives authorized apps fast access to shared storage and read-only access to installed APKs (/data/app/). Other apps\' private data (/data/data/, Android/data and Android/obb) stays locked unless you turn on Unrestricted app data access in Developer options. Neo Backup and SD Maid need it for app data.</string>
 
     <string name="help_continuity_bridge_title">About Multi-Device Continuity</string>
-    <string name="help_continuity_bridge_detail">Continuity Bridge allows 白い熊 雫 devices on the same network to hand off tasks and synchronize clipboard/app state. This utilizes the Android 17 Handoff APIs (backported where possible) to allow seamless transitions of automation tasks between your phone and tablet.</string>
 
     <string name="help_ai_core_plus_title">About Intelligence Bridge</string>
 
@@ -769,10 +783,6 @@
     <string name="settings_root_auto_grant">Auto-Approval Bridge</string>
     <string name="settings_crash_reporting_title">Send crash reports</string>
     <string name="settings_crash_reporting_summary">When 白い熊 雫 crashes, send the error, device model, Android version and recent app log lines (with IP addresses and network names removed) to the developer. No screenshots, no personal data.</string>
-    <string name="crash_reporting_prompt_title">Help fix crashes?</string>
-    <string name="crash_reporting_prompt_message">If 白い熊 雫 crashes, it can send the error, your device model, Android version and the app\'s recent log lines to the developer. IP addresses and network names are removed, and nothing is sent until you agree. You can change this anytime in Advanced &amp; diagnostics.</string>
-    <string name="crash_reporting_prompt_yes">Send reports</string>
-    <string name="crash_reporting_prompt_no">Don\'t send</string>
     <string name="privileged_setting_tcp_mode">TCP mode (ADB port kept open)</string>
     <string name="restore_privileged_title">Turn these on too?</string>
     <string name="restore_privileged_message">The backup has these sensitive settings turned on. They were left off so a backup can\'t silently widen what 白い熊 雫 can do:\n\n%1$s</string>
@@ -827,7 +837,6 @@
     <string name="settings_force_start_wadb_summary">Attempt to start 白い熊 雫 via ADB TCP even if Wi-Fi is disconnected. Useful for local loopback or mobile data ADB.</string>
     <string name="settings_usb_phone_switch_notify">USB connection &amp; switch notification</string>
     <string name="settings_fake_su">Root App Translator (SU Bridge)</string>
-    <string name="settings_fake_su_summary">Allow standard root-only apps (like NeoBackup, AdAway, and Swift Backup) to work through 白い熊 雫 without permanently rooting your phone.</string>
     <string name="settings_root_integration_hub">Root compatibility hub</string>
     <string name="settings_root_integration_hub_summary">Configure and manage root apps to work with 白い熊 雫 privileges.</string>
     <string name="su_bridge_title">SU Bridge</string>
@@ -891,7 +900,6 @@
     <string name="su_bridge_device_identity_none">None (Real device shown)</string>
 
     <!-- Sentry Offline Notice -->
-    <string name="sentry_offline_report_github">Report on GitHub</string>
 
     <string name="manual_report_title">Manual Crash Report</string>
     <string name="manual_report_summary">Generate a detailed report with logs to help us debug issues manually.</string>
@@ -931,7 +939,6 @@
     <string name="doctor_adaptive_self_heal_title">Adaptive Background Self-Healing</string>
     <string name="doctor_adaptive_self_heal_desc">Automatically run health checks and repair service drops or permission issues in background</string>
     <string name="doctor_summary_healthy_title">All Systems Healthy</string>
-    <string name="doctor_summary_healthy_subtitle">All diagnostic checks passed. Service environment is optimal.</string>
     <string name="doctor_summary_issues_title">%1$d Issue(s) Detected</string>
     <string name="doctor_summary_issues_subtitle">Review recommended fixes below to restore full service reliability.</string>
     <string name="doctor_check_battery">Battery optimization</string>
@@ -949,6 +956,17 @@
     <string name="doctor_check_port_discovery">Finding the Wireless debugging port</string>
     <string name="doctor_status_port_discovery_failed">Timed out %1$d times in a row</string>
     <string name="doctor_tip_port_discovery">Port discovery keeps timing out on this network. The fix turns on TCP mode (port 5555), so 白い熊 雫 can start without searching for the port.</string>
+    <string name="doctor_check_usb_mode">Default USB mode</string>
+    <string name="doctor_status_usb_mode">Set to %1$s. Can stop 白い熊 雫 when the screen locks</string>
+    <string name="doctor_tip_usb_mode">Your phone switches USB to %1$s each time you unlock it, even with nothing plugged in. That restarts Android\'s debugging and can take 白い熊 雫 down with it. Set Developer options → Default USB configuration to "No data transfer" or "Charging".</string>
+    <string name="usb_mode_fix_message">白い熊 雫 can set the default USB mode to charging only. It restarts once while that happens.\n\nYou can still pick another mode from the USB notification whenever you plug in a cable.</string>
+    <string name="usb_mode_manual_message">Open Developer options and set "Default USB configuration" to "No data transfer" or "Charging".\n\nYou can still pick another mode from the USB notification whenever you plug in a cable.</string>
+    <string name="usb_mode_open_settings">Open settings</string>
+    <string name="usb_mode_keep">Keep it</string>
+    <string name="usb_mode_fixing">Changing the USB mode…</string>
+    <string name="usb_mode_mtp">File transfer</string>
+    <string name="usb_mode_ptp">Photo transfer</string>
+    <string name="usb_mode_tethering">USB tethering</string>
     <string name="doctor_check_adb_key">ADB key</string>
     <string name="doctor_status_adb_key_broken">Couldn\'t be read from the keystore</string>
     <string name="doctor_status_adb_auth_unanswered">The "Allow USB debugging" prompt keeps going unanswered</string>
@@ -962,7 +980,6 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: Enable "USB Debugging (Security Settings)" in Developer Options.</string>
     <string name="doctor_check_xiaomi_autostart">Xiaomi/HyperOS Autostart</string>
     <string name="doctor_status_xiaomi_autostart_unknown">Grant Autostart to keep service alive</string>
-    <string name="doctor_tip_xiaomi_battery"><b>HyperOS Battery</b>: Open Battery settings and set 白い熊 雫 to <b>No restrictions</b>. HyperOS kills background processes at its Doze interval (~30 min) unless this is set.</string>
     <string name="doctor_check_oppo_permission">ColorOS/OxygenOS Permission Monitoring</string>
     <string name="doctor_check_oppo_battery">ColorOS/OxygenOS Auto-Launch</string>
     <string name="doctor_status_oppo_battery_unknown">Enable Auto-Launch to keep service alive</string>
@@ -974,7 +991,6 @@
     <string name="doctor_tip_background_restricted"><b>Background Restricted</b>: Android has placed 白い熊 雫 in background-restricted mode. Go to App Info → Battery → and set to Unrestricted to restore service reliability.</string>
     <string name="doctor_tip_adb">Wireless debugging must be active for 白い熊 雫 to start in non-root mode after a reboot.</string>
     <string name="doctor_check_local_network">Local Network Access</string>
-    <string name="doctor_tip_local_network"><b>Local Network Access (%1$s)</b>: Android 16/17 requires this permission to discover and connect to the wireless-debugging service. Without it 白い熊 雫 silently fails to start in ADB mode. Tap Fix to grant it.</string>
     <string name="doctor_button_fix">Fix</string>
     <string name="doctor_check_wallet_integrity">Google Wallet &amp; Messages (RCS)</string>
     <string name="doctor_wallet_risk_root_compat">Extended root features are on</string>
@@ -1029,9 +1045,6 @@
       ADB_MODE:    Shizuku uid=2000 — can\'t touch GMS data dir; best-effort steps taken.
       NO_SHIZUKU:  Shizuku wasn\'t running; only unprivileged Wallet stop was possible.
     -->
-    <string name="doctor_fix_wallet_success">Done. Running as root — the Play Integrity verdict files were deleted directly from GMS. Open Google Wallet; it should work immediately.</string>
-    <string name="doctor_fix_wallet_success_adb_mode">Done. 白い熊 雫 is running in ADB shell mode, so the Play Integrity verdict file on disk can\'t be deleted (only root can touch GMS\'s data directory).\n\nWhat was done instead:\n• DroidGuard process killed (clears in-memory verdict)\n• GMS stopped\n• Play Integrity TTL override attempted (prompts GMS to re-attest immediately)\n• Wallet data cleared (forces a new integrity request with a fresh nonce)\n• NFC payment routing re-confirmed\n\nTry opening Wallet now — it should recover immediately. If still blocked, tap \"Clear Play Services Data\" below for guaranteed immediate recovery (you\'ll need to sign back into Google afterward).</string>
-    <string name="doctor_fix_wallet_success_no_shizuku">Done. 白い熊 雫 wasn\'t running, so only Wallet itself could be stopped — GMS\'s cached Play Integrity verdict is still intact.\n\nWallet should recover on its own within ~1 hour as the verdict expires naturally. For immediate recovery, tap \"Clear Play Services Data\" below (you\'ll need to sign back into Google afterward).\n\nTo avoid this next time, make sure Shizuku is running before disabling root features — it enables a more thorough cleanup.</string>
     <string name="doctor_fix_wallet_failed">Unable to delete root binaries automatically. You can copy the ADB command below to remove them manually via terminal.</string>
     <string name="doctor_action_clear_gms_cache">Clear Play Services Data</string>
     <string name="doctor_action_open_wallet">Open Google Wallet</string>
@@ -1201,6 +1214,8 @@
     <string name="settings_helper_notifications_off">Off</string>
     <string name="settings_helper_notifications_stopped">When 白い熊 雫 stops or needs you</string>
     <string name="settings_helper_notifications_all">For every problem</string>
+    <string name="issue_usb_mode_title">Your USB mode may be stopping 白い熊 雫</string>
+    <string name="issue_usb_mode_text">Your phone switches USB to %1$s when you unlock it, and that can stop 白い熊 雫. Tap to fix it in Service Doctor.</string>
     <string name="issue_stopped_title">白い熊 雫 stopped</string>
     <string name="issue_stopped_text">It stopped unexpectedly and hasn\'t come back. Tap Retry to start it again.</string>
     <string name="issue_start_failed_title">白い熊 雫 couldn\'t start</string>
@@ -1604,12 +1619,10 @@
     <string name="changelog_style_sheet_hint">You can change this anytime in Settings → Personalization.</string>
     <string name="changelog_style_sheet_confirm">Use this style</string>
     <string name="changelog_style_timeline">Timeline</string>
-    <string name="changelog_style_popup">Popup</string>
     <string name="changelog_kind_features">Features</string>
     <string name="changelog_kind_security">Security</string>
     <string name="changelog_kind_fixes">Fixes</string>
     <string name="changelog_kind_ui">UI &amp; polish</string>
-    <string name="changelog_all_changes">All changes</string>
     <string name="changelog_kind_privacy">Privacy</string>
     <string name="changelog_kind_developer">Developers</string>
     <!-- Labels on one change, as in "New · Security". -->
@@ -1668,7 +1681,6 @@
     <string name="action_open_github">GitHub</string>
 
     <!-- Service Doctor auto-fix -->
-    <string name="service_doctor_fix_phantom_attempted">Phantom process limit disabled. Restart the service if needed.</string>
     <string name="service_doctor_fix_requires_service">白い熊 雫 must be running to apply this fix automatically.</string>
     <string name="service_doctor_fix_failed">Auto-fix failed: %1$s</string>
     <string name="service_doctor_fix_blocked_samsung">Auto-fix blocked — Samsung Maximum Restrictions may be enabled. Disable it in Auto Blocker and try again.</string>
@@ -1724,11 +1736,11 @@
     <string name="dhizuku_status_active">Device Owner: Active</string>
     <string name="dhizuku_status_active_limited">Profile Owner: Active (limited mode)</string>
     <string name="settings_dhizuku_code_apps">Apps that may run code</string>
-    <string name="settings_dhizuku_code_apps_summary">Some Dhizuku apps run their own code inside Shizuku+. Off for every app until you choose it.</string>
-    <string name="dhizuku_code_warning_title">Give full control of Shizuku+?</string>
-    <string name="dhizuku_code_warning">The chosen apps can run their own code as Shizuku+. That is much more than Device Owner: they can read Shizuku+\'s data, including its ADB key, and use its shell or root service without asking. Only choose apps you trust completely.\n\nRemoving an app here stops its code, but cannot undo what it already did.</string>
+    <string name="settings_dhizuku_code_apps_summary">Some Dhizuku apps run their own code inside 白い熊 雫. Off for every app until you choose it.</string>
+    <string name="dhizuku_code_warning_title">Give full control of 白い熊 雫?</string>
+    <string name="dhizuku_code_warning">The chosen apps can run their own code as 白い熊 雫. That is much more than Device Owner: they can read 白い熊 雫\'s data, including its ADB key, and use its shell or root service without asking. Only choose apps you trust completely.\n\nRemoving an app here stops its code, but cannot undo what it already did.</string>
     <string name="dhizuku_code_channel">Dhizuku apps running code</string>
-    <string name="dhizuku_code_notification">A Dhizuku app is running code through Shizuku+</string>
+    <string name="dhizuku_code_notification">A Dhizuku app is running code through 白い熊 雫</string>
     <string name="settings_dhizuku_allowed_apps">Apps allowed to use Dhizuku</string>
     <string name="settings_dhizuku_allowed_apps_none">No apps yet. Apps ask the first time they connect</string>
     <string name="settings_dhizuku_allowed_apps_save">Save</string>
@@ -1766,7 +1778,6 @@
     <string name="settings_scopes_block_shell">Scopes also block shell</string>
     <string name="settings_scopes_block_shell_summary">When you turn off an app\'s Package Manager, Activity &amp; Process Manager, AppOps or System Settings scope, also block its shell commands. A command can\'t be checked against a single scope, so with this off those scopes only cover the matching 白い熊 雫 APIs. Turning off an app\'s Shell scope always blocks it.</string>
     <string name="settings_shadow_binder">App Cloaking &amp; Stealth Shield</string>
-    <string name="settings_shadow_binder_summary">Hide 白い熊 雫 and selected sensitive apps from being detected by root-checkers, banking apps, and game scanners</string>
     <string name="settings_shadow_binder_hidden_packages">Hidden Packages</string>
     <string name="settings_shadow_binder_hidden_packages_summary">Packages to hide from apps that use 白い熊 雫. It doesn\'t hide them from apps that ask Android directly, such as banking apps. If you have both stock Shizuku and 白い熊 雫 installed, add both (moe.shizuku.privileged.api, shiroikuma.shizuku) to prevent conflicts.</string>
 
@@ -1865,7 +1876,6 @@
 
     <!-- OTA flash danger dialog -->
     <string name="ota_flash_danger_title">Dangerous Experimental Feature</string>
-    <string name="ota_flash_danger_message">Systemless OTA Flashing uses android.os.UpdateEngine via the 白い熊 雫 shell to install zip payloads to your inactive slot.\n\nDANGER: Flashing an incompatible payload WILL result in a hard brick or bootloop. Are you sure you want to enable this feature?</string>
     <string name="ota_flash_danger_confirm">I Understand, Enable</string>
 
     <!-- SU path preset picker dialog -->
@@ -2124,7 +2134,6 @@
     <string name="stability_tips_dialog_title">Keep Shizuku Active</string>
     <string name="stability_tips_dialog_message">Shizuku is not running. Select recommended settings to enable for background stability and auto-recovery:</string>
     <string name="stability_tips_apply_selected">Enable Selected</string>
-    <string name="stability_tips_all_enabled_message">All recommended background keep-alive settings are already enabled. If Shizuku still deactivates, check Service Doctor for OEM-specific battery restrictions or phantom process killer limits.</string>
     <string name="home_status_diagnostics_tips">Keep-Alive Tips</string>
     <string name="diagnostics_warning_watchdog_disabled">Watchdog is disabled. Tap to enable auto-restart when Shizuku service stops.</string>
     <string name="diagnostics_warning_auto_reconnect_disabled">Wireless auto-reconnect is disabled. Tap to reconnect automatically on Wi-Fi.</string>
@@ -2293,8 +2302,8 @@
     <string name="settings_adaptive_recommendations_summary">Show contextual setup and stability recommendations when relevant</string>
     <string name="settings_adb_loopback_probe_title">Automatic loopback port probing</string>
     <string name="settings_adb_loopback_probe_summary">Probe local loopback ports (5555, custom TCP, last port) before waiting for mDNS discovery</string>
-    <string name="settings_root_to_adb_fallback_title">Automatic Root-to-Wireless-ADB fallback</string>
-    <string name="settings_root_to_adb_fallback_summary">Fall back to Wireless ADB automatically if root startup fails on boot or from the Quick Settings tile</string>
+    <string name="settings_root_to_adb_fallback_title">Fallback if the preferred method fails</string>
+    <string name="settings_root_to_adb_fallback_summary">If a start by root fails, try wireless debugging once and say so in a notification. Off: only report the failure.</string>
     <string name="settings_show_app_descriptions">Show app descriptions</string>
     <string name="settings_show_app_descriptions_summary">Display curated capability descriptions under known apps in the Apps list</string>
     <string name="settings_app_details_mode_summary">Curated descriptions under known apps in the Apps list, optionally with hints about Plus features an app can use</string>
@@ -2350,6 +2359,14 @@
     <string name="settings_keystore_fallback_in_development">In development: saves your choice, but nothing uses it yet. Planned: keep the ADB key in a software keystore when the hardware one fails</string>
     <string name="settings_offer_crash_report_title">Offer crash report after a crash</string>
     <string name="settings_offer_crash_report_summary">On builds without automatic crash reporting, ask on the next launch whether to send a report of the last crash</string>
+    <string name="nav_customizer_reorder_hint">Press and hold a tab, then drag to reorder. Swipe it sideways to remove.</string>
+    <string name="nav_customizer_cd_move_start">Move to start</string>
+    <string name="nav_customizer_cd_move_end">Move to end</string>
+    <string name="nav_edit_position">Position %1$d of %2$d</string>
+    <string name="nav_edit_position_center">Position %1$d of %2$d, center</string>
+    <string name="nav_edit_moved_announce">%1$s, position %2$d of %3$d</string>
+    <string name="nav_edit_min_tabs">The bar needs at least 2 tabs</string>
+    <string name="nav_edit_cd_remove_tab">Remove %1$s</string>
     <!-- Home status card: server controls -->
     <string name="home_status_action_start">Start 白い熊 雫 server</string>
     <string name="home_status_action_restart">Restart 白い熊 雫 server</string>
@@ -2450,6 +2467,20 @@
     <string name="nav_customizer_cd_move_down">Move down</string>
     <string name="nav_customizer_cd_remove">Remove tab</string>
     <string name="nav_customizer_cd_add">Add tab</string>
+    <string name="nav_edit_labels">Labels</string>
+    <string name="nav_edit_presets">Presets</string>
+    <string name="nav_edit_undo">Undo</string>
+    <string name="nav_edit_reset">Reset</string>
+    <string name="nav_edit_removed">%1$s removed</string>
+    <string name="nav_edit_added">%1$s added</string>
+    <string name="nav_edit_replaced">%1$s replaced %2$s</string>
+    <string name="nav_edit_preset_applied">Preset applied</string>
+    <string name="nav_edit_reset_done">Navigation bar reset</string>
+    <string name="nav_edit_replace_prompt">Replace which tab with %1$s?</string>
+    <string name="nav_edit_replace_action">Replace %1$s</string>
+    <string name="nav_edit_cd_replace_with">Replace a tab with %1$s</string>
+    <string name="settings_floating_nav_customize_title">Customize navigation bar</string>
+    <string name="settings_floating_nav_customize_summary">Tabs, labels and bar style</string>
     <string name="nav_tab_move_left">Move left</string>
     <string name="nav_tab_move_right">Move right</string>
     <string name="nav_tab_shortcuts_action">Shortcuts</string>
@@ -2523,4 +2554,143 @@
     <string name="settings_layout_hidden_section">Hidden settings</string>
     <string name="settings_layout_hidden_badge">Hidden (tap to restore)</string>
     <string name="cd_settings_more">More options</string>
+
+    <!-- Modules & Plugins Hub -->
+    <string name="settings_experimental_category_featured">New &amp; Featured</string>
+    <string name="settings_experimental_modules_plugins_title">Modules &amp; Plugins</string>
+    <string name="settings_experimental_modules_plugins_summary">Enable the Modules &amp; Plugins hub across Settings, navigation bar, and Home screen</string>
+    <string name="settings_plugins_title">Modules &amp; Plugins</string>
+    <string name="settings_plugins_summary">Built-in modules, script modules, and placement</string>
+    <string name="nav_plugins">Plugins</string>
+    <string name="nav_tab_plugins_desc">Modules &amp; Plugins</string>
+    <string name="home_plugins_title">Modules &amp; Plugins</string>
+    <string name="home_plugins_summary">Manage built-in modules and script modules</string>
+    <string name="plugins_category_builtin">Built-in modules</string>
+    <string name="plugins_category_placement">Visibility &amp; placement</string>
+    <string name="plugins_placement_settings_title">Show in top-level Settings</string>
+    <string name="plugins_placement_settings_summary">Display Modules &amp; Plugins directly on the main Settings page</string>
+    <string name="plugins_placement_navbar_title">Show in navigation bar</string>
+    <string name="plugins_placement_navbar_summary">Add a Plugins tab to the floating navigation bar</string>
+    <string name="plugins_placement_navbar_full">Navigation bar already has 5 tabs. Remove one in Navigation Customizer first.</string>
+    <string name="plugins_placement_home_title">Show Home screen card</string>
+    <string name="plugins_placement_home_summary">Pin a Modules &amp; Plugins shortcut card to the Home screen</string>
+
+    <!-- Sentry Crash Reporting Plugin -->
+
+    <!-- Onboarding privacy / Sentry plugin choice -->
+
+    <!-- Feature onboarding popup for the Plugin System (About / Dev Options) -->
+    <!-- Adding an add-on -->
+    <string name="addon_installed">%1$s installed</string>
+    <string name="addon_error_title">Couldn\'t add it</string>
+    <string name="addon_error_no_picker">This phone has no file picker 白い熊 雫 can open.</string>
+    <string name="addon_error_other">Something went wrong: %1$s</string>
+    <string name="module_state_on">On · %1$s</string>
+    <string name="module_state_off">Off · %1$s</string>
+    <!-- Built-in modules (Modules & Plugins hub) -->
+    <string name="module_moved_summary">Moved to Modules &amp; Plugins</string>
+    <string name="module_ai_core_title">AI Core</string>
+    <string name="module_ai_core_summary">AI Core, NPU acceleration and the continuity bridge</string>
+    <string name="module_ai_core_category">AI Core</string>
+    <string name="module_dhizuku_title">Dhizuku</string>
+    <string name="module_dhizuku_summary">Dhizuku mode, Device Owner setup and device-owner tools</string>
+    <string name="module_dhizuku_category">Dhizuku</string>
+    <string name="module_apk_scan_title">Virus scanning</string>
+    <string name="module_apk_scan_summary">Check apps that ask for access with a local scan, VirusTotal or Pithus</string>
+    <string name="module_apk_scan_category">Virus scanning</string>
+    <!-- Adaptive start card -->
+    <string name="home_start_title">Start 白い熊 雫</string>
+    <string name="home_start_summary">Recommended: %1$s.</string>
+    <string name="home_start_summary_none">No automatic way to start was found on this device. Start it from a computer.</string>
+    <string name="home_start_more_methods">Other ways to start</string>
+    <string name="home_start_using_computer">Using a computer?</string>
+    <string name="home_start_with">Start with %1$s</string>
+    <string name="home_restart_with">Restart with %1$s</string>
+    <string name="start_method_root">Root</string>
+    <string name="start_method_wadb">Wireless debugging</string>
+    <string name="start_method_adb">Computer (ADB)</string>
+    <string name="start_method_root_unavailable">Root not detected</string>
+    <string name="start_method_wadb_unavailable">Needs Android 11 or newer</string>
+    <string name="start_method_unavailable_format">%1$s (%2$s)</string>
+    <string name="start_method_try_anyway_title">%1$s may not work here</string>
+    <string name="start_method_try_anyway_message">%1$s. Try it anyway?</string>
+    <string name="start_method_try_anyway_button">Try anyway</string>
+    <string name="settings_tinted_titles_title">Tinted setting names</string>
+    <string name="settings_tinted_titles_summary">Give setting names a light touch of your accent color.</string>
+    <string name="settings_combined_start_card_title">One start card</string>
+    <string name="settings_combined_start_card_summary">Home shows one Start card with the best way to start on this device, instead of separate cards for root, wireless debugging and computer.</string>
+    <string name="settings_show_unavailable_start_title">Show unavailable start methods</string>
+    <string name="settings_show_unavailable_start_summary">List start methods this device cannot use, greyed out with the reason, in the Start card menu. They still try after a confirmation.</string>
+    <string name="start_notice_unavailable_title">白い熊 雫 was not started</string>
+    <string name="start_notice_unavailable_text">Your preferred way to start (%1$s) is not available right now, so nothing was started. Pick another in Settings, Behavior, Starting 白い熊 雫, or start it yourself.</string>
+    <string name="start_notice_computer_text">Your preferred way to start is a computer, which 白い熊 雫 cannot do by itself. Start it from your computer.</string>
+    <string name="start_notice_fallback_title">Trying another way to start</string>
+    <string name="start_notice_fallback_text">%1$s did not work, so 白い熊 雫 is trying %2$s once.</string>
+    <string name="settings_start_method_title">Preferred start method</string>
+    <string name="settings_start_method_summary_auto">Automatic, currently: %1$s</string>
+    <string name="settings_start_method_summary_auto_reason">Automatic, currently: %1$s (%2$s)</string>
+    <string name="settings_start_method_summary_auto_none">Automatic, currently: none available</string>
+    <string name="settings_start_method_summary_pinned">Always %1$s for auto-restart and boot</string>
+    <string name="settings_start_method_summary_pinned_unavailable">%1$s is not available now. You will get a notification instead of a different method.</string>
+    <string name="start_method_auto">Automatic</string>
+    <string name="start_method_root_unavailable_lower">root not detected</string>
+    <!-- A second copy of the app in a work, clone or Secure Folder profile -->
+    <string name="profile_copy_title">This is an extra copy</string>
+    <string name="profile_copy_summary">白い熊 雫 in your main profile runs the service for every profile and decides its settings. Apps here can use it without this copy, so you can remove it.</string>
+    <string name="profile_copy_setting_locked">Set in 白い熊 雫 in your main profile</string>
+    <string name="profile_copy_remove">Remove</string>
+    <string name="profile_copies_found_title">Extra copies in other profiles</string>
+    <string name="profile_copies_found_tip"><b>Extra copies</b>: 白い熊 雫 is also installed in %1$s. Apps in those profiles work without it.</string>
+    <string name="profile_copies_remove_title">Remove extra copies?</string>
+    <string name="profile_copies_remove_message">白い熊 雫 will be removed from %1$s. The app in this profile, its settings and the access you gave to apps stay as they are.</string>
+    <string name="profile_copies_removed">Extra copies removed</string>
+    <string name="profile_copies_remove_failed">Some copies could not be removed. You can uninstall them from the other profile.</string>
+    <!-- Script modules: ZIPs with scripts, the format Shevery and Nightzuku use -->
+    <string name="script_modules_title">Script modules</string>
+    <string name="script_modules_add_title">Add a script module</string>
+    <string name="script_modules_add_summary">Pick a module .zip made for Shizuku, Shevery or Nightzuku</string>
+    <string name="script_modules_checking">Checking the file…</string>
+    <string name="script_module_off">Off · %1$s</string>
+    <string name="script_module_byline">%1$s · by %2$s</string>
+    <string name="script_module_review_title">Install %1$s?</string>
+    <string name="script_module_update_title">Update %1$s?</string>
+    <string name="script_module_install">Install</string>
+    <string name="script_module_update">Update</string>
+    <string name="script_module_see_scripts">See scripts</string>
+    <string name="script_module_warning">Its scripts get full shell access, like a computer connected with USB debugging. They can read your files, change settings and remove apps, and 白い熊 雫 can\'t limit that. Only install it if you trust its author.\n\nNothing runs until you tap Run.</string>
+    <string name="script_module_review_same">This is the same as the version you have.</string>
+    <string name="script_module_review_older">This is older than the version you have (%1$s).</string>
+    <plurals name="script_module_review_changed">
+        <item quantity="one">%1$d file is different from the version you have (%2$s). See scripts shows what changed.</item>
+        <item quantity="other">%1$d files are different from the version you have (%2$s). See scripts shows what changed.</item>
+    </plurals>
+    <string name="script_module_file_new">New · %1$s</string>
+    <string name="script_module_file_changed">Changed · %1$s</string>
+    <string name="script_module_file_removed">Removed · %1$s</string>
+    <string name="script_module_file_binary">This file isn\'t text, so it can\'t be shown. It can still contain code.</string>
+    <string name="script_module_file_cut">This file is too long to show in full. Only its start is here.</string>
+    <string name="script_module_unsupported_title">Not supported yet</string>
+    <string name="script_module_unsupported_service">白い熊 雫 can\'t run its background service yet.</string>
+    <string name="script_module_unsupported_web">白い熊 雫 can\'t show its web page yet.</string>
+    <string name="script_module_enabled_title">Allow this module to run</string>
+    <string name="script_module_enabled_summary">Turn off to keep the module without being able to run it</string>
+    <string name="script_module_run_title">Run</string>
+    <string name="script_module_run_summary">Runs the module\'s action and shows what it prints</string>
+    <string name="script_module_run_none">This module has no action to run</string>
+    <string name="script_module_running">Running…</string>
+    <string name="script_module_stopped">Stopped.</string>
+    <string name="script_module_done">Finished.</string>
+    <string name="script_module_failed">Stopped with error %1$d.</string>
+    <string name="script_module_timed_out">Stopped after %1$d seconds, the longest a module may run.</string>
+    <string name="script_module_files_title">Files</string>
+    <string name="script_module_files_summary">Read what its scripts do</string>
+    <string name="script_module_remove_title">Remove</string>
+    <string name="script_module_remove_confirm">Remove %1$s?</string>
+    <string name="script_module_remove_message">This deletes the module and the files it keeps in its own directory. Changes it already made to your phone stay.</string>
+    <string name="script_module_error_not_zip">That file isn\'t a ZIP, or it\'s damaged.</string>
+    <string name="script_module_error_not_module">That ZIP isn\'t a script module: it has no module.prop file.</string>
+    <string name="script_module_error_nested">This ZIP holds the module inside a directory, like GitHub\'s source downloads do. Pick the module .zip from the project\'s Releases page.</string>
+    <string name="script_module_error_bad_prop">The module\'s module.prop file has no valid ID, so it can\'t be installed.</string>
+    <string name="script_module_error_unsafe">This ZIP has file paths that aren\'t safe to unpack, so it wasn\'t installed.</string>
+    <string name="script_module_error_too_big">This module is too big. The limit is 200 MB and 2048 files.</string>
 </resources>

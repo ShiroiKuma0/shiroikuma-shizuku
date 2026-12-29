@@ -175,9 +175,7 @@
         açıldığında \"İzin ver\" tuşuna tıklayarak ağı yeniden yetkilendirmeniz gerekecek.</string>
     <string name="settings_use_system_color">Sistem tema rengini kullan</string>
     <string name="settings_watchdog">Bekçi köpeği</string>
-    <string name="settings_watchdog_summary">Çökerse 白い熊 雫\'yu otomatik olarak yeniden başlat</string>
-    <string name="settings_tcp_mode_summary">"白い熊 雫'nun Wi-Fi olmadan yeniden başlatılmasına izin
-        verir. (白い熊 雫'nun yeniden başlatıldıktan sonra bir kez başlatılmış olması gerekir)"</string>
+    <string name="settings_watchdog_summary">Çökerse Shizuku\'yu otomatik olarak yeniden başlat</string>
     <string name="settings_tcp_mode_dialog_close_port">"TCP portu hemen kapatılacaktır. TCP modunu
         tekrar açmak için Wi-Fi'ye ihtiyacınız olacak. Devam edilsin mi?"</string>
     <string name="settings_tcp_mode_closing_port">TCP portu kapatılıyor...</string>

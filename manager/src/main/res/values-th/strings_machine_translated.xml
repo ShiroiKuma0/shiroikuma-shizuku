@@ -11,7 +11,6 @@
     <string name="server_memory_usage">การใช้หน่วยความจำของเซิร์ฟเวอร์</string>
     <string name="server_memory_uncapped">ไม่จำกัด</string>
     <string name="server_clients_connected">เชื่อมต่อแอป %1$d แอป</string>
-    <string name="translation_url">https://github.com/ShiroiKuma0/shiroikuma-shizuku</string>
     <string name="settings_expressive_shapes">รูปทรงไอคอนแบบ Expressive</string>
     <string name="settings_expressive_shapes_summary">ใช้รูปทรงใบไม้และหยดน้ำแบบไม่สมมาตรสำหรับไอคอน</string>
     <string name="settings_expressive_animations">แอนิเมชันแบบยืดหยุ่น</string>
@@ -55,18 +54,8 @@
     <string name="doctor_status_samsung_max_restrictions_on">เปิดอยู่ (ต้องปิด)</string>
     <string name="doctor_status_su_bridge_path_set">ตั้งค่าเส้นทางที่ส่งออกแล้ว</string>
     <string name="doctor_status_su_bridge_no_path">ยังไม่ได้กำหนดเส้นทางที่ส่งออก</string>
-    <string name="doctor_tip_oneui8_max_restrictions">One UI 8+: \'ข้อจำกัดสูงสุด\' ใน Auto Blocker จะปิดการใช้งาน ADB ปิดตัวเลือกนี้เพื่อใช้ Shizuku</string>
-    <string name="doctor_tip_su_bridge_a16">Android 16+ จำกัดการเขียนไปที่ /data/local/tmp จากเชลล์ ADB เปิด Root Compat Hub แล้วแตะ \"ส่งออก\" เพื่อตั้งค่าเส้นทาง SU Bridge ที่ใช้งานได้บนอุปกรณ์ของคุณ</string>
-    <string name="doctor_tip_samsung_autoblocker"><b>Samsung Auto Blocker</b>: ตรวจสอบให้แน่ใจว่าได้ <b>ปิด</b> หรือปิด \'ข้อจำกัดสูงสุด\' แล้ว เพราะจะบล็อกคำสั่ง ADB โดยไม่แจ้งเตือนบน One UI 7/8+</string>
     <string name="doctor_tip_oneui_connectivity"><b>การเชื่อมต่อบน One UI 7/8</b>: หากการจับคู่แบบไร้สายล้มเหลว ลองใช้ <b>โหมดแยกหน้าจอ</b> โดยเปิด 白い熊 雫 และตัวเลือกสำหรับนักพัฒนาพร้อมกัน</string>
-    <string name="doctor_tip_s22_ultra"><b>เคล็ดลับสำหรับ S22 Ultra</b>: หากการเชื่อมต่อ ADB หลุดบ่อย ให้กด `*#0808#` แล้วเลือก `MTP + ADB`</string>
-    <string name="doctor_tip_secure_folder"><b>ตรวจพบ Secure Folder</b>: 白い熊 雫 ทำงานได้ดีที่สุดในผู้ใช้หลัก (เจ้าของเครื่อง) การทำงานภายใน Secure Folder หรือโปรไฟล์งานอาจต้องเริ่มเซิร์ฟเวอร์จากผู้ใช้หลักก่อน</string>
-    <string name="doctor_tip_phantom_process"><b>Phantom Process Killer</b>: Android 12-15+ อาจปิด 白い熊 雫 หากรันคำสั่งมากเกินไป ปุ่ม \'แก้ไข\' จะพยายามปิดขีดจำกัดนี้</string>
-    <string name="doctor_tip_samsung_optimization"><b>การปรับปรุงอัตโนมัติของ Samsung</b>: ปิด \'รีสตาร์ทอัตโนมัติ\' ในการดูแลอุปกรณ์เพื่อป้องกันไม่ให้ 白い熊 雫 ถูกปิดในเวลากลางคืน</string>
     <string name="doctor_tip_samsung_sleeping"><b>แอปสลีปของ Samsung</b>: การแตะแก้ไขจะเปิดรายการ <b>\'แอปที่ไม่เข้าสู่โหมดสลีป\'</b> โดยตรง แตะปุ่ม <b>+</b> แล้วเพิ่ม 白い熊 雫 เพื่อป้องกันไม่ให้ Samsung หยุดบริการเบื้องหลัง</string>
-    <string name="doctor_tip_s22_ultra_exynos"><b>S22 Ultra (Exynos)</b>: หากบริการตอบสนองช้า ลองปิด <b>\'RAM Plus\'</b> ใน การดูแลอุปกรณ์ > หน่วยความจำ</string>
-    <string name="doctor_tip_s22_ultra_snapdragon"><b>S22 Ultra (Snapdragon)</b>: ตรวจสอบให้แน่ใจว่าเปิด \'การประมวลผลที่ปรับปรุงแล้ว\' ในการตั้งค่าด่วนเพื่อให้ประมวลผลคำสั่งได้สูงสุด</string>
-    <string name="doctor_system_well_configured">ระบบของคุณดูเหมือนจะตั้งค่าไว้เหมาะสมสำหรับ 白い熊 雫 แล้ว</string>
     <string name="su_bridge_other_detected_apps">แอป Root อื่นที่ตรวจพบ</string>
     <string name="su_bridge_installed_root_app">แอป Root ที่ติดตั้งไว้</string>
     <string name="su_bridge_suggested_root_app">แอป Root ที่แนะนำ</string>
@@ -240,7 +229,6 @@
     <string name="help_avf_manager_title">เกี่ยวกับตัวจัดการ AVF</string>
     <string name="help_storage_proxy_title">เกี่ยวกับ Storage Bridge</string>
     <string name="help_continuity_bridge_title">เกี่ยวกับความต่อเนื่องหลายอุปกรณ์</string>
-    <string name="help_continuity_bridge_detail">Continuity Bridge ช่วยให้อุปกรณ์ 白い熊 雫 ในเครือข่ายเดียวกันส่งต่องานและซิงค์คลิปบอร์ด/สถานะแอปได้ โดยใช้ Android 17 Handoff API (พอร์ตย้อนหลังเท่าที่ทำได้) เพื่อให้การย้ายงานอัตโนมัติระหว่างโทรศัพท์และแท็บเล็ตเป็นไปอย่างราบรื่น</string>
     <string name="help_ai_core_plus_title">เกี่ยวกับ Intelligence Bridge</string>
     <string name="help_window_manager_plus_title">เกี่ยวกับ Window Tuner</string>
     <string name="help_overlay_manager_plus_title">เกี่ยวกับสะพานเชื่อมธีมระบบ</string>
@@ -340,7 +328,6 @@
     <string name="doctor_tip_xiaomi">Xiaomi/HyperOS: เปิด "การแก้ไขข้อบกพร่อง USB (การตั้งค่าความปลอดภัย)" ในตัวเลือกสำหรับนักพัฒนา</string>
     <string name="doctor_check_xiaomi_autostart">เริ่มอัตโนมัติของ Xiaomi/HyperOS</string>
     <string name="doctor_status_xiaomi_autostart_unknown">อนุญาตเริ่มอัตโนมัติเพื่อให้บริการทำงานต่อเนื่อง</string>
-    <string name="doctor_tip_xiaomi_battery"><b>แบตเตอรี่ HyperOS</b>: เปิดการตั้งค่าแบตเตอรี่และตั้ง 白い熊 雫 เป็น <b>ไม่มีข้อจำกัด</b> HyperOS จะปิดโพรเซสเบื้องหลังตามรอบ Doze (~30 นาที) หากไม่ได้ตั้งค่านี้</string>
     <string name="doctor_check_oppo_permission">การตรวจสอบสิทธิ์ของ ColorOS/OxygenOS</string>
     <string name="doctor_check_oppo_battery">การเปิดอัตโนมัติของ ColorOS/OxygenOS</string>
     <string name="doctor_status_oppo_battery_unknown">เปิดใช้การเปิดอัตโนมัติเพื่อให้บริการทำงานต่อเนื่อง</string>
@@ -352,7 +339,6 @@
     <string name="doctor_tip_background_restricted"><b>จำกัดการทำงานเบื้องหลัง</b>: Android ตั้ง 白い熊 雫 เป็นโหมดจำกัดเบื้องหลัง ไปที่ ข้อมูลแอป → แบตเตอรี่ → แล้วตั้งเป็น ไม่จำกัด เพื่อคืนความเสถียรของบริการ</string>
     <string name="doctor_tip_adb">ต้องเปิดการแก้ไขข้อบกพร่องแบบไร้สายเพื่อให้ 白い熊 雫 เริ่มในโหมดไม่ใช้ root ได้หลังรีบูต</string>
     <string name="doctor_check_local_network">การเข้าถึงเครือข่ายภายใน</string>
-    <string name="doctor_tip_local_network"><b>การเข้าถึงเครือข่ายภายใน (%1$s)</b>: Android 16/17 ต้องใช้สิทธิ์นี้เพื่อค้นหาและเชื่อมต่อกับบริการการแก้ไขข้อบกพร่องแบบไร้สาย หากไม่มี 白い熊 雫 จะเริ่มในโหมด ADB ไม่สำเร็จโดยไม่แจ้งเตือน แตะแก้ไขเพื่อให้สิทธิ์</string>
     <string name="doctor_button_fix">แก้ไข</string>
     <string name="doctor_wallet_risk_tmp_su">ความเสี่ยงด้านความปลอดภัย (ตรวจพบไบนารี su)</string>
     <string name="doctor_fix_wallet_failed">ไม่สามารถลบไบนารี root โดยอัตโนมัติ คุณสามารถคัดลอกคำสั่ง ADB ด้านล่างเพื่อลบด้วยตนเองผ่านเทอร์มินัล</string>
@@ -519,7 +505,7 @@
     <string name="settings_experimental_category_color">รูปลักษณ์ &amp; การเคลื่อนไหว</string>
     <string name="settings_experimental_screen_transitions_title">การเปลี่ยนหน้าแบบ Material</string>
     <string name="settings_experimental_screen_transitions_summary">หน้าจอและหน้าการตั้งค่าจะเลื่อนไปข้างหน้าและย้อนกลับแทนที่จะขยายพรวดหรือตัดฉาก</string>
-    <string name="custom_icon_studio_saved_success">บันทึกไอคอนไปยัง Downloads/ShizukuPlus/Icons แล้ว</string>
+    <string name="custom_icon_studio_saved_success">บันทึกไอคอนไปยัง Downloads/白い熊 雫/Icons แล้ว</string>
     <string name="custom_icon_studio_save_png_short">บันทึก PNG</string>
     <string name="custom_icon_studio_saved_to">บันทึกไอคอนไปยัง %1$s แล้ว</string>
     <string name="custom_icon_studio_saved_error">ไม่สามารถบันทึกไอคอนได้</string>
@@ -566,10 +552,7 @@
     <string name="settings_plus_category_core">หลัก</string>
     <string name="settings_crash_reporting_title">ส่งรายงานข้อขัดข้อง</string>
     <string name="settings_crash_reporting_summary">เมื่อ 白い熊 雫 เกิดข้อขัดข้อง ให้ส่งข้อผิดพลาด รุ่นอุปกรณ์ เวอร์ชัน Android และบันทึกข้อความล่าสุดของแอป (โดยลบที่อยู่ IP และชื่อเครือข่ายออกแล้ว) ไปยังนักพัฒนา จะไม่มีการจับภาพหน้าจอและไม่มีข้อมูลส่วนบุคคล</string>
-    <string name="crash_reporting_prompt_title">ช่วยแก้ไขข้อขัดข้องไหม?</string>
     <string name="crash_reporting_prompt_message">หาก 白い熊 雫 เกิดข้อขัดข้อง แอปสามารถส่งข้อผิดพลาด รุ่นอุปกรณ์ของคุณ เวอร์ชัน Android และบันทึกข้อความล่าสุดของแอปไปยังนักพัฒนาได้ โดยระบบจะลบที่อยู่ IP และชื่อเครือข่ายออก และจะไม่มีการส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม คุณสามารถเปลี่ยนแปลงสิ่งนี้ได้ตลอดเวลาในเมนูขั้นสูง &amp; การวินิจฉัย</string>
-    <string name="crash_reporting_prompt_yes">ส่งรายงาน</string>
-    <string name="crash_reporting_prompt_no">ไม่ต้องส่ง</string>
     <string name="privileged_setting_tcp_mode">โหมด TCP (เปิดพอร์ต ADB ทิ้งไว้)</string>
     <string name="restore_privileged_title">เปิดใช้งานสิ่งเหล่านี้ด้วยหรือไม่?</string>
     <string name="restore_privileged_message">ข้อมูลสำรองมีการเปิดใช้การตั้งค่าที่มีความละเอียดอ่อนเหล่านี้ไว้ โดยถูกเว้นไว้ไม่เปิดอัตโนมัติเพื่อป้องกันไม่ให้การคืนค่าขยายขอบเขตความสามารถของ 白い熊 雫 โดยไม่รู้ตัว:\n\n%1$s</string>
@@ -604,7 +587,6 @@
     <string name="su_bridge_configure_dialog_title">กำหนดค่า %s</string>
     <string name="su_bridge_configure_dialog_message">1. คัดลอกเส้นทาง SU Bridge ไปยังคลิปบอร์ดของคุณแล้ว:\n\n%1$s\n\n2. เปิด %2$s และค้นหาการตั้งค่าเส้นทาง root/binary:\n\n%3$s\n\n3. วางเส้นทาง SU Bridge ที่คัดลอกมา</string>
     <string name="su_bridge_open_app">เปิดแอป</string>
-    <string name="sentry_offline_report_github">รายงานบน GitHub</string>
     <string name="manual_report_pick_crashes_title">ข้อขัดข้องที่จะรวมไว้</string>
     <string name="doctor_tips_title">การแก้ปัญหา &amp; วิธีแก้ไข</string>
     <string name="doctor_action_rerun">เรียกใช้อีกครั้ง</string>
@@ -824,7 +806,6 @@
     <string name="changelog_older_retry">ไม่สามารถโหลดรุ่นที่เก่ากว่าได้ ลองใหม่</string>
     <string name="changelog_summary_up_to_date">คุณเป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="aicore_plus_label">AICore+ Automation Bridge</string>
-    <string name="aicore_plus_description">จำเป็นสำหรับคุณสมบัติ 白い熊 雫 AICore+ ให้บริการการดัมป์ลำดับชั้น UI พร้อมสิทธิ์พิเศษและการจำลองการป้อนข้อมูลทางกายภาพสำหรับระบบอัตโนมัติที่ขับเคลื่อนด้วย AI ไม่มีการตรวจสอบรหัสผ่านหรือข้อมูลส่วนบุคคล</string>
     <string name="action_clear_all">ล้างทั้งหมด</string>
     <string name="action_continue">ดำเนินการต่อ</string>
     <string name="action_open_github">GitHub</string>
@@ -851,7 +832,6 @@
     <string name="settings_binder_firewall">ไฟร์วอลล์การเชื่อมต่อแอป (Binder Shield)</string>
     <string name="settings_binder_firewall_summary">ตรวจสอบและบล็อกคำขอเบื้องหลังที่แอบแฝงจากแอปที่พยายามเข้าถึงบริการระบบ Android ที่ถูกจำกัดโดยไม่ได้รับความยินยอมจากคุณ</string>
     <string name="settings_shadow_binder">การพรางตัวแอป &amp; เกราะล่องหน</string>
-    <string name="settings_shadow_binder_summary">ซ่อน 白い熊 雫 และแอปที่มีความละเอียดอ่อนที่เลือกไว้จากการตรวจจับของตัวตรวจจับรูท แอปธนาคาร และตัวสแกนเกม</string>
     <string name="settings_shadow_binder_hidden_packages">แพ็กเกจที่ซ่อนอยู่</string>
     <string name="settings_automation_trusted_networks">เครือข่ายที่เชื่อถือได้</string>
     <string name="settings_automation_auto_hide_packages">ซ่อนอัตโนมัติขณะเปิดใช้งานเบื้องหน้า</string>
@@ -1206,16 +1186,16 @@
     <string name="companion_action_disable">ปิดใช้งานเวอร์ชันดั้งเดิม</string>
     <string name="companion_action_uninstall">ถอนการติดตั้งเวอร์ชันดั้งเดิม</string>
     <string name="companion_disable_success">ปิดใช้งาน Shizuku ดั้งเดิมสำเร็จแล้ว</string>
-    <string name="companion_disable_failure">ไม่สามารถปิดใช้งาน Shizuku ดั้งเดิมได้ ตรวจสอบว่า Shizuku+ กำลังทำงานอยู่หรือใช้ ADB ด้วยตนเอง</string>
+    <string name="companion_disable_failure">ไม่สามารถปิดใช้งาน Shizuku ดั้งเดิมได้ ตรวจสอบว่า 白い熊 雫 กำลังทำงานอยู่หรือใช้ ADB ด้วยตนเอง</string>
     <string name="companion_action_disabling">กำลังปิดใช้งาน…</string>
     <string name="compat_hub_installed_title">ติดตั้ง Compat Hub แล้ว</string>
-    <string name="compat_hub_installed_desc">แอปของบุคคลที่สาม (เช่น SwiftBackup) จะตรวจพบ Shizuku+ ได้อย่างราบรื่นแล้วในขณะนี้</string>
+    <string name="compat_hub_installed_desc">แอปของบุคคลที่สาม (เช่น SwiftBackup) จะตรวจพบ 白い熊 雫 ได้อย่างราบรื่นแล้วในขณะนี้</string>
     <string name="compat_hub_missing_title">จำเป็นต้องมี Compat Hub</string>
-    <string name="compat_hub_missing_desc">แอปบุคคลที่สามที่ตรวจสอบหา Shizuku ดั้งเดิมโดยเฉพาะจะไม่พบ Shizuku+ โปรดติดตั้ง Compat Hub ขนาดเล็กเพื่อให้แอปตรวจพบ Shizuku+ ได้</string>
+    <string name="compat_hub_missing_desc">แอปบุคคลที่สามที่ตรวจสอบหา Shizuku ดั้งเดิมโดยเฉพาะจะไม่พบ 白い熊 雫 โปรดติดตั้ง Compat Hub ขนาดเล็กเพื่อให้แอปตรวจพบ 白い熊 雫 ได้</string>
     <string name="compat_hub_install_btn">ติดตั้ง Compat Hub</string>
     <string name="compat_hub_installing">กำลังติดตั้ง…</string>
     <string name="compat_hub_install_success">ติดตั้ง Compat Hub สำเร็จแล้ว!</string>
-    <string name="compat_hub_install_fail">การติดตั้งล้มเหลว โปรดตรวจสอบว่า Shizuku+ หรือ Root เปิดใช้งานอยู่</string>
+    <string name="compat_hub_install_fail">การติดตั้งล้มเหลว โปรดตรวจสอบว่า 白い熊 雫 หรือ Root เปิดใช้งานอยู่</string>
     <string name="compat_hub_install_fail_detail">การติดตั้งล้มเหลว: %1$s</string>
     <string name="compat_hub_install_fail_restricted">ไม่สามารถติดตั้งได้: ถูกบล็อกโดยข้อจำกัดของอุปกรณ์ (เช่น Samsung Auto Blocker) ให้ปิดใช้งาน Auto Blocker ใน การตั้งค่า → ความปลอดภัย → ตัวบล็อกอัตโนมัติ แล้วลองอีกครั้ง</string>
     <string name="compat_hub_install_signature_conflict">ไม่สามารถติดตั้งได้: มีแอปอื่น (เช่น Shizuku ดั้งเดิม) ติดตั้งในชื่อ moe.shizuku.privileged.api ไว้อยู่แล้วด้วยลายเซ็นที่ไม่เข้ากัน โปรดถอนการติดตั้งก่อน</string>

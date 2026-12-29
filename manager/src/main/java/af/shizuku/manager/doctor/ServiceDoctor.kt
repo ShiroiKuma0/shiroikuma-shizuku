@@ -16,11 +16,12 @@ import af.shizuku.manager.utils.SettingsPage
 import af.shizuku.manager.utils.ShizukuIssues
 import af.shizuku.manager.utils.ShizukuStateMachine
 import af.shizuku.manager.utils.UsbModeGuard
-import af.shizuku.telemetry.Telemetry
 import android.Manifest
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

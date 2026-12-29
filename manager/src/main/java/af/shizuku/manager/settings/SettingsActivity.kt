@@ -20,21 +20,26 @@ open class SettingsActivity :
         const val EXTRA_INITIAL_FRAGMENT = "extra_initial_fragment"
         private const val EXTRA_BACK_TO_CALLER = "extra_back_to_caller"
 
+        /** Fully-qualified name of a settings fragment to push on top of the settings root. */
+        const val EXTRA_OPEN_FRAGMENT = "af.shizuku.manager.extra.OPEN_FRAGMENT"
+
+        /** Preference key to scroll to and flash once the fragment is up. */
+        const val EXTRA_HIGHLIGHT_KEY = "af.shizuku.manager.extra.HIGHLIGHT_KEY"
+
+        /** "Startup & Behavior", with one row flashed — used by the home boot-setup card. */
+        fun behaviorSettingsIntent(
+            context: android.content.Context,
+            highlightKey: String,
+        ) =
+            android.content
+                .Intent(context, SettingsActivity::class.java)
+                .putExtra(EXTRA_OPEN_FRAGMENT, BehaviorSettingsFragment::class.java.name)
+                .putExtra(EXTRA_HIGHLIGHT_KEY, highlightKey)
+
         fun openPlugins(context: android.content.Context) {
             val intent =
                 android.content.Intent(context, SettingsActivity::class.java).apply {
                     putExtra(EXTRA_INITIAL_FRAGMENT, PluginsSettingsFragment::class.java.name)
-                }
-            if (context !is android.app.Activity) {
-                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(intent)
-        }
-
-        fun openSentryPlugin(context: android.content.Context) {
-            val intent =
-                android.content.Intent(context, SettingsActivity::class.java).apply {
-                    putExtra(EXTRA_INITIAL_FRAGMENT, SentryPluginSettingsFragment::class.java.name)
                 }
             if (context !is android.app.Activity) {
                 intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -344,15 +349,19 @@ open class SettingsActivity :
                         val existing = supportFragmentManager.findFragmentById(R.id.fragment_container)
                         if (existing == null) {
                             val highlightKey = intent?.getStringExtra("highlight_key")
+                            val initialFragmentName = intent?.getStringExtra(EXTRA_INITIAL_FRAGMENT)
                             val initialItem = highlightKey?.let { SettingsSearchEngine.findItemByKey(this@SettingsActivity, it) }
                             if (initialItem != null) {
                                 intent?.removeExtra("highlight_key")
+                                val backToCaller = intent?.getBooleanExtra(EXTRA_BACK_TO_CALLER, false) == true
                                 val rootFrag = SettingsFragment()
                                 val targetFrag =
                                     supportFragmentManager.fragmentFactory.instantiate(classLoader, initialItem.fragmentClass).apply {
                                         arguments =
                                             Bundle().apply {
                                                 putString("highlight_key", initialItem.key)
+                                                // The row may have been moved or hidden in the layout editor.
+                                                putBoolean(SettingsLayoutStore.ARG_SHOW_ALL, true)
                                             }
                                     }
                                 applySharedAxis(targetFrag)
@@ -365,13 +374,31 @@ open class SettingsActivity :
                                         .beginTransaction()
                                         .setReorderingAllowed(true)
                                         .replace(R.id.fragment_container, targetFrag)
-                                        .addToBackStack(null)
+                                        .apply { if (!backToCaller) addToBackStack(null) }
                                         .commitAllowingStateLoss()
                                 }.onFailure {
                                     runCatching {
                                         supportFragmentManager
                                             .beginTransaction()
                                             .replace(R.id.fragment_container, SettingsFragment())
+                                            .commitAllowingStateLoss()
+                                    }
+                                }
+                            } else if (!initialFragmentName.isNullOrBlank()) {
+                                val targetFrag =
+                                    runCatching {
+                                        supportFragmentManager.fragmentFactory.instantiate(classLoader, initialFragmentName)
+                                    }.getOrNull() ?: SettingsFragment()
+                                runCatching {
+                                    supportFragmentManager
+                                        .beginTransaction()
+                                        .replace(R.id.fragment_container, targetFrag)
+                                        .commitNowAllowingStateLoss()
+                                }.onFailure {
+                                    runCatching {
+                                        supportFragmentManager
+                                            .beginTransaction()
+                                            .replace(R.id.fragment_container, targetFrag)
                                             .commitAllowingStateLoss()
                                     }
                                 }
@@ -392,11 +419,19 @@ open class SettingsActivity :
                                     }
                                 }
                             }
-                        } else if (existing.view == null) {
+                        } else if (existing.view == null || existing.view?.parent == null) {
+                            // After recreate the FragmentManager restores the fragment before this
+                            // Compose-hosted container exists, so it builds the view with no parent:
+                            // view != null yet nothing is attached. Detach/attach rebuilds it into
+                            // the container (back stack and saved scroll state are untouched).
+                            // Two transactions: in one, they cancel out and the page stays blank.
                             runCatching {
                                 supportFragmentManager
                                     .beginTransaction()
                                     .detach(existing)
+                                    .commitNowAllowingStateLoss()
+                                supportFragmentManager
+                                    .beginTransaction()
                                     .attach(existing)
                                     .commitNowAllowingStateLoss()
                                 if (existing.view == null) {
@@ -582,27 +617,6 @@ open class SettingsActivity :
                 R.anim.activity_app_close_exit,
             )
         }
-    }
-
-    companion object {
-        // Upstream keeps this in a private companion of its own (r3511); a class has only one.
-        private const val STATE_LAYOUT_EDITING = "layout_editing"
-
-        /** Fully-qualified name of a settings fragment to push on top of the settings root. */
-        const val EXTRA_OPEN_FRAGMENT = "af.shizuku.manager.extra.OPEN_FRAGMENT"
-
-        /** Preference key to scroll to and flash once the fragment is up. */
-        const val EXTRA_HIGHLIGHT_KEY = "af.shizuku.manager.extra.HIGHLIGHT_KEY"
-
-        /** "Startup & Behavior", with one row flashed — used by the home boot-setup card. */
-        fun behaviorSettingsIntent(
-            context: android.content.Context,
-            highlightKey: String,
-        ) =
-            android.content
-                .Intent(context, SettingsActivity::class.java)
-                .putExtra(EXTRA_OPEN_FRAGMENT, BehaviorSettingsFragment::class.java.name)
-                .putExtra(EXTRA_HIGHLIGHT_KEY, highlightKey)
     }
 }
 

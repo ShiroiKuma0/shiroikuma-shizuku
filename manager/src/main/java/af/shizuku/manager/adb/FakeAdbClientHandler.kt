@@ -231,7 +231,7 @@ class FakeAdbClientHandler(
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Failed to start shell process")
             if (request.v2) {
-                val message = "Shizuku+: could not start the command\n".toByteArray()
+                val message = "白い熊 雫: could not start the command\n".toByteArray()
                 writeMessage(AdbMessage(AdbProtocol.A_WRTE, localId, remoteId, ShellV2.packet(ShellV2.ID_STDERR, message)))
                 writeMessage(AdbMessage(AdbProtocol.A_WRTE, localId, remoteId, ShellV2.exitPacket(1)))
             }

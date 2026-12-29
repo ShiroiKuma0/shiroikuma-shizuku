@@ -5,7 +5,6 @@ import af.shizuku.manager.home.HomeActivity
 import af.shizuku.manager.shiroikuma.ShiroikumaChangelog
 import af.shizuku.manager.shiroikuma.showHouse
 import af.shizuku.manager.utils.ShizukuStateMachine
-import af.shizuku.telemetry.Telemetry
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope

@@ -117,7 +117,7 @@ class AutomationViewHolder(
                                     .getSystemService(android.content.ClipboardManager::class.java)
                                     .setPrimaryClip(
                                         af.shizuku.manager.utils
-                                            .sensitivePlainText("Shizuku+", input.text ?: ""),
+                                            .sensitivePlainText("白い熊 雫", input.text ?: ""),
                                     )
                             }.isSuccess &&
                             Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2

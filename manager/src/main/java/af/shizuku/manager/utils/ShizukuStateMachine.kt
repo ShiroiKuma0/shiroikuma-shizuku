@@ -4,8 +4,6 @@ import af.shizuku.manager.BuildConfig
 import af.shizuku.manager.ShizukuApplication
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.database.ActivityLogManager
-import af.shizuku.telemetry.Telemetry
-import af.shizuku.telemetry.TelemetryLevel
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.provider.Settings
@@ -41,6 +39,11 @@ object ShizukuStateMachine {
         StateDelivery(listeners, { state.get() }) { e, s ->
             Timber.tag("ShizukuStateMachine").e(e, "State listener failed on %s", s)
         }
+
+    /** When a drop was last observed, so the next RUNNING can report how long the gap was. Before init, like [delivery]. */
+    private val lastDropAtMs =
+        java.util.concurrent.atomic
+            .AtomicLong(0L)
 
     private val startingTimestamp =
         java.util.concurrent.atomic
@@ -102,6 +105,7 @@ object ShizukuStateMachine {
             Shizuku.OnBinderReceivedListener {
                 binderReceivedThisProcess.set(true)
                 serverRejectsManager = false
+                serverBuild = ServerBuild.Unknown
                 // FORK: read BEFORE the transition: this is the one place that can tell "our start
                 // produced a server" from "a server was already there". A NEW binder arriving while
                 // a start of ours is in flight is that proof — a restart that failed over a live
@@ -263,6 +267,8 @@ object ShizukuStateMachine {
                                         Timber.tag("ShizukuStateMachine").e(e, "Failed to check vendor battery restrictions")
                                     }
                                 }
+                                runCatching { UsbModeGuard.check(context) }
+                                    .onFailure { Timber.tag("ShizukuStateMachine").w(it, "Failed to check the default USB mode") }
                             } catch (e: Exception) {
                                 Timber.tag("ShizukuStateMachine").e(e, "Failed to run the post-RUNNING work")
                             } finally {
@@ -469,11 +475,6 @@ object ShizukuStateMachine {
         }
     }
 
-    /** When a drop was last observed, so the next RUNNING can report how long the gap was. */
-    private val lastDropAtMs =
-        java.util.concurrent.atomic
-            .AtomicLong(0L)
-
     /**
      * Records connection-level transitions in the activity log (kept longer than ordinary entries):
      * a running server dying or being stopped, a start that never completed, and recovery. Fired
@@ -590,8 +591,10 @@ object ShizukuStateMachine {
      * prove it is current" is the wrong thing to call fine when the failure it hides is silent: a
      * stale server keeps serving old binder code and breaks third-party clients with no symptom in
      * this app at all.
+     *
+     * A server that reported its own build (upstream r3804, [ServerBuild.Known]) is proof enough.
      */
-    fun isServerVersionUnverified(): Boolean = isRunning() && ShizukuSettings.getServerStartedBuild() == 0
+    fun isServerVersionUnverified(): Boolean = isRunning() && serverBuild !is ServerBuild.Known && ShizukuSettings.getServerStartedBuild() == 0
 
     /** Either kind of doubt — known-stale, or unprovable. What the UI actually acts on. */
     fun needsServerRestart(): Boolean = isServerVersionSkewed() || isServerVersionUnverified()

@@ -10,6 +10,69 @@ that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+000 — 2026-12-30
+
+### 白い熊 雫
+
+- **Rebased onto upstream `r3804`** (`5527db29`, 2026-12-29) — 214 upstream commits. No phone-home,
+  the house look, prompt-free `rish`, Device Owner powers and the 白い熊 雫 UI page are carried over.
+- **Upstream’s downloadable add-ons are not in this fork.** The only one is its crash reporter, and
+  installing it would load foreign code into this app. The loader, its settings, the introduction
+  dialog and the `telemetry-api` library are gone. The built-in modules (AI Core, Dhizuku, virus
+  scanning) and the script modules stay.
+- **Dhizuku, the Device Owner set-up and “Device policy powers” moved** to the page
+  Root integration → Dhizuku, as upstream now has it. The safe “clear owner” dialog and the derived
+  component name moved with them.
+- **Device hardening stays off by default in all its parts**, the battery exemption and the copied
+  starter included. The new part switches work only while the main switch is on.
+- **“What’s New” keeps showing our own bundled changelog.** Upstream’s new digest pop-up, which
+  fetches release notes from the network, is not used.
+- **“Update available” is our own dialog**: it shows the notes that came with the check, fetches
+  nothing a second time, and links only to our releases.
+- **The home screen keeps our own top bar.** Upstream’s single start card (experimental) and the
+  Modules & Plugins card are available beside our cards.
+- **A server that reports its own build is believed**, so the restart prompt no longer guesses when
+  the running server can answer.
+- The new screens are in the house look: bordered containers, pill buttons, house toasts. “Icon
+  saved” now names the directory the icon is really written to.
+- Japanese for all new upstream strings, and upstream’s name replaced by 白い熊 雫 in every language.
+
+### Upstream ShizukuPlus r3590 → r3804 (`9c94db8c..5527db29`)
+
+- **Script modules (experimental)**: install modules made for Shevery, Nightzuku or Shizuku-Next
+  from a .zip, read every script first, run the action and see its output live.
+- **Modules & Plugins (experimental)**: one screen for the built-in modules, which can be shown in
+  Settings, the navigation bar or on Home.
+- **One start card (experimental)** and a preferred start method, with one fallback attempt that is
+  reported in a notification.
+- **Dhizuku apps that run their own code (experimental)**: off until chosen per app and confirmed.
+  Dhizuku calls can no longer reach the app’s own internal services. The Device Owner role can be
+  accepted from an app that passes it on.
+- **Design themes (experimental)**: Standard, Expressive, Expressive+ and One UI motion, with a feel
+  setting; icon colours by meaning and a new icon set, both experimental.
+- **Navigation bar editor** rewritten: pinned live preview, drag to reorder, swipe to remove, undo.
+- **Service Doctor detects a default USB mode that stops the service** at screen lock and can set it
+  to charging only. Tips and feature descriptions now say what really happens.
+- **Wireless debugging auto-off** is its own switch and waits until the service runs.
+- **Device hardening shows its four parts** as separate switches.
+- **Work and cloned profiles**: requests from other profiles show in the main profile; an extra copy
+  of the app no longer runs its own Watchdog or resets settings; Service Doctor can remove it.
+- **`rish`** returns the real exit code and ends its command when the terminal closes; a background
+  command no longer blocks a restart. The exported files must be renewed to get this.
+- **ADB proxy** returns exit codes and keeps the input of parallel commands apart.
+- **The running server reports its build**, so a restart after an update happens only when needed.
+- **Plus API**: many calls adapt to the Android version and the caller’s profile; resource overlays
+  can be switched on and off as root on Android 12+; large installs and copies are no longer cut off
+  after a minute; one broken command can no longer stop the service.
+- **Security**: add-on installs and restores no longer pass through a shared directory; apps paused
+  by an app are resumed when its access ends.
+- **Start on boot only controls the start**: Watchdog, automations and SU Bridge set-up run after a
+  reboot regardless.
+- Settings: links and search scroll to the row and highlight it; no blank page after the app was
+  closed in the background; the page keeps its scroll position.
+- Crash fixes on Android 8.1, 9 and at launch; readable light theme; TalkBack labels; Chinese, Hebrew
+  and Korean translations.
+
 ## 13.7.0.r3590+2026-12-15.10-01.g9c94db8c+000 — 2026-12-20
 
 ### 白い熊 雫

@@ -169,9 +169,7 @@
         خلال النقر على \"السماح\" عند ظهور مربع حوار التفويض.</string>
     <string name="settings_use_system_color">استخدم لون سمة النظام</string>
     <string name="settings_watchdog">مراقب</string>
-    <string name="settings_watchdog_summary">إعادة تشغيل 白い熊 雫 تلقائيًا في حالة تعطله</string>
-    <string name="settings_tcp_mode_summary">"يسمح لـ 白い熊 雫 بإعادة التشغيل دون اتصال Wi-Fi. (يجب
-        أن يكون 白い熊 雫 قد بدأ مرة واحدة بعد إعادة التشغيل)"</string>
+    <string name="settings_watchdog_summary">إعادة تشغيل Shizuku تلقائيًا في حالة تعطله</string>
     <string name="settings_tcp_mode_dialog_close_port">"سيتم إغلاق منفذ TCP فورًا. ستحتاج إلى اتصال
         Wi-Fi لإعادة تشغيل وضع TCP. هل تريد المتابعة؟"</string>
     <string name="settings_tcp_mode_closing_port">إغلاق منفذ TCP...</string>

@@ -49,7 +49,6 @@ object ExperimentalIcons {
     // Generated from the settings XML: preference key -> new icon.
     private val BY_KEY: Map<String, Int> =
         mapOf(
-            "about_crash_reporting_plugin" to R.drawable.ic_shield_24_ms,
             "activity_log" to R.drawable.ic_article_24_ms,
             "activity_log_mode" to R.drawable.ic_history_24_ms,
             "activity_manager_plus_enabled" to R.drawable.ic_memory_24,
@@ -137,7 +136,6 @@ object ExperimentalIcons {
             "custom_icon_studio" to R.drawable.ic_sparkle_24_ms,
             "custom_su_path" to R.drawable.ic_terminal_24_ms,
             "dark_style" to R.drawable.ic_outline_dark_mode_24_ms,
-            "dev_sentry_plugin" to R.drawable.ic_bug_report_24_ms,
             "device_control_home_enabled" to R.drawable.ic_devices_24_ms,
             "device_hardening_allow_others" to R.drawable.ic_nav_apps_24_ms,
             "device_hardening_enabled" to R.drawable.ic_health_and_safety_24,
@@ -201,7 +199,6 @@ object ExperimentalIcons {
             "long_press_row" to R.drawable.ic_touch_app_24_ms,
             "manual_report" to R.drawable.ic_feedback_24,
             "moved_ai_core_module" to R.drawable.ic_sparkle_24_ms,
-            "moved_crash_reporting_module" to R.drawable.ic_bug_report_24_ms,
             "moved_dhizuku_module" to R.drawable.ic_admin_panel_settings_24_ms,
             "native_window_crawler_enabled" to R.drawable.ic_account_tree_24,
             "nav_about" to R.drawable.ic_info_24_ms,

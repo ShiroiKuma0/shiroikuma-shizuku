@@ -43,6 +43,7 @@ enum class IconMeaning(
                 // Settings
                 "status_at_a_glance" to STATUS,
                 "nav_personalization" to LOOK,
+                "nav_shiroikuma_ui" to LOOK, // FORK
                 "nav_behavior" to RUNNING,
                 "nav_root_integration" to ACCESS,
                 "nav_modules_plugins" to ADD_ONS,
@@ -97,6 +98,7 @@ enum class IconMeaning(
                 "category_module_apk_scan" to ADD_ONS,
                 "category_module_dhizuku" to ADD_ONS,
                 "category_dhizuku_admin" to ACCESS,
+                "category_device_policy_powers" to ACCESS, // FORK
                 // About
                 "category_about_app" to INFO,
                 "category_about_updates" to STATUS,

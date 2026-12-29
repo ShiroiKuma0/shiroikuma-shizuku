@@ -214,7 +214,7 @@ class CustomIconStudioBottomSheet : BottomSheetDialogFragment() {
                         put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/png")
                         put(
                             android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
-                            Environment.DIRECTORY_DOWNLOADS + "/ShizukuPlus/Icons",
+                            Environment.DIRECTORY_DOWNLOADS + "/白い熊 雫/Icons",
                         )
                     }
                 val uri =
