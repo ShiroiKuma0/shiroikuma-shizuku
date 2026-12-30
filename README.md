@@ -16,7 +16,7 @@ shipped has been removed — with **major additions**: a full **白い熊 雫 UI
 authorized sister apps, and the house look driven through every screen. Installs as
 `shiroikuma.shizuku`.
 
-**📥 Latest release: [`13.7.0.r3590+2026-12-15.10-01.g9c94db8c+000`](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases)
+**📥 Latest release: [`13.7.0.r3804+2026-12-29.13-42.g5527db29+004`](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases)
 
 **🌐 Languages:** **English** · [Simplified Chinese](README.zh-CN.md)
 
@@ -98,6 +98,25 @@ or by **long-pressing the settings cog** on the home screen.
 
 The app is hybrid — Compose over View-based preference screens and RecyclerView cards — so each knob
 is wired through all three layers at once. Changes apply immediately, without restarting the Activity.
+
+---
+
+## 🔎 One filter look on every list
+
+Application management, App Backup, App Profiles, the Activity log and the permissions of one app all
+narrow their lists the same way. A search field shows the count (“21 / 23”). Under it, a bar of
+coloured segments shows how the items divide, and a tap on a segment chooses that state. A row holds
+your pinned chips and whatever is on, and it unfolds to every filter and sort order.
+
+**Drag a chip** to rearrange it, or up into the row to pin it. Each screen remembers its order, its
+pins and whether it is unfolded. Colours and measures are on the UI page, with a live sample.
+
+---
+
+## 🇯🇵 Fully in Japanese
+
+Every text of the app has its Japanese, including the texts upstream adds, the Compat Hub and the
+built-in help articles.
 
 ---
 
@@ -348,8 +367,9 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/android-s
 fork (our own commits would inflate it). The upstream numbers are pinned in `gradle.properties` and
 refreshed on each sync; `BUILD_NUMBER` is this fork's increment:
 
-- `versionName = <UPSTREAM_VERSION_NAME>+<BUILD_NUMBER>` → `13.6.0.r2178+29`
-- `versionCode = UPSTREAM_VERSION_CODE * 10000 + BUILD_NUMBER` → `21780029`
+- `versionName = <UPSTREAM_VERSION_NAME>+<base commit date and time>.g<base sha>+<BUILD_NUMBER>` →
+  `13.7.0.r3804+2026-12-29.13-42.g5527db29+004`
+- `versionCode = FORK_VERSION_CODE`, a plain number, one higher with every build → `35110008`
 
 Single-ABI **arm64-v8a**; upstream packages a universal APK. Release tags carry **no `v` prefix** and
 equal the fork `versionName` exactly, so the in-app update check never re-offers an installed build.
