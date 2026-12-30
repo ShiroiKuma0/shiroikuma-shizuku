@@ -238,7 +238,7 @@ class ShellTutorialActivity : AppBarActivity() {
     private fun updateCommandTexts() {
         val folderPath =
             af.shizuku.manager.utils.EnvironmentUtils
-                .resolveExportedPath("") ?: "/sdcard/chosen-folder"
+                .resolveExportedPath("") ?: "/sdcard/chosen-directory"
         val rishPath =
             af.shizuku.manager.utils.EnvironmentUtils
                 .resolveExportedPath(SH_NAME) ?: "$folderPath/$SH_NAME"

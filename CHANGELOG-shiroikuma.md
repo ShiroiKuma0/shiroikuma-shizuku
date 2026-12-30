@@ -10,6 +10,14 @@ that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+005 — 2026-12-30
+
+### 白い熊 雫
+
+- **A directory is called a directory in every text**, in Japanese (ディレクトリ) and in English: the
+  terminal set-up, the export of its files, the SU Bridge and the Magisk module. Samsung’s Secure
+  Folder keeps its name.
+
 ## 13.7.0.r3804+2026-12-29.13-42.g5527db29+004 — 2026-12-30
 
 ### 白い熊 雫

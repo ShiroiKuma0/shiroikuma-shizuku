@@ -122,10 +122,10 @@
     <string name="terminal_tutorial_miui">ユーザーからは、MIUI がエクスポート機能で使用されるストレージ アクセス
         フレームワークを壊すという報告があります。</string>
     <string name="terminal_tutorial_miui_2">MIUI を使用している場合は、白い熊 雫 の APK のアセット
-        フォルダーからファイルを抽出する必要がある場合があります。</string>
-    <string name="terminal_tutorial_1">ファイルを新しいフォルダにエクスポートします。</string>
+        ディレクトリからファイルを抽出する必要がある場合があります。</string>
+    <string name="terminal_tutorial_1">ファイルを新しいディレクトリにエクスポートします。</string>
     <string name="terminal_tutorial_1_description">2つのファイルがエクスポートされます: %1$s と
-        %2$s。選択したフォルダに既にファイルが存在する場合は削除されます。</string>
+        %2$s。選択したディレクトリに既にファイルが存在する場合は削除されます。</string>
     <string name="terminal_export_files">ファイルのエクスポート</string>
     <string name="terminal_tutorial_2">ターミナル アプリを使用して、ファイルをプライベート ファイル ディレクトリにコピーします。</string>
     <string name="terminal_tutorial_2_description">ヒント: ターミナル アプリのホーム ディレクトリ (~) がプライベート ファイル
