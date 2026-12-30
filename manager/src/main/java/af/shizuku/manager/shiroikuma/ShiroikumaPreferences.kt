@@ -333,14 +333,27 @@ class SkSliderRow(
 ) : SeekBarPreference(context) {
     var unit: String = ""
 
+    /** How many steps make one unit: the value is shown divided by this */
+    var parts: Int = 1
+
+    private var valueLabel: TextView? = null
+
     init {
         layoutResource = R.layout.sk_page_slider
         isPersistent = false
         isIconSpaceReserved = false
-        showSeekBarValue = true
+        // the library writes the bare number there while the slider moves; this row writes its own
+        showSeekBarValue = false
         isSingleLineTitle = false
         // a tap on the row does nothing; the slider is the control
         isSelectable = false
+    }
+
+    private fun shown(v: Int): String = (if (parts > 1) (v / parts.toFloat()).toString() else v.toString()) + unit
+
+    override fun callChangeListener(newValue: Any?): Boolean {
+        (newValue as? Int)?.let { valueLabel?.text = shown(it) }
+        return super.callChangeListener(newValue)
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -358,7 +371,9 @@ class SkSliderRow(
             progressBackgroundTintList = ColorStateList.valueOf(SkInk.frame)
         }
         (holder.findViewById(R.id.seekbar_value) as? TextView)?.apply {
-            if (unit.isNotEmpty()) text = value.toString() + unit
+            valueLabel = this
+            visibility = View.VISIBLE
+            text = shown(value)
             setTextColor(SkInk.label)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, SkPageType.noteSp(context) + 2f)
             typeface = SkPageType.typeface(context)
@@ -574,5 +589,32 @@ class SkPreviewRow(
 
             return box
         }
+    }
+}
+
+/** The working sample of the filter head, above its measures on the page */
+class SkFilterPreviewRow(
+    context: Context,
+) : Preference(context) {
+    private val sample =
+        af.shizuku.manager.shiroikuma.filters
+            .FilterSample(context)
+
+    init {
+        layoutResource = R.layout.sk_page_preview
+        isPersistent = false
+        isIconSpaceReserved = false
+        isSelectable = false
+    }
+
+    fun refresh() = notifyChanged()
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        val container = holder.itemView as? LinearLayout ?: return
+        container.minimumHeight = 0
+        container.setPaddingRelative(SkPageType.indent(context, 1), container.paddingTop, container.paddingEnd, container.paddingBottom)
+        container.removeAllViews()
+        container.addView(sample.build(), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 }

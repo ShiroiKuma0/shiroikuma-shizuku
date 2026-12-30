@@ -46,6 +46,9 @@ object ShiroikumaUiPrefs {
         LISTS("lists", "一覧 — Lists & cards", af.shizuku.manager.R.string.sk_cat_lists),
         FONTS_FILES("fonts_files", "書体 — Imported font files", af.shizuku.manager.R.string.sk_cat_fonts_files),
 
+        /** The filter head: its measures, and every screen's own order, pins and fold state */
+        FILTERS("filters", "絞り込み — Filters", af.shizuku.manager.R.string.sk_cat_filters),
+
         /** The arrangement of the UI page: section order and fold state */
         PAGE("page", "配置 — Page layout", af.shizuku.manager.R.string.sk_cat_page),
     }
@@ -103,6 +106,30 @@ object ShiroikumaUiPrefs {
     const val KEY_LIST_ICON_TINT = "list_icon_tint"
 
     // ---------------------------------------------------------------------------------------
+    // Filters: the measures of the filter head (shiroikuma/filters/). A frame's width is stored
+    // in quarter dp, so that the slider can stand on 1.25.
+    // ---------------------------------------------------------------------------------------
+    const val KEY_FILTER_FRAME_OFF = "sk_filter_frame_off"
+    const val KEY_FILTER_FRAME_ON = "sk_filter_frame_on"
+    const val KEY_FILTER_GLOW = "sk_filter_glow"
+    const val KEY_FILTER_GLOW_STRENGTH = "sk_filter_glow_strength"
+    const val KEY_FILTER_CHIP_HEIGHT = "sk_filter_chip_height"
+    const val KEY_FILTER_CHIP_TEXT = "sk_filter_chip_text"
+    const val KEY_FILTER_FIELD_HEIGHT = "sk_filter_field_height"
+    const val KEY_FILTER_FIELD_FRAME = "sk_filter_field_frame_width"
+    const val KEY_FILTER_BAR_HEIGHT = "sk_filter_bar_height"
+    const val KEY_FILTER_BAR_CHOSEN = "sk_filter_bar_chosen"
+    const val KEY_FILTER_BAR_DIM = "sk_filter_bar_dim"
+    const val KEY_FILTER_BAR_MIN = "sk_filter_bar_min"
+    const val KEY_FILTER_ROUND = "sk_filter_round"
+    const val KEY_FILTER_BADGE = "sk_filter_badge"
+    const val KEY_FILTER_PANEL_FRAME = "sk_filter_panel_frame_width"
+    const val KEY_FILTER_PANEL_RADIUS = "sk_filter_panel_radius"
+
+    /** What the filter heads remember per screen — see `filters/FilterLookPrefs` */
+    const val FILTER_STATE_PREFIX = "sk_fl."
+
+    // ---------------------------------------------------------------------------------------
     // Export/import
     // ---------------------------------------------------------------------------------------
     const val KEY_EXPORT_DIR = "export_dir"
@@ -155,7 +182,24 @@ object ShiroikumaUiPrefs {
 
         KEY_CARD_BORDER to IntKnob(2, 0, 12, "dp"),
         KEY_CARD_RADIUS to IntKnob(10, 0, 40, "dp"),
-        KEY_CARD_FILL to IntKnob(BLACK)
+        KEY_CARD_FILL to IntKnob(BLACK),
+
+        KEY_FILTER_FRAME_OFF to IntKnob(5, 2, 16, "dp", 4),
+        KEY_FILTER_FRAME_ON to IntKnob(12, 4, 24, "dp", 4),
+        KEY_FILTER_GLOW to IntKnob(5, 0, 12, "dp"),
+        KEY_FILTER_GLOW_STRENGTH to IntKnob(70, 0, 100, "%"),
+        KEY_FILTER_CHIP_HEIGHT to IntKnob(30, 22, 44, "dp"),
+        KEY_FILTER_CHIP_TEXT to IntKnob(13, 9, 20, "sp"),
+        KEY_FILTER_FIELD_HEIGHT to IntKnob(42, 32, 60, "dp"),
+        KEY_FILTER_FIELD_FRAME to IntKnob(5, 0, 16, "dp", 4),
+        KEY_FILTER_BAR_HEIGHT to IntKnob(5, 2, 14, "dp"),
+        KEY_FILTER_BAR_CHOSEN to IntKnob(9, 3, 20, "dp"),
+        KEY_FILTER_BAR_DIM to IntKnob(38, 10, 100, "%"),
+        KEY_FILTER_BAR_MIN to IntKnob(14, 4, 48, "dp"),
+        KEY_FILTER_ROUND to IntKnob(34, 26, 52, "dp"),
+        KEY_FILTER_BADGE to IntKnob(16, 10, 26, "dp"),
+        KEY_FILTER_PANEL_FRAME to IntKnob(5, 0, 16, "dp", 4),
+        KEY_FILTER_PANEL_RADIUS to IntKnob(14, 0, 32, "dp"),
     )
 
     val BOOL_DEFAULTS: Map<String, Boolean> = mapOf(
@@ -187,9 +231,22 @@ object ShiroikumaUiPrefs {
             .forEach { put(it, Category.SPACING) }
         listOf(KEY_CARD_BORDER, KEY_CARD_RADIUS, KEY_CARD_FILL, KEY_LIST_ICON_TINT)
             .forEach { put(it, Category.LISTS) }
+        listOf(
+            KEY_FILTER_FRAME_OFF, KEY_FILTER_FRAME_ON, KEY_FILTER_GLOW, KEY_FILTER_GLOW_STRENGTH,
+            KEY_FILTER_CHIP_HEIGHT, KEY_FILTER_CHIP_TEXT, KEY_FILTER_FIELD_HEIGHT, KEY_FILTER_FIELD_FRAME,
+            KEY_FILTER_BAR_HEIGHT, KEY_FILTER_BAR_CHOSEN, KEY_FILTER_BAR_DIM, KEY_FILTER_BAR_MIN,
+            KEY_FILTER_ROUND, KEY_FILTER_BADGE, KEY_FILTER_PANEL_FRAME, KEY_FILTER_PANEL_RADIUS
+        ).forEach { put(it, Category.FILTERS) }
     }
 
-    data class IntKnob(val default: Int, val min: Int = 0, val max: Int = 0, val unit: String = "")
+    /** [parts]: how many steps make one [unit] — 4 for a width set in quarters of a dp */
+    data class IntKnob(
+        val default: Int,
+        val min: Int = 0,
+        val max: Int = 0,
+        val unit: String = "",
+        val parts: Int = 1,
+    )
 
     // ---- store -----------------------------------------------------------------------------
 
@@ -225,6 +282,9 @@ object ShiroikumaUiPrefs {
     fun resetCategory(context: Context, category: Category) {
         val editor = prefs(context).edit()
         KEY_CATEGORY.filterValues { it == category }.keys.forEach { editor.remove(it) }
+        if (category == Category.FILTERS) {
+            prefs(context).all.keys.filter { it.startsWith(FILTER_STATE_PREFIX) }.forEach { editor.remove(it) }
+        }
         // the page's arrangement and the language are not "settings to reset" with the knobs
         editor.apply()
     }
@@ -239,6 +299,7 @@ object ShiroikumaUiPrefs {
             // every colour role that was set by hand; a role left at its default is not written,
             // so an import leaves it following the foundation colours
             Category.COLOURS -> knobs + roleKeys.filter { it !in knobs && all[it] is Int }.associateWith { all[it] }
+            Category.FILTERS -> knobs + all.filterKeys { it.startsWith(FILTER_STATE_PREFIX) }
             Category.PAGE -> PAGE_KEYS.filter { all[it] is String }.associateWith { all[it] }
             else -> knobs
         }
@@ -251,6 +312,11 @@ object ShiroikumaUiPrefs {
             when {
                 value == null -> editor.remove(key)
                 key in INT_DEFAULTS || key in roleKeys -> (value as? Number)?.let { editor.putInt(key, it.toInt()) }
+                key.startsWith(FILTER_STATE_PREFIX) ->
+                    when (value) {
+                        is Boolean -> editor.putBoolean(key, value)
+                        is String -> editor.putString(key, value)
+                    }
                 key in BOOL_DEFAULTS -> (value as? Boolean)?.let { editor.putBoolean(key, it) }
                 key in STRING_DEFAULTS || key in PAGE_KEYS -> editor.putString(key, value.toString())
             }

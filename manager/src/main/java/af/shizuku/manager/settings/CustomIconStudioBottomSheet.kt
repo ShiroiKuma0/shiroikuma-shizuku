@@ -66,7 +66,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.SuggestionChip
 import af.shizuku.manager.shiroikuma.Switch // FORK
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -566,9 +565,9 @@ private fun NameField(
     )
     Spacer(Modifier.height(8.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Brand names: intentionally not translated.
-        listOf("Shizuku+", "Shizuku", "S+").forEach { s ->
-            SuggestionChip(onClick = { onChange(s) }, label = { Text(s) })
+        // Brand names: intentionally not translated. FORK: ours, not upstream's.
+        listOf(stringResource(R.string.app_name), "雫", "Shizuku").forEach { s ->
+            OutlinedButton(onClick = { onChange(s) }) { Text(s) }
         }
     }
 }

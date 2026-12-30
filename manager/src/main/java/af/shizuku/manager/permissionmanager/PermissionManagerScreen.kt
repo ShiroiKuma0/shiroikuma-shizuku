@@ -4,7 +4,12 @@ package af.shizuku.manager.permissionmanager
 
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
-import af.shizuku.manager.utils.HapticUtils
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.filters.FilterGroups
+import af.shizuku.manager.shiroikuma.filters.FilterHead
+import af.shizuku.manager.shiroikuma.filters.FilterModel
+import af.shizuku.manager.shiroikuma.filters.PermissionFilters
+import af.shizuku.manager.shiroikuma.filters.filterScroll
 import af.shizuku.manager.widget.AppSwitch
 import af.shizuku.manager.widget.GuardHeightOffset
 import af.shizuku.manager.widget.nonNegative
@@ -13,19 +18,13 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
-import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,12 +33,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -86,16 +84,6 @@ data class PermItem(
     val isGranted: Boolean,
     val isPrivileged: Boolean,
 )
-
-private enum class PermFilter(
-    val labelRes: Int,
-) {
-    ALL(R.string.permission_manager_filter_all),
-    PRIVILEGED(R.string.permission_manager_filter_privileged),
-    RUNTIME(R.string.permission_manager_filter_runtime),
-    GRANTED(R.string.permission_manager_filter_granted),
-    REVOKED(R.string.permission_manager_filter_revoked),
-}
 
 private enum class PermSortOrder(
     val labelRes: Int,
@@ -233,9 +221,7 @@ fun PermissionManagerScreen(onBackClick: () -> Unit) {
                                     }.getOrElse {
                                         Timber.w(it, "PermissionManager: server refused the toggle")
                                         withContext(Dispatchers.Main) {
-                                            android.widget.Toast
-                                                .makeText(context, R.string.permission_manager_toggle_server_error, android.widget.Toast.LENGTH_LONG)
-                                                .show()
+                                            ShiroikumaToast.show(context, R.string.permission_manager_toggle_server_error, android.widget.Toast.LENGTH_LONG)
                                         }
                                         false
                                     }
@@ -258,6 +244,7 @@ fun PermissionManagerScreen(onBackClick: () -> Unit) {
             // ── App list view ─────────────────────────────────────────────────
             AppListPane(
                 apps = filteredApps,
+                total = allApps.size,
                 isLoading = isLoadingApps,
                 query = query,
                 onQueryChange = { query = it },
@@ -282,6 +269,7 @@ fun PermissionManagerScreen(onBackClick: () -> Unit) {
 @Composable
 private fun AppListPane(
     apps: List<AppItem>,
+    total: Int,
     isLoading: Boolean,
     query: String,
     onQueryChange: (String) -> Unit,
@@ -294,35 +282,22 @@ private fun AppListPane(
                 .fillMaxSize()
                 .padding(paddingValues),
     ) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = onQueryChange,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-            placeholder = { Text(stringResource(R.string.permission_manager_search_hint)) },
-            leadingIcon = {
-                Icon(
-                    painter = painterResource(R.drawable.ic_search_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                )
-            },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { onQueryChange("") }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_close_24),
-                            contentDescription = stringResource(R.string.cd_settings_search_clear),
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
+        // FORK: the search field of the house filter head, with the count; this list has no filters
+        AndroidView(
+            modifier = Modifier.fillMaxWidth(),
+            factory = { ctx ->
+                FilterHead(
+                    ctx,
+                    "permissions",
+                    object : FilterHead.Listener {
+                        override fun onQuery(text: String) = onQueryChange(text)
+                    },
+                ).apply {
+                    setHint(ctx.getString(R.string.app_management_search_hint))
+                    setQuery(query)
                 }
             },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = {}),
+            update = { it.show(FilterModel(found = if (isLoading) -1 else apps.size, total = total)) },
         )
 
         if (isLoading) {
@@ -451,33 +426,43 @@ private fun PermissionDetailPane(
         return
     }
 
-    var filter by remember { mutableStateOf(PermFilter.ALL) }
+    // FORK: the house filter head (shiroikuma/filters/)
+    var query by remember { mutableStateOf("") }
+    var granted by remember { mutableStateOf<Boolean?>(null) }
+    var privileged by remember { mutableStateOf<Boolean?>(null) }
     var sortOrder by remember { mutableStateOf(PermSortOrder.DEFAULT) }
-    var showSortMenu by remember { mutableStateOf(false) }
-    val view = LocalView.current
+    var reversed by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     val displayedPerms =
-        remember(perms, filter, sortOrder) {
-            val list =
-                when (filter) {
-                    PermFilter.ALL -> perms
-                    PermFilter.PRIVILEGED -> perms.filter { it.isPrivileged }
-                    PermFilter.RUNTIME -> perms.filter { !it.isPrivileged }
-                    PermFilter.GRANTED -> perms.filter { it.isGranted }
-                    PermFilter.REVOKED -> perms.filter { !it.isGranted }
+        remember(perms, query, granted, privileged, sortOrder, reversed) {
+            val order =
+                when (sortOrder) {
+                    PermSortOrder.DEFAULT -> compareBy<PermItem>({ !it.isPrivileged }, { it.shortName.lowercase() })
+                    PermSortOrder.NAME -> compareBy { it.shortName.lowercase() }
+                    PermSortOrder.STATUS -> compareBy({ !it.isGranted }, { it.shortName.lowercase() })
                 }
-            when (sortOrder) {
-                PermSortOrder.DEFAULT ->
-                    list.sortedWith(
-                        compareBy({ !it.isPrivileged }, { it.shortName.lowercase() }),
-                    )
-                PermSortOrder.NAME -> list.sortedBy { it.shortName.lowercase() }
-                PermSortOrder.STATUS ->
-                    list.sortedWith(
-                        compareBy({ !it.isGranted }, { it.shortName.lowercase() }),
-                    )
-            }
+            perms
+                .filter { granted == null || it.isGranted == granted }
+                .filter { privileged == null || it.isPrivileged == privileged }
+                .filter { it.name.contains(query.trim(), ignoreCase = true) }
+                .sortedWith(if (reversed) order.reversed() else order)
         }
+    val filterModel =
+        PermissionFilters.model(
+            context,
+            perms.count { it.isGranted },
+            perms.count { it.isPrivileged },
+            granted,
+            privileged,
+            PermSortOrder.entries.map { it.name to stringResource(it.labelRes) },
+            sortOrder.name,
+            PermSortOrder.DEFAULT.name,
+            reversed,
+            displayedPerms.size,
+            perms.size,
+        )
+    val filterHead = remember { arrayOfNulls<FilterHead>(1) }
 
     val isOneHanded = ShizukuSettings.isOneHandedModeEnabled()
     val isOneUi = ShizukuSettings.isOneUiThemeEnabled()
@@ -490,79 +475,53 @@ private fun PermissionDetailPane(
                 .fillMaxSize()
                 .padding(paddingValues),
     ) {
-        // Filter & Sort Row matching Application Management & Activity Log ergonomics
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Scrollable filter chips on the left
-            Row(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PermFilter.values().forEach { f ->
-                    FilterChip(
-                        selected = filter == f,
-                        onClick = {
-                            HapticUtils.segmentTick(view)
-                            filter = f
-                        },
-                        label = { Text(stringResource(f.labelRes)) },
-                    )
-                }
-            }
+        AndroidView(
+            modifier = Modifier.fillMaxWidth(),
+            factory = { ctx ->
+                FilterHead(
+                    ctx,
+                    "permission",
+                    object : FilterHead.Listener {
+                        override fun onQuery(text: String) {
+                            query = text
+                        }
 
-            // Vertical divider line
-            Box(
-                modifier =
-                    Modifier
-                        .padding(horizontal = 8.dp)
-                        .width(1.dp)
-                        .height(24.dp)
-                        .background(MaterialTheme.colorScheme.outlineVariant),
-            )
+                        override fun onStates(chosen: Set<String>) {
+                            granted = chosen.firstOrNull()?.let { it == PermissionFilters.GRANTED }
+                        }
 
-            // Static right-pinned Sort Dropdown Chip
-            Box {
-                FilterChip(
-                    selected = false,
-                    onClick = {
-                        HapticUtils.tap(view)
-                        showSortMenu = true
-                    },
-                    label = { Text(stringResource(sortOrder.labelRes)) },
-                    trailingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_outline_expand_more_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    },
-                )
-                DropdownMenu(
-                    expanded = showSortMenu,
-                    onDismissRequest = { showSortMenu = false },
-                ) {
-                    PermSortOrder.values().forEach { order ->
-                        DropdownMenuItem(
-                            text = { Text(stringResource(order.labelRes)) },
-                            onClick = {
-                                HapticUtils.segmentTick(view)
+                        override fun onChip(
+                            group: String,
+                            chip: String,
+                            on: Boolean,
+                        ) {
+                            if (group == FilterGroups.SORT) {
+                                val order = PermSortOrder.valueOf(chip)
+                                reversed = order == sortOrder && !reversed
                                 sortOrder = order
-                                showSortMenu = false
-                            },
-                        )
-                    }
+                            } else {
+                                privileged = if (on) chip == PermissionFilters.PRIVILEGED else null
+                            }
+                        }
+
+                        override fun onReset(group: String) {
+                            sortOrder = PermSortOrder.DEFAULT
+                            reversed = false
+                        }
+
+                        override fun onClearAll() {
+                            granted = null
+                            privileged = null
+                            onReset(FilterGroups.SORT)
+                        }
+                    },
+                ).apply {
+                    filterHead[0] = this
+                    setHint(ctx.getString(R.string.sk_filter_search_permissions))
                 }
-            }
-        }
+            },
+            update = { it.show(filterModel) },
+        )
 
         if (displayedPerms.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -573,12 +532,16 @@ private fun PermissionDetailPane(
                 )
             }
         } else {
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            val listState = rememberLazyListState()
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize().nestedScroll(remember(listState) { filterScroll(filterHead, listState) }),
+            ) {
                 if (oneHandedTop > 0.dp) {
                     item { Spacer(Modifier.height(oneHandedTop)) }
                 }
 
-                if (sortOrder == PermSortOrder.DEFAULT && filter == PermFilter.ALL) {
+                if (sortOrder == PermSortOrder.DEFAULT && !reversed) {
                     val priv = displayedPerms.filter { it.isPrivileged }
                     val rt = displayedPerms.filter { !it.isPrivileged }
                     if (priv.isNotEmpty()) {

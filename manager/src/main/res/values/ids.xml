@@ -29,4 +29,6 @@
     <!-- Fork: marks a RecyclerView whose tree already has the 白い熊 雫 re-theme listener attached,
          so it is installed exactly once rather than on every provider invocation. -->
     <item name="home_shiroikuma_themed" type="id" />
+    <!-- Fork: what a chip, a pin or a line of the filter head stands for -->
+    <item name="tag_sk_filter_id" type="id" />
 </resources>

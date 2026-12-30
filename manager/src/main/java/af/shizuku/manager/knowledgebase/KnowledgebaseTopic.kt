@@ -1,15 +1,32 @@
 package af.shizuku.manager.knowledgebase
 
 import af.shizuku.manager.R
+import android.content.Context
+import androidx.annotation.StringRes
 
 data class KnowledgebaseTopic(
     val id: String,
-    val title: String,
-    val subtitle: String,
+    @StringRes val title: Int, // FORK: translated
+    @StringRes val subtitle: Int,
     val assetFileName: String,
     val webFallbackUrl: String,
     val iconRes: Int = R.drawable.ic_server_24,
-)
+) {
+    /** FORK: the article in the language of the app; one without a translation falls back to English */
+    fun readArticle(context: Context): String {
+        val dir = context.getString(R.string.sk_help_language)
+        val own = if (dir == "en") null else assetFileName.replace("knowledgebase/", "knowledgebase/$dir/")
+        return runCatching { read(context, own!!) }.getOrElse { read(context, assetFileName) }
+    }
+
+    private fun read(
+        context: Context,
+        path: String,
+    ) = context.assets
+        .open(path)
+        .bufferedReader()
+        .use { it.readText() }
+}
 
 object KnowledgebaseRegistry {
     const val TOPIC_ROOT_COMPAT = "root_compat"
@@ -23,8 +40,8 @@ object KnowledgebaseRegistry {
             TOPIC_ROOT_COMPAT to
                 KnowledgebaseTopic(
                     id = TOPIC_ROOT_COMPAT,
-                    title = "Root Compatibility & SU Bridge",
-                    subtitle = "Enable root-only apps (NeoBackup, AdAway) without permanent root",
+                    title = R.string.sk_help_root_compat_title,
+                    subtitle = R.string.sk_help_root_compat_subtitle,
                     assetFileName = "knowledgebase/root_compat_su_bridge.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus/wiki/Root-Compatibility-Hub",
                     iconRes = R.drawable.ic_server_24,
@@ -32,8 +49,8 @@ object KnowledgebaseRegistry {
             TOPIC_WIRELESS_ADB to
                 KnowledgebaseTopic(
                     id = TOPIC_WIRELESS_ADB,
-                    title = "Wireless Debugging & Connection",
-                    subtitle = "Cable-free activation, automatic port discovery, and pairing",
+                    title = R.string.sk_help_wireless_adb_title,
+                    subtitle = R.string.sk_help_wireless_adb_subtitle,
                     assetFileName = "knowledgebase/wireless_debugging_setup.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus/wiki/Service-Connection#starting-via-wireless-adb",
                     iconRes = R.drawable.ic_server_24,
@@ -41,8 +58,8 @@ object KnowledgebaseRegistry {
             TOPIC_BATTERY_OEM to
                 KnowledgebaseTopic(
                     id = TOPIC_BATTERY_OEM,
-                    title = "Keep-Alive & Battery Optimization",
-                    subtitle = "Prevent Samsung, Xiaomi, and Pixel task killers from freezing Shizuku",
+                    title = R.string.sk_help_battery_oem_title,
+                    subtitle = R.string.sk_help_battery_oem_subtitle,
                     assetFileName = "knowledgebase/oem_battery_protection.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus/wiki/ShizukuPlus-Knowledgebase#shizuku-keeps-stopping-randomly",
                     iconRes = R.drawable.ic_server_24,
@@ -50,8 +67,8 @@ object KnowledgebaseRegistry {
             TOPIC_TERMINAL_RISH to
                 KnowledgebaseTopic(
                     id = TOPIC_TERMINAL_RISH,
-                    title = "Terminal & Rish Shell Setup",
-                    subtitle = "Run privileged shell commands in Termux without cables or root",
+                    title = R.string.sk_help_terminal_rish_title,
+                    subtitle = R.string.sk_help_terminal_rish_subtitle,
                     assetFileName = "knowledgebase/terminal_rish_setup.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus-API/tree/master/rish",
                     iconRes = R.drawable.ic_server_24,
@@ -59,8 +76,8 @@ object KnowledgebaseRegistry {
             TOPIC_SECURITY_PRIVACY to
                 KnowledgebaseTopic(
                     id = TOPIC_SECURITY_PRIVACY,
-                    title = "Security & Sandboxing Architecture",
-                    subtitle = "Why 白い熊 雫 is safer than root and protects Play Integrity",
+                    title = R.string.sk_help_security_privacy_title,
+                    subtitle = R.string.sk_help_security_privacy_subtitle,
                     assetFileName = "knowledgebase/privacy_sandboxing.md",
                     webFallbackUrl = "https://github.com/thejaustin/ShizukuPlus/tree/master/README.md#developer-guide",
                     iconRes = R.drawable.ic_server_24,

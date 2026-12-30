@@ -1,6 +1,7 @@
 package af.shizuku.manager.management
 
 import af.shizuku.manager.authorization.AuthorizationManager
+import af.shizuku.manager.shiroikuma.filters.SisterApps
 import af.shizuku.manager.utils.ShizukuStateMachine
 import android.app.Application
 import android.content.Context
@@ -64,6 +65,55 @@ class AppsViewModel(
 
     var searchQuery: String = ""
         private set
+
+    /** FORK: 族 — only 白い熊's own apps */
+    var sisterOnly: Boolean = false
+        private set
+
+    fun setSisterOnly(only: Boolean) {
+        sisterOnly = only
+        applyFiltersAndSort()
+    }
+
+    /** FORK: how many apps are in each state, whatever is chosen or searched for */
+    data class StateCounts(
+        val granted: Int,
+        val denied: Int,
+        val hidden: Int,
+    )
+
+    private val _counts = MutableLiveData<StateCounts>()
+    val counts = _counts as LiveData<StateCounts>
+
+    private fun count(
+        apps: List<PackageInfo>,
+        granted: (PackageInfo) -> Boolean,
+    ): StateCounts {
+        val (hidden, shown) = apps.partition { it.packageName in hiddenPackages }
+        val allowed = shown.count(granted)
+        return StateCounts(allowed, shown.size - allowed, hidden.size)
+    }
+
+    /** FORK: every filter off, the order back to A–Z; the search text stays */
+    fun clearFilters() {
+        filterState = FilterState.ALL
+        sisterOnly = false
+        groupByAccess = false
+        prefs.edit().putBoolean(KEY_GROUP_BY_ACCESS, false).apply()
+        resetSort()
+    }
+
+    /** FORK: back to A–Z */
+    fun resetSort() {
+        sortOrder = SortOrder.NAME_ASC
+        sortReversed = false
+        prefs
+            .edit()
+            .putString(KEY_SORT, sortOrder.name)
+            .putBoolean(KEY_SORT_REVERSED, false)
+            .apply()
+        applyFiltersAndSort()
+    }
 
     private val _packages = MutableLiveData<Resource<List<PackageInfo>>>()
     val packages = _packages as LiveData<Resource<List<PackageInfo>>>
@@ -184,9 +234,13 @@ class AppsViewModel(
                 }
 
                 var granted = 0
+                val grantedApps = HashSet<String>()
                 for (pi in allPackages) {
                     val appInfo = pi.applicationInfo ?: continue
-                    if (AuthorizationManager.granted(pi.packageName, appInfo.uid)) granted++
+                    if (AuthorizationManager.granted(pi.packageName, appInfo.uid)) {
+                        granted++
+                        grantedApps += pi.packageName
+                    }
                 }
 
                 // A newer load() started after this pass began, so its data is fresher — don't let
@@ -200,6 +254,7 @@ class AppsViewModel(
                 if (!rikka.shizuku.Shizuku.pingBinder()) return@launch
 
                 rawPackages = allPackages
+                _counts.postValue(count(allPackages) { it.packageName in grantedApps })
                 if (!onlyCount || filterState != FilterState.ALL) {
                     applyFiltersAndSort()
                 }
@@ -247,6 +302,7 @@ class AppsViewModel(
                         } else {
                             if (pi.packageName in hiddenPackages) return@filter false
                         }
+                        if (sisterOnly && !SisterApps.isSister(pi.packageName)) return@filter false
                         val matchesSearch =
                             searchQuery.isBlank() ||
                                 label(pi).contains(searchQuery, ignoreCase = true) ||
@@ -279,6 +335,7 @@ class AppsViewModel(
                     } else {
                         filtered.sortedWith(order)
                     }
+                _counts.postValue(count(rawPackages, ::granted))
                 _packages.postValue(Resource.success(list))
             } catch (e: Throwable) {
                 _packages.postValue(Resource.error(e, null))

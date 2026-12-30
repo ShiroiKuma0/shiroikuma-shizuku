@@ -226,7 +226,11 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
             SkSection.entries.filter { it.key !in ownKeys }.map { section ->
                 val (icon, tone) = ROLE_SECTION_LOOK[section.key] ?: (Icon.PALETTE to SkTone.BASE)
                 SectionSpec(section.key, getString(section.labelRes), icon, tone) { cat ->
-                    if (section.key == "page") fillPage(cat) else addRoleRows(cat, level = 2)
+                    when (section.key) {
+                        "page" -> fillPage(cat)
+                        "filters" -> fillFilters(cat)
+                        else -> addRoleRows(cat, level = 2)
+                    }
                 }
             }
         val maintenance =
@@ -555,8 +559,49 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
         addRoleRows(cat, level = 3, heading = R.string.sk_page_sub_colours)
     }
 
+    /** The filter head above every list that is narrowed: a working sample, its measures, its colours */
+    private fun fillFilters(cat: SkSectionCategory) {
+        val p = ShiroikumaUiPrefs
+        cat.addPreference(SkFilterPreviewRow(requireContext()))
+        sub(cat, R.string.sk_page_filter_sub_field)
+        slider(cat, R.string.sk_page_filter_field_height, p.KEY_FILTER_FIELD_HEIGHT, Icon.SIZE, level = 3)
+        slider(cat, R.string.sk_page_filter_field_frame, p.KEY_FILTER_FIELD_FRAME, Icon.LAYERS, level = 3)
+        sub(cat, R.string.sk_page_filter_sub_bar)
+        slider(cat, R.string.sk_page_filter_bar_height, p.KEY_FILTER_BAR_HEIGHT, Icon.SIZE, level = 3)
+        slider(cat, R.string.sk_page_filter_bar_chosen, p.KEY_FILTER_BAR_CHOSEN, Icon.SIZE, level = 3)
+        slider(cat, R.string.sk_page_filter_bar_dim, p.KEY_FILTER_BAR_DIM, Icon.PALETTE, level = 3)
+        slider(cat, R.string.sk_page_filter_bar_min, p.KEY_FILTER_BAR_MIN, Icon.MOVE, level = 3)
+        sub(cat, R.string.sk_page_filter_sub_chips)
+        slider(cat, R.string.sk_page_filter_frame_off, p.KEY_FILTER_FRAME_OFF, Icon.LAYERS, level = 3)
+        slider(cat, R.string.sk_page_filter_frame_on, p.KEY_FILTER_FRAME_ON, Icon.LAYERS, level = 3)
+        slider(cat, R.string.sk_page_filter_glow, p.KEY_FILTER_GLOW, Icon.SPARK, level = 3)
+        slider(cat, R.string.sk_page_filter_glow_strength, p.KEY_FILTER_GLOW_STRENGTH, Icon.SPARK, level = 3)
+        slider(cat, R.string.sk_page_filter_chip_height, p.KEY_FILTER_CHIP_HEIGHT, Icon.SIZE, level = 3)
+        slider(cat, R.string.sk_page_filter_chip_text, p.KEY_FILTER_CHIP_TEXT, Icon.TEXT, level = 3)
+        slider(cat, R.string.sk_page_filter_round, p.KEY_FILTER_ROUND, Icon.SIZE, level = 3)
+        slider(cat, R.string.sk_page_filter_badge, p.KEY_FILTER_BADGE, Icon.SIZE, level = 3)
+        sub(cat, R.string.sk_page_filter_sub_panel)
+        slider(cat, R.string.sk_page_filter_panel_frame, p.KEY_FILTER_PANEL_FRAME, Icon.LAYERS, level = 3)
+        slider(cat, R.string.sk_page_filter_panel_radius, p.KEY_FILTER_PANEL_RADIUS, Icon.KEYCAP, level = 3)
+        resetRow(cat, R.string.sk_page_reset_filters, ShiroikumaUiPrefs.Category.FILTERS)
+        addRoleRows(cat, level = 3, heading = R.string.sk_page_sub_colours)
+    }
+
     private fun fillMaintenance(cat: SkSectionCategory) {
         val ctx = requireContext()
+        cat.addPreference(
+            SkRow(
+                ctx,
+                SkRowLook(Icon.RESET, Does.CONNECT, pill = SkRowLook.Pill.REGULAR) {
+                    af.shizuku.manager.shiroikuma.filters.FilterLookPrefs.resetOrder(ctx)
+                    ShiroikumaToast.show(ctx, getString(R.string.sk_page_reset_filter_order_done), Toast.LENGTH_SHORT)
+                },
+            ).apply {
+                key = "sk_ui_reset_filter_order"
+                setTitle(R.string.sk_page_reset_filter_order)
+                setSummary(R.string.sk_page_reset_filter_order_summary)
+            },
+        )
         cat.addPreference(
             SkRow(
                 ctx,
@@ -742,6 +787,7 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
             SkSliderRow(ctx, SkRowLook(icon, Does.VIEW, level)).apply {
                 setTitle(label)
                 unit = knob.unit
+                parts = knob.parts
                 min = knob.min
                 max = knob.max
                 value = ShiroikumaUiPrefs.getInt(ctx, key)
@@ -808,7 +854,10 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
     /** Ask every preview row to redraw (cheap — they rebuild their own sample card). */
     private fun notifyPreviewsChanged() {
         for (cat in sections) {
-            for (i in 0 until cat.preferenceCount) (cat.getPreference(i) as? SkPreviewRow)?.refresh()
+            for (i in 0 until cat.preferenceCount) {
+                (cat.getPreference(i) as? SkPreviewRow)?.refresh()
+                (cat.getPreference(i) as? SkFilterPreviewRow)?.refresh()
+            }
         }
     }
 
@@ -841,6 +890,7 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
                 "switches" to (Icon.TOGGLE to SkTone.CONTROLS),
                 "marks" to (Icon.CHECK to SkTone.CONTROLS),
                 "sliders" to (Icon.SLIDERS to SkTone.CONTROLS),
+                "filters" to (Icon.FUNNEL to SkTone.CONTROLS),
                 "dialogs" to (Icon.COPY to SkTone.REACH),
                 "menus" to (Icon.LIST to SkTone.REACH),
                 "sheets" to (Icon.INFO to SkTone.REACH),

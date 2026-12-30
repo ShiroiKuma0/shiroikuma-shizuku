@@ -58,6 +58,19 @@ object SkIcons {
         POINTER,
         GAUGE,
         CHEVRON,
+        SEARCH,
+        MORE,
+        GRID,
+        FUNNEL,
+        SORT,
+        SNOWFLAKE,
+        PERSON,
+        LINK,
+        KEY,
+        BOLT,
+        EYE_OFF,
+        STOP,
+        SYSTEM,
     }
 
     /** What a row does, and so which colour its icon takes. */
@@ -436,6 +449,69 @@ object SkIcons {
                     c.dot(12f, 14f, 1.5f)
                 }
                 Icon.CHEVRON -> c.poly(9f, 5f, 16f, 12f, 9f, 19f)
+                Icon.SEARCH -> {
+                    c.c(10.5f, 10.5f, 6f)
+                    c.l(15f, 15f, 20f, 20f)
+                }
+                Icon.MORE -> {
+                    c.dot(12f, 5.5f, 1.8f)
+                    c.dot(12f, 12f, 1.8f)
+                    c.dot(12f, 18.5f, 1.8f)
+                }
+                Icon.GRID -> {
+                    c.r(4f, 4f, 10.5f, 10.5f, 1f)
+                    c.r(13.5f, 4f, 20f, 10.5f, 1f)
+                    c.r(4f, 13.5f, 10.5f, 20f, 1f)
+                    c.r(13.5f, 13.5f, 20f, 20f, 1f)
+                }
+                Icon.FUNNEL -> c.poly(4f, 5f, 20f, 5f, 14f, 12.5f, 14f, 19.5f, 10f, 17f, 10f, 12.5f, close = true)
+                Icon.SORT -> {
+                    c.l(4f, 6.5f, 20f, 6.5f)
+                    c.l(4f, 12f, 15f, 12f)
+                    c.l(4f, 17.5f, 10f, 17.5f)
+                }
+                Icon.SNOWFLAKE -> {
+                    c.l(12f, 3f, 12f, 21f)
+                    c.l(4.2f, 7.5f, 19.8f, 16.5f)
+                    c.l(4.2f, 16.5f, 19.8f, 7.5f)
+                    c.poly(9.5f, 4.5f, 12f, 7f, 14.5f, 4.5f)
+                    c.poly(9.5f, 19.5f, 12f, 17f, 14.5f, 19.5f)
+                }
+                Icon.PERSON -> {
+                    c.c(12f, 8f, 4f)
+                    c.arc(5f, 14f, 19f, 27f, 180f, 180f)
+                }
+                Icon.LINK -> {
+                    c.r(3f, 8.5f, 13.5f, 15.5f, 3.5f)
+                    c.r(10.5f, 8.5f, 21f, 15.5f, 3.5f)
+                }
+                Icon.KEY -> {
+                    c.c(8f, 15.5f, 4.2f)
+                    c.l(11f, 12.5f, 19.5f, 4f)
+                    c.l(16.5f, 7f, 19.5f, 10f)
+                }
+                Icon.BOLT -> c.poly(13f, 3f, 5.5f, 13.5f, 11.5f, 13.5f, 10.5f, 21f, 18.5f, 10f, 12.5f, 10f, close = true)
+                Icon.EYE_OFF -> {
+                    path.reset()
+                    path.moveTo(2.5f, 12f)
+                    path.quadTo(12f, 2.5f, 21.5f, 12f)
+                    path.quadTo(12f, 21.5f, 2.5f, 12f)
+                    c.drawPath(path, line)
+                    c.c(12f, 12f, 3f)
+                    c.l(4.5f, 19.5f, 19.5f, 4.5f)
+                }
+                Icon.STOP -> c.r(6f, 6f, 18f, 18f, 1.5f)
+                Icon.SYSTEM -> {
+                    c.r(6f, 6f, 18f, 18f, 1.5f)
+                    c.r(9.5f, 9.5f, 14.5f, 14.5f, 0.5f)
+                    for (i in 0..1) {
+                        val p = 9.5f + 5f * i
+                        c.l(p, 3f, p, 6f)
+                        c.l(p, 18f, p, 21f)
+                        c.l(3f, p, 6f, p)
+                        c.l(18f, p, 21f, p)
+                    }
+                }
             }
         }
     }

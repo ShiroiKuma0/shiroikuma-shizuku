@@ -1561,7 +1561,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             }
         }
         throw new SecurityException("Permission denied: shell commands are refused for " + who
-                + " while its '" + scope + "' API scope is off in Shizuku+");
+                + " while its '" + scope + "' API scope is off in 白い熊 雫");
     }
 
     /**
@@ -1610,7 +1610,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                 // Thrown here rather than returning true: the caller's message would blame the
                 // Binder Firewall, which the user may never have turned on.
                 throw new SecurityException("Permission denied: this app's '" + requiredScope
-                        + "' API scope is off in Shizuku+");
+                        + "' API scope is off in 白い熊 雫");
             }
         }
 

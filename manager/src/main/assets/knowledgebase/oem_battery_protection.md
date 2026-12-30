@@ -1,6 +1,6 @@
 # Background Keep-Alive & Battery Optimization
 
-### Keeping ShizukuPlus Alive
+### Keeping 白い熊 雫 Alive
 Modern Android manufacturers enforce aggressive background task killers that terminate background services even if battery optimization is turned off.
 
 ### Manufacturer-Specific Instructions
@@ -11,11 +11,11 @@ Modern Android manufacturers enforce aggressive background task killers that ter
   - One UI 6.1+ Auto Blocker actively terminates background ADB processes and blocks local debugging sockets.
 - **Never Sleeping Apps**:
   - Settings → Battery → **Background usage limits** → **Never sleeping apps**.
-  - Add **ShizukuPlus** to prevent Samsung from placing it in the frozen deep sleep state.
+  - Add **白い熊 雫** to prevent Samsung from placing it in the frozen deep sleep state.
 
 #### 2. Xiaomi / Redmi / POCO (HyperOS & MIUI)
 - **Autostart Permission**:
-  - Settings → Apps → Manage apps → ShizukuPlus → Turn **Autostart ON**.
+  - Settings → Apps → Manage apps → 白い熊 雫 → Turn **Autostart ON**.
 - **Battery Saver**:
   - Set Battery Saver to **No restrictions** (stops the Xiaomi *Millet* daemon from suspending the process).
 
@@ -26,7 +26,7 @@ Modern Android manufacturers enforce aggressive background task killers that ter
 
 #### 4. Google Pixel & Stock Android
 - **App Battery Usage**:
-  - Settings → Apps → ShizukuPlus → App battery usage → Select **Unrestricted** (prevents Android from demoting the app to Standby Bucket 45).
+  - Settings → Apps → 白い熊 雫 → App battery usage → Select **Unrestricted** (prevents Android from demoting the app to Standby Bucket 45).
 
-### ShizukuPlus Device Hardening
-Under **Settings → Behavior → Device Hardening**, ShizukuPlus can automatically maintain its own battery exemptions and reset restrictive app-op flags directly using shell privileges.
+### 白い熊 雫 Device Hardening
+Under **Settings → Startup & behavior**, turn on **Device hardening & keepalive** to let 白い熊 雫 maintain its own battery exemptions and reset restrictive app-op flags with shell privileges each time the server starts. It is off by default.

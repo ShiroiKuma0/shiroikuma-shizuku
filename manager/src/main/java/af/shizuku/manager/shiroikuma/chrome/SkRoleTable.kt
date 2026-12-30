@@ -21,6 +21,7 @@ enum class SkSection(
     MENUS("menus", R.string.sk_section_menus),
     LISTS("lists", R.string.sk_section_lists),
     FIELDS("fields", R.string.sk_section_fields),
+    FILTERS("filters", R.string.sk_section_filters),
     BARS("bars", R.string.sk_section_bars),
     HOME("home", R.string.sk_section_home),
     STATUS("status", R.string.sk_section_status),
@@ -103,6 +104,24 @@ enum class SkRole(
     FIELD_TEXT("sk_field_text", SkSection.FIELDS, R.string.sk_role_label_field_text, R.color.sk_role_field_text),
     FIELD_HINT("sk_field_hint", SkSection.FIELDS, R.string.sk_role_label_field_hint, R.color.sk_role_field_hint),
     FIELD_FRAME("sk_field_frame", SkSection.FIELDS, R.string.sk_role_label_field_frame, R.color.sk_role_field_frame),
+    FILTER_FIELD_FRAME("sk_filter_field_frame", SkSection.FILTERS, R.string.sk_role_label_filter_field_frame, R.color.sk_role_filter_field_frame),
+    FILTER_FIELD_TEXT("sk_filter_field_text", SkSection.FILTERS, R.string.sk_role_label_filter_field_text, R.color.sk_role_filter_field_text),
+    FILTER_FIELD_HINT("sk_filter_field_hint", SkSection.FILTERS, R.string.sk_role_label_filter_field_hint, R.color.sk_role_filter_field_hint),
+    FILTER_COUNT_FOUND("sk_filter_count_found", SkSection.FILTERS, R.string.sk_role_label_filter_count_found, R.color.sk_role_filter_count_found),
+    FILTER_COUNT_TOTAL("sk_filter_count_total", SkSection.FILTERS, R.string.sk_role_label_filter_count_total, R.color.sk_role_filter_count_total),
+    FILTER_BASE("sk_filter_base", SkSection.FILTERS, R.string.sk_role_label_filter_base, R.color.sk_role_filter_base),
+    FILTER_GREEN("sk_filter_green", SkSection.FILTERS, R.string.sk_role_label_filter_green, R.color.sk_role_filter_green),
+    FILTER_SKY("sk_filter_sky", SkSection.FILTERS, R.string.sk_role_label_filter_sky, R.color.sk_role_filter_sky),
+    FILTER_BLUE("sk_filter_blue", SkSection.FILTERS, R.string.sk_role_label_filter_blue, R.color.sk_role_filter_blue),
+    FILTER_ORANGE("sk_filter_orange", SkSection.FILTERS, R.string.sk_role_label_filter_orange, R.color.sk_role_filter_orange),
+    FILTER_RED("sk_filter_red", SkSection.FILTERS, R.string.sk_role_label_filter_red, R.color.sk_role_filter_red),
+    FILTER_ROSE("sk_filter_rose", SkSection.FILTERS, R.string.sk_role_label_filter_rose, R.color.sk_role_filter_rose),
+    FILTER_BADGE_GROUND("sk_filter_badge_ground", SkSection.FILTERS, R.string.sk_role_label_filter_badge_ground, R.color.sk_role_filter_badge_ground),
+    FILTER_BADGE_TEXT("sk_filter_badge_text", SkSection.FILTERS, R.string.sk_role_label_filter_badge_text, R.color.sk_role_filter_badge_text),
+    FILTER_PANEL_FRAME("sk_filter_panel_frame", SkSection.FILTERS, R.string.sk_role_label_filter_panel_frame, R.color.sk_role_filter_panel_frame),
+    FILTER_PANEL_GROUND("sk_filter_panel_ground", SkSection.FILTERS, R.string.sk_role_label_filter_panel_ground, R.color.sk_role_filter_panel_ground),
+    FILTER_HELP("sk_filter_help", SkSection.FILTERS, R.string.sk_role_label_filter_help, R.color.sk_role_filter_help),
+    FILTER_DROP("sk_filter_drop", SkSection.FILTERS, R.string.sk_role_label_filter_drop, R.color.sk_role_filter_drop),
     TOOLBAR_GROUND("sk_toolbar_ground", SkSection.BARS, R.string.sk_role_label_toolbar_ground, R.color.sk_role_toolbar_ground),
     TOOLBAR_TITLE("sk_toolbar_title", SkSection.BARS, R.string.sk_role_label_toolbar_title, R.color.sk_role_toolbar_title),
     TOOLBAR_ICON("sk_toolbar_icon", SkSection.BARS, R.string.sk_role_label_toolbar_icon, R.color.sk_role_toolbar_icon),
@@ -269,6 +288,24 @@ internal fun skRoleDefault(
         SkRole.FIELD_TEXT -> of(SkRole.TEXT)
         SkRole.FIELD_HINT -> of(SkRole.TEXT_HINT)
         SkRole.FIELD_FRAME -> of(SkRole.ACCENT)
+        SkRole.FILTER_FIELD_FRAME -> of(SkRole.FIELD_FRAME)
+        SkRole.FILTER_FIELD_TEXT -> of(SkRole.FIELD_TEXT)
+        SkRole.FILTER_FIELD_HINT -> of(SkRole.NOTE)
+        SkRole.FILTER_COUNT_FOUND -> of(SkRole.ACCENT)
+        SkRole.FILTER_COUNT_TOTAL -> of(SkRole.NOTE)
+        SkRole.FILTER_BASE -> of(SkRole.SECTION_BASE)
+        SkRole.FILTER_GREEN -> of(SkRole.SECTION_CONTROLS)
+        SkRole.FILTER_SKY -> of(SkRole.SECTION_WORDS)
+        SkRole.FILTER_BLUE -> of(SkRole.SECTION_FRAME)
+        SkRole.FILTER_ORANGE -> of(SkRole.SECTION_REACH)
+        SkRole.FILTER_RED -> of(SkRole.SECTION_WARNING)
+        SkRole.FILTER_ROSE -> of(SkRole.SECTION_FLASH)
+        SkRole.FILTER_BADGE_GROUND -> of(SkRole.ACCENT)
+        SkRole.FILTER_BADGE_TEXT -> of(SkRole.ON_ACCENT)
+        SkRole.FILTER_PANEL_FRAME -> of(SkRole.OUTLINE)
+        SkRole.FILTER_PANEL_GROUND -> of(SkRole.BACKGROUND)
+        SkRole.FILTER_HELP -> of(SkRole.NOTE)
+        SkRole.FILTER_DROP -> of(SkRole.ACCENT)
         SkRole.TOOLBAR_GROUND -> of(SkRole.BACKGROUND)
         SkRole.TOOLBAR_TITLE -> of(SkRole.TEXT)
         SkRole.TOOLBAR_ICON -> of(SkRole.ACCENT)

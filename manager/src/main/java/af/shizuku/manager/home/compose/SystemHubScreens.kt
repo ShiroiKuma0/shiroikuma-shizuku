@@ -6,12 +6,19 @@ import af.shizuku.manager.activitylog.ActivityLogText
 import af.shizuku.manager.database.ActivityEventType
 import af.shizuku.manager.database.ActivityLogManager
 import af.shizuku.manager.database.ActivityLogRecord
+import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.chrome.MenuPills
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.filters.ActivityLogFilters
+import af.shizuku.manager.shiroikuma.filters.FilterGroups
+import af.shizuku.manager.shiroikuma.filters.FilterHead
+import af.shizuku.manager.shiroikuma.filters.SisterApps
+import af.shizuku.manager.shiroikuma.filters.filterScroll
 import af.shizuku.manager.utils.AppIconCache
 import af.shizuku.manager.utils.HapticUtils
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
@@ -29,15 +36,12 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import af.shizuku.manager.shiroikuma.AlertDialog // FORK
-import af.shizuku.manager.shiroikuma.DropdownMenu // FORK
-import af.shizuku.manager.shiroikuma.DropdownMenuItem // FORK
 import af.shizuku.manager.shiroikuma.TextButton // FORK
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -46,19 +50,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -490,8 +494,6 @@ fun ActivityLogScreen(
     initialFilterConnected: Boolean = false,
 ) {
     val context = LocalContext.current
-    val view = LocalView.current
-    val focusManager = LocalFocusManager.current
     val rawLogs by ActivityLogManager.logs.collectAsState(initial = emptyList())
 
     var isConnectedAppsOnly by remember { mutableStateOf(initialFilterConnected) }
@@ -500,7 +502,9 @@ fun ActivityLogScreen(
     var currentGrouping by remember { mutableStateOf(if (initialFilterConnected) ActivityLogGrouping.APP else ActivityLogGrouping.DATE) }
     var stackRepetitive by remember { mutableStateOf(true) }
     var searchQuery by remember { mutableStateOf("") }
-    var isSearchActive by remember { mutableStateOf(false) }
+    var sisterOnly by remember { mutableStateOf(false) } // FORK: 族
+    var sistersKnown by remember { mutableStateOf(false) } // FORK: filters again once the manifests are read
+    val filterHead = remember { arrayOfNulls<FilterHead>(1) } // FORK
 
     LaunchedEffect(initialFilterConnected) {
         if (initialFilterConnected) {
@@ -510,8 +514,6 @@ fun ActivityLogScreen(
         }
     }
 
-    var showSortMenu by remember { mutableStateOf(false) }
-    var showGroupingMenu by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
     val expandedKeys = remember { mutableStateListOf<String>() }
 
@@ -546,7 +548,7 @@ fun ActivityLogScreen(
 
     // Process logs: Filter -> Group/Stack -> Sort
     val processedGroups =
-        remember(rawLogs, selectedTypes, currentSort, stackRepetitive, searchQuery, appLabels, isConnectedAppsOnly) {
+        remember(rawLogs, selectedTypes, currentSort, stackRepetitive, searchQuery, appLabels, isConnectedAppsOnly, sisterOnly, sistersKnown) {
             // 1. Filter by event type
             var filtered =
                 if (selectedTypes.isEmpty()) {
@@ -558,6 +560,11 @@ fun ActivityLogScreen(
             // 1b. Filter connected client apps only
             if (isConnectedAppsOnly) {
                 filtered = filtered.filter { it.packageName != context.packageName }
+            }
+
+            // 1c. FORK: 族 — what the sister apps did, not this app itself
+            if (sisterOnly) {
+                filtered = filtered.filter { it.packageName != context.packageName && SisterApps.isSister(it.packageName) }
             }
 
             // 2. Filter by search query
@@ -642,18 +649,7 @@ fun ActivityLogScreen(
                 }
                 ActivityLogGrouping.TYPE -> {
                     processedGroups.groupBy {
-                        val labelRes =
-                            when (it.primaryRecord.eventType) {
-                                ActivityEventType.SERVICE_START -> R.string.activity_log_type_start
-                                ActivityEventType.SERVICE_STOP -> R.string.activity_log_type_stop
-                                ActivityEventType.CONNECTION -> R.string.activity_log_type_connection
-                                ActivityEventType.PERMISSION -> R.string.activity_log_type_permission
-                                ActivityEventType.APP_MANAGEMENT -> R.string.activity_log_type_app_mgmt
-                                ActivityEventType.WATCHDOG -> R.string.activity_log_type_watchdog
-                                ActivityEventType.SYSTEM -> R.string.activity_log_type_system
-                                ActivityEventType.OTHER -> R.string.activity_log_type_other
-                            }
-                        context.getString(labelRes)
+                        context.getString(ActivityLogFilters.typeLabel(it.primaryRecord.eventType))
                     }
                 }
                 ActivityLogGrouping.NONE -> {
@@ -707,274 +703,119 @@ fun ActivityLogScreen(
                     .fillMaxSize()
                     .padding(top = if (showTopBar) 0.dp else oneHandedTop),
         ) {
-            // Search Bar
-            AnimatedVisibility(visible = isSearchActive) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp),
-                    placeholder = { Text(stringResource(R.string.activity_log_search_hint)) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_search_24),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    },
-                    trailingIcon = {
-                        if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_close_24),
-                                    contentDescription = stringResource(R.string.cd_settings_search_clear),
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = CircleShape,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+            // FORK: search, filters, grouping, sort and the screen's actions: the house filter head
+            val filterModel =
+                ActivityLogFilters.model(
+                    context = context,
+                    logs = rawLogs,
+                    types = selectedTypes,
+                    connectionsOnly = isConnectedAppsOnly,
+                    stack = stackRepetitive,
+                    sisterOnly = sisterOnly,
+                    grouping = currentGrouping.name,
+                    sort = currentSort.name,
+                    found = processedGroups.sumOf { it.occurrences.size + 1 },
                 )
+            LaunchedEffect(Unit) {
+                SisterApps.load(context)
+                sistersKnown = true
             }
-
-            // Filter & Control Chips Row (Morphe style)
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                // Scrollable filters and toggles on the left
-                Row(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    // Search toggle chip
-                    FilterChip(
-                        selected = isSearchActive,
-                        onClick = {
-                            HapticUtils.segmentTick(view)
-                            isSearchActive = !isSearchActive
-                            if (!isSearchActive) searchQuery = ""
-                        },
-                        label = { Text(stringResource(R.string.cd_settings_search)) },
-                        leadingIcon = {
-                            Icon(
-                                painterResource(R.drawable.ic_search_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                    )
-
-                    // Connected Apps Filter Pill
-                    FilterChip(
-                        selected = isConnectedAppsOnly,
-                        onClick = {
-                            HapticUtils.segmentTick(view)
-                            isConnectedAppsOnly = !isConnectedAppsOnly
-                            if (isConnectedAppsOnly) {
-                                currentGrouping = ActivityLogGrouping.APP
-                                currentSort = ActivityLogSort.MOST_ACTIVE
+            AndroidView(
+                modifier = Modifier.fillMaxWidth(),
+                factory = { ctx ->
+                    FilterHead(
+                        ctx,
+                        "log",
+                        object : FilterHead.Listener {
+                            override fun onQuery(text: String) {
+                                searchQuery = text
                             }
-                        },
-                        label = { Text(stringResource(R.string.active_connections)) },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_server_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                    )
 
-                    // Grouping Dropdown Chip
-                    Box {
-                        FilterChip(
-                            selected = currentGrouping != ActivityLogGrouping.NONE,
-                            onClick = {
-                                HapticUtils.tap(view)
-                                showGroupingMenu = true
-                            },
-                            label = { Text(stringResource(currentGrouping.labelRes)) },
-                            trailingIcon = {
-                                Icon(
-                                    painterResource(R.drawable.ic_outline_expand_more_24),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            },
-                        )
-                        DropdownMenu(
-                            expanded = showGroupingMenu,
-                            onDismissRequest = { showGroupingMenu = false },
-                        ) {
-                            ActivityLogGrouping.values().forEach { grouping ->
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(grouping.labelRes)) },
-                                    onClick = {
-                                        HapticUtils.segmentTick(view)
-                                        currentGrouping = grouping
-                                        showGroupingMenu = false
-                                    },
-                                )
+                            override fun onStates(chosen: Set<String>) {
+                                selectedTypes = chosen.mapTo(LinkedHashSet()) { ActivityEventType.valueOf(it) }
                             }
-                        }
-                    }
 
-                    // Stacking Chip (Morphe style)
-                    FilterChip(
-                        selected = stackRepetitive,
-                        onClick = {
-                            HapticUtils.segmentTick(view)
-                            stackRepetitive = !stackRepetitive
-                        },
-                        label = { Text(stringResource(R.string.activity_log_stack_activities)) },
-                    )
+                            override fun onSister(on: Boolean) {
+                                sisterOnly = on
+                            }
 
-                    // Export Logs Chip
-                    FilterChip(
-                        selected = false,
-                        onClick = {
-                            HapticUtils.tap(view)
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            val text =
-                                rawLogs.joinToString("\n") { r ->
-                                    "[${dateFormat.format(Date(r.timestamp))}] [${r.eventType}] ${r.appName} (${r.packageName}): ${r.action}"
+                            override fun onChip(
+                                group: String,
+                                chip: String,
+                                on: Boolean,
+                            ) {
+                                when (group) {
+                                    FilterGroups.SORT -> currentSort = ActivityLogSort.valueOf(chip)
+                                    ActivityLogFilters.GROUP_BY -> currentGrouping = ActivityLogGrouping.valueOf(chip)
+                                    else ->
+                                        if (chip == ActivityLogFilters.STACK) {
+                                            stackRepetitive = on
+                                        } else {
+                                            isConnectedAppsOnly = on
+                                            if (on) {
+                                                currentGrouping = ActivityLogGrouping.APP
+                                                currentSort = ActivityLogSort.MOST_ACTIVE
+                                            } else {
+                                                // what switching it on had set goes with it
+                                                if (currentGrouping == ActivityLogGrouping.APP) currentGrouping = ActivityLogGrouping.DATE
+                                                if (currentSort == ActivityLogSort.MOST_ACTIVE) currentSort = ActivityLogSort.NEWEST
+                                            }
+                                        }
                                 }
-                            clipboard.setPrimaryClip(
-                                af.shizuku.manager.utils
-                                    .sensitivePlainText("Activity Log", text),
-                            )
-                            Toast
-                                .makeText(
-                                    context,
-                                    context.getString(R.string.activity_log_export_copied, rawLogs.size),
-                                    Toast.LENGTH_SHORT,
-                                ).show()
-                        },
-                        label = { Text(stringResource(R.string.activity_log_export)) },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_copy),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                    )
-
-                    // Clear Logs Chip
-                    FilterChip(
-                        selected = false,
-                        onClick = {
-                            HapticUtils.tap(view)
-                            showClearDialog = true
-                        },
-                        label = { Text(stringResource(R.string.settings_activity_log_clear)) },
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_delete_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.error,
-                            )
-                        },
-                    )
-
-                    // "All" Chip
-                    FilterChip(
-                        selected = selectedTypes.isEmpty(),
-                        onClick = {
-                            HapticUtils.segmentTick(view)
-                            selectedTypes = emptySet()
-                        },
-                        label = { Text(stringResource(R.string.activity_log_filter_all)) },
-                    )
-
-                    // Multi-select Event Type Chips
-                    ActivityEventType.values().forEach { type ->
-                        val labelRes =
-                            when (type) {
-                                ActivityEventType.SERVICE_START -> R.string.activity_log_type_start
-                                ActivityEventType.SERVICE_STOP -> R.string.activity_log_type_stop
-                                ActivityEventType.CONNECTION -> R.string.activity_log_type_connection
-                                ActivityEventType.PERMISSION -> R.string.activity_log_type_permission
-                                ActivityEventType.APP_MANAGEMENT -> R.string.activity_log_type_app_mgmt
-                                ActivityEventType.WATCHDOG -> R.string.activity_log_type_watchdog
-                                ActivityEventType.SYSTEM -> R.string.activity_log_type_system
-                                ActivityEventType.OTHER -> R.string.activity_log_type_other
                             }
-                        val isSelected = type in selectedTypes
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = {
-                                HapticUtils.segmentTick(view)
-                                selectedTypes =
-                                    if (isSelected) {
-                                        selectedTypes - type
-                                    } else {
-                                        selectedTypes + type
-                                    }
+
+                            override fun onReset(group: String) {
+                                if (group == FilterGroups.SORT) {
+                                    currentSort = ActivityLogSort.NEWEST
+                                } else {
+                                    currentGrouping = ActivityLogGrouping.DATE
+                                }
+                            }
+
+                            override fun onClearAll() {
+                                selectedTypes = emptySet()
+                                sisterOnly = false
+                                isConnectedAppsOnly = false
+                                stackRepetitive = true
+                                currentGrouping = ActivityLogGrouping.DATE
+                                currentSort = ActivityLogSort.NEWEST
+                            }
+                        },
+                    ).also { head ->
+                        filterHead[0] = head
+                        head.setHint(ctx.getString(R.string.activity_log_search_hint))
+                        head.setQuery(searchQuery)
+                        head.setMenu(
+                            fill = { menu ->
+                                MenuPills
+                                    .mark(menu.add(0, 1, 0, R.string.activity_log_export), SkIcons.Icon.COPY, SkIcons.Does.SHARE)
+                                    .isEnabled = rawLogs.isNotEmpty()
+                                MenuPills
+                                    .mark(
+                                        menu.add(0, 2, 1, R.string.settings_activity_log_clear),
+                                        SkIcons.Icon.DELETE,
+                                        SkIcons.Does.DELETE,
+                                        destructive = true,
+                                    ).isEnabled = rawLogs.isNotEmpty()
                             },
-                            label = { Text(stringResource(labelRes)) },
+                            onItem = { id ->
+                                if (id == 1) {
+                                    val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                    clipboard.setPrimaryClip(
+                                        af.shizuku.manager.utils
+                                            .sensitivePlainText("Activity Log", exportLogsToText(rawLogs, dateFormat)),
+                                    )
+                                    ShiroikumaToast.show(ctx, ctx.getString(R.string.activity_log_export_copied, rawLogs.size))
+                                } else {
+                                    showClearDialog = true
+                                }
+                                true
+                            },
                         )
                     }
-                }
-
-                // Vertical divider line separating scrollable chips from static sort chip
-                Box(
-                    modifier =
-                        Modifier
-                            .padding(horizontal = 8.dp)
-                            .width(1.dp)
-                            .height(24.dp)
-                            .background(MaterialTheme.colorScheme.outlineVariant),
-                )
-
-                // Static Sort Dropdown Chip on the right for one-handed reachability
-                Box {
-                    FilterChip(
-                        selected = false,
-                        onClick = {
-                            HapticUtils.tap(view)
-                            showSortMenu = true
-                        },
-                        label = { Text(stringResource(currentSort.labelRes)) },
-                        trailingIcon = {
-                            Icon(
-                                painterResource(R.drawable.ic_outline_expand_more_24),
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                    )
-                    DropdownMenu(
-                        expanded = showSortMenu,
-                        onDismissRequest = { showSortMenu = false },
-                    ) {
-                        ActivityLogSort.values().forEach { sort ->
-                            DropdownMenuItem(
-                                text = { Text(stringResource(sort.labelRes)) },
-                                onClick = {
-                                    HapticUtils.segmentTick(view)
-                                    currentSort = sort
-                                    showSortMenu = false
-                                },
-                            )
-                        }
-                    }
-                }
-            }
+                },
+                update = { it.show(filterModel) },
+            )
 
             // Main Timeline Content
             if (processedGroups.isEmpty()) {
@@ -1004,8 +845,11 @@ fun ActivityLogScreen(
                     }
                 }
             } else {
+                val listState = rememberLazyListState()
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    state = listState,
+                    // FORK: the open fold-under scrolls away with the list
+                    modifier = Modifier.fillMaxSize().nestedScroll(remember(listState) { filterScroll(filterHead, listState) }),
                     contentPadding = PaddingValues(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 32.dp + bottomInset),
                 ) {
                     groupedSections.forEach { (sectionTitle, sectionGroups) ->
@@ -1048,58 +892,8 @@ fun ActivityLogScreen(
     }
 
     if (showTopBar) {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(stringResource(R.string.settings_show_activity_log_home)) },
-                    navigationIcon = {
-                        if (onBackClick != null) {
-                            IconButton(onClick = onBackClick) {
-                                Icon(painterResource(R.drawable.ic_back_24), contentDescription = stringResource(R.string.cd_navigate_back))
-                            }
-                        }
-                    },
-                    actions = {
-                        if (rawLogs.isNotEmpty()) {
-                            // Export logs action
-                            IconButton(
-                                onClick = {
-                                    HapticUtils.tap(view)
-                                    val exported = exportLogsToText(rawLogs, dateFormat)
-                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                    cm.setPrimaryClip(
-                                        af.shizuku.manager.utils
-                                            .sensitivePlainText("Activity Log", exported),
-                                    )
-                                    Toast
-                                        .makeText(
-                                            context,
-                                            context.getString(R.string.activity_log_export_copied, rawLogs.size),
-                                            Toast.LENGTH_SHORT,
-                                        ).show()
-                                },
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_copy),
-                                    contentDescription = stringResource(R.string.activity_log_export),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(20.dp),
-                                )
-                            }
-
-                            // Clear logs action
-                            IconButton(onClick = { showClearDialog = true }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_delete_24),
-                                    contentDescription = stringResource(R.string.settings_activity_log_clear),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    },
-                )
-            },
-        ) { innerPadding ->
+        // FORK: no title line; back is the system gesture
+        Scaffold { innerPadding ->
             Box(modifier = Modifier.padding(innerPadding)) {
                 content()
             }
@@ -1447,12 +1241,7 @@ private fun ActivityLogTimelineRow(
                                     HapticUtils.tap(view)
                                     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                     cm.setPrimaryClip(ClipData.newPlainText("Package Name", record.packageName))
-                                    Toast
-                                        .makeText(
-                                            context,
-                                            context.getString(R.string.activity_log_copied, record.packageName),
-                                            Toast.LENGTH_SHORT,
-                                        ).show()
+                                    ShiroikumaToast.show(context, context.getString(R.string.activity_log_copied, record.packageName))
                                 },
                                 modifier = Modifier.size(28.dp),
                             ) {

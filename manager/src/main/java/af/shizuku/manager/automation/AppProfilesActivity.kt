@@ -1,23 +1,28 @@
 package af.shizuku.manager.automation
 
+import af.shizuku.core.ui.AppActivity
 import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.ActivityAppProfilesBinding
 import af.shizuku.manager.ktx.overrideAppCloseTransition
-import af.shizuku.manager.ktx.themeColor
+import af.shizuku.manager.shiroikuma.chrome.Pills
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.chrome.SkRole
+import af.shizuku.manager.shiroikuma.chrome.SkRoles
+import af.shizuku.manager.shiroikuma.filters.FilterGroups
+import af.shizuku.manager.shiroikuma.filters.FilterHead
+import af.shizuku.manager.shiroikuma.filters.FilterModel
+import af.shizuku.manager.shiroikuma.filters.FilterStyle
+import af.shizuku.manager.shiroikuma.filters.SisterApps
 import af.shizuku.manager.utils.HapticUtils
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -27,7 +32,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -44,10 +48,8 @@ import org.json.JSONObject
  *   {"com.pkg": {"binder_firewall": true}}
  * Apps with DEFAULT state have no entry in the JSON.
  */
-class AppProfilesActivity : AppCompatActivity() {
+class AppProfilesActivity : AppActivity() { // FORK: the themed base, so the screen follows the roles
     enum class ProfileState { DEFAULT, BLOCK, ALLOW }
-
-    enum class ProfileFilter { ALL, CONFIGURED, BLOCKED, ALLOWED }
 
     enum class ProfileSortOrder { CONFIGURED_FIRST, NAME, PACKAGE }
 
@@ -64,18 +66,16 @@ class AppProfilesActivity : AppCompatActivity() {
     private var filteredApps: List<AppEntry> = emptyList()
     private var adapter: ProfileAdapter? = null
     private var searchQuery = ""
-    private var currentFilter = ProfileFilter.ALL
+    private lateinit var filterHead: FilterHead
+
+    /** null: every state */
+    private var chosenState: ProfileState? = null
+
+    /** Only the apps with a profile of their own: blocked or allowed */
+    private var configuredOnly = false
+    private var sisterOnly = false
     private var sortOrder = ProfileSortOrder.CONFIGURED_FIRST
     private var sortReversed = false
-    private var sortArrow: android.graphics.drawable.RotateDrawable? = null
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            finish()
-            return true
-        }
-        return super.onOptionsItemSelected(item)
-    }
 
     override fun finish() {
         super.finish()
@@ -86,12 +86,6 @@ class AppProfilesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAppProfilesBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            title = getString(R.string.app_profiles_title)
-        }
 
         profiles.putAll(loadProfilesFromJson())
 
@@ -115,192 +109,138 @@ class AppProfilesActivity : AppCompatActivity() {
             insets
         }
 
-        // Search bar: M3 Expressive shape morphing (28dp pill -> 16dp squircle) with tick feedback
-        val pillRadius = 28f * resources.displayMetrics.density
-        val squircleRadius = 16f * resources.displayMetrics.density
-        var cornerAnimator: android.animation.ValueAnimator? = null
-
-        fun animateSearchCorners(toRadius: Float) {
-            cornerAnimator?.cancel()
-            val currentRadius = binding.searchLayout.boxCornerRadiusTopStart
-            if (kotlin.math.abs(currentRadius - toRadius) < 0.5f) return
-            cornerAnimator =
-                android.animation.ValueAnimator.ofFloat(currentRadius, toRadius).apply {
-                    duration = 250L
-                    interpolator =
-                        androidx.interpolator.view.animation
-                            .FastOutSlowInInterpolator()
-                    addUpdateListener { animator ->
-                        val r = animator.animatedValue as Float
-                        binding.searchLayout.setBoxCornerRadii(r, r, r, r)
-                    }
-                    start()
-                }
-        }
-
-        binding.searchEditText.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                HapticUtils.tick(binding.searchEditText)
-                animateSearchCorners(squircleRadius)
-            } else if (binding.searchEditText.text.isNullOrEmpty()) {
-                animateSearchCorners(pillRadius)
-            }
-        }
-
-        // Filter chips setup
-        binding.filterChipGroup.setOnCheckedStateChangeListener { group, checkedIds ->
-            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
-            HapticUtils.segmentTick(group)
-            currentFilter =
-                when (checkedIds.first()) {
-                    R.id.chip_all -> ProfileFilter.ALL
-                    R.id.chip_configured -> ProfileFilter.CONFIGURED
-                    R.id.chip_blocked -> ProfileFilter.BLOCKED
-                    R.id.chip_allowed -> ProfileFilter.ALLOWED
-                    else -> ProfileFilter.ALL
-                }
-            applyFilterAndSort()
-        }
-
-        // Static right-pinned Sort chip setup
-        setUpSortChip(binding.chipSort)
+        setUpFilterHead()
 
         lifecycleScope.launch {
             binding.progress.visibility = View.VISIBLE
             allApps = withContext(Dispatchers.IO) { loadApps() }
+            SisterApps.load(this@AppProfilesActivity)
             binding.progress.visibility = View.GONE
             adapter = ProfileAdapter()
             binding.recycler.adapter = adapter
             applyFilterAndSort()
         }
 
-        var debounceJob: Job? = null
-        binding.searchEditText.addTextChangedListener(
-            object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int,
-                ) = Unit
+    }
 
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int,
-                ) = Unit
+    // ----- FORK: the filter head -----
 
-                override fun afterTextChanged(s: Editable?) {
-                    debounceJob?.cancel()
-                    debounceJob =
-                        lifecycleScope.launch {
-                            delay(200)
-                            searchQuery = s?.toString() ?: ""
-                            applyFilterAndSort()
+    private fun setUpFilterHead() {
+        filterHead =
+            FilterHead(
+                this,
+                "profiles",
+                object : FilterHead.Listener {
+                    override fun onQuery(text: String) {
+                        searchQuery = text.trim()
+                        applyFilterAndSort()
+                    }
+
+                    override fun onStates(chosen: Set<String>) {
+                        chosenState = chosen.firstOrNull()?.let { ProfileState.valueOf(it) }
+                        // “Default” and “Configured” together would show nothing
+                        if (chosenState == ProfileState.DEFAULT) configuredOnly = false
+                        applyFilterAndSort()
+                    }
+
+                    override fun onSister(on: Boolean) {
+                        sisterOnly = on
+                        applyFilterAndSort()
+                    }
+
+                    override fun onChip(
+                        group: String,
+                        chip: String,
+                        on: Boolean,
+                    ) {
+                        if (group == FilterGroups.SORT) {
+                            val order = ProfileSortOrder.valueOf(chip)
+                            sortReversed = order == sortOrder && !sortReversed
+                            sortOrder = order
+                        } else {
+                            configuredOnly = on
+                            if (on && chosenState == ProfileState.DEFAULT) chosenState = null
                         }
-                }
-            },
-        )
-    }
+                        applyFilterAndSort()
+                    }
 
-    private fun setUpSortChip(chip: Chip) {
-        sortArrow =
-            android.graphics.drawable.RotateDrawable().apply {
-                drawable =
-                    androidx.core.content.ContextCompat
-                        .getDrawable(this@AppProfilesActivity, R.drawable.ic_outline_arrow_downward_24)
-                fromDegrees = 0f
-                toDegrees = 180f
-                level = if (sortReversed) 10000 else 0
-            }
-        chip.chipIcon = sortArrow
-        with(af.shizuku.manager.utils.MotionUtils) { chip.applySpringTouch() }
-        val open = { _: View ->
-            HapticUtils.tap(chip)
-            showSortMenu(chip)
-        }
-        chip.setOnClickListener(open)
-        chip.setOnCloseIconClickListener(open)
-        updateSortChip(chip, animate = false)
-    }
+                    override fun onReset(group: String) {
+                        sortOrder = ProfileSortOrder.CONFIGURED_FIRST
+                        sortReversed = false
+                        applyFilterAndSort()
+                    }
 
-    private fun showSortMenu(anchor: View) {
-        val popup = androidx.appcompat.widget.PopupMenu(this, anchor)
-        val orders =
-            listOf(
-                ProfileSortOrder.CONFIGURED_FIRST to getString(R.string.app_profile_sort_configured),
-                ProfileSortOrder.NAME to getString(R.string.app_profile_sort_name),
-                ProfileSortOrder.PACKAGE to getString(R.string.app_profile_sort_package),
+                    override fun onClearAll() {
+                        chosenState = null
+                        configuredOnly = false
+                        sisterOnly = false
+                        onReset(FilterGroups.SORT)
+                    }
+                },
             )
-        orders.forEachIndexed { i, (order, label) ->
-            popup.menu
-                .add(1, i, i, label)
-                .setCheckable(true)
-                .isChecked = order == sortOrder
-        }
-        popup.menu.setGroupCheckable(1, true, true)
-        val reverseItemId = 100
-        popup.menu
-            .add(2, reverseItemId, orders.size, R.string.app_management_sort_reverse)
-            .setCheckable(true)
-            .isChecked = sortReversed
-
-        popup.setOnMenuItemClickListener { item ->
-            HapticUtils.segmentTick(anchor)
-            if (item.itemId == reverseItemId) {
-                sortReversed = !sortReversed
-                item.isChecked = sortReversed
-                updateSortChip(binding.chipSort, animate = true)
-                applyFilterAndSort()
-                true
-            } else if (item.itemId in orders.indices) {
-                sortOrder = orders[item.itemId].first
-                updateSortChip(binding.chipSort, animate = false)
-                applyFilterAndSort()
-                true
-            } else {
-                false
-            }
-        }
-        popup.show()
+        filterHead.setHint(getString(R.string.app_management_search_hint))
+        binding.filterHead.addView(filterHead)
+        filterHead.followScrolling(binding.recycler)
+        showFilters()
     }
 
-    private fun updateSortChip(
-        chip: Chip,
-        animate: Boolean,
-    ) {
-        val label =
-            when (sortOrder) {
-                ProfileSortOrder.CONFIGURED_FIRST -> getString(R.string.app_profile_sort_configured)
-                ProfileSortOrder.NAME -> getString(R.string.app_profile_sort_name)
-                ProfileSortOrder.PACKAGE -> getString(R.string.app_profile_sort_package)
-            }
-        chip.text = label
-        androidx.appcompat.widget.TooltipCompat
-            .setTooltipText(chip, label)
-
-        val targetLevel = if (sortReversed) 10000 else 0
-        val arrow = sortArrow ?: return
-        if (!animate || arrow.level == targetLevel) {
-            arrow.level = targetLevel
-            return
-        }
-        android.animation.ValueAnimator.ofInt(arrow.level, targetLevel).apply {
-            duration = 200L
-            interpolator =
-                androidx.interpolator.view.animation
-                    .FastOutSlowInInterpolator()
-            addUpdateListener { animator ->
-                arrow.level = animator.animatedValue as Int
-            }
-            start()
-        }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
+    private fun showFilters() {
+        fun state(
+            state: ProfileState,
+            label: Int,
+            icon: SkIcons.Icon,
+            color: Int,
+        ) = FilterModel.State(state.name, getString(label), icon, color, allApps.count { it.state == state })
+        filterHead.show(
+            FilterModel(
+                states =
+                    if (allApps.isEmpty()) {
+                        emptyList()
+                    } else {
+                        listOf(
+                            state(ProfileState.DEFAULT, R.string.app_profile_state_default, SkIcons.Icon.SLIDERS, FilterStyle.sky),
+                            state(ProfileState.BLOCK, R.string.app_profile_state_block, SkIcons.Icon.BLOCK, FilterStyle.red),
+                            state(ProfileState.ALLOW, R.string.app_profile_state_allow, SkIcons.Icon.CHECK, FilterStyle.green),
+                        )
+                    },
+                chosen = chosenState?.let { setOf(it.name) } ?: emptySet(),
+                sisterShown = true,
+                sisterOn = sisterOnly,
+                groups =
+                    listOf(
+                        FilterModel.Group(
+                            "show",
+                            getString(R.string.sk_filter_show),
+                            SkIcons.Icon.FUNNEL,
+                            FilterStyle.orange,
+                            listOf(
+                                FilterModel.Chip(
+                                    "configured",
+                                    getString(R.string.app_profile_filter_configured),
+                                    SkIcons.Icon.FUNNEL,
+                                    FilterStyle.orange,
+                                    on = configuredOnly,
+                                    help = getString(R.string.sk_filter_block_help),
+                                ),
+                            ),
+                        ),
+                        FilterGroups.sort(
+                            this,
+                            listOf(
+                                ProfileSortOrder.CONFIGURED_FIRST.name to getString(R.string.sk_filter_configured_first),
+                                ProfileSortOrder.NAME.name to getString(R.string.app_profile_sort_name),
+                                ProfileSortOrder.PACKAGE.name to getString(R.string.app_profile_sort_package),
+                            ),
+                            sortOrder.name,
+                            ProfileSortOrder.CONFIGURED_FIRST.name,
+                            sortReversed,
+                        ),
+                    ),
+                found = if (allApps.isEmpty()) -1 else filteredApps.size,
+                total = allApps.size,
+                defaultPins = listOf(FilterModel.pin("show", "configured")),
+            ),
+        )
     }
 
     override fun onStop() {
@@ -345,14 +285,10 @@ class AppProfilesActivity : AppCompatActivity() {
                 }
         }
 
-        // 2. Filter by chip state
-        list =
-            when (currentFilter) {
-                ProfileFilter.ALL -> list
-                ProfileFilter.CONFIGURED -> list.filter { it.state != ProfileState.DEFAULT }
-                ProfileFilter.BLOCKED -> list.filter { it.state == ProfileState.BLOCK }
-                ProfileFilter.ALLOWED -> list.filter { it.state == ProfileState.ALLOW }
-            }
+        // 2. Filter by state, by "configured" and by family
+        chosenState?.let { wanted -> list = list.filter { it.state == wanted } }
+        if (configuredOnly) list = list.filter { it.state != ProfileState.DEFAULT }
+        if (sisterOnly) list = list.filter { SisterApps.isSister(it.packageName) }
 
         // 3. Sort
         val comparator =
@@ -377,7 +313,8 @@ class AppProfilesActivity : AppCompatActivity() {
 
         val old = filteredApps
         filteredApps = list
-        binding.emptyText.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+        showFilters()
+        binding.emptyText.visibility = if (list.isEmpty() && allApps.isNotEmpty()) View.VISIBLE else View.GONE
         adapter?.let { a ->
             val diff =
                 DiffUtil.calculateDiff(
@@ -430,23 +367,12 @@ class AppProfilesActivity : AppCompatActivity() {
         ShizukuSettings.setAutomationAppProfilesJson(json.toString())
     }
 
-    private fun chipColorsForState(state: ProfileState): Pair<Int, Int> =
+    /** FORK: a framed pill, never filled: red blocks, green allows */
+    private fun chipColorForState(state: ProfileState): Int =
         when (state) {
-            ProfileState.DEFAULT ->
-                Pair(
-                    themeColor(com.google.android.material.R.attr.colorSurfaceVariant),
-                    themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant),
-                )
-            ProfileState.BLOCK ->
-                Pair(
-                    themeColor(com.google.android.material.R.attr.colorErrorContainer),
-                    themeColor(com.google.android.material.R.attr.colorOnErrorContainer),
-                )
-            ProfileState.ALLOW ->
-                Pair(
-                    themeColor(com.google.android.material.R.attr.colorSecondaryContainer),
-                    themeColor(com.google.android.material.R.attr.colorOnSecondaryContainer),
-                )
+            ProfileState.DEFAULT -> SkRoles[SkRole.PILL_FRAME]
+            ProfileState.BLOCK -> FilterStyle.red
+            ProfileState.ALLOW -> FilterStyle.green
         }
 
     inner class ProfileAdapter : RecyclerView.Adapter<ProfileAdapter.VH>() {
@@ -509,8 +435,11 @@ class AppProfilesActivity : AppCompatActivity() {
                     ProfileState.BLOCK -> chip.context.getString(R.string.app_profile_state_block)
                     ProfileState.ALLOW -> chip.context.getString(R.string.app_profile_state_allow)
                 }
-            val (bg, fg) = chipColorsForState(app.state)
-            chip.chipBackgroundColor = ColorStateList.valueOf(bg)
+            val fg = chipColorForState(app.state)
+            chip.chipBackgroundColor = ColorStateList.valueOf(android.graphics.Color.TRANSPARENT)
+            chip.chipStrokeColor = ColorStateList.valueOf(fg)
+            chip.chipStrokeWidth = Pills.REGULAR_DP * chip.resources.displayMetrics.density
+            chip.chipCornerRadius = 100f * chip.resources.displayMetrics.density
             chip.setTextColor(fg)
             val iconRes =
                 when (app.state) {

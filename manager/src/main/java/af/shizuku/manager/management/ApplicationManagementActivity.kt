@@ -9,6 +9,12 @@ import af.shizuku.manager.databinding.AppsActivityBinding
 import af.shizuku.manager.databinding.SwipeHintOverlayBinding
 import af.shizuku.manager.management.AppViewHolder.Callbacks
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.filters.FilterGroups
+import af.shizuku.manager.shiroikuma.filters.FilterHead
+import af.shizuku.manager.shiroikuma.filters.FilterModel
+import af.shizuku.manager.shiroikuma.filters.FilterStyle
+import af.shizuku.manager.shiroikuma.filters.SisterApps
 import af.shizuku.manager.utils.HapticUtils
 import af.shizuku.manager.utils.ShizukuStateMachine
 import android.app.ActivityOptions
@@ -32,22 +38,18 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
-import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.doOnLayout
-import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
-import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -158,6 +160,7 @@ open class ApplicationManagementActivity :
 
         adapter.setSelectionListener { inSelectionMode, selectedCount ->
             backCallback?.isEnabled = inSelectionMode
+            showSelectionBar(inSelectionMode)
             invalidateOptionsMenu()
             bottomDock?.showSelection(inSelectionMode, selectedCount, viewModel.filterState == FilterState.HIDDEN)
             if (inSelectionMode) {
@@ -195,81 +198,15 @@ open class ApplicationManagementActivity :
             }
         }
 
-        // Search bar: M3 Expressive shape morphing (28dp capsule pill -> 16dp active squircle)
-        val searchLayout = rootView.findViewById<TextInputLayout>(R.id.search_layout)
-        val searchEditText = rootView.findViewById<EditText>(R.id.search_edit_text)
-        val pillRadius = 28f * resources.displayMetrics.density
-        val squircleRadius = 16f * resources.displayMetrics.density
-        var cornerAnimator: android.animation.ValueAnimator? = null
-
-        fun animateSearchCorners(toRadius: Float) {
-            cornerAnimator?.cancel()
-            val currentRadius = searchLayout.boxCornerRadiusTopStart
-            if (kotlin.math.abs(currentRadius - toRadius) < 0.5f) return
-            cornerAnimator =
-                android.animation.ValueAnimator.ofFloat(currentRadius, toRadius).apply {
-                    duration = 250L
-                    interpolator =
-                        androidx.interpolator.view.animation
-                            .FastOutSlowInInterpolator()
-                    addUpdateListener { animator ->
-                        val r = animator.animatedValue as Float
-                        searchLayout.setBoxCornerRadii(r, r, r, r)
-                    }
-                    start()
-                }
-        }
-
-        searchEditText.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                af.shizuku.manager.utils.HapticUtils
-                    .tick(searchEditText)
-                animateSearchCorners(squircleRadius)
-            } else if (searchEditText.text.isNullOrEmpty()) {
-                animateSearchCorners(pillRadius)
-            }
-        }
-
-        searchEditText.doOnTextChanged { text, _, _, _ ->
-            val query = text?.toString() ?: ""
-            viewModel.setSearch(query)
-            if (query.isNotEmpty() && !searchEditText.hasFocus()) {
-                animateSearchCorners(squircleRadius)
-            } else if (query.isEmpty() && !searchEditText.hasFocus()) {
-                animateSearchCorners(pillRadius)
-            }
-        }
-
-        setUpSortChip(rootView.findViewById(R.id.chip_sort))
-
-        val chipGroup = rootView.findViewById<ChipGroup>(R.id.filter_chip_group)
-        chipGroup.setOnCheckedStateChangeListener { group, checkedIds ->
-            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
-            af.shizuku.manager.utils.HapticUtils
-                .segmentTick(group)
-            when (checkedIds.first()) {
-                R.id.chip_all -> viewModel.setFilter(FilterState.ALL)
-                R.id.chip_granted -> viewModel.setFilter(FilterState.GRANTED)
-                R.id.chip_denied -> viewModel.setFilter(FilterState.DENIED)
-                R.id.chip_hidden -> viewModel.setFilter(FilterState.HIDDEN)
-            }
-        }
-
-        rootView.findViewById<com.google.android.material.chip.Chip>(R.id.chip_group_by_access)?.apply {
-            isChecked = viewModel.groupByAccess
-            with(af.shizuku.manager.utils.MotionUtils) { applySpringTouch() }
-            setOnCheckedChangeListener { chip, checked ->
-                af.shizuku.manager.utils.HapticUtils
-                    .segmentTick(chip)
-                viewModel.setGroupByAccess(checked)
-            }
-        }
+        setUpFilterHead()
 
         viewModel.packages.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
                     val data = it.data ?: emptyList()
                     adapter.updateData(data)
+                    found = data.size
+                    showFilters()
 
                     // Reset empty state to "no results" variant in case it was showing the
                     // "waiting for Shizuku" placeholder while the service was STARTING.
@@ -418,7 +355,10 @@ open class ApplicationManagementActivity :
         }
     }
 
-    // ----- Sort chip -----
+    // ----- FORK: the filter head -----
+
+    private lateinit var filterHead: FilterHead
+    private var found = -1
 
     private val sortLabels =
         linkedMapOf(
@@ -428,88 +368,143 @@ open class ApplicationManagementActivity :
             SortOrder.GRANTED_FIRST to R.string.app_management_sort_granted_first,
         )
 
-    // The chip's arrow; level 0 points down (the order's natural direction), 10000 up (reversed).
-    private var sortArrow: android.graphics.drawable.RotateDrawable? = null
-
-    /**
-     * Sort sits in the filter row instead of three levels into the overflow menu. Tapping it lists
-     * the orders; picking the current one again reverses it, and the arrow turns to show which way.
-     */
-    private fun setUpSortChip(chip: com.google.android.material.chip.Chip) {
-        sortArrow =
-            android.graphics.drawable.RotateDrawable().apply {
-                drawable =
-                    androidx.core.content.ContextCompat
-                        .getDrawable(this@ApplicationManagementActivity, R.drawable.ic_outline_arrow_downward_24)
-                fromDegrees = 0f
-                toDegrees = 180f
-                level = if (viewModel.sortReversed) 10000 else 0
-            }
-        chip.chipIcon = sortArrow
-        with(af.shizuku.manager.utils.MotionUtils) { chip.applySpringTouch() }
-        val open = { _: View ->
-            af.shizuku.manager.utils.HapticUtils
-                .tap(chip)
-            showSortMenu(chip)
-        }
-        chip.setOnClickListener(open)
-        chip.setOnCloseIconClickListener(open)
-        updateSortChip(chip, animate = false)
+    /** The title line is there only while apps are selected; back is the system gesture */
+    private fun showSelectionBar(selecting: Boolean) {
+        rootView.findViewById<View>(R.id.toolbar)?.visibility = if (selecting) View.VISIBLE else View.GONE
     }
 
-    private fun showSortMenu(chip: com.google.android.material.chip.Chip) {
-        val popup = androidx.appcompat.widget.PopupMenu(this, chip)
-        sortLabels.entries.forEachIndexed { i, (order, label) ->
-            popup.menu
-                .add(1, i, i, label)
-                .setCheckable(true)
-                .isChecked = order == viewModel.sortOrder
-        }
-        popup.menu.setGroupCheckable(1, true, true)
-        popup.menu
-            .add(2, REVERSE_ITEM, sortLabels.size, R.string.app_management_sort_reverse)
-            .setCheckable(true)
-            .isChecked = viewModel.sortReversed
-        popup.setOnMenuItemClickListener { item ->
-            af.shizuku.manager.utils.HapticUtils
-                .segmentTick(chip)
-            if (item.itemId == REVERSE_ITEM) {
-                viewModel.setSortReversed(!viewModel.sortReversed)
-            } else {
-                viewModel.setSortOrder(sortLabels.keys.elementAt(item.itemId))
-            }
-            updateSortChip(chip, animate = true)
-            true
-        }
-        popup.show()
-    }
+    private fun setUpFilterHead() {
+        showSelectionBar(false)
+        filterHead =
+            FilterHead(
+                this,
+                "apps",
+                object : FilterHead.Listener {
+                    override fun onQuery(text: String) = viewModel.setSearch(text)
 
-    private fun updateSortChip(
-        chip: com.google.android.material.chip.Chip,
-        animate: Boolean,
-    ) {
-        val label = getString(sortLabels.getValue(viewModel.sortOrder))
-        chip.text = label
-        chip.contentDescription =
-            getString(
-                if (viewModel.sortReversed) R.string.app_management_sort_chip_cd_reversed else R.string.app_management_sort_chip_cd,
-                label,
+                    override fun onStates(chosen: Set<String>) {
+                        viewModel.setFilter(chosen.firstOrNull()?.let { FilterState.valueOf(it) } ?: FilterState.ALL)
+                        showFilters()
+                    }
+
+                    override fun onSister(on: Boolean) {
+                        viewModel.setSisterOnly(on)
+                        showFilters()
+                    }
+
+                    override fun onChip(
+                        group: String,
+                        chip: String,
+                        on: Boolean,
+                    ) {
+                        if (group == FilterGroups.SORT) {
+                            viewModel.setSortOrder(SortOrder.valueOf(chip))
+                        } else {
+                            viewModel.setGroupByAccess(on)
+                        }
+                        showFilters()
+                    }
+
+                    override fun onReset(group: String) {
+                        viewModel.resetSort()
+                        showFilters()
+                    }
+
+                    override fun onClearAll() {
+                        viewModel.clearFilters()
+                        showFilters()
+                    }
+                },
             )
-        androidx.appcompat.widget.TooltipCompat
-            .setTooltipText(chip, chip.contentDescription)
-        val arrow = sortArrow ?: return
-        val target = if (viewModel.sortReversed) 10000 else 0
-        val duration = ShizukuSettings.scaledAnimationDuration(250)
-        if (!animate || duration <= 0L) {
-            arrow.level = target
-            return
+        filterHead.setHint(getString(R.string.app_management_search_hint))
+        filterHead.setQuery(viewModel.searchQuery)
+        filterHead.setMenu(
+            fill = { menu ->
+                menuInflater.inflate(R.menu.apps_management_menu, menu)
+                menu.findItem(R.id.action_hidden_apps)?.isVisible = false
+            },
+            onItem = { runMenuAction(it) },
+        )
+        rootView.findViewById<ViewGroup>(R.id.app_controls)?.addView(filterHead)
+        filterHead.followScrolling(recyclerView)
+        viewModel.counts.observe(this) { showFilters() }
+        showFilters()
+        lifecycleScope.launch {
+            SisterApps.load(this@ApplicationManagementActivity)
+            if (viewModel.sisterOnly) viewModel.setSisterOnly(true)
         }
-        android.animation.ValueAnimator.ofInt(arrow.level, target).apply {
-            this.duration = duration
-            interpolator = af.shizuku.manager.utils.MotionUtils.EMPHASIZED_DECELERATE
-            addUpdateListener { arrow.level = it.animatedValue as Int }
-            start()
-        }
+    }
+
+    private fun showFilters() {
+        val counts = viewModel.counts.value
+        val states =
+            if (counts == null) {
+                emptyList()
+            } else {
+                listOf(
+                    FilterModel.State(
+                        FilterState.GRANTED.name,
+                        getString(R.string.app_management_filter_granted),
+                        SkIcons.Icon.CHECK,
+                        FilterStyle.green,
+                        counts.granted,
+                    ),
+                    FilterModel.State(
+                        FilterState.DENIED.name,
+                        getString(R.string.app_management_filter_denied),
+                        SkIcons.Icon.BLOCK,
+                        FilterStyle.red,
+                        counts.denied,
+                    ),
+                    FilterModel.State(
+                        FilterState.HIDDEN.name,
+                        getString(R.string.app_management_filter_hidden),
+                        SkIcons.Icon.EYE_OFF,
+                        FilterStyle.blue,
+                        counts.hidden,
+                    ),
+                )
+            }
+        val hidden = viewModel.filterState == FilterState.HIDDEN
+        // “All” is every app that is not hidden
+        val all = counts?.let { it.granted + it.denied } ?: -1
+        filterHead.show(
+            FilterModel(
+                states = states,
+                chosen = viewModel.filterState.takeIf { it != FilterState.ALL }?.let { setOf(it.name) } ?: emptySet(),
+                allCount = all,
+                sisterShown = true,
+                sisterOn = viewModel.sisterOnly,
+                groups =
+                    listOf(
+                        FilterModel.Group(
+                            "show",
+                            getString(R.string.sk_filter_show),
+                            SkIcons.Icon.FUNNEL,
+                            FilterStyle.sky,
+                            listOf(
+                                FilterModel.Chip(
+                                    "group",
+                                    getString(R.string.sk_filter_group_by_access),
+                                    SkIcons.Icon.LAYERS,
+                                    FilterStyle.sky,
+                                    on = viewModel.groupByAccess,
+                                ),
+                            ),
+                        ),
+                        FilterGroups.sort(
+                            this,
+                            sortLabels.map { (order, label) -> order.name to getString(label) },
+                            viewModel.sortOrder.name,
+                            SortOrder.NAME_ASC.name,
+                            viewModel.sortReversed,
+                        ),
+                    ),
+                found = found,
+                total = if (hidden) counts?.hidden ?: -1 else all,
+                defaultPins = listOf(FilterModel.pin("show", "group")),
+            ),
+        )
     }
 
     // ----- Options menu -----
@@ -642,11 +637,19 @@ open class ApplicationManagementActivity :
             }
             return true
         }
-        return when (item.itemId) {
-            android.R.id.home -> {
+        return when {
+            item.itemId == android.R.id.home -> {
                 finishAfterTransition()
                 true
             }
+            runMenuAction(item.itemId) -> true
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    /** FORK: the screen's own actions, from the ⋮ of the filter head */
+    private fun runMenuAction(id: Int): Boolean =
+        when (id) {
             R.id.action_swipe_hint -> {
                 showSwipeHint()
                 true
@@ -659,9 +662,8 @@ open class ApplicationManagementActivity :
                 startActivity(Intent(this, af.shizuku.manager.settings.RootCompatibilityActivity::class.java))
                 true
             }
-            else -> super.onOptionsItemSelected(item)
+            else -> false
         }
-    }
 
     // ----- Hide callback -----
 

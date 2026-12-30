@@ -50,10 +50,17 @@ object UpdateDialogHelper {
         val head = listOfNotNull(info.versionName, published).joinToString(" · ")
         val manual = if (info.requiresManualDownload) activity.getString(R.string.update_available_manual_message, info.versionName) + "\n\n" else ""
         val openReleases = { CustomTabsHelper.launchUrlOrCopy(activity, RELEASES_PAGE) }
+        val message: CharSequence =
+            try {
+                Markwon.create(activity).toMarkdown("**$head**\n\n$manual$notes")
+            } catch (e: Exception) {
+                android.util.Log.e("UpdateDialogHelper", "Failed to format release notes", e)
+                "$head\n\n$manual$notes"
+            }
         val builder =
             MaterialAlertDialogBuilder(activity)
                 .setTitle(activity.getString(R.string.update_available_title) + if (info.isPrerelease) " ⚠ Dev" else "")
-                .setMessage(Markwon.create(activity).toMarkdown("**$head**\n\n$manual$notes"))
+                .setMessage(message)
                 .setNegativeButton(R.string.update_later, null)
                 .setNeutralButton(R.string.update_release_notes) { _, _ -> openReleases() }
         if (info.requiresManualDownload) {

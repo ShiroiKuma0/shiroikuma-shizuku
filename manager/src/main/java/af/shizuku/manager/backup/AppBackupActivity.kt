@@ -5,17 +5,18 @@ import af.shizuku.manager.R
 import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.ActivityAppBackupBinding
 import af.shizuku.manager.ktx.overrideAppCloseTransition
-import af.shizuku.manager.utils.HapticUtils
+import af.shizuku.manager.shiroikuma.chrome.MenuPills
+import af.shizuku.manager.shiroikuma.chrome.SkIcons
+import af.shizuku.manager.shiroikuma.filters.FilterGroups
+import af.shizuku.manager.shiroikuma.filters.FilterHead
+import af.shizuku.manager.shiroikuma.filters.FilterModel
+import af.shizuku.manager.shiroikuma.filters.FilterStyle
+import af.shizuku.manager.shiroikuma.filters.SisterApps
 import android.net.Uri
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.widget.SearchView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -23,27 +24,29 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class AppBackupActivity : AppBarActivity() {
-    enum class BackupFilter { ALL, USER, SYSTEM, FROZEN }
+    /** FORK: the exclusive states of an app; its condition (frozen or not) is a filter of its own */
+    enum class BackupFilter { ALL, USER, SYSTEM }
 
     enum class BackupSortOrder { NAME, PACKAGE, FROZEN_FIRST }
 
     private val viewModel: BackupViewModel by viewModels()
     private lateinit var binding: ActivityAppBackupBinding
     private lateinit var adapter: BackupAdapter
-    private var includeSystem = true
-    private var backupAllItem: MenuItem? = null
+    private lateinit var filterHead: FilterHead
+
+    /** null: both; else only the frozen, or only the others */
+    private var frozen: Boolean? = null
+    private var sisterOnly = false
+    private var shownApps: List<BackupViewModel.AppEntry> = emptyList()
 
     private var currentFilter = BackupFilter.ALL
     private var sortOrder = BackupSortOrder.NAME
     private var sortReversed = false
     private var searchQuery = ""
     private var rawApps: List<BackupViewModel.AppEntry> = emptyList()
-    private var sortArrow: android.graphics.drawable.RotateDrawable? = null
 
     private var pendingRestoreEntry: BackupViewModel.AppEntry? = null
     private val restoreFilePicker =
@@ -64,10 +67,8 @@ class AppBackupActivity : AppBarActivity() {
         binding = ActivityAppBackupBinding.inflate(layoutInflater, rootView, false)
         setContentView(binding.root)
 
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            title = getString(R.string.home_backup_title)
-        }
+        // FORK: no title line; the search field is the top of the screen
+        rootView.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
 
         adapter = BackupAdapter()
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
@@ -106,82 +107,7 @@ class AppBackupActivity : AppBarActivity() {
             viewModel.toggleFreeze(entry)
         }
 
-        // Search bar: M3 Expressive shape morphing (28dp pill -> 16dp squircle) with tick feedback
-        val pillRadius = 28f * resources.displayMetrics.density
-        val squircleRadius = 16f * resources.displayMetrics.density
-        var cornerAnimator: android.animation.ValueAnimator? = null
-
-        fun animateSearchCorners(toRadius: Float) {
-            cornerAnimator?.cancel()
-            val currentRadius = binding.searchLayout.boxCornerRadiusTopStart
-            if (kotlin.math.abs(currentRadius - toRadius) < 0.5f) return
-            cornerAnimator =
-                android.animation.ValueAnimator.ofFloat(currentRadius, toRadius).apply {
-                    duration = 250L
-                    interpolator =
-                        androidx.interpolator.view.animation
-                            .FastOutSlowInInterpolator()
-                    addUpdateListener { animator ->
-                        val r = animator.animatedValue as Float
-                        binding.searchLayout.setBoxCornerRadii(r, r, r, r)
-                    }
-                    start()
-                }
-        }
-
-        binding.searchEditText.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                HapticUtils.tick(binding.searchEditText)
-                animateSearchCorners(squircleRadius)
-            } else if (binding.searchEditText.text.isNullOrEmpty()) {
-                animateSearchCorners(pillRadius)
-            }
-        }
-
-        var debounceJob: Job? = null
-        binding.searchEditText.addTextChangedListener(
-            object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int,
-                ) = Unit
-
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int,
-                ) = Unit
-
-                override fun afterTextChanged(s: Editable?) {
-                    debounceJob?.cancel()
-                    debounceJob =
-                        lifecycleScope.launch {
-                            delay(150)
-                            searchQuery = s?.toString()?.trim() ?: ""
-                            applyFilterAndSort()
-                        }
-                }
-            },
-        )
-
-        binding.filterChipGroup.setOnCheckedStateChangeListener { group, checkedIds ->
-            if (checkedIds.isEmpty()) return@setOnCheckedStateChangeListener
-            HapticUtils.segmentTick(group)
-            currentFilter =
-                when (checkedIds.first()) {
-                    R.id.chip_filter_all -> BackupFilter.ALL
-                    R.id.chip_filter_user -> BackupFilter.USER
-                    R.id.chip_filter_system -> BackupFilter.SYSTEM
-                    R.id.chip_filter_frozen -> BackupFilter.FROZEN
-                    else -> BackupFilter.ALL
-                }
-            applyFilterAndSort()
-        }
-
-        setUpSortChip(binding.chipSort)
+        setUpFilterHead()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -247,71 +173,18 @@ class AppBackupActivity : AppBarActivity() {
             }
         }
 
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.batchRunning.collect { running ->
-                    backupAllItem?.isEnabled = !running
-                }
-            }
-        }
-
-        viewModel.loadApps(includeSystem)
+        viewModel.loadApps(includeSystem = true)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.app_backup_menu, menu)
-        menu.findItem(R.id.action_show_system)?.isChecked = includeSystem
-        backupAllItem = menu.findItem(R.id.action_backup_all)
-
-        val searchItem = menu.findItem(R.id.action_search)
-        val searchView = searchItem?.actionView as? SearchView
-        searchView?.setOnQueryTextListener(
-            object : SearchView.OnQueryTextListener {
-                override fun onQueryTextSubmit(query: String?) = true
-
-                override fun onQueryTextChange(newText: String?): Boolean {
-                    viewModel.setQuery(newText.orEmpty())
-                    return true
-                }
-            },
-        )
-        searchItem?.setOnActionExpandListener(
-            object : MenuItem.OnActionExpandListener {
-                override fun onMenuItemActionExpand(item: MenuItem) = true
-
-                override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
-                    viewModel.setQuery("")
-                    return true
-                }
-            },
-        )
-
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        when (item.itemId) {
-            android.R.id.home -> {
-                finish()
-                true
-            }
-            R.id.action_backup_all -> {
-                val safUri = getSafUri()
-                if (safUri != null) {
-                    viewModel.backupAll(safTreeUri = safUri)
-                } else {
-                    viewModel.backupAll(outputDir = getExternalFilesDir(null) ?: filesDir)
-                }
-                true
-            }
-            R.id.action_show_system -> {
-                includeSystem = !includeSystem
-                item.isChecked = includeSystem
-                viewModel.loadApps(includeSystem)
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
+    /** FORK: backs up exactly the apps the list is showing */
+    private fun backupShown() {
+        val safUri = getSafUri()
+        if (safUri != null) {
+            viewModel.backupAll(shownApps, safTreeUri = safUri)
+        } else {
+            viewModel.backupAll(shownApps, outputDir = getExternalFilesDir(null) ?: filesDir)
         }
+    }
 
     private fun getSafUri(): Uri? =
         ShizukuSettings.getExportDirUri()?.let { uriStr ->
@@ -335,83 +208,158 @@ class AppBackupActivity : AppBarActivity() {
         binding.errorText.visibility = View.GONE
     }
 
-    private fun setUpSortChip(chip: com.google.android.material.chip.Chip) {
-        val arrow =
-            androidx.core.content.ContextCompat
-                .getDrawable(this, R.drawable.ic_outline_arrow_downward_24)
-                ?.mutate()
-        val rotateDrawable =
-            if (arrow != null) {
-                android.graphics.drawable.RotateDrawable().apply {
-                    drawable = arrow
-                    fromDegrees = 0f
-                    toDegrees = 360f
-                    level = if (sortReversed) 5000 else 0
-                }
-            } else {
-                null
-            }
-        sortArrow = rotateDrawable
-        chip.chipIcon = rotateDrawable
+    // ----- FORK: the filter head -----
 
-        fun updateSortUi() {
-            chip.text =
-                when (sortOrder) {
-                    BackupSortOrder.NAME -> getString(R.string.sort_order_name)
-                    BackupSortOrder.PACKAGE -> getString(R.string.sort_order_package)
-                    BackupSortOrder.FROZEN_FIRST -> getString(R.string.sort_order_frozen)
-                }
-            androidx.appcompat.widget.TooltipCompat
-                .setTooltipText(chip, chip.text)
-            rotateDrawable?.let { rd ->
-                val targetLevel = if (sortReversed) 5000 else 0
-                val anim = android.animation.ObjectAnimator.ofInt(rd, "level", rd.level, targetLevel)
-                anim.duration = 200L
-                anim.interpolator =
-                    androidx.interpolator.view.animation
-                        .FastOutSlowInInterpolator()
-                anim.start()
-            }
-        }
-
-        updateSortUi()
-
-        chip.setOnClickListener {
-            HapticUtils.tick(it)
-            val popup = androidx.appcompat.widget.PopupMenu(this, chip)
-            popup.menu.add(0, 1, 0, getString(R.string.sort_order_name)).apply {
-                isCheckable = true
-                isChecked = sortOrder == BackupSortOrder.NAME
-            }
-            popup.menu.add(0, 2, 1, getString(R.string.sort_order_package)).apply {
-                isCheckable = true
-                isChecked = sortOrder == BackupSortOrder.PACKAGE
-            }
-            popup.menu.add(0, 3, 2, getString(R.string.sort_order_frozen)).apply {
-                isCheckable = true
-                isChecked = sortOrder == BackupSortOrder.FROZEN_FIRST
-            }
-
-            popup.setOnMenuItemClickListener { item ->
-                val chosenOrder =
-                    when (item.itemId) {
-                        1 -> BackupSortOrder.NAME
-                        2 -> BackupSortOrder.PACKAGE
-                        3 -> BackupSortOrder.FROZEN_FIRST
-                        else -> BackupSortOrder.NAME
+    private fun setUpFilterHead() {
+        filterHead =
+            FilterHead(
+                this,
+                "backup",
+                object : FilterHead.Listener {
+                    override fun onQuery(text: String) {
+                        searchQuery = text.trim()
+                        applyFilterAndSort()
                     }
-                if (chosenOrder == sortOrder) {
-                    sortReversed = !sortReversed
-                } else {
-                    sortOrder = chosenOrder
-                    sortReversed = false
-                }
-                updateSortUi()
-                applyFilterAndSort()
+
+                    override fun onStates(chosen: Set<String>) {
+                        currentFilter = chosen.firstOrNull()?.let { BackupFilter.valueOf(it) } ?: BackupFilter.ALL
+                        applyFilterAndSort()
+                    }
+
+                    override fun onSister(on: Boolean) {
+                        sisterOnly = on
+                        applyFilterAndSort()
+                    }
+
+                    override fun onChip(
+                        group: String,
+                        chip: String,
+                        on: Boolean,
+                    ) {
+                        if (group == FilterGroups.SORT) {
+                            val order = BackupSortOrder.valueOf(chip)
+                            sortReversed = order == sortOrder && !sortReversed
+                            sortOrder = order
+                        } else {
+                            frozen = if (on) chip == CHIP_FROZEN else null
+                        }
+                        applyFilterAndSort()
+                    }
+
+                    override fun onReset(group: String) {
+                        sortOrder = BackupSortOrder.NAME
+                        sortReversed = false
+                        applyFilterAndSort()
+                    }
+
+                    override fun onClearAll() {
+                        currentFilter = BackupFilter.ALL
+                        sisterOnly = false
+                        frozen = null
+                        onReset(FilterGroups.SORT)
+                    }
+                },
+            )
+        filterHead.setHint(getString(R.string.app_management_search_hint))
+        filterHead.setMenu(
+            fill = { menu ->
+                val item = menu.add(0, 1, 0, getString(R.string.sk_backup_all_shown, shownApps.size))
+                MenuPills.mark(item, SkIcons.Icon.EXPORT, SkIcons.Does.SHARE)
+                item.isEnabled = shownApps.isNotEmpty() && !viewModel.batchRunning.value
+            },
+            onItem = {
+                backupShown()
                 true
-            }
-            popup.show()
+            },
+        )
+        binding.filterHead.addView(filterHead)
+        filterHead.followScrolling(binding.recyclerView)
+        showFilters()
+        lifecycleScope.launch {
+            SisterApps.load(this@AppBackupActivity)
+            if (sisterOnly) applyFilterAndSort()
         }
+    }
+
+    private fun showFilters() {
+        val system = rawApps.count { it.isSystem }
+        val frozenApps = rawApps.count { it.isFrozen }
+        val loaded = rawApps.isNotEmpty()
+        filterHead.show(
+            FilterModel(
+                states =
+                    if (!loaded) {
+                        emptyList()
+                    } else {
+                        listOf(
+                            FilterModel.State(
+                                BackupFilter.USER.name,
+                                getString(R.string.app_management_filter_user),
+                                SkIcons.Icon.PERSON,
+                                FilterStyle.green,
+                                rawApps.size - system,
+                            ),
+                            FilterModel.State(
+                                BackupFilter.SYSTEM.name,
+                                getString(R.string.app_management_filter_system),
+                                SkIcons.Icon.SYSTEM,
+                                FilterStyle.blue,
+                                system,
+                            ),
+                        )
+                    },
+                chosen = if (currentFilter == BackupFilter.ALL) emptySet() else setOf(currentFilter.name),
+                sisterShown = true,
+                sisterOn = sisterOnly,
+                groups =
+                    listOf(
+                        FilterModel.Group(
+                            GROUP_CONDITION,
+                            getString(R.string.sk_filter_condition),
+                            SkIcons.Icon.SNOWFLAKE,
+                            FilterStyle.sky,
+                            listOf(
+                                FilterModel.Chip(
+                                    CHIP_FROZEN,
+                                    getString(R.string.backup_filter_frozen),
+                                    SkIcons.Icon.SNOWFLAKE,
+                                    FilterStyle.sky,
+                                    on = frozen == true,
+                                    count = if (loaded) frozenApps else -1,
+                                    opposite = CHIP_UNFROZEN,
+                                ),
+                                FilterModel.Chip(
+                                    CHIP_UNFROZEN,
+                                    getString(R.string.sk_filter_unfrozen),
+                                    SkIcons.Icon.PLAY,
+                                    FilterStyle.sky,
+                                    on = frozen == false,
+                                    count = if (loaded) rawApps.size - frozenApps else -1,
+                                    opposite = CHIP_FROZEN,
+                                ),
+                            ),
+                        ),
+                        FilterGroups.sort(
+                            this,
+                            listOf(
+                                BackupSortOrder.NAME.name to getString(R.string.sort_order_name),
+                                BackupSortOrder.PACKAGE.name to getString(R.string.sort_order_package),
+                                BackupSortOrder.FROZEN_FIRST.name to getString(R.string.sk_filter_frozen_first),
+                            ),
+                            sortOrder.name,
+                            BackupSortOrder.NAME.name,
+                            sortReversed,
+                        ),
+                    ),
+                found = if (loaded) shownApps.size else -1,
+                total = rawApps.size,
+                defaultPins =
+                    listOf(
+                        FilterModel.pin(GROUP_CONDITION, CHIP_FROZEN),
+                        FilterModel.pin(GROUP_CONDITION, CHIP_UNFROZEN),
+                    ),
+            ),
+        )
     }
 
     private fun applyFilterAndSort() {
@@ -425,8 +373,9 @@ class AppBackupActivity : AppBarActivity() {
                 BackupFilter.ALL -> list
                 BackupFilter.USER -> list.filter { !it.isSystem }
                 BackupFilter.SYSTEM -> list.filter { it.isSystem }
-                BackupFilter.FROZEN -> list.filter { it.isFrozen }
             }
+        frozen?.let { wanted -> list = list.filter { it.isFrozen == wanted } }
+        if (sisterOnly) list = list.filter { SisterApps.isSister(it.packageName) }
 
         val comparator =
             when (sortOrder) {
@@ -436,7 +385,9 @@ class AppBackupActivity : AppBarActivity() {
             }
 
         list = if (sortReversed) list.sortedWith(comparator.reversed()) else list.sortedWith(comparator)
+        shownApps = list
         adapter.submitList(list)
+        showFilters()
         binding.errorText.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
         if (list.isEmpty()) binding.errorText.text = getString(R.string.app_management_empty)
     }
@@ -446,5 +397,11 @@ class AppBackupActivity : AppBarActivity() {
         binding.recyclerView.visibility = View.GONE
         binding.errorText.visibility = View.VISIBLE
         binding.errorText.text = msg
+    }
+
+    private companion object {
+        const val GROUP_CONDITION = "condition"
+        const val CHIP_FROZEN = "frozen"
+        const val CHIP_UNFROZEN = "unfrozen"
     }
 }

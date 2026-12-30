@@ -88,7 +88,7 @@ class AppsBottomDock(
 
     init {
         (controls.parent as? ViewGroup)?.removeView(controls)
-        arrangeForDock()
+        // FORK: the controls are the filter head as it is; upstream swaps its chip row and field here
         selectionCount =
             TextView(activity).apply {
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
@@ -150,22 +150,6 @@ class AppsBottomDock(
         }
         watchKeyboard()
         watchScrolling()
-    }
-
-    // In the dock the category pills come first and the search field sits under them, closest to
-    // the thumb and to the keyboard it opens. Spacing is tightened to suit a floating card.
-    private fun arrangeForDock() {
-        val column = controls as? LinearLayout ?: return
-        val search = column.findViewById<View>(R.id.search_layout) ?: return
-        val pills = (0 until column.childCount).map { column.getChildAt(it) }.firstOrNull { it !== search } ?: return
-        column.removeView(pills)
-        column.addView(pills, 0)
-        pills.setPadding(pills.paddingLeft, dp(6), pills.paddingRight, dp(2))
-        (search.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
-            it.topMargin = dp(2)
-            it.bottomMargin = dp(6)
-            search.layoutParams = it
-        }
     }
 
     private fun actionButton(

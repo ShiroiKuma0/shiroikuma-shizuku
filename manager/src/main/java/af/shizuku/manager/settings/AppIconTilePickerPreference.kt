@@ -78,7 +78,7 @@ class AppIconTilePickerPreference
         private fun getIconOptions(): List<IconOption> {
             val entries = runCatching { context.resources.getStringArray(R.array.app_icon_alias_entries) }.getOrNull()
             return listOf(
-                IconOption("default", entries?.getOrNull(0)?.substringBefore(" (") ?: "Shizuku+", R.mipmap.ic_launcher),
+                IconOption("default", entries?.getOrNull(0)?.substringBefore(" (") ?: context.getString(R.string.app_name), R.mipmap.ic_launcher),
                 IconOption("classic", entries?.getOrNull(1)?.substringBefore(" (") ?: "Classic", R.mipmap.ic_launcher_classic),
                 IconOption("system", entries?.getOrNull(2)?.substringBefore(" (") ?: "System", R.mipmap.ic_launcher_system),
                 IconOption("tools", entries?.getOrNull(3)?.substringBefore(" (") ?: "Tools", R.mipmap.ic_launcher_tools),

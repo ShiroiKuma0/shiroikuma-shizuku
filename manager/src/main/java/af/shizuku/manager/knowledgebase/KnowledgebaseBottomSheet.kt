@@ -131,7 +131,7 @@ class KnowledgebaseBottomSheet : BottomSheetDialogFragment() {
 
         val titleView =
             TextView(context).apply {
-                text = topic.title
+                setText(topic.title)
                 useTextAppearance(com.google.android.material.R.attr.textAppearanceTitleLarge)
                 setTextColor(resolveThemeColor(context, com.google.android.material.R.attr.colorOnSurface, 0xFF000000.toInt()))
             }
@@ -139,7 +139,7 @@ class KnowledgebaseBottomSheet : BottomSheetDialogFragment() {
 
         val subtitleView =
             TextView(context).apply {
-                text = topic.subtitle
+                setText(topic.subtitle)
                 useTextAppearance(com.google.android.material.R.attr.textAppearanceBodyMedium)
                 setTextColor(resolveThemeColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0xFF666666.toInt()))
                 layoutParams =
@@ -199,14 +199,10 @@ class KnowledgebaseBottomSheet : BottomSheetDialogFragment() {
         // Render Markdown content using Markwon
         try {
             val markwon = Markwon.create(context)
-            val markdown =
-                context.assets
-                    .open(topic.assetFileName)
-                    .bufferedReader()
-                    .use { it.readText() }
+            val markdown = topic.readArticle(context)
             markwon.setMarkdown(contentTextView, lead?.let { "$it\n\n---\n\n" }.orEmpty() + markdown)
         } catch (e: Exception) {
-            contentTextView.text = lead ?: topic.subtitle
+            contentTextView.text = lead ?: context.getString(topic.subtitle)
         }
 
         scrollView.addView(contentTextView)

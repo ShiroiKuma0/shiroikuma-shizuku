@@ -41,7 +41,7 @@ public class ShizukuUserServiceManager extends UserServiceManager {
         int callingUid = android.os.Binder.getCallingUid();
         synchronized (scopeLock) {
             if (shellScopeDisabled.test(callingUid)) {
-                throw new SecurityException("Permission denied: an API scope is off for this app in Shizuku+, so it can't start a user service");
+                throw new SecurityException("Permission denied: an API scope is off for this app in 白い熊 雫, so it can't start a user service");
             }
             return super.addUserService(conn, options, callingApiVersion);
         }

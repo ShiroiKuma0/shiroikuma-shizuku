@@ -327,6 +327,9 @@ rows are gone. The Backup & Restore move from Feature Hub to About that came in 
   `hardeningChild` and `DerivedDefaults`. Upstream’s “unset means on” must not come back.
 - **`HomeScreen.kt` is ours whole.** `HomeAdapter` is upstream’s plus our cards: IDs 11 to 16 are
   ours, upstream’s start card is `ID_START = 17` (upstream: 16) and `ID_PLUGINS = 18` (upstream: 15).
+- **R8 is pinned to 9.5.29** (`android.r8.versionOverride` in `gradle.properties`). Upstream’s AGP 9.7.0-alpha01 brings R8
+  9.7.0-alpha02, which broke Markwon in the release build (`ClassCastException` on every text) while
+  all unit tests passed. Before lifting the pin, run the shrunk code on the phone.
 - **Never rename the brand blindly in resources**: `Motion.ShizukuPlus.*` in `themes_overlay.xml` is a
   style name, and replacing it breaks resource linking.
 
@@ -534,6 +537,27 @@ Three traps, each of which already cost a build somewhere in the family:
   root's id. Use `holder.itemView`.
 - **A role colour resource lives in the default `values/` only.** A qualified copy
   (`values-night/`, `values-v30/`) beats the loader.
+
+### The filter look — `shiroikuma/filters/` (2026-12-30, `r3804…+003`)
+
+Every screen that narrows a list carries `FilterHead` (the skill’s section “Filters”): Application
+management, App Backup, App Profiles, the Activity log, one app’s permissions in Permission Manager;
+its app list has the search field only.
+The screen owns the state, answers `FilterHead.Listener` and hands over a fresh `FilterModel`.
+A rebase will try to bring back upstream’s search fields, chip rows, sort chips and title lines there:
+take upstream’s new filter as a chip of our model instead. Colours are the role section `filters`,
+measures the `KEY_FILTER_*` knobs, order, pins and fold state the keys `sk_fl.*` — ids in a
+`FilterModel` are stored in them, so a shipped id is never renamed. `FilterHeadScreenshotTest` draws
+the head without a phone: `./gradlew :manager:testShizukuplusDebugUnitTest -PuiScreenshots --tests
+'*FilterHeadScreenshotTest'` → `manager/build/outputs/filter-head/`.
+
+- `AppsBottomDock.arrangeForDock` is removed; the head moves into the dock as it is.
+- `AppProfilesActivity` extends `AppActivity` (upstream: `AppCompatActivity`, outside every theme).
+- `BackupViewModel` has no query of its own; `backupAll` takes the list to back up.
+- The help articles in `assets/knowledgebase/` are ours in wording and facts: re-check them after a
+  sync for upstream’s name, crash reporting, VirusTotal and `af.shizuku.plus.api`.
+  `knowledgebase/ja/` holds the Japanese ones, picked by the string `sk_help_language`; a change
+  upstream makes to an article goes into both. `HelpArticlesTest` guards names, headings and raw Markdown.
 
 **Strings.** The page's texts are in `values/strings_sk_page.xml`, the policy texts in
 `strings_sk_policy.xml`, the role labels in the generated `strings_sk_roles.xml`; each has its

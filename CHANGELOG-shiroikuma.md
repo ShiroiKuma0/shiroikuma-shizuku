@@ -10,6 +10,66 @@ that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+004 — 2026-12-30
+
+### 白い熊 雫
+
+- **The help articles are in Japanese** when the app is, with their titles and descriptions. All
+  five are translated in full, and they use the same names for buttons and settings as the app.
+- In both languages the articles now name the buttons that exist: the SU Bridge is set up and
+  removed in Settings → Root & compatibility → Root compatibility hub.
+- **Permission Manager: the permissions of one app have our filter look too**: a search field with
+  the count, a bar with Granted and Revoked, the filters Privileged and Runtime, and the sorting,
+  which can now be turned round.
+- **The icon studio suggests our names**: “白い熊 雫”, “雫” and “Shizuku”, as pills. Upstream’s are gone.
+
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+003 — 2026-12-30
+
+### 白い熊 雫
+
+- **One filter look on every screen that narrows a list**: Application management, App Backup,
+  App Profiles and the Activity log. From the top: the search field with the count (“21 / 23”) and
+  the ⋮ in it; a bar whose coloured segments show how the items divide, and choose a state by a tap;
+  a row with 族, what is on as chips with ✕, “✕ All” and the fold button with a number; and,
+  unfolded, all filters in lines — State, Show, Group by, Sort by — in two sizes.
+- **Chips can be dragged**: within their line to rearrange, up into the row to pin, back down to
+  unpin. Lines move by their heading. A chip that is held and let go says what it does. Each screen
+  remembers its order, its pins and whether it is unfolded.
+- **族 shows the sister apps only**, in the Activity log what they did.
+- **The title line is gone from these four screens**, and with it the back arrow: back is the system
+  gesture. The buttons of that line are in the ⋮.
+- **App Backup**: system apps are always in the list, and “User” and “System” divide it, so “Show
+  system apps” is gone. New: “Unfrozen”. **“Back up the … apps shown” backs up exactly the apps the
+  list is showing**, whatever is chosen or searched for.
+- **Activity log**: several event types can be on at once in the unfolded filters; a tap on the bar
+  chooses just one. The events that do not occur are not offered.
+- **App Profiles follows our theme**: until now the whole screen was grey. Its state buttons are
+  framed pills, red for Block and green for Allow.
+- **Permission Manager** has the same search field with the count.
+- **UI page**: a new section “Filters” with a live sample, 16 measures, 18 colours and a reset, and
+  “Reset filter order” under Maintenance. It is exported and imported as the category “filters”.
+- “Toggle all” in Application management is no longer cut off at the bottom.
+- **The help articles speak of this app** and no longer of upstream’s: no crash reporting, no
+  VirusTotal or Pithus look-ups, the setup of `rish` by the card on the Home screen, the right
+  package name for a VPN’s bypass list, and device hardening where it is and off by default.
+- Messages that the server sends to a refused app name 白い熊 雫.
+- The Compat Hub and Dhizuku Compat have Japanese texts, and Dhizuku Compat carries our name.
+
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+002 — 2026-12-30
+
+### 白い熊 雫
+
+- **“What’s New” shows the release notes again.** In `+000` the notes were in the app, but its
+  Markdown formatter was broken by the alpha version of the R8 shrinker that upstream’s new build
+  tools bring, and the dialog said that the notes could not be loaded. The build uses R8 9.5.29
+  again, the version of the last good build.
+- The same fault cut the built-in help articles down to their summary and would have closed the app
+  when “Check for updates” found a newer release. Both are repaired.
+- **If formatting ever fails, the notes are shown as plain text** in “What’s New” and in “Update
+  available”.
+- `+001` was built with the faulty shrinker once more and was never delivered.
+- Everything else is as in `+000`: the changes of the `r3804` sync are listed in the section below.
+
 ## 13.7.0.r3804+2026-12-29.13-42.g5527db29+000 — 2026-12-30
 
 ### 白い熊 雫

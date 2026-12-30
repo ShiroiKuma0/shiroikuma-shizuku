@@ -1,5 +1,6 @@
 package af.shizuku.manager.backup
 
+import af.shizuku.manager.R
 import af.shizuku.manager.utils.EnvironmentUtils
 import af.shizuku.manager.utils.ShizukuStateMachine
 import android.app.Application
@@ -87,26 +88,6 @@ class BackupViewModel(
     private val _batchRunning = MutableStateFlow(false)
     val batchRunning: StateFlow<Boolean> = _batchRunning
 
-    @Volatile private var allApps: List<AppEntry> = emptyList()
-    private val _query = MutableStateFlow("")
-
-    fun setQuery(q: String) {
-        _query.value = q
-        applyFilter()
-    }
-
-    private fun applyFilter() {
-        if (allApps.isEmpty()) return
-        val q = _query.value.trim().lowercase()
-        val filtered =
-            if (q.isEmpty()) {
-                allApps
-            } else {
-                allApps.filter { it.label.lowercase().contains(q) || it.packageName.lowercase().contains(q) }
-            }
-        _state.value = UiState.Loaded(filtered)
-    }
-
     fun loadApps(includeSystem: Boolean = false) {
         _state.value = UiState.Loading
         viewModelScope.launch(Dispatchers.IO) {
@@ -139,8 +120,7 @@ class BackupViewModel(
                                 isFrozen = b.getBoolean("isFrozen", false),
                             )
                         }.sortedBy { it.label.lowercase() }
-                allApps = entries
-                applyFilter()
+                _state.value = UiState.Loaded(entries)
             } catch (e: Exception) {
                 Timber.e(e, "loadApps failed")
                 _state.value = UiState.Error(e.message ?: "Unknown error")
@@ -241,9 +221,9 @@ class BackupViewModel(
                 val outputDesc =
                     if (safTreeUri != null) {
                         EnvironmentUtils.resolveExportedPath(pkg)
-                            ?: safTreeUri.lastPathSegment ?: "backup folder"
+                            ?: safTreeUri.lastPathSegment ?: getApplication<Application>().getString(R.string.sk_backup_directory)
                     } else {
-                        outputDir?.absolutePath ?: "backup folder"
+                        outputDir?.absolutePath ?: getApplication<Application>().getString(R.string.sk_backup_directory)
                     }
                 if (backedUpSomething) {
                     _events.emit(BackupEvent.BackupComplete(pkg, outputDesc))
@@ -306,15 +286,15 @@ class BackupViewModel(
     }
 
     /**
-     * Sequentially backs up all currently loaded user apps. Emits [BackupEvent.BatchComplete]
+     * Sequentially backs up [apps] — FORK: exactly the ones the list is showing. Emits [BackupEvent.BatchComplete]
      * when done, or individual [BackupEvent.Failure] events for apps that fail.
      */
     fun backupAll(
+        apps: List<AppEntry>,
         outputDir: File? = null,
         safTreeUri: Uri? = null,
     ) {
-        if (_batchRunning.value) return
-        val apps = allApps.ifEmpty { return }
+        if (_batchRunning.value || apps.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
             _batchRunning.value = true
             var succeeded = 0
@@ -393,9 +373,9 @@ class BackupViewModel(
             }
             val outputDesc =
                 if (safTreeUri != null) {
-                    EnvironmentUtils.resolveExportedPath("") ?: safTreeUri.lastPathSegment ?: "backup folder"
+                    EnvironmentUtils.resolveExportedPath("") ?: safTreeUri.lastPathSegment ?: getApplication<Application>().getString(R.string.sk_backup_directory)
                 } else {
-                    outputDir?.absolutePath ?: "backup folder"
+                    outputDir?.absolutePath ?: getApplication<Application>().getString(R.string.sk_backup_directory)
                 }
             _events.emit(BackupEvent.BatchComplete(succeeded, failed, outputDesc.trimEnd('/')))
             _batchRunning.value = false
@@ -475,9 +455,10 @@ class BackupViewModel(
                         ShizukuPlusAPI.BackupRestorePlus.freezeApp(pkg)
                         true
                     }
-                // Update master list so subsequent filter/search retains the new frozen state.
-                allApps = allApps.map { if (it.packageName == pkg) it.copy(isFrozen = nowFrozen) else it }
-                applyFilter()
+                // The list keeps the new frozen state for the next filter or search.
+                (_state.value as? UiState.Loaded)?.let { loaded ->
+                    _state.value = UiState.Loaded(loaded.apps.map { if (it.packageName == pkg) it.copy(isFrozen = nowFrozen) else it })
+                }
                 _events.emit(BackupEvent.FreezeChanged(pkg, nowFrozen))
             } catch (e: Exception) {
                 Timber.e(e, "toggleFreeze failed for $pkg")

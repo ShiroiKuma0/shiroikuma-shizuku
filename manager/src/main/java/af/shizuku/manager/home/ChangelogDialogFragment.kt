@@ -89,15 +89,16 @@ class ChangelogDialogFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val rawNotes = arguments?.getString(ARG_NOTES)
         val versionName = arguments?.getString(ARG_VERSION_NAME) ?: ""
-        val markwon = Markwon.create(requireContext())
+        val notes = rawNotes?.let { formatForDialog(it) }?.takeIf { it.isNotBlank() }
 
         val message: CharSequence = try {
-            rawNotes?.let { formatForDialog(it) }?.takeIf { it.isNotBlank() }
-                ?.let { markwon.toMarkdown(it) }
+            notes?.let { Markwon.create(requireContext()).toMarkdown(it) }
                 ?: getString(R.string.changelog_fallback_message)
         } catch (e: Exception) {
-            Timber.w(e, "Failed to format release notes for dialog")
-            getString(R.string.changelog_fallback_message)
+            // The notes are there, only the formatting failed: show them plain. Log.e because
+            // Timber is unarmed in release and EMUI keeps nothing below error level.
+            android.util.Log.e(TAG, "Failed to format release notes for dialog", e)
+            notes ?: getString(R.string.changelog_fallback_message)
         }
 
         val dialog = MaterialAlertDialogBuilder(requireContext())
