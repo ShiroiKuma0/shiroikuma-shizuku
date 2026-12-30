@@ -16,7 +16,7 @@ shipped has been removed — with **major additions**: a full **白い熊 雫 UI
 authorized sister apps, and the house look driven through every screen. Installs as
 `shiroikuma.shizuku`.
 
-**📥 Latest release: [`13.7.0.r3804+2026-12-29.13-42.g5527db29+004`](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases)
+**📥 Latest release: [`13.7.0.r3804+2026-12-29.13-42.g5527db29+005`](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-shizuku/releases)
 
 **🌐 Languages:** **English** · [Simplified Chinese](README.zh-CN.md)
 
@@ -176,7 +176,7 @@ title row when folded. Fold state persists across relaunches, and everything sta
 `custom` is rebased onto upstream's branch tip, so the fork's base is an arbitrary upstream commit —
 and the upstream version pinned in `gradle.properties` is maintained by hand, so it can go stale
 without anyone noticing. The version now appends the base commit's **date and sha**, read from
-`git merge-base HEAD master`, so `13.6.0.r2201.2026-08-01.g14550b5e+004` says exactly which upstream
+`git merge-base HEAD master`, so `13.6.0.r2201.2026-08-01.g14550b5e+005` says exactly which upstream
 code is inside. It moves only on a sync; the date is there so builds sort chronologically, since a
 bare sha orders them at random.
 
@@ -368,8 +368,8 @@ fork (our own commits would inflate it). The upstream numbers are pinned in `gra
 refreshed on each sync; `BUILD_NUMBER` is this fork's increment:
 
 - `versionName = <UPSTREAM_VERSION_NAME>+<base commit date and time>.g<base sha>+<BUILD_NUMBER>` →
-  `13.7.0.r3804+2026-12-29.13-42.g5527db29+004`
-- `versionCode = FORK_VERSION_CODE`, a plain number, one higher with every build → `35110008`
+  `13.7.0.r3804+2026-12-29.13-42.g5527db29+005`
+- `versionCode = FORK_VERSION_CODE`, a plain number, one higher with every build → `35110009`
 
 Single-ABI **arm64-v8a**; upstream packages a universal APK. Release tags carry **no `v` prefix** and
 equal the fork `versionName` exactly, so the in-app update check never re-offers an installed build.
