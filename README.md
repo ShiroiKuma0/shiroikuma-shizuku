@@ -176,7 +176,7 @@ title row when folded. Fold state persists across relaunches, and everything sta
 `custom` is rebased onto upstream's branch tip, so the fork's base is an arbitrary upstream commit —
 and the upstream version pinned in `gradle.properties` is maintained by hand, so it can go stale
 without anyone noticing. The version now appends the base commit's **date and sha**, read from
-`git merge-base HEAD master`, so `13.6.0.r2201.2026-08-01.g14550b5e+005` says exactly which upstream
+`git merge-base HEAD master`, so `13.6.0.r2201.2026-08-01.g14550b5e+004` says exactly which upstream
 code is inside. It moves only on a sync; the date is there so builds sort chronologically, since a
 bare sha orders them at random.
 
