@@ -1,6 +1,5 @@
 package af.shizuku.manager.shiroikuma
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -16,13 +15,16 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
-import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import af.shizuku.manager.R
+import af.shizuku.manager.shiroikuma.files.SkChooseDirectory
+import af.shizuku.manager.shiroikuma.files.SkFileChoice
+import af.shizuku.manager.shiroikuma.files.SkFileKind
+import af.shizuku.manager.shiroikuma.files.SkOpenFile
+import androidx.activity.ComponentActivity
 import af.shizuku.manager.shiroikuma.chrome.Pills
 import af.shizuku.manager.shiroikuma.chrome.SkIcons
 import af.shizuku.manager.shiroikuma.chrome.SkInk
@@ -45,7 +47,7 @@ import java.io.File
  * - **Failures** ("Export failed…", "No categories selected.") leave the panel open.
  */
 class ExportImportPanel(
-    private val activity: Activity,
+    private val activity: ComponentActivity,
     /** Called when the whole chain should close — the panel and the UI settings page behind it. */
     private val onCloseAll: () -> Unit,
     /** Called when the backup directory was set: the page's own row shows it */
@@ -265,18 +267,9 @@ class ExportImportPanel(
             ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), str(R.string.sk_exim_none_selected))
             return
         }
-        val backups = ShiroikumaBackup.listBackups(ShiroikumaBackup.exportDir(context))
-        if (backups.isEmpty()) {
-            ShiroikumaDialogs.ok(context, str(R.string.sk_exim_import), str(R.string.sk_exim_no_backups))
-            return
+        SkFileChoice.ask(activity, SkOpenFile(R.string.sk_files_for_import, SkFileKind.ZIP) { SkFileChoice.backups(it) }, emptyArray()) { uri ->
+            uri.path?.let { runImport(File(it)) }
         }
-        val names = backups.map { it.name }.toTypedArray()
-        AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle(R.string.sk_exim_pick_backup)
-            .setItems(names) { _, which -> runImport(backups[which]) }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-            .also { ShiroikumaDialogs.style(it) }
     }
 
     private fun runImport(file: File) {
@@ -343,56 +336,19 @@ class ExportImportPanel(
         return true
     }
 
+    /** The directory is chosen, made or typed in the file dialog. A path is needed, so Android's picker is no way here */
     private fun editDir() {
-        val current = ShiroikumaUiPrefs.getString(context, ShiroikumaUiPrefs.KEY_EXPORT_DIR)
-        val input = EditText(context).apply {
-            setText(current)
-            hint = "/storage/emulated/0/…"
-            setSingleLine()
-            setTextColor(SkRoles[SkRole.FIELD_TEXT])
-            setHintTextColor(SkRoles[SkRole.FIELD_HINT])
+        if (!hasAllFilesAccess()) {
+            requestAllFilesAccess()
+            return
         }
-        val box = FrameLayout(context).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(input) }
-        AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle(R.string.sk_exim_dir_label)
-            .setMessage(R.string.sk_exim_dir_message)
-            .setView(box)
-            .setPositiveButton(R.string.sk_exim_save) { _, _ -> saveDir(input.text.toString()) }
-            .setNeutralButton(R.string.sk_exim_browse) { _, _ ->
-                val start = current.takeIf { it.isNotBlank() }?.let { File(it) }?.takeIf { it.isDirectory }
-                    ?: Environment.getExternalStorageDirectory()
-                browseForDirectory(start) { picked -> saveDir(picked.absolutePath) }
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-            .also { ShiroikumaDialogs.style(it) }
+        SkFileChoice.ask(activity, SkChooseDirectory(R.string.sk_files_for_backups) { SkFileChoice.backups(it) }, null) { uri -> uri.path?.let(::saveDir) }
     }
 
     private fun saveDir(path: String) {
         ShiroikumaUiPrefs.setString(context, ShiroikumaUiPrefs.KEY_EXPORT_DIR, path.trim())
         rebuild()
         onDirectoryChanged()
-    }
-
-    private fun browseForDirectory(dir: File, onPick: (File) -> Unit) {
-        if (!hasAllFilesAccess()) {
-            requestAllFilesAccess(); return
-        }
-        val subDirs = dir.listFiles { f -> f.isDirectory }?.sortedBy { it.name.lowercase() } ?: emptyList()
-        val labels = mutableListOf<String>()
-        val targets = mutableListOf<File?>()
-        labels.add("✓ " + str(R.string.sk_exim_use_this_dir)); targets.add(null)
-        dir.parentFile?.let { labels.add(".. (${it.name.ifBlank { "/" }})"); targets.add(it) }
-        subDirs.forEach { labels.add("📁 ${it.name}"); targets.add(it) }
-        AlertDialog.Builder(context, R.style.Theme_Shiroikuma_Dialog)
-            .setTitle(dir.absolutePath)
-            .setItems(labels.toTypedArray()) { _, which ->
-                val t = targets[which]
-                if (t == null) onPick(dir) else browseForDirectory(t, onPick)
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-            .also { ShiroikumaDialogs.style(it) }
     }
 
     private fun hasAllFilesAccess(): Boolean = Environment.isExternalStorageManager()

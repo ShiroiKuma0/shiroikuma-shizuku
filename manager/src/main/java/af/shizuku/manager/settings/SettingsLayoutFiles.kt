@@ -69,7 +69,8 @@ object SettingsLayoutFiles {
             }
         } catch (_: Exception) {
             null
-        } ?: context.getString(R.string.settings_layout_imported_name)
+        } ?: uri.takeIf { it.scheme == "file" }?.lastPathSegment // FORK: from our own file dialog
+            ?: context.getString(R.string.settings_layout_imported_name)
 
     private fun fail(
         context: Context,

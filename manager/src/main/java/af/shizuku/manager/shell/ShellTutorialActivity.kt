@@ -6,12 +6,13 @@ import af.shizuku.manager.ShizukuSettings
 import af.shizuku.manager.databinding.TerminalTutorialActivityBinding
 import af.shizuku.manager.ktx.toHtml
 import af.shizuku.manager.shiroikuma.ShiroikumaToast
+import af.shizuku.manager.shiroikuma.files.SkChooseDirectory
+import af.shizuku.manager.shiroikuma.files.SkFileChoice
 import af.shizuku.manager.utils.CustomTabsHelper
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
 import android.view.View
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import rikka.compatibility.DeviceCompatibility
 import rikka.html.text.HtmlCompat
@@ -32,8 +33,14 @@ class ShellTutorialActivity : AppBarActivity() {
     private lateinit var binding: TerminalTutorialActivityBinding
 
     private val openDocumentsTree =
-        registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree: Uri? ->
+        registerForActivityResult(SkChooseDirectory(R.string.sk_files_for_rish) { SkFileChoice.exportedTo() }) { tree: Uri? -> // FORK
             if (tree == null) return@registerForActivityResult
+
+            // FORK: a real path from our own dialog. It is stored in the form upstream's readers know.
+            if (tree.scheme == "file") {
+                exportTo(java.io.File(tree.path!!))
+                return@registerForActivityResult
+            }
 
             // Persist the permission across reboots so the URI stays usable in AppBackupActivity
             // and EnvironmentUtils.resolveExportedPath(). Wrap in runCatching because some providers
@@ -125,6 +132,30 @@ class ShellTutorialActivity : AppBarActivity() {
             val successCount = results.count { it }
             val totalCount = results.size
 
+            exported(tree, successCount, totalCount)
+        }
+
+    /** FORK: writes the files into a real directory; what an earlier export left there is replaced */
+    private fun exportTo(dir: java.io.File) {
+        val wanted = listOfNotNull(SH_NAME, DEX_NAME, PLUS_NAME, SU_NAME.takeIf { ShizukuSettings.isTerminalExportSuEnabled() })
+        (listOf(SH_NAME, DEX_NAME, PLUS_NAME, SU_NAME) - wanted.toSet()).forEach { runCatching { java.io.File(dir, it).delete() } }
+        val done =
+            wanted.count { name ->
+                runCatching {
+                    // an older one may belong to another app or be read-only: it goes first
+                    val file = java.io.File(dir, name).apply { delete() }
+                    assets.open(name).use { input -> file.outputStream().use { input.copyTo(it) } }
+                    file.length() > 0
+                }.onFailure { Timber.tag(TAG).w(it, "could not write $name") }.getOrDefault(false)
+            }
+        exported(af.shizuku.manager.shiroikuma.files.SkFiles.tree(dir), done, wanted.size)
+    }
+
+    private fun exported(
+        tree: Uri,
+        successCount: Int,
+        totalCount: Int,
+    ) {
             ShizukuSettings.setExportDirUri(tree.toString())
             updateCommandTexts()
 

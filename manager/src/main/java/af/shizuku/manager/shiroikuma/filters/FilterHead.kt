@@ -157,6 +157,14 @@ class FilterHead(
 
     // ------------------------------------------------------------------- set-up by the screen
 
+    /** Told when the fold-under is unfolded or folded */
+    var onFolded: ((Boolean) -> Unit)? = null
+
+    /** For a screen that has a search field of its own (the file dialog) */
+    fun withoutSearch() {
+        searchRow.visibility = View.GONE
+    }
+
     fun setHint(hint: CharSequence) {
         field.hint = hint
     }
@@ -226,12 +234,15 @@ class FilterHead(
     }
 
     private fun showPanel() {
-        val visible = open && !away && hasFilters()
+        val visible = open && !away && hasPanel()
         panel.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
     /** A screen that only searches has neither row nor fold-under */
     private fun hasFilters() = model.states.isNotEmpty() || model.groups.isNotEmpty() || model.sisterShown
+
+    /** 族 alone has its button in the row: a panel under it would be empty */
+    private fun hasPanel() = model.states.isNotEmpty() || model.groups.isNotEmpty()
 
     private fun setOpen(value: Boolean) {
         open = value
@@ -240,6 +251,7 @@ class FilterHead(
         FilterLookPrefs.setOpen(context, screen, value)
         if (value) scrollToChosen = true
         render()
+        onFolded?.invoke(value)
     }
 
     override fun onWindowVisibilityChanged(visibility: Int) {
@@ -347,14 +359,16 @@ class FilterHead(
 
     /**
      * A sideways list ends at its own edges, softly. The rows do not clip their children (the glow
-     * and the badge reach out of them), so the scrolled chips have to be cut off here.
+     * and the badge reach out of them), so the scrolled chips have to be cut off here:
+     * at the left and the right only, above and below there stays room for the glow.
      */
     private fun keepInside(scroller: HorizontalScrollView) {
         scroller.isHorizontalScrollBarEnabled = false
         scroller.isHorizontalFadingEdgeEnabled = true
         scroller.setFadingEdgeLength(dp(18f))
+        scroller.clipChildren = false
         scroller.addOnLayoutChangeListener { v, left, top, right, bottom, _, _, _, _ ->
-            v.clipBounds = Rect(0, 0, right - left, bottom - top)
+            v.clipBounds = Rect(0, -dp(12f), right - left, bottom - top + dp(12f))
         }
     }
 
@@ -532,6 +546,7 @@ class FilterHead(
         clearAll.contentDescription = context.getString(R.string.sk_filter_clear_all)
 
         fold.layoutParams = LayoutParams(round, round)
+        fold.visibility = if (hasPanel()) View.VISIBLE else View.GONE
         fold.contentDescription = context.getString(if (open) R.string.sk_filter_fold_close else R.string.sk_filter_fold_open)
         chevron.layoutParams = FrameLayout.LayoutParams(round, round)
         chevron.setImageDrawable(chevronIcon(open, 20f))

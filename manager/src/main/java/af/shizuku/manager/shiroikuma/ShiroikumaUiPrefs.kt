@@ -49,6 +49,9 @@ object ShiroikumaUiPrefs {
         /** The filter head: its measures, and every screen's own order, pins and fold state */
         FILTERS("filters", "絞り込み — Filters", af.shizuku.manager.R.string.sk_cat_filters),
 
+        /** What the file dialog and the share dialog remember: looks, order, the tag list, the share targets */
+        PANELS("panels", "ダイアログ — File and share dialogs", af.shizuku.manager.R.string.sk_cat_panels),
+
         /** The arrangement of the UI page: section order and fold state */
         PAGE("page", "配置 — Page layout", af.shizuku.manager.R.string.sk_cat_page),
     }
@@ -128,6 +131,9 @@ object ShiroikumaUiPrefs {
 
     /** What the filter heads remember per screen — see `filters/FilterLookPrefs` */
     const val FILTER_STATE_PREFIX = "sk_fl."
+
+    /** What the file dialog and the share dialog remember (category PANELS) */
+    const val PANEL_STATE_PREFIX = "sk_pn."
 
     // ---------------------------------------------------------------------------------------
     // Export/import
@@ -285,6 +291,9 @@ object ShiroikumaUiPrefs {
         if (category == Category.FILTERS) {
             prefs(context).all.keys.filter { it.startsWith(FILTER_STATE_PREFIX) }.forEach { editor.remove(it) }
         }
+        if (category == Category.PANELS) {
+            prefs(context).all.keys.filter { it.startsWith(PANEL_STATE_PREFIX) }.forEach { editor.remove(it) }
+        }
         // the page's arrangement and the language are not "settings to reset" with the knobs
         editor.apply()
     }
@@ -300,6 +309,7 @@ object ShiroikumaUiPrefs {
             // so an import leaves it following the foundation colours
             Category.COLOURS -> knobs + roleKeys.filter { it !in knobs && all[it] is Int }.associateWith { all[it] }
             Category.FILTERS -> knobs + all.filterKeys { it.startsWith(FILTER_STATE_PREFIX) }
+            Category.PANELS -> all.filterKeys { it.startsWith(PANEL_STATE_PREFIX) }
             Category.PAGE -> PAGE_KEYS.filter { all[it] is String }.associateWith { all[it] }
             else -> knobs
         }
@@ -315,6 +325,12 @@ object ShiroikumaUiPrefs {
                 key.startsWith(FILTER_STATE_PREFIX) ->
                     when (value) {
                         is Boolean -> editor.putBoolean(key, value)
+                        is String -> editor.putString(key, value)
+                    }
+                key.startsWith(PANEL_STATE_PREFIX) ->
+                    when (value) {
+                        is Boolean -> editor.putBoolean(key, value)
+                        is Number -> editor.putInt(key, value.toInt())
                         is String -> editor.putString(key, value)
                     }
                 key in BOOL_DEFAULTS -> (value as? Boolean)?.let { editor.putBoolean(key, it) }

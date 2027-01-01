@@ -9,7 +9,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
+import af.shizuku.manager.shiroikuma.files.SkFileKind
+import af.shizuku.manager.shiroikuma.files.SkOpenFile
+import af.shizuku.manager.shiroikuma.files.SkFiles
+import af.shizuku.manager.shiroikuma.files.SkTagStore
 import androidx.annotation.StringRes
 import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
@@ -58,7 +61,7 @@ import af.shizuku.manager.shiroikuma.chrome.SkTone
  */
 class ShiroikumaUiFragment : BaseSettingsFragment() {
     private val importFont =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        registerForActivityResult(SkOpenFile(R.string.sk_files_kind_font, SkFileKind.FONT)) { uri ->
             if (uri != null) {
                 val name = ShiroikumaFonts.importFont(requireContext(), uri)
                 if (name != null) {
@@ -71,6 +74,14 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
                         getString(R.string.sk_page_font_import_failed),
                     )
                 }
+            }
+        }
+
+    private val chooseTagList =
+        registerForActivityResult(SkOpenFile(R.string.sk_files_for_tags, SkFileKind.ORG) { SkTagStore.path.takeIf { it.isNotEmpty() }?.let { java.io.File(it).parentFile } }) { uri ->
+            uri?.path?.takeIf { uri.scheme == "file" }?.let {
+                SkTagStore.store(requireContext(), it)
+                rebuildSoon()
             }
         }
 
@@ -229,6 +240,7 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
                     when (section.key) {
                         "page" -> fillPage(cat)
                         "filters" -> fillFilters(cat)
+                        "files" -> fillFiles(cat)
                         else -> addRoleRows(cat, level = 2)
                     }
                 }
@@ -351,6 +363,14 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
     }
 
     /** [rebuild] from inside a row's own listener: after it has returned, never under its feet */
+    /** The access to all files as its row shows it: it is given on a page of the system */
+    private var shownAccess: Boolean? = null
+
+    override fun onResume() {
+        super.onResume()
+        if (shownAccess != null && shownAccess != SkFiles.allowed) rebuildSoon()
+    }
+
     private fun rebuildSoon() {
         val v = view
         if (v != null) v.post { rebuild() } else rebuild()
@@ -584,6 +604,51 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
         slider(cat, R.string.sk_page_filter_panel_frame, p.KEY_FILTER_PANEL_FRAME, Icon.LAYERS, level = 3)
         slider(cat, R.string.sk_page_filter_panel_radius, p.KEY_FILTER_PANEL_RADIUS, Icon.KEYCAP, level = 3)
         resetRow(cat, R.string.sk_page_reset_filters, ShiroikumaUiPrefs.Category.FILTERS)
+        addRoleRows(cat, level = 3, heading = R.string.sk_page_sub_colours)
+    }
+
+    /** The file dialog: the tag list its search reads, then the colours */
+    private fun fillFiles(cat: SkSectionCategory) {
+        val ctx = requireContext()
+        SkTagStore.load(ctx)
+        shownAccess = SkFiles.allowed
+        if (SkFiles.askable) {
+            cat.addPreference(
+                SkRow(
+                    ctx,
+                    SkRowLook(Icon.DIRECTORY, if (SkFiles.allowed) Does.CONNECT else Does.BLOCK, pill = SkRowLook.Pill.REGULAR, opens = true) { SkFiles.openSettings(ctx) },
+                ).apply {
+                    key = "sk_ui_files_access"
+                    setTitle(R.string.sk_files_access)
+                    setSummary(if (SkFiles.allowed) R.string.sk_files_access_is else R.string.sk_files_access_is_not)
+                },
+            )
+        }
+        val set = SkTagStore.path
+        cat.addPreference(
+            SkRow(
+                ctx,
+                SkRowLook(Icon.TAG, Does.CONTACT, pill = SkRowLook.Pill.REGULAR, opens = true) { chooseTagList.launch(arrayOf("*/*")) },
+            ).apply {
+                key = "sk_ui_tag_list"
+                setTitle(R.string.sk_tag_list)
+                summary = getString(R.string.sk_tag_list_note) + "\n" + set.ifEmpty { getString(R.string.sk_tag_list_none) }
+            },
+        )
+        if (set.isNotEmpty()) {
+            cat.addPreference(
+                SkRow(
+                    ctx,
+                    SkRowLook(Icon.CLOSE, Does.BLOCK, pill = SkRowLook.Pill.REGULAR) {
+                        SkTagStore.store(ctx, "")
+                        rebuildSoon()
+                    },
+                ).apply {
+                    key = "sk_ui_tag_list_clear"
+                    setTitle(R.string.sk_tag_list_clear)
+                },
+            )
+        }
         addRoleRows(cat, level = 3, heading = R.string.sk_page_sub_colours)
     }
 
@@ -892,6 +957,8 @@ class ShiroikumaUiFragment : BaseSettingsFragment() {
                 "sliders" to (Icon.SLIDERS to SkTone.CONTROLS),
                 "filters" to (Icon.FUNNEL to SkTone.CONTROLS),
                 "dialogs" to (Icon.COPY to SkTone.REACH),
+                "files" to (Icon.DIRECTORY to SkTone.FRAME),
+                "share" to (Icon.SHARE to SkTone.REACH),
                 "menus" to (Icon.LIST to SkTone.REACH),
                 "sheets" to (Icon.INFO to SkTone.REACH),
                 "widgets" to (Icon.DEVICE to SkTone.REACH),

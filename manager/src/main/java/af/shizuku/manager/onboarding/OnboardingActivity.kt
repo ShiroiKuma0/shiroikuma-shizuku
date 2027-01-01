@@ -167,7 +167,7 @@ class OnboardingActivity : AppActivity() {
 
     private val backupPickerLauncher =
         registerForActivityResult(
-            ActivityResultContracts.OpenDocument(),
+            af.shizuku.manager.shiroikuma.files.SkOpenFile(R.string.sk_files_for_settings, af.shizuku.manager.shiroikuma.files.SkFileKind.JSON),
         ) { uri ->
             if (uri != null) {
                 lifecycleScope.launch {
@@ -952,7 +952,7 @@ class OnboardingActivity : AppActivity() {
         // A new install has nothing to catch up on: What's New starts with the next update.
         ShizukuSettings.setLastSeenChangelogVersion(currentCode)
         if (isTaskRoot || !isNewFeaturesOnly) {
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this, MainActivity::class.java).putExtra(af.shizuku.manager.shiroikuma.files.SkFileAccess.EXTRA_AFTER_FIRST_RUN, true)) // FORK
         }
         finish()
     }
@@ -1350,11 +1350,10 @@ class OnboardingActivity : AppActivity() {
                 }
             }.setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(R.string.home_adb_dialog_view_command_button_send) { _, _ ->
-                var intent = Intent(Intent.ACTION_SEND)
+                val intent = Intent(Intent.ACTION_SEND)
                 intent.type = "text/plain"
                 intent.putExtra(Intent.EXTRA_TEXT, Starter.adbCommand)
-                intent = Intent.createChooser(intent, getString(R.string.home_adb_dialog_view_command_button_send))
-                startActivity(intent)
+                af.shizuku.manager.shiroikuma.share.SkShare.show(this, intent) // FORK
             }.showHouse()
     }
 }

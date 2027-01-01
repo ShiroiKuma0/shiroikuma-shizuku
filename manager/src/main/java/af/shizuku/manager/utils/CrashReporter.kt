@@ -179,7 +179,7 @@ object CrashReporter {
                 putExtra(android.content.Intent.EXTRA_STREAM, uri)
                 addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(android.content.Intent.createChooser(intent, "Share Crash Report"))
+        af.shizuku.manager.shiroikuma.share.SkShare.show(context, intent) // FORK
     }
 }
 

@@ -308,7 +308,7 @@ private fun StudioContent(
     }
 
     val gallery =
-        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        rememberLauncherForActivityResult(af.shizuku.manager.shiroikuma.files.SkOpenPicture(R.string.sk_files_for_picture)) { uri ->
             if (uri != null) importUri(uri)
         }
 

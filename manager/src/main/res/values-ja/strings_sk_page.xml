@@ -122,16 +122,10 @@
     <string name="sk_exim_export_failed">エクスポートに失敗しました — %1$s</string>
     <string name="sk_exim_import_failed">インポートに失敗しました — %1$s</string>
     <string name="sk_exim_unknown_error">不明なエラー</string>
-    <string name="sk_exim_no_backups">このディレクトリにバックアップが見つかりません。</string>
-    <string name="sk_exim_pick_backup">バックアップを選ぶ</string>
     <string name="sk_exim_restart_note">すべての変更を反映するには、アプリを再起動してください。</string>
     <string name="sk_exim_import_done">インポート完了</string>
     <string name="sk_exim_restart_now">今すぐ再起動</string>
     <string name="sk_exim_later">あとで</string>
-    <string name="sk_exim_dir_message">実際のファイルシステム上のパスです。姉妹アプリはすべて、ここにバックアップを書き込みます。</string>
-    <string name="sk_exim_save">保存</string>
-    <string name="sk_exim_browse">参照…</string>
-    <string name="sk_exim_use_this_dir">このディレクトリを使う</string>
     <string name="sk_cat_colours">色</string>
     <string name="sk_cat_typography">文字</string>
     <string name="sk_cat_shape">形と枠線</string>
@@ -163,5 +157,6 @@
     <string name="sk_page_reset_filter_order">絞り込みの並び順をリセット</string>
     <string name="sk_page_reset_filter_order_summary">すべての画面の絞り込みを元の順番に戻し、固定した項目も元に戻します。</string>
     <string name="sk_page_reset_filter_order_done">絞り込みを元の順番に戻しました。</string>
+    <string name="sk_cat_panels">ファイルと共有のダイアログ</string>
     <string name="sk_cat_filters">絞り込み</string>
 </resources>

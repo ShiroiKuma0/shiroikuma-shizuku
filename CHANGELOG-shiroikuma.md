@@ -10,6 +10,48 @@ that it was `<upstream code> * 10000 + N`). Builds from `13.6.0.r2201.2026-08-01
 `13.6.0.r2246.2026-08-12.g9f2c01e8+001` dot-joined the pin instead and carried no time; builds up to
 `13.6.0.r2195+5` used the older `<upstream version>+<N>` form.
 
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+007 — 2026-12-31
+
+### 白い熊 雫
+
+- **Our own share dialog** in place of the system’s sheet, for the adb command and the crash report:
+  every app as a pill with its icon, in an order that is changed by holding and moving; hold and let go
+  for the menu (edit, to the top, to the bottom, reset the order, hide). “Add…” takes direct targets in
+  other apps of ours, such as a paired device or a chat, and brings hidden apps back.
+- **Every pill can be edited**: its name, its icon (the app’s own, 25 glyphs, the icon of any other app,
+  or a picture), its colour, and whether the frame and the text take the colour too. A direct target can
+  be pointed at another destination, and wears the picture its app gives with it. A protected contact is
+  shown in the editor before anything of it is kept.
+- **The access to all files is asked for at the start** of the app while it is missing: “Grant” opens
+  Android’s page for it, “Not now” goes on with Android’s picker until the next start. The UI page shows in
+  the section “File dialog” whether it is granted.
+- **The colour picker** shows the value of each slider and has a hex field; what is being coloured stays
+  in sight above.
+- **The chips of the filter row** end at the edge of their line at the left and the right only: their
+  glow is no longer cut off above and below.
+- **UI page**: the section “Share dialog” (4 colours). The export category “File dialog” is now “File
+  and share dialogs” and holds the direct targets, the order, the hidden apps and the edits too.
+
+## 13.7.0.r3804+2026-12-29.13-42.g5527db29+006 — 2026-12-31
+
+### 白い熊 雫
+
+- **Our own file dialog wherever a file is saved or opened, or a directory is chosen**, in place of
+  Android’s picker: the export of the terminal files, restoring an app’s external data, the backup and
+  restore of the settings (also in the first-start guide), the export and import of the settings layout,
+  script modules, the picture of the icon studio, fonts, and the directory and the backup of
+  Export/Import. It shows the path, the storages and the directories used last, the free space, five
+  looks, an order and hidden files; directories can be made and paths typed in it. A file that is there
+  is replaced only after a question.
+- **It searches** the open directory and everything below it: by name, by the tags after “ -- ”, or by a
+  regular expression, with our filters over the results. The tag list is set on the UI page, in the new
+  section “File dialog”.
+- Without the access to all files the dialog asks for it once; where it is refused, Android’s picker
+  is used as before.
+- **App Backup writes into the chosen directory itself** when that was chosen in the new dialog.
+- **UI page**: the section “File dialog” (26 colours and the tag list). Export/Import has a new category
+  of the same name.
+
 ## 13.7.0.r3804+2026-12-29.13-42.g5527db29+005 — 2026-12-30
 
 ### 白い熊 雫

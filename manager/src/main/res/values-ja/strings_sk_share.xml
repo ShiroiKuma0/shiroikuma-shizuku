@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the share dialog (shiroikuma/share/). Its words are the same in every app of the house -->
+<resources>
+    <string name="sk_share_title">共有</string>
+    <string name="sk_share_to_top">先頭へ移動</string>
+    <string name="sk_share_to_bottom">末尾へ移動</string>
+    <string name="sk_share_reset_order">並び順をリセット</string>
+    <string name="sk_share_add">追加…</string>
+    <string name="sk_share_add_title">共有先を追加</string>
+    <string name="sk_share_target_in">%s の送信先</string>
+    <string name="sk_share_hidden">非表示のアプリ：%d件</string>
+    <string name="sk_share_hidden_title">タップしたアプリを再び表示します</string>
+    <string name="sk_share_nothing_to_add">送信先を選べるアプリがありません。</string>
+    <string name="sk_share_unnamed">送信先</string>
+    <string name="sk_share_app_gone">この送信先のアプリが見つかりません。</string>
+    <string name="sk_share_cannot_open">アプリを開けませんでした。</string>
+    <string name="sk_share_no_file">送信するファイルを作成できませんでした。</string>
+    <string name="sk_share_remove">この送信先を削除</string>
+    <string name="sk_share_hide">このアプリを非表示にする</string>
+    <string name="sk_share_edit">編集…</string>
+    <string name="sk_share_editor_title">共有先の編集</string>
+    <string name="sk_share_editor_add">追加</string>
+    <string name="sk_share_editor_save">保存</string>
+    <string name="sk_share_editor_reset">リセット</string>
+    <string name="sk_share_send_to">送り先</string>
+    <string name="sk_share_name">名前</string>
+    <string name="sk_share_icon">アイコン</string>
+    <string name="sk_share_color">色</string>
+    <string name="sk_share_own_colors">元の色</string>
+    <string name="sk_share_color_frame">枠にも色を付ける</string>
+    <string name="sk_share_color_text">文字にも色を付ける</string>
+    <string name="sk_share_protected">保護された連絡先です。名前と画像は共有画面に表示されます。変更しますか？</string>
+    <string name="sk_share_link_exists">この送り先はすでに追加されています。</string>
+    <string name="sk_share_app_icon">アプリのアイコン…</string>
+    <string name="sk_share_picture">画像…</string>
+    <string name="sk_share_for_picture">共有先のアイコンにする画像</string>
+    <string name="sk_share_picture_unreadable">この画像は読み込めません。</string>
+    <string name="sk_app_picker_title">アプリのアイコン</string>
+    <string name="sk_app_picker_hint">名前またはアプリ ID</string>
+    <string name="sk_picker_alpha">不透明度</string>
+    <string name="sk_picker_red">赤</string>
+    <string name="sk_picker_green">緑</string>
+    <string name="sk_picker_blue">青</string>
+</resources>

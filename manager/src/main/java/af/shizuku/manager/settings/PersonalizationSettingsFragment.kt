@@ -24,8 +24,7 @@ import java.util.Locale
 class PersonalizationSettingsFragment : BaseSettingsFragment() {
     private val iconPickerLauncher =
         registerForActivityResult(
-            androidx.activity.result.contract.ActivityResultContracts
-                .GetContent(),
+            af.shizuku.manager.shiroikuma.files.SkOpenPicture(R.string.sk_files_for_picture), // FORK
         ) { uri ->
             if (uri != null) {
                 CustomIconStudioBottomSheet

@@ -122,16 +122,10 @@
     <string name="sk_exim_export_failed">Export failed — %1$s</string>
     <string name="sk_exim_import_failed">Import failed — %1$s</string>
     <string name="sk_exim_unknown_error">unknown error</string>
-    <string name="sk_exim_no_backups">No backups found in this directory.</string>
-    <string name="sk_exim_pick_backup">Pick a backup</string>
     <string name="sk_exim_restart_note">Restart the app for every change to take effect.</string>
     <string name="sk_exim_import_done">Import complete</string>
     <string name="sk_exim_restart_now">Restart now</string>
     <string name="sk_exim_later">Later</string>
-    <string name="sk_exim_dir_message">A real filesystem path — every sister app writes its backups here.</string>
-    <string name="sk_exim_save">Save</string>
-    <string name="sk_exim_browse">Browse…</string>
-    <string name="sk_exim_use_this_dir">Use this directory</string>
     <string name="sk_cat_colours">Colours</string>
     <string name="sk_cat_typography">Typography</string>
     <string name="sk_cat_shape">Shape and borders</string>
@@ -163,5 +157,6 @@
     <string name="sk_page_reset_filter_order">Reset filter order</string>
     <string name="sk_page_reset_filter_order_summary">Puts the filters of every screen back in their first order and restores the first pins.</string>
     <string name="sk_page_reset_filter_order_done">The filters are back in their first order.</string>
+    <string name="sk_cat_panels">File and share dialogs</string>
     <string name="sk_cat_filters">Filters</string>
 </resources>

@@ -31,7 +31,7 @@ class PluginsSettingsFragment : BaseSettingsFragment() {
     private var isCheckingModule = false
 
     private val pickModule =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        registerForActivityResult(af.shizuku.manager.shiroikuma.files.SkOpenFile(R.string.sk_files_for_module, af.shizuku.manager.shiroikuma.files.SkFileKind.ZIP)) { uri: Uri? ->
             if (uri != null) checkModule(uri)
         }
 

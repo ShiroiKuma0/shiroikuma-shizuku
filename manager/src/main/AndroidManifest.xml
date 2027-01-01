@@ -118,6 +118,14 @@
     <queries>
         <package android:name="shiroikuma.oyokanri" />
         <package android:name="shiroikuma.jiyusagyoban" />
+        <!-- The share dialog (shiroikuma/share/): the apps that offer destinations of their own -->
+        <intent>
+            <action android:name="shiroikuma.action.PICK_SHARE_DESTINATION" />
+        </intent>
+        <intent>
+            <action android:name="shiroikuma.action.SEND_TO_DESTINATION" />
+            <data android:mimeType="*/*" />
+        </intent>
     </queries>
 
     <application
@@ -638,6 +646,15 @@
                 <action android:name="moe.shizuku.privileged.api.STOP" />
             </intent-filter>
         </receiver>
+
+        <!-- Fork: carries the file dialog over the screen that asked. It keeps its state itself
+             when the phone is folded or turned. -->
+        <activity
+            android:name=".shiroikuma.files.SkFileDialogActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboard|keyboardHidden|navigation|uiMode|layoutDirection|touchscreen"
+            android:exported="false"
+            android:theme="@style/Theme.Shiroikuma.FileHost"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- An empty affinity gives it a task of its own, so finishing it returns to whatever
              was in front rather than bringing the manager's task forward. -->

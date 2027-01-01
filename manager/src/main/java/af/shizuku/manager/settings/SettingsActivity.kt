@@ -92,15 +92,13 @@ open class SettingsActivity :
 
     private val exportLayout =
         registerForActivityResult(
-            androidx.activity.result.contract.ActivityResultContracts
-                .CreateDocument("application/json"),
+            af.shizuku.manager.shiroikuma.files.SkSaveFile(R.string.sk_files_for_layout), // FORK
         ) { uri ->
             if (uri != null) SettingsLayoutFiles.export(this, uri)
         }
     private val importLayout =
         registerForActivityResult(
-            androidx.activity.result.contract.ActivityResultContracts
-                .OpenDocument(),
+            af.shizuku.manager.shiroikuma.files.SkOpenFile(R.string.sk_files_for_layout, af.shizuku.manager.shiroikuma.files.SkFileKind.JSON), // FORK
         ) { uri ->
             if (uri != null) SettingsLayoutFiles.import(this, uri) { currentSettingsFragment()?.rebuildPreferences() }
         }

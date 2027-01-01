@@ -479,6 +479,7 @@ dependencies {
     implementation project(":database")
     implementation project(":common")
     api project(":core:ui")
+    implementation libs.compose.material.icons // Fork: the file dialog
 
     implementation libs.hidden.compat
     compileOnly libs.hidden.stub

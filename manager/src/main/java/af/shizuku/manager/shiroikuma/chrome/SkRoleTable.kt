@@ -22,6 +22,8 @@ enum class SkSection(
     LISTS("lists", R.string.sk_section_lists),
     FIELDS("fields", R.string.sk_section_fields),
     FILTERS("filters", R.string.sk_section_filters),
+    FILES("files", R.string.sk_section_files),
+    SHARE("share", R.string.sk_section_share),
     BARS("bars", R.string.sk_section_bars),
     HOME("home", R.string.sk_section_home),
     STATUS("status", R.string.sk_section_status),
@@ -122,6 +124,36 @@ enum class SkRole(
     FILTER_PANEL_GROUND("sk_filter_panel_ground", SkSection.FILTERS, R.string.sk_role_label_filter_panel_ground, R.color.sk_role_filter_panel_ground),
     FILTER_HELP("sk_filter_help", SkSection.FILTERS, R.string.sk_role_label_filter_help, R.color.sk_role_filter_help),
     FILTER_DROP("sk_filter_drop", SkSection.FILTERS, R.string.sk_role_label_filter_drop, R.color.sk_role_filter_drop),
+    FILE_SURROUND("sk_file_surround", SkSection.FILES, R.string.sk_role_label_file_surround, R.color.sk_role_file_surround),
+    FILE_SAVE("sk_file_save", SkSection.FILES, R.string.sk_role_label_file_save, R.color.sk_role_file_save),
+    FILE_OPEN("sk_file_open", SkSection.FILES, R.string.sk_role_label_file_open, R.color.sk_role_file_open),
+    FILE_DIRECTORY("sk_file_directory", SkSection.FILES, R.string.sk_role_label_file_directory, R.color.sk_role_file_directory),
+    FILE_NAME("sk_file_name", SkSection.FILES, R.string.sk_role_label_file_name, R.color.sk_role_file_name),
+    FILE_BOX_FRAME("sk_file_box_frame", SkSection.FILES, R.string.sk_role_label_file_box_frame, R.color.sk_role_file_box_frame),
+    FILE_MARK("sk_file_mark", SkSection.FILES, R.string.sk_role_label_file_mark, R.color.sk_role_file_mark),
+    FILE_BACK("sk_file_back", SkSection.FILES, R.string.sk_role_label_file_back, R.color.sk_role_file_back),
+    FILE_TOOL("sk_file_tool", SkSection.FILES, R.string.sk_role_label_file_tool, R.color.sk_role_file_tool),
+    FILE_ROW_LINE("sk_file_row_line", SkSection.FILES, R.string.sk_role_label_file_row_line, R.color.sk_role_file_row_line),
+    FILE_GRIP("sk_file_grip", SkSection.FILES, R.string.sk_role_label_file_grip, R.color.sk_role_file_grip),
+    SEARCH_NAME("sk_search_name", SkSection.FILES, R.string.sk_role_label_search_name, R.color.sk_role_search_name),
+    SEARCH_TAGS("sk_search_tags", SkSection.FILES, R.string.sk_role_label_search_tags, R.color.sk_role_search_tags),
+    SEARCH_REGEX("sk_search_regex", SkSection.FILES, R.string.sk_role_label_search_regex, R.color.sk_role_search_regex),
+    SEARCH_HOW("sk_search_how", SkSection.FILES, R.string.sk_role_label_search_how, R.color.sk_role_search_how),
+    FOUND_KINDS("sk_found_kinds", SkSection.FILES, R.string.sk_role_label_found_kinds, R.color.sk_role_found_kinds),
+    FOUND_CODES("sk_found_codes", SkSection.FILES, R.string.sk_role_label_found_codes, R.color.sk_role_found_codes),
+    FOUND_YEARS("sk_found_years", SkSection.FILES, R.string.sk_role_label_found_years, R.color.sk_role_found_years),
+    FOUND_DIRECTORIES("sk_found_directories", SkSection.FILES, R.string.sk_role_label_found_directories, R.color.sk_role_found_directories),
+    FOUND_PICTURES("sk_found_pictures", SkSection.FILES, R.string.sk_role_label_found_pictures, R.color.sk_role_found_pictures),
+    FOUND_VIDEOS("sk_found_videos", SkSection.FILES, R.string.sk_role_label_found_videos, R.color.sk_role_found_videos),
+    FOUND_AUDIO("sk_found_audio", SkSection.FILES, R.string.sk_role_label_found_audio, R.color.sk_role_found_audio),
+    FOUND_DOCUMENTS("sk_found_documents", SkSection.FILES, R.string.sk_role_label_found_documents, R.color.sk_role_found_documents),
+    FOUND_ARCHIVES("sk_found_archives", SkSection.FILES, R.string.sk_role_label_found_archives, R.color.sk_role_found_archives),
+    FOUND_APPS("sk_found_apps", SkSection.FILES, R.string.sk_role_label_found_apps, R.color.sk_role_found_apps),
+    FOUND_OTHER("sk_found_other", SkSection.FILES, R.string.sk_role_label_found_other, R.color.sk_role_found_other),
+    SHARE_COUNT("sk_share_count", SkSection.SHARE, R.string.sk_role_label_share_count, R.color.sk_role_share_count),
+    SHARE_COUNT_GROUND("sk_share_count_ground", SkSection.SHARE, R.string.sk_role_label_share_count_ground, R.color.sk_role_share_count_ground),
+    SHARE_GRIP("sk_share_grip", SkSection.SHARE, R.string.sk_role_label_share_grip, R.color.sk_role_share_grip),
+    SHARE_LINE("sk_share_line", SkSection.SHARE, R.string.sk_role_label_share_line, R.color.sk_role_share_line),
     TOOLBAR_GROUND("sk_toolbar_ground", SkSection.BARS, R.string.sk_role_label_toolbar_ground, R.color.sk_role_toolbar_ground),
     TOOLBAR_TITLE("sk_toolbar_title", SkSection.BARS, R.string.sk_role_label_toolbar_title, R.color.sk_role_toolbar_title),
     TOOLBAR_ICON("sk_toolbar_icon", SkSection.BARS, R.string.sk_role_label_toolbar_icon, R.color.sk_role_toolbar_icon),
@@ -306,6 +338,36 @@ internal fun skRoleDefault(
         SkRole.FILTER_PANEL_GROUND -> of(SkRole.BACKGROUND)
         SkRole.FILTER_HELP -> of(SkRole.NOTE)
         SkRole.FILTER_DROP -> of(SkRole.ACCENT)
+        SkRole.FILE_SURROUND -> alpha(of(SkRole.BACKGROUND), 0.7f)
+        SkRole.FILE_SAVE -> of(SkRole.SECTION_REACH)
+        SkRole.FILE_OPEN -> of(SkRole.SECTION_WORDS)
+        SkRole.FILE_DIRECTORY -> of(SkRole.SECTION_FRAME)
+        SkRole.FILE_NAME -> of(SkRole.SECTION_WORDS)
+        SkRole.FILE_BOX_FRAME -> mix(0.7f)
+        SkRole.FILE_MARK -> of(SkRole.ACCENT)
+        SkRole.FILE_BACK -> mix(0.55f)
+        SkRole.FILE_TOOL -> of(SkRole.ACCENT)
+        SkRole.FILE_ROW_LINE -> mix(0.3f)
+        SkRole.FILE_GRIP -> of(SkRole.ACCENT)
+        SkRole.SEARCH_NAME -> of(SkRole.SECTION_FLASH)
+        SkRole.SEARCH_TAGS -> of(SkRole.SECTION_WORDS)
+        SkRole.SEARCH_REGEX -> of(SkRole.SECTION_REACH)
+        SkRole.SEARCH_HOW -> of(SkRole.SECTION_FRAME)
+        SkRole.FOUND_KINDS -> of(SkRole.SECTION_FRAME)
+        SkRole.FOUND_CODES -> of(SkRole.ACCENT)
+        SkRole.FOUND_YEARS -> of(SkRole.SECTION_REACH)
+        SkRole.FOUND_DIRECTORIES -> 0xFFFFFFFF.toInt()
+        SkRole.FOUND_PICTURES -> of(SkRole.SECTION_WORDS)
+        SkRole.FOUND_VIDEOS -> of(SkRole.SECTION_FLASH)
+        SkRole.FOUND_AUDIO -> of(SkRole.SECTION_REACH)
+        SkRole.FOUND_DOCUMENTS -> of(SkRole.ACCENT)
+        SkRole.FOUND_ARCHIVES -> mix(0.55f)
+        SkRole.FOUND_APPS -> of(SkRole.SECTION_WARNING)
+        SkRole.FOUND_OTHER -> 0xFF9E9E9E.toInt()
+        SkRole.SHARE_COUNT -> 0xFFC8C800.toInt()
+        SkRole.SHARE_COUNT_GROUND -> of(SkRole.DIALOG_GROUND)
+        SkRole.SHARE_GRIP -> of(SkRole.ACCENT)
+        SkRole.SHARE_LINE -> of(SkRole.LIST_DIVIDER)
         SkRole.TOOLBAR_GROUND -> of(SkRole.BACKGROUND)
         SkRole.TOOLBAR_TITLE -> of(SkRole.TEXT)
         SkRole.TOOLBAR_ICON -> of(SkRole.ACCENT)

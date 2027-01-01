@@ -86,6 +86,8 @@ compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 # Pinned past the BOM for the M3 Expressive APIs (MotionScheme.expressive, etc.).
+# Fork: the icons of the file dialog (shiroikuma/files/); R8 keeps only those that are used
+compose-material-icons = { group = "androidx.compose.material", name = "material-icons-extended", version = "1.7.8" }
 compose-material3 = { group = "androidx.compose.material3", name = "material3", version = "1.6.0-alpha03" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version = "1.14.0-alpha03" }
 

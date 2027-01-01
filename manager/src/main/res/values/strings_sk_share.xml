@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: the share dialog (shiroikuma/share/). Its words are the same in every app of the house -->
+<resources>
+    <string name="sk_share_title">Share</string>
+    <string name="sk_share_to_top">Move to the top</string>
+    <string name="sk_share_to_bottom">Move to the bottom</string>
+    <string name="sk_share_reset_order">Reset the order</string>
+    <string name="sk_share_add">Add…</string>
+    <string name="sk_share_add_title">Add to this panel</string>
+    <string name="sk_share_target_in">A direct target in %s</string>
+    <string name="sk_share_hidden">Hidden apps: %d</string>
+    <string name="sk_share_hidden_title">Tap an app to show it again</string>
+    <string name="sk_share_nothing_to_add">No installed app offers direct targets.</string>
+    <string name="sk_share_unnamed">Direct target</string>
+    <string name="sk_share_app_gone">The app of this target is no longer there.</string>
+    <string name="sk_share_cannot_open">The app could not be opened.</string>
+    <string name="sk_share_no_file">The file to be sent could not be made.</string>
+    <string name="sk_share_remove">Remove this target</string>
+    <string name="sk_share_hide">Hide this app here</string>
+    <string name="sk_share_edit">Edit…</string>
+    <string name="sk_share_editor_title">Edit share target</string>
+    <string name="sk_share_editor_add">Add</string>
+    <string name="sk_share_editor_save">Save</string>
+    <string name="sk_share_editor_reset">Reset</string>
+    <string name="sk_share_send_to">Send to</string>
+    <string name="sk_share_name">Name</string>
+    <string name="sk_share_icon">Icon</string>
+    <string name="sk_share_color">Colour</string>
+    <string name="sk_share_own_colors">Own colours</string>
+    <string name="sk_share_color_frame">Colour the frame too</string>
+    <string name="sk_share_color_text">Colour the text too</string>
+    <string name="sk_share_protected">This contact is protected. Its name and picture will show in the share dialog. Change them?</string>
+    <string name="sk_share_link_exists">This destination has a pill already.</string>
+    <string name="sk_share_app_icon">App icon…</string>
+    <string name="sk_share_picture">Picture…</string>
+    <string name="sk_share_for_picture">Icon for a share pill</string>
+    <string name="sk_share_picture_unreadable">This picture cannot be read.</string>
+    <string name="sk_app_picker_title">App icon</string>
+    <string name="sk_app_picker_hint">Name or app ID</string>
+    <string name="sk_picker_alpha">Opacity</string>
+    <string name="sk_picker_red">Red</string>
+    <string name="sk_picker_green">Green</string>
+    <string name="sk_picker_blue">Blue</string>
+</resources>

@@ -54,7 +54,7 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
         }
 
     private val createPlainBackupLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        registerForActivityResult(af.shizuku.manager.shiroikuma.files.SkSaveFile(R.string.sk_files_for_settings)) { uri ->
             if (uri == null) return@registerForActivityResult
             val ctx = requireContext()
             try {
@@ -69,7 +69,7 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
         }
 
     private val createBackupLauncher =
-        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        registerForActivityResult(af.shizuku.manager.shiroikuma.files.SkSaveFile(R.string.sk_files_for_settings)) { uri ->
             if (uri == null) return@registerForActivityResult
             val ctx = requireContext()
             val lock = BiometricLock(requireActivity())
@@ -110,7 +110,7 @@ class AdvancedSettingsFragment : BaseSettingsFragment() {
         }
 
     private val restoreBackupLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        registerForActivityResult(af.shizuku.manager.shiroikuma.files.SkOpenFile(R.string.sk_files_for_settings, af.shizuku.manager.shiroikuma.files.SkFileKind.JSON)) { uri ->
             if (uri == null) return@registerForActivityResult
             val ctx = requireContext()
             val lock = BiometricLock(requireActivity())

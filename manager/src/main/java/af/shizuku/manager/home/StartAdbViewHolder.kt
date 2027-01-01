@@ -106,15 +106,10 @@ class StartAdbViewHolder(
                 }.setNegativeButton(android.R.string.cancel, null)
                 .setNeutralButton(R.string.home_adb_dialog_view_command_button_send) { _, _ ->
                     val cmd = Starter.adbCommand
-                    var intent = Intent(Intent.ACTION_SEND)
+                    val intent = Intent(Intent.ACTION_SEND)
                     intent.type = "text/plain"
                     intent.putExtra(Intent.EXTRA_TEXT, cmd)
-                    intent =
-                        Intent.createChooser(
-                            intent,
-                            context.getString(R.string.home_adb_dialog_view_command_button_send),
-                        )
-                    context.startActivity(intent)
+                    af.shizuku.manager.shiroikuma.share.SkShare.show(context, intent) // FORK
                 }.showHouse()
         }
     }

@@ -50,7 +50,7 @@ class AppBackupActivity : AppBarActivity() {
 
     private var pendingRestoreEntry: BackupViewModel.AppEntry? = null
     private val restoreFilePicker =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        registerForActivityResult(af.shizuku.manager.shiroikuma.files.SkOpenFile(R.string.sk_files_for_app_restore, af.shizuku.manager.shiroikuma.files.SkFileKind.ANY) { af.shizuku.manager.shiroikuma.files.SkFileChoice.exportedTo() }) { uri: Uri? ->
             val entry = pendingRestoreEntry ?: return@registerForActivityResult
             pendingRestoreEntry = null
             if (uri != null) viewModel.restoreExternalData(entry, uri)
@@ -96,7 +96,7 @@ class AppBackupActivity : AppBarActivity() {
             if (safUri != null) {
                 viewModel.backupAppData(entry, safTreeUri = safUri)
             } else {
-                viewModel.backupAppData(entry, outputDir = getExternalFilesDir(null) ?: filesDir)
+                viewModel.backupAppData(entry, outputDir = outputDir())
             }
         }
         adapter.onRestoreClick = { entry ->
@@ -182,9 +182,17 @@ class AppBackupActivity : AppBarActivity() {
         if (safUri != null) {
             viewModel.backupAll(shownApps, safTreeUri = safUri)
         } else {
-            viewModel.backupAll(shownApps, outputDir = getExternalFilesDir(null) ?: filesDir)
+            viewModel.backupAll(shownApps, outputDir = outputDir())
         }
     }
+
+    /** FORK: without a right to the tree, the chosen directory itself where all files may be written, else the app's own */
+    private fun outputDir(): java.io.File =
+        if (af.shizuku.manager.shiroikuma.files.SkFiles.allowed) {
+            af.shizuku.manager.shiroikuma.files.SkFileChoice.exportedTo()?.takeIf { it.isDirectory }
+        } else {
+            null
+        } ?: getExternalFilesDir(null) ?: filesDir
 
     private fun getSafUri(): Uri? =
         ShizukuSettings.getExportDirUri()?.let { uriStr ->

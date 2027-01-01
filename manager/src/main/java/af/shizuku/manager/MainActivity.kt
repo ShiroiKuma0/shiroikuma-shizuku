@@ -15,6 +15,14 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 class MainActivity : HomeActivity() {
+    // FORK: the access to all files is asked for at every start by hand
+    private val fileAccess = af.shizuku.manager.shiroikuma.files.SkFileAccess(this)
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) fileAccess.look()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
             Timber.d("Calling super.onCreate")
@@ -62,7 +70,7 @@ class MainActivity : HomeActivity() {
             if (lastSeenOnboardingVersion < currentCode) ShizukuSettings.setLastSeenOnboardingVersion(currentCode)
 
             // Show what's new after an update, off its own last-seen key.
-            checkAndShowChangelog()
+            checkAndShowChangelog { fileAccess.started(restored = savedInstanceState != null) }
 
             Timber.d("MainActivity onCreate complete")
         } catch (e: Exception) {
@@ -111,7 +119,7 @@ class MainActivity : HomeActivity() {
      * is now generated into `assets/changelog.md` at build time (see [ShiroikumaChangelog]), which
      * also means the dialog costs no network request at all.
      */
-    private fun checkAndShowChangelog() {
+    private fun checkAndShowChangelog(then: () -> Unit) {
         val currentCode =
             try {
                 packageManager.getPackageInfo(packageName, 0).versionCode
@@ -119,7 +127,7 @@ class MainActivity : HomeActivity() {
                 0
             }
         val lastSeenCode = ShizukuSettings.getLastSeenChangelogVersion()
-        if (currentCode <= lastSeenCode) return
+        if (currentCode <= lastSeenCode) return then()
 
         lifecycleScope.launch {
             val notes =
@@ -144,6 +152,7 @@ class MainActivity : HomeActivity() {
             } catch (e: Exception) {
                 Timber.e(e, "Failed to show changelog dialog")
             }
+            then()
         }
     }
 

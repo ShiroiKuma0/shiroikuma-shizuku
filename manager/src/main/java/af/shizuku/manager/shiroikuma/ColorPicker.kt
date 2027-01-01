@@ -1,5 +1,10 @@
 package af.shizuku.manager.shiroikuma
 
+import androidx.core.widget.doAfterTextChanged
+import android.widget.ScrollView
+import android.widget.FrameLayout
+import android.widget.EditText
+import android.text.InputType
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -39,18 +44,33 @@ object ColorPicker {
         initial: Int,
         live: Boolean = true,
         onDefault: (() -> Unit)? = null,
+        /** What is coloured, drawn in a colour that is always opaque; null shows the colour itself */
+        previewOf: ((Int) -> View)? = null,
         onColor: (Int) -> Unit,
     ) {
         val ink = SkInk.label
         val slider = SkInk.slider
         val frame = SkInk.frame
 
-        var a = Color.alpha(initial)
+        var a = if (previewOf != null) 255 else Color.alpha(initial)
         var r = Color.red(initial)
         var g = Color.green(initial)
         var b = Color.blue(initial)
 
         val sliders = mutableListOf<SeekBar>()
+        val values = mutableListOf<TextView>()
+        val sample = FrameLayout(context).also { ShiroikumaDialogs.keep(it) }
+
+        // while one control is followed the others do not answer; the hex is not rewritten under the hand that types it
+        var following = false
+        var typing = false
+        val hex =
+            EditText(context).apply {
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                hint = if (previewOf != null) "#RRGGBB" else "#AARRGGBB"
+                isSingleLine = true
+                typeface = Typeface.MONOSPACE
+            }
         val preview =
             TextView(context).apply {
                 gravity = Gravity.CENTER
@@ -75,23 +95,37 @@ object ColorPicker {
             val luminance = 0.299 * r + 0.587 * g + 0.114 * b
             preview.setTextColor(if (luminance < 128 || a < 128) SkInk.label else SkInk.ground)
             preview.text = String.format("#%02X%02X%02X%02X", a, r, g, b)
+            if (previewOf != null) {
+                sample.removeAllViews()
+                sample.addView(previewOf(color), FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+            }
+            listOf(a, r, g, b).forEachIndexed { i, v -> values.getOrNull(i)?.text = v.toString() }
+            if (!typing) {
+                following = true
+                hex.setText(if (previewOf != null) String.format("#%06X", color and 0xFFFFFF) else String.format("#%08X", color))
+                hex.setSelection(hex.length())
+                following = false
+            }
             if (apply && live) onColor(color)
         }
 
         fun setFrom(color: Int) {
-            a = Color.alpha(color)
+            if (previewOf == null) a = Color.alpha(color)
             r = Color.red(color)
             g = Color.green(color)
             b = Color.blue(color)
+            following = true
             sliders.getOrNull(0)?.progress = a
             sliders.getOrNull(1)?.progress = r
             sliders.getOrNull(2)?.progress = g
             sliders.getOrNull(3)?.progress = b
+            following = false
             refresh(apply = true)
         }
 
         fun channelRow(
             label: String,
+            spoken: Int,
             value: Int,
             onChange: (Int) -> Unit,
         ): View {
@@ -111,6 +145,7 @@ object ColorPicker {
             val seek =
                 SeekBar(context).apply {
                     max = 255
+                    contentDescription = context.getString(spoken)
                     progress = value
                     progressTintList = ColorStateList.valueOf(slider)
                     thumbTintList = ColorStateList.valueOf(slider)
@@ -123,6 +158,7 @@ object ColorPicker {
                                 p: Int,
                                 fromUser: Boolean,
                             ) {
+                                if (following) return
                                 onChange(p)
                                 refresh(apply = true)
                             }
@@ -135,6 +171,15 @@ object ColorPicker {
                 }
             sliders.add(seek)
             row.addView(seek)
+            val number =
+                TextView(context).apply {
+                    setTextColor(ink)
+                    typeface = SkPageType.typeface(context)
+                    gravity = Gravity.END
+                    width = Pills.dp(context, 32f)
+                }
+            values.add(number)
+            row.addView(number)
             return row
         }
 
@@ -180,16 +225,36 @@ object ColorPicker {
             return view
         }
 
+        hex.doAfterTextChanged {
+            if (following) return@doAfterTextChanged
+            // half a code is no colour yet: the last whole one stays
+            val color = parseHex(it.toString()) ?: return@doAfterTextChanged
+            typing = true
+            setFrom(color)
+            typing = false
+        }
+        val controls =
+            LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                // the hex field is not to open the keyboard by itself
+                isFocusableInTouchMode = true
+                setPadding(pad, 0, pad, pad / 2)
+                if (swatchRow.childCount > 0) addView(spaced(swatchRow, 18))
+                val alphaRow = spaced(channelRow("A", R.string.sk_picker_alpha, a) { a = it }, 8)
+                if (previewOf == null) addView(alphaRow)
+                addView(spaced(channelRow("R", R.string.sk_picker_red, r) { r = it }, 8))
+                addView(spaced(channelRow("G", R.string.sk_picker_green, g) { g = it }, 8))
+                addView(spaced(channelRow("B", R.string.sk_picker_blue, b) { b = it }, 8))
+                addView(hex, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+            }
+        // what is coloured stays in sight when the controls scroll
         val layout =
             LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(pad, pad / 2, pad, pad / 2)
-                if (swatchRow.childCount > 0) addView(spaced(swatchRow, 18))
-                addView(spaced(preview, 18))
-                addView(spaced(channelRow("A", a) { a = it }, 8))
-                addView(spaced(channelRow("R", r) { r = it }, 8))
-                addView(spaced(channelRow("G", g) { g = it }, 8))
-                addView(channelRow("B", b) { b = it })
+                val top = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                top.setMargins(pad, pad / 2, pad, Pills.dp(context, 18f))
+                addView(if (previewOf != null) sample else preview, top)
+                addView(ScrollView(context).apply { addView(controls) }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
             }
         refresh(apply = false)
 
@@ -206,6 +271,17 @@ object ColorPicker {
                 .setOnCancelListener { if (live) onColor(initial) }
         if (onDefault != null) builder.setNeutralButton(R.string.sk_picker_default) { _, _ -> onDefault() }
         builder.show().also { ShiroikumaDialogs.style(it) }
+    }
+
+    /** `#RRGGBB` or `#AARRGGBB`, with or without the #; null for anything else */
+    internal fun parseHex(text: String): Int? {
+        val digits = text.trim().removePrefix("#")
+        if (digits.any { it !in '0'..'9' && it !in 'a'..'f' && it !in 'A'..'F' }) return null
+        return when (digits.length) {
+            6 -> digits.toInt(16) or (0xFF shl 24)
+            8 -> digits.toLong(16).toInt()
+            else -> null
+        }
     }
 
     private fun recent(context: Context): List<Int> {

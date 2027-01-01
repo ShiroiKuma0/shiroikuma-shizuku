@@ -559,6 +559,54 @@ the head without a phone: `./gradlew :manager:testShizukuplusDebugUnitTest -PuiS
   `knowledgebase/ja/` holds the Japanese ones, picked by the string `sk_help_language`; a change
   upstream makes to an article goes into both. `HelpArticlesTest` guards names, headings and raw Markdown.
 
+### The file dialog — `shiroikuma/files/` (2026-12-31, `r3804…+006`)
+
+The skill’s section “File dialog”. **No screen of this app opens Android’s picker
+by itself**; a rebase brings them back with every new upstream call site. Replace:
+
+| Upstream | Ours |
+| --- | --- |
+| `ActivityResultContracts.OpenDocument()` | `SkOpenFile(R.string.sk_files_for_…, SkFileKind.…)` |
+| `….GetContent()` for a picture | `SkOpenPicture(…)` |
+| `….CreateDocument(mime)` | `SkSaveFile(…)` |
+| `….OpenDocumentTree()` | `SkChooseDirectory(…)` |
+
+Check: `grep -rn 'ActivityResultContracts\.\(Open\|Create\|Get\)' manager/src/main/java`
+may name `SkFileChoice.kt` only (the way out without the access).
+
+- The contracts take the same input as AndroidX’s and answer a `Uri`: `file://` from our dialog,
+  `content://` from Android’s picker, used only where the access to all files was refused.
+  `SkFileDialogActivity` hosts the Compose dialog over View and Compose screens alike.
+- The directory of the terminal files stays stored as a tree address (`SkFiles.tree`), because
+  upstream’s readers take the path out of that form. No right to the tree is behind it, so
+  `AppBackupActivity.outputDir()` writes to the path itself.
+- `SkTagNames.kt` is ported from 書類管理’s `skui/SkTagNames.kt`: a rule changes there first. The dialog
+  itself is a port of 白い熊 sosa’s.
+- What it remembers has the prefix `sk_pn.` (export category `panels`). The directories used last stay
+  on the phone.
+- **The access to all files is asked for at every start by hand** (`SkFileAccess`, from `MainActivity`): once
+  per start, after What’s New and any other dialog, never from a tile, widget, notification or shortcut. A
+  refusal lasts until the next start (`SkFileDialogActivity.settled`, in memory); nothing is stored.
+- Look at it without a phone: `./gradlew :manager:testShizukuplusDebugUnitTest -PuiScreenshots --tests
+  '*PanelScreenshotTest'` → `manager/build/outputs/panels/`.
+
+### The share dialog — `shiroikuma/share/` (2026-12-31, `r3804…+007`)
+
+The skill’s sections “Share dialog” and “The editor of a share pill”; ported from 書類管理
+(`skui/SkShare*.kt`, `SkAppPicker.kt`), a rule changes there first. **No screen opens Android’s
+chooser**: upstream’s `Intent.createChooser(send, …)` + `startActivity` becomes
+`SkShare.show(context, send)`. Check: `grep -rn createChooser manager/src/main/java` may name
+`SkShare.kt` only (the way out without an activity).
+
+- `SkShareLinks` stores everything under `sk_pn.share_*` (export category `panels`): direct targets, order,
+  hidden apps, and per pill only what was changed. The glyph keys in `SkSharePill.GLYPHS` are the same in
+  every app and stored: never renamed, `folder` included.
+- We share **text**. A direct target gets it as `EXTRA_TEXT` only when its `SEND_TO_DESTINATION` activity
+  declares the meta-data `shiroikuma.share.TEXT`; otherwise it goes as a file.
+- A pill and the editor draw from the roles themselves (`ShiroikumaDialogs.keep`): the dialogs’ own pass
+  would take the colour of a pill away.
+- Pictures without a phone: `… -PuiScreenshots --tests '*ShareScreenshotTest'` → `manager/build/outputs/panels/`.
+
 **Strings.** The page's texts are in `values/strings_sk_page.xml`, the policy texts in
 `strings_sk_policy.xml`, the role labels in the generated `strings_sk_roles.xml`; each has its
 `values-ja` twin with the same keys. `ShiroikumaUiPrefs.Category.label` is automation contract and

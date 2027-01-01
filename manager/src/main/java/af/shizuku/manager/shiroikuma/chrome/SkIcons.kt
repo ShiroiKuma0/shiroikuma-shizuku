@@ -71,6 +71,15 @@ object SkIcons {
         EYE_OFF,
         STOP,
         SYSTEM,
+        PICTURE,
+        FILM,
+        MUSIC,
+        DOCUMENT,
+        ARCHIVE,
+        TAG,
+        CALENDAR,
+        SHARE,
+        ADD_ROUND,
     }
 
     /** What a row does, and so which colour its icon takes. */
@@ -511,6 +520,52 @@ object SkIcons {
                         c.l(3f, p, 6f, p)
                         c.l(18f, p, 21f, p)
                     }
+                }
+                Icon.PICTURE -> {
+                    c.r(3.5f, 5f, 20.5f, 19f)
+                    c.dot(8.5f, 9.5f, 1.5f)
+                    c.poly(5f, 17f, 10f, 12.5f, 13f, 15f, 16f, 11.5f, 19.5f, 16f)
+                }
+                Icon.FILM -> {
+                    c.r(3.5f, 5f, 20.5f, 19f)
+                    c.poly(10f, 9f, 15f, 12f, 10f, 15f, close = true)
+                }
+                Icon.MUSIC -> {
+                    c.c(7.5f, 17f, 2.5f)
+                    c.c(16.5f, 15f, 2.5f)
+                    c.poly(10f, 17f, 10f, 6.5f, 19f, 4.5f, 19f, 15f)
+                }
+                Icon.DOCUMENT -> {
+                    c.poly(14f, 3.5f, 5.5f, 3.5f, 5.5f, 20.5f, 18.5f, 20.5f, 18.5f, 8f, 14f, 3.5f, 14f, 8f, 18.5f, 8f)
+                    c.l(9f, 12.5f, 15f, 12.5f)
+                    c.l(9f, 16f, 15f, 16f)
+                }
+                Icon.ARCHIVE -> {
+                    c.r(3.5f, 4f, 20.5f, 9f, 1.5f)
+                    c.poly(5f, 9f, 5f, 20f, 19f, 20f, 19f, 9f)
+                    c.l(10f, 13f, 14f, 13f)
+                }
+                Icon.TAG -> {
+                    c.poly(4f, 4f, 11.5f, 4f, 20f, 12.5f, 12.5f, 20f, 4f, 11.5f, close = true)
+                    c.dot(8f, 8f)
+                }
+                Icon.CALENDAR -> {
+                    c.r(4f, 5.5f, 20f, 20f)
+                    c.l(4f, 10f, 20f, 10f)
+                    c.l(8.5f, 3.5f, 8.5f, 7f)
+                    c.l(15.5f, 3.5f, 15.5f, 7f)
+                }
+                Icon.SHARE -> {
+                    c.c(6.5f, 12f, 2.5f)
+                    c.c(17f, 6f, 2.5f)
+                    c.c(17f, 18f, 2.5f)
+                    c.l(8.7f, 10.8f, 14.8f, 7.2f)
+                    c.l(8.7f, 13.2f, 14.8f, 16.8f)
+                }
+                Icon.ADD_ROUND -> {
+                    c.c(12f, 12f, 8.5f)
+                    c.l(12f, 8f, 12f, 16f)
+                    c.l(8f, 12f, 16f, 12f)
                 }
             }
         }
